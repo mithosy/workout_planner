@@ -25,6 +25,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["B008"]  # FastAPI Depends() in defaults is the idiom
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

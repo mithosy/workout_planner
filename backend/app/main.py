@@ -5,16 +5,20 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.orm import Session
 
-from app import __version__
+from app import __version__, auth
+from app.catalog.loader import sync_catalog_to_db
 from app.config import get_settings
-from app.db import init_db
-from app.routes import health
+from app.db import get_engine, init_db
+from app.routes import exercises, health, locations
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()  # idempotent (see app/db.py)
+    with Session(get_engine()) as session:
+        sync_catalog_to_db(session)  # idempotent upsert of the pinned catalog
     yield
 
 
@@ -29,6 +33,9 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "Authorization"],
     )
     app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(exercises.router)
+    app.include_router(locations.router)
 
     @app.exception_handler(Exception)
     async def unhandled(_: Request, exc: Exception) -> JSONResponse:  # safe error responses
