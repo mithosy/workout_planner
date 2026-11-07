@@ -3,7 +3,7 @@
 # "New → Blueprint" pointing at this repository, then fill the two `sync: false` secrets.
 services:
   - type: web
-    name: awp-backend
+    name: awp-backend-mithosy   # 'awp-backend' is already taken on Render (its URL answers 503)
     runtime: python
     plan: starter            # $7/month: always on and the only plan tier that can mount a disk
     region: frankfurt        # closest Render region to the UAE; change if the owner prefers

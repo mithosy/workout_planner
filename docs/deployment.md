@@ -57,7 +57,7 @@ Fly.io ([fly.io/docs/about/pricing](https://fly.io/docs/about/pricing/)).
 - Created with the Vercel CLI (`vercel link --project awp-frontend`, `vercel env add
   NEXT_PUBLIC_API_URL production`, `vercel deploy --prod`) from `frontend/`; Hobby plan, owner's
   account. Production domain: https://awp-frontend-orcin.vercel.app.
-- `NEXT_PUBLIC_API_URL=https://awp-backend.onrender.com` (public configuration; baked in at build
+- `NEXT_PUBLIC_API_URL=https://awp-backend-mithosy.onrender.com` (public configuration; baked in at build
   time — if Render assigns a different hostname, update the variable and run `vercel deploy
   --prod` again from `frontend/`).
 - Redeploy after frontend changes: `cd frontend && vercel deploy --prod` (CLI), or connect the
@@ -76,13 +76,13 @@ apps — is not needed.
 **First deploy (backend, owner's dashboard — the only step that needs a payment method):**
 1. https://dashboard.render.com → *New* → *Blueprint* → connect GitHub → select
    `mithosy/workout_planner`, branch `main` (after PR #14 is merged) → Render reads `render.yaml`.
-2. Confirm the plan it shows: web service `awp-backend`, **Starter ($7/month)**, disk `awp-data`
+2. Confirm the plan it shows: web service `awp-backend-mithosy`, **Starter ($7/month)**, disk `awp-data`
    1 GB (**$0.25/month**), region Frankfurt. Apply.
 3. Wait for the first deploy; the health check `/api/health` must return `status: ok`.
 4. In the service's *Environment* tab: `AWP_ACCESS_SECRET` was generated — copy it (this is the
    demo sign-in secret; share it with graders through the course channel only). Leave
    `AWP_AI_API_KEY` empty unless AI cost is authorised.
-5. Check the service URL. If it is not `https://awp-backend.onrender.com`, tell me the actual
+5. Check the service URL. If it is not `https://awp-backend-mithosy.onrender.com`, tell me the actual
    hostname and I update `NEXT_PUBLIC_API_URL` on Vercel and redeploy the frontend.
 Then I run the hosted journey on a laptop and a phone and the checks below.
 
