@@ -17,11 +17,11 @@ Verified on 2026-11-07 via the GitHub CLI (`gh` 2.102.1), authenticated as **`mi
 
 | Rank | Issue | Depends on (GitHub "blocked by") | Initial status |
 |---|---|---|---|
-| 1 | [#1 Repo setup, compact architecture and CI](https://github.com/mithosy/workout_planner/issues/1) | — | Ready |
-| 2 | [#2 Exercise catalog and manual equipment selection](https://github.com/mithosy/workout_planner/issues/2) | #1 | Backlog |
-| 3 | [#3 Explainable rules-only planner with validation](https://github.com/mithosy/workout_planner/issues/3) | #2 | Backlog |
-| 4 | [#4 Optional AI reranking, post-validation and fallback](https://github.com/mithosy/workout_planner/issues/4) | #3 | Backlog |
-| 5 | [#5 Minimal workout completion and recent history](https://github.com/mithosy/workout_planner/issues/5) | #3 | Backlog |
+| 1 | [#1 Repo setup, compact architecture and CI](https://github.com/mithosy/workout_planner/issues/1) | — | Done |
+| 2 | [#2 Exercise catalog and manual equipment selection](https://github.com/mithosy/workout_planner/issues/2) | #1 | Done |
+| 3 | [#3 Explainable rules-only planner with validation](https://github.com/mithosy/workout_planner/issues/3) | #2 | Done |
+| 4 | [#4 Optional AI reranking, post-validation and fallback](https://github.com/mithosy/workout_planner/issues/4) | #3 | Ready |
+| 5 | [#5 Minimal workout completion and recent history](https://github.com/mithosy/workout_planner/issues/5) | #3 | In Progress |
 | 6 | [#6 Evaluation suite and baseline-vs-hybrid results](https://github.com/mithosy/workout_planner/issues/6) | #3, #4, #5 | Backlog |
 | 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | Backlog |
 

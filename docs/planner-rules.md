@@ -17,7 +17,7 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 | level | user: `beginner` or `intermediate` | catalog has `expert` entries that are never prescribed |
 | excluded exercise ids | user | must be catalog ids (422 otherwise) |
 | excluded tags | user | `overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over` |
-| recent sessions | up to 3 most recent completed sessions, newest first | supplied by #5; the API accepts them explicitly so the planner stays pure/testable |
+| recent sessions | up to 3 most recent completed sessions, newest first | explicit `recent_sessions` in the request (evaluation, tests) win; otherwise, for a signed-in caller (or when the gate is off) the server loads them from the database (#5): the exercises with at least one logged set in each of the last 3 completed sessions. Anonymous callers get no history (`history_sessions_used = 0`); `use_history: false` makes the call stateless |
 | seed | default 0 | only breaks ties; never changes validity |
 | goal | `general_strength` (only option) | drives the pattern priority list |
 

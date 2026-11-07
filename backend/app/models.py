@@ -1,11 +1,11 @@
 """Minimal ORM entities (brief §3).
 
-Behaviour is added by later issues; this file is the schema baseline.
+Schema baseline from #1; logging/history behaviour and the hold-seconds columns were added in #5.
 """
 
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -43,16 +43,21 @@ class Exercise(Base):
 
 
 class WorkoutSession(Base):
+    """One workout started from a generated plan. States: started → completed (immutable)."""
+
     __tablename__ = "sessions"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"))
+    level: Mapped[str] = mapped_column(String(20), default="beginner")
+    minutes: Mapped[int] = mapped_column(Integer, default=30)  # time budget the plan was made for
     requested_mode: Mapped[str] = mapped_column(String(20), default="rules")
     actual_mode: Mapped[str] = mapped_column(String(20), default="rules")
-    status: Mapped[str] = mapped_column(String(20), default="planned")
+    status: Mapped[str] = mapped_column(String(20), default="started")
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
+    location: Mapped[Location] = relationship()
     exercises: Mapped[list["SessionExercise"]] = relationship(
         back_populates="session", cascade="all, delete-orphan", order_by="SessionExercise.position"
     )
@@ -66,24 +71,31 @@ class SessionExercise(Base):
     exercise_id: Mapped[str] = mapped_column(ForeignKey("exercises.id"))
     position: Mapped[int] = mapped_column(Integer)
     planned_sets: Mapped[int] = mapped_column(Integer)
-    planned_reps: Mapped[int] = mapped_column(Integer)
+    # exactly one of the two is set: dynamic exercises prescribe reps, static ones a hold
+    planned_reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    planned_hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     reason: Mapped[str] = mapped_column(Text, default="")
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
+    exercise: Mapped[Exercise] = relationship()
     set_logs: Mapped[list["SetLog"]] = relationship(
-        back_populates="session_exercise", cascade="all, delete-orphan"
+        back_populates="session_exercise",
+        cascade="all, delete-orphan",
+        order_by="SetLog.set_number",
     )
 
 
 class SetLog(Base):
     __tablename__ = "set_logs"
+    __table_args__ = (UniqueConstraint("session_exercise_id", "set_number", name="uq_set"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     session_exercise_id: Mapped[int] = mapped_column(ForeignKey("session_exercises.id"))
     set_number: Mapped[int] = mapped_column(Integer)
-    reps: Mapped[int] = mapped_column(Integer)
+    reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     weight_kg: Mapped[float | None] = mapped_column(nullable=True)
-    effort: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1-10, validated in #5
+    effort: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1–10 (RPE-style)
     logged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     session_exercise: Mapped[SessionExercise] = relationship(back_populates="set_logs")

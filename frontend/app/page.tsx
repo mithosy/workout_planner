@@ -18,7 +18,9 @@ export default function HomePage() {
             <Link href="/plan">Pick time, experience level and exclusions; generate a workout</Link>
           </li>
           <li className="todo">Optional AI reranking with rules fallback (issue #4)</li>
-          <li className="todo">Log sets and see recent history (issue #5)</li>
+          <li>
+            <Link href="/history">Log sets during the workout and review recent history</Link>
+          </li>
         </ol>
       </section>
 

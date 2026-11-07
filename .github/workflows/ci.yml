@@ -77,6 +77,43 @@ jobs:
           cat health.json
           python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok' and d['database_ready'] is True, d"
 
+  e2e:
+    name: End-to-end journey (Playwright, desktop + 375px mobile)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+      - name: Journey smoke (starts backend with a test-only secret + frontend)
+        run: npm run test:e2e
+        working-directory: frontend
+        env:
+          CI: "1"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 7
+
   hygiene:
     name: Repo hygiene (no secrets / local files)
     runs-on: ubuntu-latest

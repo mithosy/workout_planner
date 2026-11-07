@@ -1,15 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AccessGate } from "@/components/access-gate";
 import {
   ApiError,
   generateWorkout,
+  getAuthStatus,
   getCatalog,
   LEVELS,
   listLocations,
   RESTRICTION_TAGS,
+  sessionFromPlan,
+  startSession,
   TIME_PRESETS,
+  type AuthStatus,
   type CatalogExercise,
   type GenerateResponse,
   type Location,
@@ -19,6 +25,8 @@ import {
 import { PlanView } from "./plan-view";
 
 export function PlanForm() {
+  const router = useRouter();
+  const [auth, setAuth] = useState<AuthStatus | null>(null);
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
   const [locationId, setLocationId] = useState<number | null>(null);
@@ -30,22 +38,57 @@ export function PlanForm() {
   const [result, setResult] = useState<GenerateResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([listLocations(), getCatalog()])
-      .then(([locs, cat]) => {
+    Promise.all([listLocations(), getCatalog(), getAuthStatus()])
+      .then(([locs, cat, a]) => {
         setLocations(locs);
         setCatalog(cat.exercises);
+        setAuth(a);
         if (locs.length > 0) setLocationId(locs[0].id);
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
+
+  const canStart = auth !== null && (!auth.gate_enabled || auth.authenticated);
+
+  async function start() {
+    if (!result || locationId === null) return;
+    const body = sessionFromPlan(locationId, level, result);
+    if (!body) return;
+    setStarting(true);
+    setStartError(null);
+    try {
+      const s = await startSession(body);
+      router.push(`/sessions/${s.id}`);
+    } catch (err) {
+      setStartError(
+        err instanceof ApiError
+          ? err.status === 401
+            ? "Sign in to log workouts."
+            : err.message
+          : "Could not start the workout",
+      );
+      setStarting(false);
+    }
+  }
 
   const toggle = <T,>(list: T[], item: T) =>
     list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
   return (
     <>
+      {auth?.gate_enabled && (
+        <section className="card">
+          <h2>Access</h2>
+          <AccessGate status={auth} onChange={setAuth} />
+          {!auth.authenticated && (
+            <p className="muted">Generating is open; sign in to start and log a workout.</p>
+          )}
+        </section>
+      )}
       <form
         className="card"
         onSubmit={async (e) => {
@@ -178,7 +221,15 @@ export function PlanForm() {
         )}
       </form>
 
-      {result && <PlanView result={result} />}
+      {result && (
+        <PlanView
+          result={result}
+          canStart={canStart}
+          starting={starting}
+          startError={startError}
+          onStart={start}
+        />
+      )}
     </>
   );
 }
