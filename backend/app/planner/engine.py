@@ -254,6 +254,8 @@ def generate(
             **base,
         )
 
+    if hybrid:  # nothing to rank yet; corrected below if the AI step actually runs
+        ai = AiInfo(status="fallback", fallback_reason="no_candidates")
     if not f.main:
         return no_plan(
             "no_feasible_exercises",

@@ -18,6 +18,7 @@ FallbackReason = Literal[
     "refusal",
     "malformed_output",
     "invalid_ids",  # fewer than MIN_EXERCISES valid candidate ids returned
+    "no_candidates",  # nothing feasible to rank: the no_plan is decided before any AI call
     "validation_failed",  # AI order could not be prescribed within the rules/time budget
 ]
 
