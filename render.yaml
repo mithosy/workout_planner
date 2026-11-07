@@ -1,0 +1,39 @@
+# Render Blueprint for the backend (issue #7). NOT yet applied: provisioning a paid instance
+# requires the owner's authorisation (docs/deployment.md). Apply from the Render dashboard with
+# "New → Blueprint" pointing at this repository, then fill the two `sync: false` secrets.
+services:
+  - type: web
+    name: awp-backend-mithosy   # 'awp-backend' is already taken on Render (its URL answers 503)
+    runtime: python
+    plan: starter            # $7/month: always on and the only plan tier that can mount a disk
+    region: frankfurt        # closest Render region to the UAE; change if the owner prefers
+    rootDir: backend
+    buildCommand: pip install uv && uv sync --locked --no-dev
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit   # redeploy on every push to main
+    disk:
+      name: awp-data
+      mountPath: /var/data     # durable volume: the SQLite file lives here, survives restarts/redeploys
+      sizeGB: 1                # $0.25/month
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.14"
+      - key: AWP_ENVIRONMENT
+        value: production
+      - key: AWP_DATABASE_URL
+        value: sqlite:////var/data/awp.db
+      - key: AWP_CORS_ORIGINS
+        value: '["https://awp-frontend-orcin.vercel.app"]'   # exact Vercel production origin
+      - key: AWP_ACCESS_SECRET
+        generateValue: true    # Render generates it; the owner reads it from the dashboard
+      - key: AWP_COOKIE_NAME
+        value: awp_access
+      - key: AWP_AI_PROVIDER
+        value: claude
+      - key: AWP_AI_API_KEY
+        sync: false            # set by the owner in the dashboard only if AI cost is authorised
+      - key: AWP_AI_MODEL
+        value: claude-opus-5-5
+      - key: AWP_AI_TIMEOUT_SECONDS
+        value: "15"

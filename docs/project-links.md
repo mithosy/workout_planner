@@ -22,8 +22,8 @@ Verified on 2026-11-07 via the GitHub CLI (`gh` 2.102.1), authenticated as **`mi
 | 3 | [#3 Explainable rules-only planner with validation](https://github.com/mithosy/workout_planner/issues/3) | #2 | Done |
 | 4 | [#4 Optional AI reranking, post-validation and fallback](https://github.com/mithosy/workout_planner/issues/4) | #3 | Done |
 | 5 | [#5 Minimal workout completion and recent history](https://github.com/mithosy/workout_planner/issues/5) | #3 | Done |
-| 6 | [#6 Evaluation suite and baseline-vs-hybrid results](https://github.com/mithosy/workout_planner/issues/6) | #3, #4, #5 | In Progress |
-| 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | Backlog |
+| 6 | [#6 Evaluation suite and baseline-vs-hybrid results](https://github.com/mithosy/workout_planner/issues/6) | #3, #4, #5 | Done |
+| 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | Blocked |
 
 All seven are real GitHub Issues, labelled `priority:P0`, assigned to `mithosy`, added to the Project
 with `Priority = P0 Required` and `Rank` = delivery order, and linked with native issue dependencies.
