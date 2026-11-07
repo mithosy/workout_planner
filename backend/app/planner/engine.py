@@ -3,22 +3,27 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from app.catalog.schema import Catalog, CatalogExercise, Level, Pattern
 from app.planner import rules
 from app.planner.models import (
+    AiInfo,
     FilterSummary,
     GenerateResponse,
     NoPlan,
     Plan,
     PlannedExercise,
     PlannerInput,
+    RerankOutcome,
     TimeBreakdown,
     ValidationResult,
     WarmUp,
 )
 from app.planner.validator import exercise_seconds, validate_plan
+
+Reranker = Callable[[list[CatalogExercise], PlannerInput, int], RerankOutcome]
 
 
 @dataclass
@@ -196,9 +201,29 @@ def pick_warm_up(options: list[CatalogExercise], inp: PlannerInput) -> WarmUp:
     )
 
 
+def _fits_and_validates(plan: Plan, catalog: Catalog, inp: PlannerInput) -> ValidationResult | None:
+    """The plan's validator result when it fits the budget, else None."""
+    if plan.time.total_seconds > inp.minutes * 60:
+        return None
+    return validate_plan(
+        plan,
+        catalog,
+        available_equipment=inp.available_equipment,
+        level=inp.level,
+        excluded_exercise_ids=inp.excluded_exercise_ids,
+        excluded_tags=inp.excluded_tags,
+        minutes=inp.minutes,
+    )
+
+
 def generate(
-    catalog: Catalog, inp: PlannerInput, requested_mode: str = "rules"
+    catalog: Catalog,
+    inp: PlannerInput,
+    requested_mode: str = "rules",
+    reranker: Reranker | None = None,
 ) -> GenerateResponse:
+    """Rules planner, or — for `requested_mode="hybrid"` with a reranker — the AI-ordered
+    candidates prescribed and validated by exactly the same code, falling back to rules."""
     f = filter_catalog(catalog, inp)
     s = f.summary
     explanation = [
@@ -210,7 +235,13 @@ def generate(
         + " / ".join(lv.value for lv in sorted(rules.LEVEL_ALLOWS[inp.level]))
         + " exercises are allowed.",
     ]
-    base = dict(requested_mode=requested_mode, actual_mode="rules", filter_summary=s)
+    hybrid = requested_mode == "hybrid"
+    ai = AiInfo()
+    base: dict = dict(
+        requested_mode=requested_mode,
+        actual_mode="rules_fallback" if hybrid else "rules",
+        filter_summary=s,
+    )
     empty = ValidationResult(passed=True, violations=[])
 
     def no_plan(code: str, msg: str, minimum: int | None = None) -> GenerateResponse:
@@ -219,6 +250,7 @@ def generate(
             validator=empty,
             explanation=explanation + [msg],
             no_plan=NoPlan(reason_code=code, message=msg, minimum_minutes=minimum),
+            ai=ai,
             **base,
         )
 
@@ -245,6 +277,57 @@ def generate(
         )
     warm_up = pick_warm_up(f.warm_up, inp)
     budget = inp.minutes * 60
+
+    if hybrid:
+        outcome = (
+            reranker(f.main, inp, rules.MAX_EXERCISES)
+            if reranker is not None
+            else RerankOutcome(
+                ranking_ids=[], info=AiInfo(status="fallback", fallback_reason="disabled")
+            )
+        )
+        ai = outcome.info
+        by_id = {ex.id: ex for ex in f.main}
+        ranking = [by_id[i] for i in outcome.ranking_ids if i in by_id]  # defence in depth
+        if ai.status == "used" and len(ranking) >= rules.MIN_EXERCISES:
+            explanation.append(
+                f"AI reranking ({ai.provider}, model {ai.model}, prompt {ai.prompt_version}): "
+                f"ordered {len(ranking)} of {len(f.main)} feasible candidates"
+                + (f"; dropped {len(ai.dropped_ids)} invalid id(s)" if ai.dropped_ids else "")
+                + "; prescription and every rule check are the same as the rules planner."
+            )
+            if ai.rationale:
+                explanation.append(f"Model rationale: {ai.rationale}")
+            for sets in (rules.DEFAULT_SETS, rules.REDUCED_SETS):
+                for n in range(min(rules.MAX_EXERCISES, len(ranking)), rules.MIN_EXERCISES - 1, -1):
+                    chosen = [
+                        (ex, [f"AI reranker choice #{k + 1} of {n}", "validated by the rules"])
+                        for k, ex in enumerate(ranking[:n])
+                    ]
+                    plan = build_plan(chosen, inp, sets, warm_up)
+                    result = _fits_and_validates(plan, catalog, inp)
+                    if result is not None and result.passed:
+                        t = plan.time
+                        explanation.append(
+                            f"Selected {n} AI-ordered exercises x {sets} sets; estimated "
+                            f"{plan.estimated_minutes} min of a {inp.minutes} min budget "
+                            f"(work {t.work_seconds // 60} min, rest {t.rest_seconds // 60} min)."
+                        )
+                        base["actual_mode"] = "hybrid"
+                        return GenerateResponse(
+                            status="plan",
+                            validator=result,
+                            explanation=explanation,
+                            plan=plan,
+                            ai=ai,
+                            **base,
+                        )
+            ai.status, ai.fallback_reason = "fallback", "validation_failed"
+        explanation.append(
+            f"AI reranking unavailable or rejected ({ai.fallback_reason}); "
+            "using the deterministic rules planner instead."
+        )
+
     minimum_needed: int | None = None
     for sets in (rules.DEFAULT_SETS, rules.REDUCED_SETS):
         for n in range(min(rules.MAX_EXERCISES, len(f.main)), rules.MIN_EXERCISES - 1, -1):
@@ -273,6 +356,7 @@ def generate(
                             reason_code="internal_validation_failed",
                             message="Generated plan failed validation.",
                         ),
+                        ai=ai,
                         **base,
                     )
                 t = plan.time
@@ -283,7 +367,12 @@ def generate(
                     f"{t.transition_seconds // 60} min)."
                 )
                 return GenerateResponse(
-                    status="plan", validator=result, explanation=explanation, plan=plan, **base
+                    status="plan",
+                    validator=result,
+                    explanation=explanation,
+                    plan=plan,
+                    ai=ai,
+                    **base,
                 )
     minimum = -(-(minimum_needed or 0) // 60)
     return no_plan(

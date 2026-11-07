@@ -9,6 +9,7 @@ dependencies = [
     "sqlalchemy>=2.0,<3",
     "pydantic>=2.7,<3",
     "pydantic-settings>=2.3,<3",
+    "anthropic>=1,<2",
 ]
 
 [dependency-groups]

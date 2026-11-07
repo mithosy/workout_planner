@@ -19,7 +19,7 @@ adding ADRs (brief §9).
  │ FastAPI (Python 3.12)       │  backend/app/
  │  routes/health.py           │   /api/health (readiness incl. database)
  │  routes/… (#2 #3 #5)        │   locations, catalog, generate, sessions, history
- │  planner/ (#3)  ai/ (#4)    │   deterministic filter → score → select; optional reranker
+ │  planner/ (#3)  ai/ (#4)    │   filter → (AI order | score → select) → prescribe → validate
  │  validator (#3, reused #4/#6)│  catalog · equipment · time · level · restrictions · volume
  └──────────────┬──────────────┘
                 │  SQLAlchemy 2.x ORM
@@ -45,6 +45,7 @@ adding ADRs (brief §9).
 | Entities | `Location`, `Exercise`, `WorkoutSession`, `SessionExercise`, `SetLog`; equipment as a validated comma-separated list of codes | Minimal entity set from brief §3; validation added in #2 |
 | Access gate (#2) | One shared `AWP_ACCESS_SECRET`; login sets an HttpOnly, SameSite=Lax (Secure in production) cookie holding an HMAC-SHA256-signed expiry token; writes depend on `require_access`; 5 failed logins/min/IP → 429; production without a secret fails closed (503) | Brief §3 "minimal single-user access gate … no full account system" |
 | Catalog (#2) | Curated 57-exercise subset of free-exercise-db pinned by commit + SHA-256, validated by Pydantic, mirrored into `exercises` at startup (idempotent upsert) | Brief §3; reproducible inputs for the planner and evaluation |
+| AI adapter (#4) | `app/ai/`: `Provider` protocol with `ClaudeProvider` (official `anthropic` SDK, structured JSON output under a schema, `effort: low`, bounded timeout, no retries) and `MockProvider`; `reranker.py` builds the prompt from feasible ids only, parses strictly and drops invalid ids; the engine prescribes and validates the AI order with the rules code and falls back with an explicit reason; `actual_mode` ∈ {rules, hybrid, rules_fallback}; `ai` block in every response (provider, model, prompt version, fallback reason, latency, dropped ids, rationale — never the key) | Brief §4B; the model can never add an exercise or bypass a rule; CI uses the mock only |
 | Logging/history (#5) | `POST /api/sessions` copies the generated plan into `sessions` + `session_exercises` (one of `planned_reps`/`planned_hold_seconds`); sets are upserted by `(session_exercise_id, set_number)` with bounded reps/seconds/weight/effort; `started → completed` is the only transition and completed sessions are immutable; `GET /api/sessions` returns only the list fields; the whole router sits behind `require_access`; the generate endpoint loads the last 3 completed sessions only for a signed-in caller (`history_sessions_used` in the response) | Brief §2 step 4, §3 (minimal entities, personal data behind the gate); keeps the planner pure — history is an input, not a query inside it |
 | End-to-end smoke (#5) | Playwright, chromium only, desktop + 375 px mobile projects; `webServer` starts the backend with a test-only secret on a fresh SQLite file and serves the production build | Brief §9 CI; one small deterministic journey test instead of a large suite |
 | Planner (#3) | Pure `generate(catalog, PlannerInput)`: filter → pattern order (recent patterns last) → score (compound, level match, recency penalties) → prescribe → estimate; shared `validate_plan` recomputes every hard rule; explicit `no_plan` codes | Brief §4; deterministic, explainable, testable without a database |
@@ -54,5 +55,5 @@ adding ADRs (brief §9).
 ## Out of scope for this skeleton
 
 Access gate (#2), planner and validator (#3), AI adapter (#4), logging/history (#5), evaluation
-runner (#6), deployment (#7) — #2, #3 and #5 are now merged and described above. See [`project-links.md`](project-links.md) for issue links and
+runner (#6), deployment (#7) — #2, #3, #4 and #5 are described above once merged. See [`project-links.md`](project-links.md) for issue links and
 [`IMPLEMENTATION_BRIEF.md`](IMPLEMENTATION_BRIEF.md) for the full contract.

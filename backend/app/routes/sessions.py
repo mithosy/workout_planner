@@ -18,7 +18,7 @@ from app.catalog.loader import load_catalog
 from app.db import get_session
 from app.models import Location, SessionExercise, SetLog, WorkoutSession
 from app.planner import rules
-from app.planner.models import Mode
+from app.planner.models import ActualMode, Mode
 
 router = APIRouter(
     prefix="/api/sessions", tags=["sessions"], dependencies=[Depends(require_access)]
@@ -62,7 +62,7 @@ class SessionStart(BaseModel):
     level: Literal["beginner", "intermediate"]
     minutes: int = Field(ge=rules.MIN_MINUTES, le=rules.MAX_MINUTES)
     requested_mode: Mode = "rules"
-    actual_mode: Mode = "rules"
+    actual_mode: ActualMode = "rules"
     exercises: list[ExerciseIn] = Field(min_length=1, max_length=MAX_EXERCISES_PER_SESSION)
 
     @field_validator("exercises")

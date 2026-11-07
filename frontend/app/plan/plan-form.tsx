@@ -19,6 +19,7 @@ import {
   type CatalogExercise,
   type GenerateResponse,
   type Location,
+  type Mode,
   type RestrictionTag,
   type UserLevel,
 } from "@/lib/api";
@@ -32,6 +33,7 @@ export function PlanForm() {
   const [locationId, setLocationId] = useState<number | null>(null);
   const [minutes, setMinutes] = useState<number>(30);
   const [level, setLevel] = useState<UserLevel>("beginner");
+  const [mode, setMode] = useState<Mode>("rules");
   const [tags, setTags] = useState<RestrictionTag[]>([]);
   const [excluded, setExcluded] = useState<string[]>([]);
   const [showExcluded, setShowExcluded] = useState(false);
@@ -104,7 +106,7 @@ export function PlanForm() {
                 level,
                 excluded_tags: tags,
                 excluded_exercise_ids: excluded,
-                mode: "rules",
+                mode,
               }),
             );
           } catch (err) {
@@ -167,6 +169,26 @@ export function PlanForm() {
               {lv}
             </label>
           ))}
+        </fieldset>
+
+        <fieldset className="equipment">
+          <legend>Planner</legend>
+          {(["rules", "hybrid"] as const).map((m) => (
+            <label key={m} className={`chip ${mode === m ? "chip-on" : ""}`} htmlFor={`mode-${m}`}>
+              <input
+                id={`mode-${m}`}
+                type="radio"
+                name="mode"
+                checked={mode === m}
+                onChange={() => setMode(m)}
+              />
+              {m === "rules" ? "rules only" : "AI reranking (hybrid)"}
+            </label>
+          ))}
+          <p className="muted mode-help">
+            Hybrid lets an AI model order the already-feasible exercises; every plan still passes
+            the same rule checks, and the rules planner is used when the AI is unavailable.
+          </p>
         </fieldset>
 
         <fieldset className="equipment">

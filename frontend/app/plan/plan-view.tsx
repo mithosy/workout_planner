@@ -1,4 +1,4 @@
-import type { GenerateResponse } from "@/lib/api";
+import type { AiInfo, GenerateResponse } from "@/lib/api";
 
 const mins = (s: number) => `${Math.round((s / 60) * 10) / 10} min`;
 
@@ -11,10 +11,26 @@ type Props = {
 };
 
 export function PlanView({ result, canStart = false, starting = false, startError, onStart }: Props) {
+  // tolerate a backend that predates #4 (no `ai` block) instead of crashing the page
+  const ai: AiInfo = result.ai ?? {
+    status: "not_requested",
+    provider: null,
+    model: null,
+    prompt_version: null,
+    fallback_reason: null,
+    latency_ms: null,
+    returned_ids: 0,
+    dropped_ids: [],
+    rationale: null,
+  };
   const modeNote =
-    result.requested_mode === result.actual_mode
-      ? `mode: ${result.actual_mode}`
-      : `requested ${result.requested_mode}, used ${result.actual_mode}`;
+    result.actual_mode === "hybrid"
+      ? `mode: AI reranking (${ai.provider}, ${ai.model}), validated by the rules`
+      : result.actual_mode === "rules_fallback"
+        ? `mode: fallback to rules — AI unavailable (${ai.fallback_reason ?? "unknown"})`
+        : result.requested_mode === "hybrid"
+          ? "mode: rules (backend without AI support)"
+          : "mode: rules only";
 
   if (result.status === "no_plan" || !result.plan) {
     return (
@@ -32,7 +48,12 @@ export function PlanView({ result, canStart = false, starting = false, startErro
             ))}
           </ul>
         </details>
-        <p className="muted">{modeNote}</p>
+        <p className="muted">
+          <span className={`status ${result.actual_mode === "rules_fallback" ? "status-warn" : "status-ok"}`}>
+            {result.actual_mode.replace("_", " ")}
+          </span>{" "}
+          {modeNote}
+        </p>
       </section>
     );
   }
@@ -47,6 +68,9 @@ export function PlanView({ result, canStart = false, starting = false, startErro
         </span>
       </h2>
       <p className="muted">
+        <span className={`status ${result.actual_mode === "rules_fallback" ? "status-warn" : "status-ok"}`}>
+          {result.actual_mode.replace("_", " ")}
+        </span>{" "}
         {modeNote} · rule-compliant: {result.validator.passed ? "yes" : "no"} · level {plan.level}
         {result.history_sessions_used > 0 &&
           ` · varied against your last ${result.history_sessions_used} session${
@@ -66,6 +90,16 @@ export function PlanView({ result, canStart = false, starting = false, startErro
             </span>
           )}
         </div>
+      )}
+
+      {ai.status === "used" && ai.rationale && (
+        <p className="muted">AI rationale: {ai.rationale}</p>
+      )}
+      {ai.dropped_ids.length > 0 && (
+        <p className="muted">
+          The model proposed {ai.dropped_ids.length} id(s) outside the feasible list; they were
+          dropped by the rules.
+        </p>
       )}
 
       <div className="exercise">

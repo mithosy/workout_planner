@@ -5,10 +5,11 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issues #1–#3 and #5 — skeleton, pinned exercise catalog, locations/equipment, the
-> single-user write gate, the explainable rules-only planner, and session logging with recent
-> history feeding the planner. AI reranking, evaluation and deployment follow in issues #4, #6
-> and #7 (see [docs/project-links.md](docs/project-links.md)).
+> Status: issues #1–#5 — skeleton, pinned exercise catalog, locations/equipment, the
+> single-user write gate, the explainable rules-only planner, optional AI reranking with rules
+> fallback, and session logging with recent history feeding the planner. Evaluation and
+> deployment follow in issues #6 and #7 (see [docs/project-links.md](docs/project-links.md)).
+> No live AI call has been run yet: the owner has not authorised a provider key or cost.
 
 ## Authors and contributions
 
@@ -68,7 +69,10 @@ Open http://localhost:3000 — the home page shows the catalog summary and backe
 clearly why no workout is feasible; **Start this workout** opens the logging page
 (`/sessions/{id}`) where you save reps/seconds, optional weight and effort per set and finish
 the session; **History** (`/history`) lists completed workouts. The planner automatically varies
-the next plan against your last three completed sessions.
+the next plan against your last three completed sessions. On the Generate page, **AI
+reranking (hybrid)** asks a Claude model to order the feasible exercises; the plan is still
+prescribed and checked by the same rules, and the page shows whether the AI was used or the
+planner fell back to rules and why.
 
 To exercise the write gate locally, set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and
 restart the backend; the Locations page then asks for it before saving. Without it, writes are
@@ -82,6 +86,12 @@ hold-seconds columns — delete it and restart.
 
 All variables are documented in [`.env.example`](.env.example) (backend, prefix `AWP_`) and
 [`frontend/.env.example`](frontend/.env.example). Never commit real `.env` files.
+
+**AI reranking (optional, paid):** set `AWP_AI_API_KEY` in `backend/.env` (Claude API key from
+https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
+is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say so.
+`AWP_AI_PROVIDER=mock` exercises the hybrid code path deterministically without any provider
+(integration check only, not AI quality). Tests and CI never call a live provider.
 
 ## Tests and checks
 
@@ -123,7 +133,7 @@ regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.m
 | GET | `/api/auth/status` · POST `/api/auth/login` · POST `/api/auth/logout` | — |
 | GET | `/api/exercises` | — |
 | GET | `/api/locations` | — |
-| POST | `/api/workouts/generate` | — (reads the location; uses stored history only for a signed-in caller) |
+| POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | — (reads the location; uses stored history only for a signed-in caller) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
 | GET | `/api/sessions?limit=` (history) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
 | POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
@@ -137,7 +147,8 @@ Added by issue #6 (`evaluation/`).
 ## Deployment, external services and grader access
 
 Added by issue #7 (`docs/deployment.md`). No paid or external service is required to run the
-skeleton locally. The repository is private; grader access is arranged by the owner before
+app locally: the only optional paid service is the Claude API for hybrid mode (see
+Configuration), and the app is fully functional without it. The repository is private; grader access is arranged by the owner before
 submission.
 
 ## Documents
@@ -145,6 +156,6 @@ submission.
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
-- [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, where history comes from
+- [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

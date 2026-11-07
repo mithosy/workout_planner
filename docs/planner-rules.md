@@ -106,3 +106,33 @@ prescription rather than trusting the planner:
 `Plan`, and `filter_summary` + `explanation` expose why a result happened. The 40-scenario suite
 will call these directly with fixed inputs and seeds; the independent evaluation validator in #6
 re-implements the checks separately from this module.
+
+## 6. Hybrid variant: AI reranking with the same validation (#4)
+
+`mode: "hybrid"` changes only **who orders the feasible candidates**; everything else is the
+rules planner above.
+
+1. The filter (§1) runs first. The model receives **only** the feasible candidate ids with name,
+   pattern, level, mechanic and equipment, plus short non-sensitive context: goal, experience
+   level, time budget, available equipment and the recent-session exercise ids. No excluded,
+   infeasible or unknown id, no personal data, no health history.
+2. The provider returns strict JSON (`selected_ids`, `rationale`) under a JSON schema
+   (`app/ai/reranker.py`, prompt version `v1`). Parsing is strict: anything else is
+   `malformed_output`.
+3. Ids are validated against the candidate list: unknown, excluded or infeasible ids are
+   **dropped** and counted (`ai.dropped_ids`); duplicates collapse. Fewer than 3 valid ids is
+   `invalid_ids`.
+4. The engine prescribes the AI-ordered exercises with the same §4 rules and runs the same
+   search (5→3 exercises, 3 then 2 sets) and the same validator (§5). If nothing fits, the reason
+   is `validation_failed`.
+5. On any failure — `disabled` (provider `none`), `no_key`, `timeout`, `provider_error`,
+   `refusal`, `malformed_output`, `invalid_ids`, `validation_failed` — the rules planner runs and
+   the response reports `actual_mode: "rules_fallback"` with `ai.fallback_reason`. A successful
+   AI plan reports `actual_mode: "hybrid"`; a plain request reports `"rules"`.
+
+The response always records `ai.provider`, `ai.model`, `ai.prompt_version`, `ai.latency_ms` and
+the model's truncated `rationale` for the evaluation (#6). The API key is read from
+`AWP_AI_API_KEY` only, never logged or returned. There are no retries: one bounded call
+(`AWP_AI_TIMEOUT_SECONDS`, default 15 s) per request. `AWP_AI_PROVIDER=mock` is a deterministic
+stand-in (candidates in reverse order) for integration checks and demos; it proves the
+plumbing, not AI quality.
