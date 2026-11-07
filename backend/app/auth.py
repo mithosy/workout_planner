@@ -55,6 +55,15 @@ def reset_rate_limit() -> None:
     _FAILS.clear()
 
 
+def has_access(request: Request, settings: Settings) -> bool:
+    """True when the caller may read personal data: gate disabled, or a valid cookie."""
+    if not settings.gate_enabled:
+        return True
+    if not settings.access_secret:
+        return False
+    return verify_token(settings.access_secret, request.cookies.get(settings.cookie_name))
+
+
 def require_access(request: Request, settings: Settings = Depends(get_settings)) -> None:
     if not settings.gate_enabled:
         return

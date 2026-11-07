@@ -153,7 +153,112 @@ export type GenerateResponse = {
   explanation: string[];
   plan: Plan | null;
   no_plan: { reason_code: string; message: string; minimum_minutes: number | null } | null;
+  history_sessions_used: number;
 };
 
 export const generateWorkout = (body: GenerateRequest) =>
   request<GenerateResponse>("/api/workouts/generate", { method: "POST", body: JSON.stringify(body) });
+
+// ---- session logging and recent history (issue #5) ----
+export type SetLog = {
+  id: number;
+  set_number: number;
+  reps: number | null;
+  hold_seconds: number | null;
+  weight_kg: number | null;
+  effort: number | null;
+  logged_at: string;
+};
+export type SessionExercise = {
+  id: number;
+  exercise_id: string;
+  name: string;
+  position: number;
+  sets: number;
+  reps: number | null;
+  hold_seconds: number | null;
+  reason: string;
+  set_logs: SetLog[];
+};
+export type WorkoutSession = {
+  id: number;
+  location_id: number;
+  location_name: string;
+  level: string;
+  minutes: number;
+  requested_mode: string;
+  actual_mode: string;
+  status: "started" | "completed";
+  started_at: string;
+  completed_at: string | null;
+  exercises: SessionExercise[];
+};
+export type SessionStart = {
+  location_id: number;
+  level: UserLevel;
+  minutes: number;
+  requested_mode?: "rules" | "hybrid";
+  actual_mode?: "rules" | "hybrid";
+  exercises: {
+    exercise_id: string;
+    sets: number;
+    reps: number | null;
+    hold_seconds: number | null;
+    reason: string;
+  }[];
+};
+export type SetInput = {
+  set_number: number;
+  reps?: number | null;
+  hold_seconds?: number | null;
+  weight_kg?: number | null;
+  effort?: number | null;
+};
+export type HistoryItem = {
+  id: number;
+  location_name: string;
+  level: string;
+  minutes: number;
+  started_at: string;
+  completed_at: string;
+  exercise_count: number;
+  sets_logged: number;
+  exercises: { exercise_id: string; name: string; sets_logged: number }[];
+};
+
+/** Build the start-session payload from a generated plan (one-to-one with the plan). */
+export function sessionFromPlan(
+  locationId: number,
+  level: UserLevel,
+  result: GenerateResponse,
+): SessionStart | null {
+  if (!result.plan) return null;
+  return {
+    location_id: locationId,
+    level,
+    minutes: result.plan.minutes_budget,
+    requested_mode: result.requested_mode,
+    actual_mode: result.actual_mode,
+    exercises: result.plan.exercises.map((e) => ({
+      exercise_id: e.exercise_id,
+      sets: e.sets,
+      reps: e.reps,
+      hold_seconds: e.hold_seconds,
+      reason: e.reason,
+    })),
+  };
+}
+
+export const startSession = (body: SessionStart) =>
+  request<WorkoutSession>("/api/sessions", { method: "POST", body: JSON.stringify(body) });
+export const getSession = (id: number) => request<WorkoutSession>(`/api/sessions/${id}`);
+export const logSet = (sessionId: number, sessionExerciseId: number, body: SetInput) =>
+  request<SetLog>(`/api/sessions/${sessionId}/exercises/${sessionExerciseId}/sets`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+export const completeSession = (id: number) =>
+  request<WorkoutSession>(`/api/sessions/${id}/complete`, { method: "POST" });
+export const discardSession = (id: number) =>
+  request<void>(`/api/sessions/${id}`, { method: "DELETE" });
+export const listHistory = (limit = 10) => request<HistoryItem[]>(`/api/sessions?limit=${limit}`);

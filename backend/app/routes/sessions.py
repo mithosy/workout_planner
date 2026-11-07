@@ -1,0 +1,364 @@
+"""Session logging and recent history (issue #5).
+
+Journey: start a session from a generated plan → log sets per exercise → complete. Completed
+sessions are immutable and feed the planner's recovery heuristic (see `recent_exercise_ids`).
+Every endpoint here is personal data, so the whole router depends on the access gate.
+"""
+
+from datetime import UTC, datetime
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.auth import require_access
+from app.catalog.loader import load_catalog
+from app.db import get_session
+from app.models import Location, SessionExercise, SetLog, WorkoutSession
+from app.planner import rules
+from app.planner.models import Mode
+
+router = APIRouter(
+    prefix="/api/sessions", tags=["sessions"], dependencies=[Depends(require_access)]
+)
+
+# --- server-side bounds (brief §3: reject negative, zero-where-not-allowed, absurd values) ---
+MAX_EXERCISES_PER_SESSION = 8
+PLANNED_SETS = (1, 6)
+PLANNED_REPS = (1, 50)
+PLANNED_HOLD_SECONDS = (5, 300)
+SET_NUMBER = (1, 10)
+LOGGED_REPS = (1, 100)
+LOGGED_HOLD_SECONDS = (1, 600)
+WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight sets
+EFFORT = (1, 10)
+HISTORY_DEFAULT, HISTORY_MAX = 10, 20
+
+
+class ExerciseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    exercise_id: str = Field(min_length=1, max_length=80)
+    sets: int = Field(ge=PLANNED_SETS[0], le=PLANNED_SETS[1])
+    reps: int | None = Field(default=None, ge=PLANNED_REPS[0], le=PLANNED_REPS[1])
+    hold_seconds: int | None = Field(
+        default=None, ge=PLANNED_HOLD_SECONDS[0], le=PLANNED_HOLD_SECONDS[1]
+    )
+    reason: str = Field(default="", max_length=500)
+
+    @model_validator(mode="after")
+    def _one_unit(self) -> "ExerciseIn":
+        if (self.reps is None) == (self.hold_seconds is None):
+            raise ValueError("give exactly one of reps or hold_seconds")
+        return self
+
+
+class SessionStart(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    location_id: int
+    level: Literal["beginner", "intermediate"]
+    minutes: int = Field(ge=rules.MIN_MINUTES, le=rules.MAX_MINUTES)
+    requested_mode: Mode = "rules"
+    actual_mode: Mode = "rules"
+    exercises: list[ExerciseIn] = Field(min_length=1, max_length=MAX_EXERCISES_PER_SESSION)
+
+    @field_validator("exercises")
+    @classmethod
+    def _unique(cls, v: list[ExerciseIn]) -> list[ExerciseIn]:
+        ids = [e.exercise_id for e in v]
+        if len(set(ids)) != len(ids):
+            raise ValueError("duplicate exercise_id")
+        return v
+
+
+class SetIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    set_number: int = Field(ge=SET_NUMBER[0], le=SET_NUMBER[1])
+    reps: int | None = Field(default=None, ge=LOGGED_REPS[0], le=LOGGED_REPS[1])
+    hold_seconds: int | None = Field(
+        default=None, ge=LOGGED_HOLD_SECONDS[0], le=LOGGED_HOLD_SECONDS[1]
+    )
+    weight_kg: float | None = Field(
+        default=None, gt=WEIGHT_KG[0], le=WEIGHT_KG[1], allow_inf_nan=False
+    )
+    effort: int | None = Field(default=None, ge=EFFORT[0], le=EFFORT[1])
+
+    @model_validator(mode="after")
+    def _one_unit(self) -> "SetIn":
+        if (self.reps is None) == (self.hold_seconds is None):
+            raise ValueError("give exactly one of reps or hold_seconds")
+        return self
+
+
+class SetOut(BaseModel):
+    id: int
+    set_number: int
+    reps: int | None
+    hold_seconds: int | None
+    weight_kg: float | None
+    effort: int | None
+    logged_at: datetime
+
+
+class SessionExerciseOut(BaseModel):
+    id: int
+    exercise_id: str
+    name: str
+    position: int
+    sets: int
+    reps: int | None
+    hold_seconds: int | None
+    reason: str
+    set_logs: list[SetOut]
+
+
+class SessionOut(BaseModel):
+    id: int
+    location_id: int
+    location_name: str
+    level: str
+    minutes: int
+    requested_mode: str
+    actual_mode: str
+    status: Literal["started", "completed"]
+    started_at: datetime
+    completed_at: datetime | None
+    exercises: list[SessionExerciseOut]
+
+
+class HistoryExercise(BaseModel):
+    exercise_id: str
+    name: str
+    sets_logged: int
+
+
+class HistoryItem(BaseModel):
+    """Only what the recent-history list needs (brief §3: history exposes the minimum)."""
+
+    id: int
+    location_name: str
+    level: str
+    minutes: int
+    started_at: datetime
+    completed_at: datetime
+    exercise_count: int
+    sets_logged: int
+    exercises: list[HistoryExercise]
+
+
+def _utc(dt: datetime) -> datetime:
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)  # SQLite drops the offset
+
+
+def _session_out(row: WorkoutSession) -> SessionOut:
+    return SessionOut(
+        id=row.id,
+        location_id=row.location_id,
+        location_name=row.location.name,
+        level=row.level,
+        minutes=row.minutes,
+        requested_mode=row.requested_mode,
+        actual_mode=row.actual_mode,
+        status=row.status,  # type: ignore[arg-type]
+        started_at=_utc(row.started_at),
+        completed_at=_utc(row.completed_at) if row.completed_at else None,
+        exercises=[
+            SessionExerciseOut(
+                id=se.id,
+                exercise_id=se.exercise_id,
+                name=se.exercise.name,
+                position=se.position,
+                sets=se.planned_sets,
+                reps=se.planned_reps,
+                hold_seconds=se.planned_hold_seconds,
+                reason=se.reason,
+                set_logs=[
+                    SetOut(
+                        id=s.id,
+                        set_number=s.set_number,
+                        reps=s.reps,
+                        hold_seconds=s.hold_seconds,
+                        weight_kg=s.weight_kg,
+                        effort=s.effort,
+                        logged_at=_utc(s.logged_at),
+                    )
+                    for s in se.set_logs
+                ],
+            )
+            for se in row.exercises
+        ],
+    )
+
+
+def _load(db: Session, session_id: int) -> WorkoutSession:
+    row = db.scalar(
+        select(WorkoutSession)
+        .where(WorkoutSession.id == session_id)
+        .options(
+            selectinload(WorkoutSession.location),
+            selectinload(WorkoutSession.exercises).selectinload(SessionExercise.exercise),
+            selectinload(WorkoutSession.exercises).selectinload(SessionExercise.set_logs),
+        )
+    )
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+    return row
+
+
+def _completed_sessions(db: Session, limit: int) -> list[WorkoutSession]:
+    return list(
+        db.scalars(
+            select(WorkoutSession)
+            .where(WorkoutSession.status == "completed")
+            .order_by(WorkoutSession.completed_at.desc(), WorkoutSession.id.desc())
+            .limit(limit)
+            .options(
+                selectinload(WorkoutSession.location),
+                selectinload(WorkoutSession.exercises).selectinload(SessionExercise.exercise),
+                selectinload(WorkoutSession.exercises).selectinload(SessionExercise.set_logs),
+            )
+        )
+    )
+
+
+def recent_exercise_ids(db: Session, limit: int = rules.HISTORY_WINDOW) -> list[list[str]]:
+    """Exercise ids actually performed (≥ 1 logged set) in the last completed sessions, most
+    recent first. This is the planner's `recent_sessions` input (docs/planner-rules.md §2)."""
+    return [
+        [se.exercise_id for se in s.exercises if se.set_logs]
+        for s in _completed_sessions(db, limit)
+    ]
+
+
+@router.post("", response_model=SessionOut, status_code=201)
+def start_session(body: SessionStart, db: Session = Depends(get_session)) -> SessionOut:
+    if db.get(Location, body.location_id) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+    known = load_catalog().by_id()
+    unknown = [e.exercise_id for e in body.exercises if e.exercise_id not in known]
+    if unknown:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown exercise id(s): {unknown[:5]}"
+        )
+    row = WorkoutSession(
+        location_id=body.location_id,
+        level=body.level,
+        minutes=body.minutes,
+        requested_mode=body.requested_mode,
+        actual_mode=body.actual_mode,
+        status="started",
+    )
+    for pos, e in enumerate(body.exercises, start=1):
+        row.exercises.append(
+            SessionExercise(
+                exercise_id=e.exercise_id,
+                position=pos,
+                planned_sets=e.sets,
+                planned_reps=e.reps,
+                planned_hold_seconds=e.hold_seconds,
+                reason=e.reason,
+            )
+        )
+    db.add(row)
+    db.commit()
+    return _session_out(_load(db, row.id))
+
+
+@router.get("", response_model=list[HistoryItem])
+def list_history(
+    limit: int = Query(default=HISTORY_DEFAULT, ge=1, le=HISTORY_MAX),
+    db: Session = Depends(get_session),
+) -> list[HistoryItem]:
+    """Most recent completed sessions first. Started-but-unfinished sessions are not listed."""
+    items: list[HistoryItem] = []
+    for s in _completed_sessions(db, limit):
+        assert s.completed_at is not None
+        exercises = [
+            HistoryExercise(
+                exercise_id=se.exercise_id, name=se.exercise.name, sets_logged=len(se.set_logs)
+            )
+            for se in s.exercises
+        ]
+        items.append(
+            HistoryItem(
+                id=s.id,
+                location_name=s.location.name,
+                level=s.level,
+                minutes=s.minutes,
+                started_at=_utc(s.started_at),
+                completed_at=_utc(s.completed_at),
+                exercise_count=len(exercises),
+                sets_logged=sum(e.sets_logged for e in exercises),
+                exercises=exercises,
+            )
+        )
+    return items
+
+
+@router.get("/{session_id}", response_model=SessionOut)
+def get_workout_session(session_id: int, db: Session = Depends(get_session)) -> SessionOut:
+    return _session_out(_load(db, session_id))
+
+
+@router.post("/{session_id}/exercises/{session_exercise_id}/sets", response_model=SetOut)
+def log_set(
+    session_id: int, session_exercise_id: int, body: SetIn, db: Session = Depends(get_session)
+) -> SetOut:
+    """Create or overwrite one set (same set_number) while the session is still started."""
+    row = _load(db, session_id)
+    if row.status != "started":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
+    se = next((x for x in row.exercises if x.id == session_exercise_id), None)
+    if se is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise is not part of this session")
+    if (se.planned_reps is None) != (body.reps is None):
+        unit = "hold_seconds" if se.planned_reps is None else "reps"
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, f"This exercise is logged in {unit}"
+        )
+    log = next((x for x in se.set_logs if x.set_number == body.set_number), None)
+    if log is None:
+        log = SetLog(session_exercise_id=se.id, set_number=body.set_number)
+        db.add(log)
+    log.reps, log.hold_seconds = body.reps, body.hold_seconds
+    log.weight_kg, log.effort = body.weight_kg, body.effort
+    log.logged_at = datetime.now(UTC)
+    db.commit()
+    db.refresh(log)
+    return SetOut(
+        id=log.id,
+        set_number=log.set_number,
+        reps=log.reps,
+        hold_seconds=log.hold_seconds,
+        weight_kg=log.weight_kg,
+        effort=log.effort,
+        logged_at=_utc(log.logged_at),
+    )
+
+
+@router.post("/{session_id}/complete", response_model=SessionOut)
+def complete_session(session_id: int, db: Session = Depends(get_session)) -> SessionOut:
+    row = _load(db, session_id)
+    if row.status == "completed":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Session is already completed")
+    if not any(se.set_logs for se in row.exercises):
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Log at least one set before completing"
+        )
+    row.status, row.completed_at = "completed", datetime.now(UTC)
+    db.commit()
+    return _session_out(_load(db, session_id))
+
+
+@router.delete("/{session_id}", status_code=204)
+def discard_session(session_id: int, db: Session = Depends(get_session)) -> None:
+    """Discard an unfinished session. Completed sessions are immutable (409)."""
+    row = _load(db, session_id)
+    if row.status == "completed":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Completed sessions cannot be deleted")
+    db.delete(row)
+    db.commit()

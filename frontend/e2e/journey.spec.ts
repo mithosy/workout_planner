@@ -1,0 +1,73 @@
+import { expect, test } from "@playwright/test";
+import { E2E_SECRET } from "../playwright.config";
+
+/**
+ * The single MVP journey (brief §2): configure a location → generate → start → log sets →
+ * refresh (sets persist) → finish → history. Runs on a desktop and a 375 px mobile viewport.
+ */
+test("configure → generate → log sets → refresh → history", async ({ page }, testInfo) => {
+  const name = `E2E ${testInfo.project.name} ${Date.now()}`;
+
+  // 1. sign in and create a location
+  await page.goto("/locations");
+  await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("signed in")).toBeVisible();
+  await page.getByLabel("Name").fill(name);
+  await page.locator("#new-dumbbells").check();
+  await page.locator("#new-mat").check();
+  await page.getByRole("button", { name: "Add location" }).click();
+  await expect(page.locator(".location-list").getByText(name)).toBeVisible();
+
+  // 2. generate a 30-minute beginner plan for it
+  await page.goto("/plan");
+  await page.getByLabel("Location").selectOption({ label: `${name} — bodyweight, dumbbells, mat` });
+  await page.getByText("30 min").click();
+  await page.getByRole("button", { name: "Generate workout" }).click();
+  await expect(page.getByRole("heading", { name: /Your workout/ })).toBeVisible();
+  const planned = await page.locator(".exercise-list .exercise").count();
+  expect(planned).toBeGreaterThanOrEqual(3);
+
+  // 3. start it and log the first set of the first exercise
+  await page.getByRole("button", { name: "Start this workout" }).click();
+  await expect(page).toHaveURL(/\/sessions\/\d+$/);
+  await expect(page.getByText("started", { exact: true })).toBeVisible();
+  const firstForm = page.locator("form.set-row").first();
+  await firstForm.getByLabel(/Reps|Seconds/).fill("8");
+  await firstForm.getByLabel("Weight kg").fill("12.5");
+  await firstForm.getByLabel("Effort").selectOption("7");
+  await firstForm.getByRole("button", { name: "Save set" }).click();
+  await expect(firstForm.getByRole("button", { name: "Update" })).toBeVisible();
+  await expect(page.getByText("1 set logged")).toBeVisible();
+
+  // 4. refresh: the logged set is still there (loaded from the API)
+  await page.reload();
+  const reloaded = page.locator("form.set-row").first();
+  await expect(reloaded.getByLabel(/Reps|Seconds/)).toHaveValue("8");
+  await expect(reloaded.getByLabel("Weight kg")).toHaveValue("12.5");
+  await expect(reloaded.getByLabel("Effort")).toHaveValue("7");
+  await expect(page.getByText("1 set logged")).toBeVisible();
+
+  // 5. finish → immutable, then listed in history
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(page.getByText("completed", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Finish workout" })).toHaveCount(0);
+
+  await page.goto("/history");
+  const item = page.locator(".history-list > li", { hasText: name }).first();
+  await expect(item).toBeVisible();
+  await expect(item).toContainText("1 set logged");
+
+  // 6. the next plan is varied against this session
+  await page.goto("/plan");
+  await page.getByLabel("Location").selectOption({ label: `${name} — bodyweight, dumbbells, mat` });
+  await page.getByRole("button", { name: "Generate workout" }).click();
+  // the mobile project runs after desktop on the same database, so 1 or more sessions
+  await expect(page.getByText(/varied against your last [1-3] sessions?/)).toBeVisible();
+});
+
+test("history and logging are gated", async ({ page }) => {
+  await page.goto("/history");
+  await expect(page.getByText("History is personal: sign in to see it.")).toBeVisible();
+  await expect(page.locator(".history-list")).toHaveCount(0);
+});

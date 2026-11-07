@@ -2,7 +2,15 @@ import type { GenerateResponse } from "@/lib/api";
 
 const mins = (s: number) => `${Math.round((s / 60) * 10) / 10} min`;
 
-export function PlanView({ result }: { result: GenerateResponse }) {
+type Props = {
+  result: GenerateResponse;
+  canStart?: boolean;
+  starting?: boolean;
+  startError?: string | null;
+  onStart?: () => void;
+};
+
+export function PlanView({ result, canStart = false, starting = false, startError, onStart }: Props) {
   const modeNote =
     result.requested_mode === result.actual_mode
       ? `mode: ${result.actual_mode}`
@@ -40,7 +48,25 @@ export function PlanView({ result }: { result: GenerateResponse }) {
       </h2>
       <p className="muted">
         {modeNote} · rule-compliant: {result.validator.passed ? "yes" : "no"} · level {plan.level}
+        {result.history_sessions_used > 0 &&
+          ` · varied against your last ${result.history_sessions_used} session${
+            result.history_sessions_used === 1 ? "" : "s"
+          }`}
       </p>
+
+      {onStart && (
+        <div className="row">
+          <button type="button" className="btn" disabled={!canStart || starting} onClick={onStart}>
+            {starting ? "Starting…" : "Start this workout"}
+          </button>
+          {!canStart && <span className="muted">Sign in above to log sets.</span>}
+          {startError && (
+            <span className="error" role="alert">
+              {startError}
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="exercise">
         <strong>Warm-up — {plan.warm_up.minutes} min</strong>

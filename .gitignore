@@ -43,3 +43,9 @@ test-results/
 
 # local editor/agent config
 .claude/
+
+# Playwright (issue #5)
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+backend/data/e2e.db*

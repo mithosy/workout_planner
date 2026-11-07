@@ -1,0 +1,126 @@
+"""Issue #5: recent history, access gating and the planner's recovery heuristic."""
+
+from fastapi.testclient import TestClient
+
+from tests.conftest import TEST_SECRET
+from tests.test_sessions import _location, _plan, _start_body
+
+
+def _complete_one(client: TestClient, loc: int, level: str = "intermediate") -> tuple[dict, dict]:
+    plan = _plan(client, loc, level=level)
+    s = client.post("/api/sessions", json=_start_body(loc, plan, level=level)).json()
+    for ex in s["exercises"]:
+        unit = (
+            {"reps": ex["reps"]} if ex["reps"] is not None else {"hold_seconds": ex["hold_seconds"]}
+        )
+        for n in range(1, ex["sets"] + 1):
+            res = client.post(
+                f"/api/sessions/{s['id']}/exercises/{ex['id']}/sets",
+                json={"set_number": n, **unit},
+            )
+            assert res.status_code == 200, res.text
+    done = client.post(f"/api/sessions/{s['id']}/complete").json()
+    return plan, done
+
+
+def test_history_lists_completed_sessions_newest_first(client: TestClient) -> None:
+    loc = _location(client)
+    assert client.get("/api/sessions").json() == []
+    _, first = _complete_one(client, loc)
+    _, second = _complete_one(client, loc)
+    # a started-but-unfinished session is not history
+    client.post("/api/sessions", json=_start_body(loc, _plan(client, loc)))
+
+    items = client.get("/api/sessions").json()
+    assert [i["id"] for i in items] == [second["id"], first["id"]]
+    top = items[0]
+    assert top["location_name"] == "Home gym" and top["completed_at"]
+    assert top["exercise_count"] == len(second["exercises"])
+    assert top["sets_logged"] == sum(e["sets"] for e in second["exercises"])
+    assert set(top) == {
+        "id",
+        "location_name",
+        "level",
+        "minutes",
+        "started_at",
+        "completed_at",
+        "exercise_count",
+        "sets_logged",
+        "exercises",
+    }
+    assert client.get("/api/sessions?limit=1").json()[0]["id"] == second["id"]
+    assert client.get("/api/sessions?limit=0").status_code == 422
+    assert client.get("/api/sessions?limit=21").status_code == 422
+
+
+def test_history_and_writes_require_login_when_gated(gated_client: TestClient) -> None:
+    c = gated_client
+    assert c.get("/api/sessions").status_code == 401
+    assert c.get("/api/sessions/1").status_code == 401
+    assert c.post("/api/sessions", json={}).status_code == 401
+    assert c.post("/api/sessions/1/exercises/1/sets", json={}).status_code == 401
+    assert c.post("/api/sessions/1/complete").status_code == 401
+    assert c.delete("/api/sessions/1").status_code == 401
+
+    c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    loc = _location(c)
+    _complete_one(c, loc)
+    assert len(c.get("/api/sessions").json()) == 1
+
+    c.post("/api/auth/logout")
+    assert c.get("/api/sessions").status_code == 401
+
+
+def test_completed_sessions_influence_next_plan(client: TestClient) -> None:
+    loc = _location(client, ["dumbbells", "bench", "mat"])
+    base = {"location_id": loc, "minutes": 45, "level": "intermediate"}
+    before = client.post("/api/workouts/generate", json=base).json()
+    assert before["history_sessions_used"] == 0
+
+    plan, _ = _complete_one(client, loc)
+    done_ids = {e["exercise_id"] for e in plan["exercises"]}
+
+    after = client.post("/api/workouts/generate", json=base).json()
+    assert after["status"] == "plan" and after["history_sessions_used"] == 1
+    assert any("Recovery heuristic" in line for line in after["explanation"])
+    new_ids = {e["exercise_id"] for e in after["plan"]["exercises"]}
+    assert new_ids != done_ids, "history should change the selection"
+    # whatever was repeated is explained as such
+    for e in after["plan"]["exercises"]:
+        if e["exercise_id"] in done_ids:
+            assert "last session" in e["reason"]
+
+    # explicit history in the request wins; use_history=False ignores the database
+    explicit = client.post(
+        "/api/workouts/generate",
+        json={**base, "recent_sessions": [{"exercise_ids": sorted(done_ids)}]},
+    ).json()
+    assert explicit["history_sessions_used"] == 0
+    assert explicit["plan"]["exercises"] == after["plan"]["exercises"]
+    stateless = client.post("/api/workouts/generate", json={**base, "use_history": False}).json()
+    assert stateless["history_sessions_used"] == 0
+    assert stateless["plan"]["exercises"] == before["plan"]["exercises"]
+
+
+def test_history_window_is_three_sessions(client: TestClient) -> None:
+    loc = _location(client, ["dumbbells", "bench", "mat"])
+    for _ in range(4):
+        _complete_one(client, loc)
+    res = client.post(
+        "/api/workouts/generate",
+        json={"location_id": loc, "minutes": 45, "level": "intermediate"},
+    ).json()
+    assert res["history_sessions_used"] == 3
+
+
+def test_anonymous_generate_never_uses_history(gated_client: TestClient) -> None:
+    c = gated_client
+    c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    loc = _location(c, ["dumbbells", "bench", "mat"])
+    _complete_one(c, loc)
+    body = {"location_id": loc, "minutes": 45, "level": "intermediate"}
+    assert c.post("/api/workouts/generate", json=body).json()["history_sessions_used"] == 1
+    c.post("/api/auth/logout")
+    anon = c.post("/api/workouts/generate", json=body).json()
+    assert anon["history_sessions_used"] == 0
+    assert not any("Recovery heuristic" in line for line in anon["explanation"])

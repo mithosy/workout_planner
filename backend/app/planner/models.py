@@ -31,6 +31,9 @@ class GenerateRequest(BaseModel):
     )
     mode: Mode = "rules"
     seed: int = Field(default=0, ge=0, le=2**31 - 1)
+    # When recent_sessions is empty and the caller is signed in (or the gate is off), the server
+    # fills it from the last completed sessions in the database (#5). False = stateless call.
+    use_history: bool = True
 
     @field_validator("excluded_exercise_ids", "excluded_tags")
     @classmethod
@@ -135,3 +138,4 @@ class GenerateResponse(BaseModel):
     explanation: list[str]
     plan: Plan | None = None
     no_plan: NoPlan | None = None
+    history_sessions_used: int = 0  # completed sessions loaded from the database (#5)

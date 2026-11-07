@@ -275,3 +275,71 @@ details summary {
 .no-plan {
   border-color: var(--warn);
 }
+
+/* ---- logging + history (issue #5) ---- */
+input[type="number"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.set-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.set-row {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr 1fr 1fr auto;
+  gap: 6px;
+  align-items: end;
+  margin-top: 8px;
+}
+.set-row label {
+  margin: 0 0 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.set-row .set-num {
+  font-weight: 600;
+  padding-bottom: 12px;
+  white-space: nowrap;
+}
+.set-row .set-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.set-done {
+  padding: 4px 0;
+}
+.saved {
+  color: var(--ok);
+}
+@media (max-width: 480px) {
+  .set-row {
+    grid-template-columns: 3.2rem 1fr 1fr 1fr;
+  }
+  .set-row .save {
+    grid-column: 1 / -1;
+  }
+}
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.history-list > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.history-list > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.history-list p {
+  margin: 4px 0;
+}

@@ -1,12 +1,16 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
+from app.auth import has_access
 from app.catalog.loader import load_catalog
 from app.catalog.schema import Equipment, Level
+from app.config import Settings, get_settings
 from app.db import get_session
 from app.models import Location
+from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput
+from app.routes.sessions import recent_exercise_ids
 
 router = APIRouter(prefix="/api/workouts", tags=["workouts"])
 
@@ -17,7 +21,10 @@ def location_equipment(row: Location) -> set[Equipment]:
 
 @router.post("/generate", response_model=GenerateResponse)
 def generate_workout(
-    body: GenerateRequest, session: Session = Depends(get_session)
+    body: GenerateRequest,
+    request: Request,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
 ) -> GenerateResponse:
     location = session.get(Location, body.location_id)
     if location is None:
@@ -29,13 +36,22 @@ def generate_workout(
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown exercise id(s): {unknown[:5]}"
         )
+    # Recent history: explicit in the request (evaluation, tests) or, for a signed-in caller,
+    # the last completed sessions from the database (#5). Anonymous callers never see history.
+    recent = [s.exercise_ids for s in body.recent_sessions]
+    history_used = 0
+    if not recent and body.use_history and has_access(request, settings):
+        recent = recent_exercise_ids(session, rules.HISTORY_WINDOW)
+        history_used = len(recent)
     inp = PlannerInput(
         available_equipment=location_equipment(location),
         minutes=body.minutes,
         level=Level(body.level),
         excluded_exercise_ids=set(body.excluded_exercise_ids),
         excluded_tags=set(body.excluded_tags),
-        recent_sessions=[s.exercise_ids for s in body.recent_sessions],
+        recent_sessions=recent,
         seed=body.seed,
     )
-    return generate(catalog, inp, requested_mode=body.mode)
+    response = generate(catalog, inp, requested_mode=body.mode)
+    response.history_sessions_used = history_used
+    return response
