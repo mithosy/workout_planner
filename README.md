@@ -8,9 +8,10 @@ bypass the rules), log what you did, and see recent history.
 > Status: issues #1–#6 — skeleton, pinned exercise catalog, locations/equipment, the
 > single-user write gate, the explainable rules-only planner, optional AI reranking with rules
 > fallback, session logging with recent history feeding the planner, and the reproducible
-> 40-scenario evaluation. Deployment follows in issue #7 (see
-> [docs/project-links.md](docs/project-links.md)). No live AI call has been run yet: the owner
-> has not authorised a provider key or cost, so the AI-quality metrics are `not evaluated`.
+> 40-scenario evaluation. Issue #7 (online deployment) is prepared but **not provisioned**: it
+> waits for the owner's hosting authorisation (see [docs/deployment.md](docs/deployment.md)). No
+> live AI call has been run yet: the owner has not authorised a provider key or cost, so the
+> AI-quality metrics are `not evaluated`.
 
 ## Authors and contributions
 
@@ -163,9 +164,18 @@ needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--rev
 
 ## Deployment, external services and grader access
 
-Added by issue #7 (`docs/deployment.md`). No paid or external service is required to run the
-app locally: the only optional paid service is the Claude API for hybrid mode (see
-Configuration), and the app is fully functional without it. The repository is private; grader access is arranged by the owner before
+Plan, configuration (`render.yaml`), costs, procedures and the security checklist are in
+[docs/deployment.md](docs/deployment.md). **Status: not yet provisioned** — hosting needs the
+owner's authorisation of the provider and cost (≈ $7.25/month for the backend on Render Starter
+with a 1 GB durable disk; the frontend on Vercel Hobby is free for non-commercial use). No paid or
+external service is required to run the app locally: the only optional paid service is the
+Claude API for hybrid mode (see Configuration), and the app is fully functional without it.
+Hardware: any laptop; no GPU.
+
+Grader access: the repository is private; the owner invites graders as read-only collaborators
+or makes it public at submission time, and shares the demo access secret through the course
+channel. See [docs/final-report-outline.md](docs/final-report-outline.md) for the submission
+checklist. The repository is private; grader access is arranged by the owner before
 submission.
 
 ## Documents
@@ -175,5 +185,7 @@ submission.
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
+- [Deployment](docs/deployment.md) — provider options and costs, blueprint, procedures, security checklist, evidence
+- [Final report outline](docs/final-report-outline.md) — report structure from the evidence, submission checklist
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

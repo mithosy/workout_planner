@@ -113,7 +113,9 @@ def login(
         make_token(settings.access_secret, ttl),
         max_age=ttl,
         httponly=True,
-        samesite="lax",
+        # production serves the frontend from another site (Vercel) than the API (Render), so the
+        # cookie must be SameSite=None + Secure there; locally both are "localhost" → Lax
+        samesite="none" if settings.is_production else "lax",
         secure=settings.is_production,
         path="/",
     )

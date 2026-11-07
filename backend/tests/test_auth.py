@@ -72,4 +72,5 @@ def test_production_cookie_is_secure(tmp_path: Path, monkeypatch) -> None:
     with make_client(tmp_path / "prod2.db", monkeypatch, secret=TEST_SECRET, env="production") as c:
         res = c.post("/api/auth/login", json={"secret": TEST_SECRET})
         assert res.status_code == 200
-        assert "secure" in res.headers["set-cookie"].lower()
+        cookie = res.headers["set-cookie"].lower()
+        assert "secure" in cookie and "samesite=none" in cookie  # cross-site frontend (#7)
