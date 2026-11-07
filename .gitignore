@@ -1,0 +1,42 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+
+# local bootstrap drafts (issue bodies live on GitHub)
+.bootstrap/
+# original copy of the brief at the repo root (canonical copy is docs/IMPLEMENTATION_BRIEF.md)
+/AI_Workout_Planner_Claude_Code_Lean_MVP.md
