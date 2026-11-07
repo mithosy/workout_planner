@@ -1,0 +1,53 @@
+# Architecture (lean MVP)
+
+Compact decision note for issue #1. Later issues append to the sections they touch rather than
+adding ADRs (brief §9).
+
+## System diagram
+
+```text
+ Mobile / desktop browser
+            │  HTTPS
+            ▼
+ ┌─────────────────────────────┐
+ │ Next.js 16 (App Router, TS) │  frontend/   static pages + client components
+ │  lib/api.ts → fetch()       │              NEXT_PUBLIC_API_URL (public config)
+ └──────────────┬──────────────┘
+                │  JSON over HTTPS, restrictive CORS (exact origins)
+                ▼
+ ┌─────────────────────────────┐
+ │ FastAPI (Python 3.12)       │  backend/app/
+ │  routes/health.py           │   /api/health (readiness incl. database)
+ │  routes/… (#2 #3 #5)        │   locations, catalog, generate, sessions, history
+ │  planner/ (#3)  ai/ (#4)    │   deterministic filter → score → select; optional reranker
+ │  validator (#3, reused #4/#6)│  catalog · equipment · time · level · restrictions · volume
+ └──────────────┬──────────────┘
+                │  SQLAlchemy 2.x ORM
+                ▼
+ ┌─────────────────────────────┐
+ │ SQLite file                 │  AWP_DATABASE_URL → durable mounted volume in production (#7)
+ │  locations · exercises      │
+ │  sessions · session_exercises · set_logs
+ └─────────────────────────────┘
+```
+
+## Decisions
+
+| Decision | Choice | Why |
+|---|---|---|
+| Frontend | Next.js App Router + TypeScript, plain CSS, no UI/state library | Brief §3; keeps the surface small for a one-person MVP |
+| Backend | FastAPI + Pydantic v2 + SQLAlchemy 2 | Brief §3; typed request/response models and simple testing with `TestClient` |
+| Dependency locking | `uv` (`backend/uv.lock`, `.python-version` = 3.12) and `npm` (`package-lock.json`) | Reproducible clean-checkout setup (course requirement) |
+| Schema management | Idempotent `init_db()` (`create_all(checkfirst=True)`) run at startup, covered by `tests/test_db.py` | Brief §3 allows a documented initializer with schema tests instead of migrations for this MVP |
+| Database location | `AWP_DATABASE_URL` env var; tests always use a temporary file | Lets #7 point at a durable volume without code changes; developer DB never touched by tests |
+| CORS | Exact origin allow-list from `AWP_CORS_ORIGINS` | Brief §3 "restrictive CORS" |
+| Errors | Unhandled exceptions return a generic 500 JSON body | Safe error responses; no stack traces or config leaks |
+| Entities | `Location`, `Exercise`, `WorkoutSession`, `SessionExercise`, `SetLog`; equipment as a validated comma-separated list of codes | Minimal entity set from brief §3; validation added in #2 |
+| Config | `pydantic-settings`, prefix `AWP_`, documented in `.env.example` | Secrets only via environment; never committed |
+| CI | GitHub Actions: backend ruff + pytest, frontend lint + typecheck + build, health smoke, hygiene (no env/db files, secret patterns) | Brief §9 |
+
+## Out of scope for this skeleton
+
+Access gate (#2), planner and validator (#3), AI adapter (#4), logging/history (#5), evaluation
+runner (#6), deployment (#7). See [`project-links.md`](project-links.md) for issue links and
+[`IMPLEMENTATION_BRIEF.md`](IMPLEMENTATION_BRIEF.md) for the full contract.
