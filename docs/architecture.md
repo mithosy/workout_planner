@@ -45,6 +45,7 @@ adding ADRs (brief §9).
 | Entities | `Location`, `Exercise`, `WorkoutSession`, `SessionExercise`, `SetLog`; equipment as a validated comma-separated list of codes | Minimal entity set from brief §3; validation added in #2 |
 | Access gate (#2) | One shared `AWP_ACCESS_SECRET`; login sets an HttpOnly, SameSite=Lax (Secure in production) cookie holding an HMAC-SHA256-signed expiry token; writes depend on `require_access`; 5 failed logins/min/IP → 429; production without a secret fails closed (503) | Brief §3 "minimal single-user access gate … no full account system" |
 | Catalog (#2) | Curated 57-exercise subset of free-exercise-db pinned by commit + SHA-256, validated by Pydantic, mirrored into `exercises` at startup (idempotent upsert) | Brief §3; reproducible inputs for the planner and evaluation |
+| Planner (#3) | Pure `generate(catalog, PlannerInput)`: filter → pattern order (recent patterns last) → score (compound, level match, recency penalties) → prescribe → estimate; shared `validate_plan` recomputes every hard rule; explicit `no_plan` codes | Brief §4; deterministic, explainable, testable without a database |
 | Config | `pydantic-settings`, prefix `AWP_`, documented in `.env.example` | Secrets only via environment; never committed |
 | CI | GitHub Actions: backend ruff + pytest, frontend lint + typecheck + build, health smoke, hygiene (no env/db files, secret patterns) | Brief §9 |
 

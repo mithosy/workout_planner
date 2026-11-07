@@ -5,8 +5,9 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issues #1–#2 — skeleton, pinned exercise catalog, locations/equipment and the
-> single-user write gate. The rest of the journey is delivered by issues #3–#7
+> Status: issues #1–#3 — skeleton, pinned exercise catalog, locations/equipment, the
+> single-user write gate and the explainable rules-only planner. AI reranking, logging/history,
+> evaluation and deployment follow in issues #4–#7
 > (see [docs/project-links.md](docs/project-links.md)).
 
 ## Authors and contributions
@@ -62,7 +63,9 @@ npm run dev
 ```
 
 Open http://localhost:3000 — the home page shows the catalog summary and backend health;
-**Locations** (`/locations`) lets you create locations and tick their equipment.
+**Locations** (`/locations`) lets you create locations and tick their equipment; **Generate**
+(`/plan`) builds a rule-compliant workout for a location, time budget and level, or says
+clearly why no workout is feasible.
 
 To exercise the write gate locally, set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and
 restart the backend; the Locations page then asks for it before saving. Without it, writes are
@@ -107,6 +110,7 @@ regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.m
 | GET | `/api/auth/status` · POST `/api/auth/login` · POST `/api/auth/logout` | — |
 | GET | `/api/exercises` | — |
 | GET | `/api/locations` | — |
+| POST | `/api/workouts/generate` | — (stateless; reads the location) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
 
 Interactive docs: http://localhost:8000/docs
@@ -126,5 +130,6 @@ submission.
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
+- [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

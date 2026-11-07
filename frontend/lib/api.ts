@@ -85,3 +85,75 @@ export const updateLocation = (id: number, body: LocationInput) =>
 export const deleteLocation = (id: number) =>
   request<void>(`/api/locations/${id}`, { method: "DELETE" });
 export const getCatalog = () => request<Catalog>("/api/exercises");
+
+// ---- workout generation (issue #3) ----
+export const TIME_PRESETS = [20, 30, 45] as const;
+export const LEVELS = ["beginner", "intermediate"] as const;
+export type UserLevel = (typeof LEVELS)[number];
+export const RESTRICTION_TAGS = [
+  "overhead",
+  "jump",
+  "floor",
+  "spinal_flexion",
+  "rotation",
+  "single_leg",
+  "inverted",
+  "bent_over",
+] as const;
+export type RestrictionTag = (typeof RESTRICTION_TAGS)[number];
+
+export type GenerateRequest = {
+  location_id: number;
+  minutes: number;
+  level: UserLevel;
+  excluded_exercise_ids?: string[];
+  excluded_tags?: RestrictionTag[];
+  recent_sessions?: { exercise_ids: string[] }[];
+  mode?: "rules" | "hybrid";
+  seed?: number;
+};
+
+export type PlannedExercise = {
+  exercise_id: string;
+  name: string;
+  pattern: string;
+  level: string;
+  equipment: Equipment[];
+  sets: number;
+  reps: number | null;
+  hold_seconds: number | null;
+  rest_seconds: number;
+  estimated_seconds: number;
+  reason: string;
+  instructions: string[];
+};
+
+export type Plan = {
+  level: string;
+  minutes_budget: number;
+  warm_up: { minutes: number; suggestion: string; exercise_id: string | null };
+  exercises: PlannedExercise[];
+  time: {
+    warm_up_seconds: number;
+    work_seconds: number;
+    rest_seconds: number;
+    transition_seconds: number;
+    total_seconds: number;
+    budget_seconds: number;
+  };
+  estimated_minutes: number;
+};
+
+export type GenerateResponse = {
+  status: "plan" | "no_plan";
+  requested_mode: "rules" | "hybrid";
+  actual_mode: "rules";
+  validator: { passed: boolean; violations: { rule: string; message: string }[] };
+  filter_summary: Record<string, number>;
+  explanation: string[];
+  plan: Plan | null;
+  no_plan: { reason_code: string; message: string; minimum_minutes: number | null } | null;
+};
+
+export const generateWorkout = (body: GenerateRequest) =>
+  request<GenerateResponse>("/api/workouts/generate", { method: "POST", body: JSON.stringify(body) });

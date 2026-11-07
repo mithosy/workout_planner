@@ -1,0 +1,294 @@
+"""Deterministic filter → order → select → prescribe → estimate pipeline (docs/planner-rules.md)."""
+
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass, field
+
+from app.catalog.schema import Catalog, CatalogExercise, Level, Pattern
+from app.planner import rules
+from app.planner.models import (
+    FilterSummary,
+    GenerateResponse,
+    NoPlan,
+    Plan,
+    PlannedExercise,
+    PlannerInput,
+    TimeBreakdown,
+    ValidationResult,
+    WarmUp,
+)
+from app.planner.validator import exercise_seconds, validate_plan
+
+
+@dataclass
+class Filtered:
+    main: list[CatalogExercise]
+    warm_up: list[CatalogExercise]
+    summary: FilterSummary
+    removed: dict[str, list[str]] = field(default_factory=dict)
+
+
+def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
+    main: list[CatalogExercise] = []
+    warm: list[CatalogExercise] = []
+    counts = dict.fromkeys(["equipment", "level", "excluded_id", "excluded_tag", "warm_up_only"], 0)
+    for ex in catalog.exercises:
+        if set(ex.equipment) - inp.available_equipment:
+            counts["equipment"] += 1
+        elif ex.level not in rules.LEVEL_ALLOWS[inp.level]:
+            counts["level"] += 1
+        elif ex.id in inp.excluded_exercise_ids:
+            counts["excluded_id"] += 1
+        elif set(ex.tags) & inp.excluded_tags:
+            counts["excluded_tag"] += 1
+        elif ex.pattern in rules.WARM_UP_PATTERNS:
+            counts["warm_up_only"] += 1
+            warm.append(ex)
+        else:
+            main.append(ex)
+    summary = FilterSummary(
+        catalog_size=len(catalog.exercises),
+        feasible=len(main),
+        removed_equipment=counts["equipment"],
+        removed_level=counts["level"],
+        removed_excluded_id=counts["excluded_id"],
+        removed_excluded_tag=counts["excluded_tag"],
+        removed_warm_up_only=counts["warm_up_only"],
+    )
+    return Filtered(main=main, warm_up=warm, summary=summary)
+
+
+def _tiebreak(seed: int, exercise_id: str) -> str:
+    return hashlib.sha256(f"{seed}:{exercise_id}".encode()).hexdigest()
+
+
+def recent_patterns(catalog: Catalog, session_ids: list[str]) -> set[Pattern]:
+    by_id = catalog.by_id()
+    return {by_id[i].pattern for i in session_ids if i in by_id}
+
+
+def score(
+    ex: CatalogExercise, inp: PlannerInput, last_patterns: set[Pattern]
+) -> tuple[float, list[str]]:
+    s, why = 1.0, []
+    if ex.mechanic == "compound":
+        s += rules.SCORE_COMPOUND
+        why.append("compound movement")
+    if ex.level == inp.level:
+        s += rules.SCORE_LEVEL_MATCH
+    recent = [i for i, session in enumerate(inp.recent_sessions) if ex.id in session]
+    if recent and recent[0] == 0:
+        s += rules.PENALTY_LAST_SESSION
+        why.append("done in your last session (lower priority)")
+    elif recent:
+        s += rules.PENALTY_OLDER_SESSION
+        why.append(f"done {recent[0] + 1} sessions ago (slightly lower priority)")
+    else:
+        why.append("not in your recent sessions")
+    if ex.pattern in last_patterns:
+        s += rules.PENALTY_PATTERN_LAST_SESSION
+    return s, why
+
+
+def order_patterns(last_patterns: set[Pattern]) -> list[Pattern]:
+    """Priority order, with patterns trained in the most recent session moved to the end."""
+    fresh = [p for p in rules.PATTERN_PRIORITY if p not in last_patterns]
+    stale = [p for p in rules.PATTERN_PRIORITY if p in last_patterns]
+    return fresh + stale
+
+
+def select(
+    candidates: list[CatalogExercise], inp: PlannerInput, last_patterns: set[Pattern], n: int
+) -> list[tuple[CatalogExercise, list[str]]]:
+    scored = {ex.id: score(ex, inp, last_patterns) for ex in candidates}
+    ranked = sorted(
+        candidates, key=lambda ex: (-scored[ex.id][0], _tiebreak(inp.seed, ex.id), ex.id)
+    )
+    chosen: list[tuple[CatalogExercise, list[str]]] = []
+    used: set[str] = set()
+    for p in order_patterns(last_patterns):  # one exercise per pattern, best first
+        if len(chosen) == n:
+            break
+        for ex in ranked:
+            if ex.pattern == p and ex.id not in used:
+                chosen.append((ex, scored[ex.id][1]))
+                used.add(ex.id)
+                break
+    for ex in ranked:  # second pass: allow a second exercise of an already covered pattern
+        if len(chosen) == n:
+            break
+        if ex.id not in used:
+            chosen.append((ex, scored[ex.id][1] + ["adds volume to a pattern already covered"]))
+            used.add(ex.id)
+    return chosen
+
+
+def prescribe(ex: CatalogExercise, level: Level, sets: int) -> PlannedExercise:
+    static = ex.force == "static"
+    reps = (
+        None if static else (rules.CORE_REPS if ex.pattern == Pattern.core else rules.REPS)[level]
+    )
+    hold = rules.HOLD_SECONDS[level] if static else None
+    pe = PlannedExercise(
+        exercise_id=ex.id,
+        name=ex.name,
+        pattern=ex.pattern,
+        level=ex.level,
+        equipment=list(ex.equipment),
+        sets=sets,
+        reps=reps,
+        hold_seconds=hold,
+        rest_seconds=rules.REST_SECONDS[level],
+        estimated_seconds=0,
+        reason="",
+        instructions=ex.instructions,
+    )
+    work, rest, trans = exercise_seconds(pe, level, ex.mechanic)
+    pe.estimated_seconds = work + rest + trans
+    return pe
+
+
+def build_plan(
+    chosen: list[tuple[CatalogExercise, list[str]]], inp: PlannerInput, sets: int, warm_up: WarmUp
+) -> Plan:
+    exercises: list[PlannedExercise] = []
+    work = rest = trans = 0
+    for ex, why in chosen:
+        pe = prescribe(ex, inp.level, sets)
+        gear = ", ".join(e.value for e in ex.equipment) or "no equipment"
+        pe.reason = (
+            f"Covers the {ex.pattern.value.replace('_', ' ')} pattern; {gear}; " + "; ".join(why)
+        )
+        w, r, t = exercise_seconds(pe, inp.level, ex.mechanic)
+        work, rest, trans = work + w, rest + r, trans + t
+        exercises.append(pe)
+    wu = warm_up.minutes * 60
+    total = wu + work + rest + trans
+    return Plan(
+        level=inp.level,
+        minutes_budget=inp.minutes,
+        warm_up=warm_up,
+        exercises=exercises,
+        time=TimeBreakdown(
+            warm_up_seconds=wu,
+            work_seconds=work,
+            rest_seconds=rest,
+            transition_seconds=trans,
+            total_seconds=total,
+            budget_seconds=inp.minutes * 60,
+        ),
+        estimated_minutes=round(total / 60, 1),
+    )
+
+
+def pick_warm_up(options: list[CatalogExercise], inp: PlannerInput) -> WarmUp:
+    if options:
+        best = sorted(options, key=lambda e: (_tiebreak(inp.seed, e.id), e.id))[0]
+        return WarmUp(
+            minutes=rules.WARM_UP_MINUTES,
+            suggestion=f"{rules.WARM_UP_MINUTES} min easy: {best.name} plus light movement",
+            exercise_id=best.id,
+        )
+    return WarmUp(
+        minutes=rules.WARM_UP_MINUTES,
+        suggestion=f"{rules.WARM_UP_MINUTES} min easy movement (march on the spot, arm circles)",
+    )
+
+
+def generate(
+    catalog: Catalog, inp: PlannerInput, requested_mode: str = "rules"
+) -> GenerateResponse:
+    f = filter_catalog(catalog, inp)
+    s = f.summary
+    explanation = [
+        f"Catalog: {s.catalog_size} exercises; {s.feasible} feasible after removing "
+        f"{s.removed_equipment} (equipment), {s.removed_level} (level), "
+        f"{s.removed_excluded_id} (excluded), {s.removed_excluded_tag} (excluded tags); "
+        f"{s.removed_warm_up_only} reserved for warm-up.",
+        f"Level {inp.level.value}: only "
+        + " / ".join(lv.value for lv in sorted(rules.LEVEL_ALLOWS[inp.level]))
+        + " exercises are allowed.",
+    ]
+    base = dict(requested_mode=requested_mode, actual_mode="rules", filter_summary=s)
+    empty = ValidationResult(passed=True, violations=[])
+
+    def no_plan(code: str, msg: str, minimum: int | None = None) -> GenerateResponse:
+        return GenerateResponse(
+            status="no_plan",
+            validator=empty,
+            explanation=explanation + [msg],
+            no_plan=NoPlan(reason_code=code, message=msg, minimum_minutes=minimum),
+            **base,
+        )
+
+    if not f.main:
+        return no_plan(
+            "no_feasible_exercises",
+            "No exercise in the catalog fits the selected equipment, level and exclusions.",
+        )
+    if len(f.main) < rules.MIN_EXERCISES:
+        return no_plan(
+            "too_few_feasible_exercises",
+            f"Only {len(f.main)} feasible exercise(s); a session needs at least "
+            f"{rules.MIN_EXERCISES}.",
+        )
+
+    last_patterns = (
+        recent_patterns(catalog, inp.recent_sessions[0]) if inp.recent_sessions else set()
+    )
+    if last_patterns:
+        explanation.append(
+            "Recovery heuristic: patterns from your last session ("
+            + ", ".join(sorted(p.value for p in last_patterns))
+            + ") are ordered last and their exercises score lower."
+        )
+    warm_up = pick_warm_up(f.warm_up, inp)
+    budget = inp.minutes * 60
+    minimum_needed: int | None = None
+    for sets in (rules.DEFAULT_SETS, rules.REDUCED_SETS):
+        for n in range(min(rules.MAX_EXERCISES, len(f.main)), rules.MIN_EXERCISES - 1, -1):
+            plan = build_plan(select(f.main, inp, last_patterns, n), inp, sets, warm_up)
+            minimum_needed = (
+                plan.time.total_seconds
+                if minimum_needed is None
+                else min(minimum_needed, plan.time.total_seconds)
+            )
+            if plan.time.total_seconds <= budget:
+                result = validate_plan(
+                    plan,
+                    catalog,
+                    available_equipment=inp.available_equipment,
+                    level=inp.level,
+                    excluded_exercise_ids=inp.excluded_exercise_ids,
+                    excluded_tags=inp.excluded_tags,
+                    minutes=inp.minutes,
+                )
+                if not result.passed:  # must never happen; fail closed rather than return it
+                    return GenerateResponse(
+                        status="no_plan",
+                        validator=result,
+                        explanation=explanation + ["Internal validation failed; no plan returned."],
+                        no_plan=NoPlan(
+                            reason_code="internal_validation_failed",
+                            message="Generated plan failed validation.",
+                        ),
+                        **base,
+                    )
+                t = plan.time
+                explanation.append(
+                    f"Selected {n} exercises x {sets} sets; estimated {plan.estimated_minutes} min "
+                    f"of a {inp.minutes} min budget (warm-up {warm_up.minutes} min, work "
+                    f"{t.work_seconds // 60} min, rest {t.rest_seconds // 60} min, transitions "
+                    f"{t.transition_seconds // 60} min)."
+                )
+                return GenerateResponse(
+                    status="plan", validator=result, explanation=explanation, plan=plan, **base
+                )
+    minimum = -(-(minimum_needed or 0) // 60)
+    return no_plan(
+        "time_budget_too_small",
+        f"Even {rules.MIN_EXERCISES} exercises x {rules.REDUCED_SETS} sets plus warm-up need "
+        f"about {minimum} min; budget is {inp.minutes} min.",
+        minimum,
+    )

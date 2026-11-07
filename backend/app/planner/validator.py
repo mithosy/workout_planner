@@ -1,0 +1,138 @@
+"""Shared post-validation: every returned plan — rules-only (#3), AI-selected (#4) — must pass.
+
+The validator never trusts the planner's own numbers: it recomputes time from the prescription
+with the same documented time model and checks every hard constraint of brief §4C.
+"""
+
+from app.catalog.schema import Catalog, Equipment, Level, Tag
+from app.planner import rules
+from app.planner.models import Plan, PlannedExercise, ValidationResult, Violation
+
+
+def exercise_seconds(
+    ex: PlannedExercise, level: Level, mechanic: str | None
+) -> tuple[int, int, int]:
+    """(work, rest, transition) seconds for one prescribed exercise."""
+    if ex.hold_seconds is not None:
+        work = ex.sets * ex.hold_seconds
+    else:
+        spr = rules.SECONDS_PER_REP.get(mechanic or "compound", rules.SECONDS_PER_REP["compound"])
+        work = ex.sets * (ex.reps or 0) * spr
+    rest = (ex.sets - 1) * rules.REST_SECONDS[level]
+    return work, rest, rules.TRANSITION_SECONDS
+
+
+def validate_plan(
+    plan: Plan,
+    catalog: Catalog,
+    *,
+    available_equipment: set[Equipment],
+    level: Level,
+    excluded_exercise_ids: set[str],
+    excluded_tags: set[Tag],
+    minutes: int,
+) -> ValidationResult:
+    v: list[Violation] = []
+    by_id = catalog.by_id()
+    n = len(plan.exercises)
+    if not rules.MIN_EXERCISES <= n <= rules.MAX_EXERCISES:
+        v.append(
+            Violation(
+                rule="volume",
+                message=f"{n} exercises; allowed {rules.MIN_EXERCISES}-{rules.MAX_EXERCISES}",
+            )
+        )
+    seen: set[str] = set()
+    total_sets = 0
+    total = rules.WARM_UP_MINUTES * 60 if plan.warm_up.minutes else 0
+    for ex in plan.exercises:
+        cat = by_id.get(ex.exercise_id)
+        if cat is None:
+            v.append(Violation(rule="catalog", message=f"{ex.exercise_id}: unknown exercise id"))
+            continue
+        if ex.exercise_id in seen:
+            v.append(Violation(rule="volume", message=f"{ex.exercise_id}: listed twice"))
+        seen.add(ex.exercise_id)
+        missing = set(cat.equipment) - available_equipment
+        if missing:
+            v.append(
+                Violation(
+                    rule="equipment",
+                    message=f"{ex.exercise_id}: needs {sorted(m.value for m in missing)}",
+                )
+            )
+        if cat.level not in rules.LEVEL_ALLOWS[level]:
+            v.append(
+                Violation(
+                    rule="experience",
+                    message=f"{ex.exercise_id}: {cat.level.value} exceeds {level.value}",
+                )
+            )
+        if ex.exercise_id in excluded_exercise_ids:
+            v.append(
+                Violation(rule="restrictions", message=f"{ex.exercise_id}: explicitly excluded")
+            )
+        hit = set(cat.tags) & excluded_tags
+        if hit:
+            v.append(
+                Violation(
+                    rule="restrictions",
+                    message=f"{ex.exercise_id}: has excluded tag(s) {sorted(t.value for t in hit)}",
+                )
+            )
+        if not rules.MIN_SETS <= ex.sets <= rules.MAX_SETS:
+            v.append(
+                Violation(
+                    rule="volume",
+                    message=f"{ex.exercise_id}: {ex.sets} sets outside "
+                    f"{rules.MIN_SETS}-{rules.MAX_SETS}",
+                )
+            )
+        if (ex.reps is None) == (ex.hold_seconds is None):
+            v.append(
+                Violation(
+                    rule="volume",
+                    message=f"{ex.exercise_id}: exactly one of reps/hold_seconds required",
+                )
+            )
+        if ex.reps is not None and not rules.MIN_REPS <= ex.reps <= rules.MAX_REPS:
+            v.append(
+                Violation(
+                    rule="volume",
+                    message=f"{ex.exercise_id}: {ex.reps} reps outside "
+                    f"{rules.MIN_REPS}-{rules.MAX_REPS}",
+                )
+            )
+        if ex.hold_seconds is not None and not rules.MIN_HOLD <= ex.hold_seconds <= rules.MAX_HOLD:
+            v.append(
+                Violation(
+                    rule="volume",
+                    message=f"{ex.exercise_id}: {ex.hold_seconds}s hold outside "
+                    f"{rules.MIN_HOLD}-{rules.MAX_HOLD}",
+                )
+            )
+        total_sets += ex.sets
+        work, rest, trans = exercise_seconds(ex, level, cat.mechanic)
+        total += work + rest + trans
+    if total_sets > rules.MAX_TOTAL_SETS:
+        v.append(
+            Violation(
+                rule="volume", message=f"{total_sets} total sets exceeds {rules.MAX_TOTAL_SETS}"
+            )
+        )
+    if total > minutes * 60:
+        v.append(
+            Violation(rule="time", message=f"estimated {total}s exceeds budget {minutes * 60}s")
+        )
+    if plan.warm_up.exercise_id is not None:
+        w = by_id.get(plan.warm_up.exercise_id)
+        if w is None:
+            v.append(Violation(rule="catalog", message="warm-up: unknown exercise id"))
+        else:
+            if set(w.equipment) - available_equipment:
+                v.append(Violation(rule="equipment", message="warm-up: equipment unavailable"))
+            if w.id in excluded_exercise_ids or set(w.tags) & excluded_tags:
+                v.append(Violation(rule="restrictions", message="warm-up: excluded"))
+            if w.level not in rules.LEVEL_ALLOWS[level]:
+                v.append(Violation(rule="experience", message="warm-up: level too high"))
+    return ValidationResult(passed=not v, violations=v)
