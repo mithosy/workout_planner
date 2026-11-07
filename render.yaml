@@ -24,7 +24,7 @@ services:
       - key: AWP_DATABASE_URL
         value: sqlite:////var/data/awp.db
       - key: AWP_CORS_ORIGINS
-        value: '["https://REPLACE-WITH-FRONTEND-DOMAIN.vercel.app"]'   # exact frontend origin
+        value: '["https://awp-frontend-orcin.vercel.app"]'   # exact Vercel production origin
       - key: AWP_ACCESS_SECRET
         generateValue: true    # Render generates it; the owner reads it from the dashboard
       - key: AWP_COOKIE_NAME
