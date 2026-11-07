@@ -8,6 +8,18 @@ from app.catalog.schema import Equipment, Level, Pattern, Tag
 from app.planner import rules
 
 Mode = Literal["rules", "hybrid"]
+ActualMode = Literal["rules", "hybrid", "rules_fallback"]
+AiStatus = Literal["not_requested", "used", "fallback"]
+FallbackReason = Literal[
+    "disabled",  # AWP_AI_PROVIDER=none
+    "no_key",  # provider configured but no credential
+    "timeout",
+    "provider_error",
+    "refusal",
+    "malformed_output",
+    "invalid_ids",  # fewer than MIN_EXERCISES valid candidate ids returned
+    "validation_failed",  # AI order could not be prescribed within the rules/time budget
+]
 
 
 class RecentSession(BaseModel):
@@ -129,10 +141,32 @@ class NoPlan(BaseModel):
     minimum_minutes: int | None = None
 
 
+class AiInfo(BaseModel):
+    """What the AI step did — recorded for the UI and the evaluation; never contains secrets."""
+
+    status: AiStatus = "not_requested"
+    provider: str | None = None
+    model: str | None = None
+    prompt_version: str | None = None
+    fallback_reason: FallbackReason | None = None
+    latency_ms: int | None = None
+    returned_ids: int = 0
+    dropped_ids: list[str] = Field(default_factory=list)  # unknown / excluded / infeasible ids
+    rationale: str | None = None  # model's short free-text reason, truncated
+
+
+class RerankOutcome(BaseModel):
+    """Output of the reranker callable the engine receives (see app/ai/reranker.py)."""
+
+    ranking_ids: list[str]  # validated candidate ids, best first; empty on fallback
+    info: AiInfo
+
+
 class GenerateResponse(BaseModel):
     status: Literal["plan", "no_plan"]
     requested_mode: Mode
-    actual_mode: Literal["rules"]
+    actual_mode: ActualMode
+    ai: AiInfo = Field(default_factory=AiInfo)
     validator: ValidationResult
     filter_summary: FilterSummary
     explanation: list[str]

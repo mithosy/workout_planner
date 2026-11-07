@@ -343,3 +343,10 @@ input[type="number"] {
 .history-list p {
   margin: 4px 0;
 }
+
+/* ---- planner mode (issue #4) ---- */
+.mode-help {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}

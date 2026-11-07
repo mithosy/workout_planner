@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
+from app.ai.factory import reranker_from_settings
 from app.auth import has_access
 from app.catalog.loader import load_catalog
 from app.catalog.schema import Equipment, Level
@@ -52,6 +53,7 @@ def generate_workout(
         recent_sessions=recent,
         seed=body.seed,
     )
-    response = generate(catalog, inp, requested_mode=body.mode)
+    reranker = reranker_from_settings(settings) if body.mode == "hybrid" else None
+    response = generate(catalog, inp, requested_mode=body.mode, reranker=reranker)
     response.history_sessions_used = history_used
     return response

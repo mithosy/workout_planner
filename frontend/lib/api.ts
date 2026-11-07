@@ -109,8 +109,9 @@ export type GenerateRequest = {
   excluded_exercise_ids?: string[];
   excluded_tags?: RestrictionTag[];
   recent_sessions?: { exercise_ids: string[] }[];
-  mode?: "rules" | "hybrid";
+  mode?: Mode;
   seed?: number;
+  use_history?: boolean;
 };
 
 export type PlannedExercise = {
@@ -144,10 +145,25 @@ export type Plan = {
   estimated_minutes: number;
 };
 
+export type Mode = "rules" | "hybrid";
+export type ActualMode = "rules" | "hybrid" | "rules_fallback";
+export type AiInfo = {
+  status: "not_requested" | "used" | "fallback";
+  provider: string | null;
+  model: string | null;
+  prompt_version: string | null;
+  fallback_reason: string | null;
+  latency_ms: number | null;
+  returned_ids: number;
+  dropped_ids: string[];
+  rationale: string | null;
+};
+
 export type GenerateResponse = {
   status: "plan" | "no_plan";
-  requested_mode: "rules" | "hybrid";
-  actual_mode: "rules";
+  requested_mode: Mode;
+  actual_mode: ActualMode;
+  ai: AiInfo;
   validator: { passed: boolean; violations: { rule: string; message: string }[] };
   filter_summary: Record<string, number>;
   explanation: string[];
@@ -197,8 +213,8 @@ export type SessionStart = {
   location_id: number;
   level: UserLevel;
   minutes: number;
-  requested_mode?: "rules" | "hybrid";
-  actual_mode?: "rules" | "hybrid";
+  requested_mode?: Mode;
+  actual_mode?: ActualMode;
   exercises: {
     exercise_id: string;
     sets: number;

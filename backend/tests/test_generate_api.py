@@ -57,13 +57,15 @@ def test_generate_validation_errors(client: TestClient) -> None:
     assert client.post("/api/workouts/generate", json={**base, "extra": 1}).status_code == 422
 
 
-def test_hybrid_mode_falls_back_to_rules_until_issue_4(client: TestClient) -> None:
+def test_hybrid_mode_without_a_key_falls_back_to_rules(client: TestClient) -> None:
     loc = _loc(client, ["dumbbells"])
     body = client.post(
         "/api/workouts/generate",
         json={"location_id": loc, "minutes": 30, "level": "intermediate", "mode": "hybrid"},
     ).json()
-    assert body["requested_mode"] == "hybrid" and body["actual_mode"] == "rules"
+    assert body["requested_mode"] == "hybrid" and body["actual_mode"] == "rules_fallback"
+    assert body["ai"]["status"] == "fallback" and body["ai"]["fallback_reason"] == "no_key"
+    assert body["status"] == "plan" and body["validator"]["passed"]
 
 
 def test_generate_is_not_gated_but_reads_location(gated_client: TestClient) -> None:
