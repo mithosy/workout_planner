@@ -1,0 +1,18 @@
+{
+  "arm": "hybrid_mock",
+  "started_at": "2026-11-07T17:45:42.670171+00:00",
+  "finished_at": "2026-11-07T17:45:42.678610+00:00",
+  "scenarios_version": 1,
+  "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+  "catalog_count": 57,
+  "git_commit": "68f526f",
+  "python": "3.12.14",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "ai": {
+    "provider": "mock",
+    "model": "mock-reverse-order",
+    "prompt_version": "v1",
+    "timeout_seconds": null,
+    "settings": null
+  }
+}

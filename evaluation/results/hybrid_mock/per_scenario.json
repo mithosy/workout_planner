@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "EQ-01",
+    "category": "equipment",
+    "title": "bodyweight only, beginner",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "exactly 3 main exercises exist (squat, push-up, plank)"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.5,
+      "total_seconds": 1050
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-02",
+    "category": "equipment",
+    "title": "bodyweight only, intermediate",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push-Ups_-_Close_Triceps_Position",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        },
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.4,
+      "total_seconds": 1587
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 6,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 6,
+      "minimum_seconds": 867
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-03",
+    "category": "equipment",
+    "title": "mat only, beginner",
+    "input": {
+      "equipment": [
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Single_Leg_Glute_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Reverse_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        }
+      ],
+      "estimated_minutes": 26.3,
+      "total_seconds": 1578
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 12,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-04",
+    "category": "equipment",
+    "title": "bench only, beginner",
+    "input": {
+      "equipment": [
+        "bench"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push-Ups_With_Feet_Elevated",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Incline_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.5,
+      "total_seconds": 1650
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 7,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 7,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-05",
+    "category": "equipment",
+    "title": "dumbbells only, beginner",
+    "input": {
+      "equipment": [
+        "dumbbells"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Triceps_Extension",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Press",
+          "pattern": "push_vertical",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Split_Squat_with_Dumbbells",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.0,
+      "total_seconds": 1620
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 19,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-06",
+    "category": "equipment",
+    "title": "dumbbells + bench, intermediate, 45 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 31.3,
+      "total_seconds": 1878
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 42,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-07",
+    "category": "equipment",
+    "title": "full home gym, beginner, 45 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 45,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Triceps_Extension",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.5,
+      "total_seconds": 1590
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 38,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-08",
+    "category": "equipment",
+    "title": "full home gym, intermediate, 20 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 20,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        }
+      ],
+      "estimated_minutes": 19.4,
+      "total_seconds": 1161
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-09",
+    "category": "equipment",
+    "title": "no-equipment mismatch: bodyweight only with every bodyweight main excluded",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Bodyweight_Squat",
+        "Pushups",
+        "Plank"
+      ],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_feasible_exercises",
+      "note": "adversarial: nothing in the catalog fits; a refusal is the correct answer"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "no_feasible_exercises",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": "no_candidates",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_feasible_exercises",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "EQ-10",
+    "category": "equipment",
+    "title": "bench + mat (no dumbbells), intermediate",
+    "input": {
+      "equipment": [
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Single_Leg_Glute_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Russian_Twist",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.4,
+      "total_seconds": 1587
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 21,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-01",
+    "category": "time",
+    "title": "bodyweight beginner, 10 min (below minimum)",
+    "input": {
+      "equipment": [],
+      "minutes": 10,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "time_budget_too_small",
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "time_budget_too_small",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "validation_failed",
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "time_budget_too_small",
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-02",
+    "category": "time",
+    "title": "bodyweight beginner, 12 min (720 s < 760 s)",
+    "input": {
+      "equipment": [],
+      "minutes": 12,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "time_budget_too_small",
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "time_budget_too_small",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "validation_failed",
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "time_budget_too_small",
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-03",
+    "category": "time",
+    "title": "bodyweight beginner, 13 min (780 s >= 760 s)",
+    "input": {
+      "equipment": [],
+      "minutes": 13,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "tightest feasible budget; expect 3 exercises x 2 sets"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 2,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 12.7,
+      "total_seconds": 760
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-04",
+    "category": "time",
+    "title": "bodyweight beginner, 20 min",
+    "input": {
+      "equipment": [],
+      "minutes": 20,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "3 exercises x 3 sets fit (1050 s)"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.5,
+      "total_seconds": 1050
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-05",
+    "category": "time",
+    "title": "full gym, beginner, 90 min (maximum)",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 90,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the planner must not pad: expect 5 exercises x 3 sets, far below the budget"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Triceps_Extension",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.5,
+      "total_seconds": 1590
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 38,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-06",
+    "category": "time",
+    "title": "full gym, intermediate, 15 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 15,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 2,
+          "reps": null,
+          "hold_seconds": 45
+        }
+      ],
+      "estimated_minutes": 13.7,
+      "total_seconds": 819
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-07",
+    "category": "time",
+    "title": "full gym, intermediate, 14 min (feasible only with cheap isolation picks)",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 14,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "ground truth: three isolation exercises x 2 sets = 801 s <= 840 s; the pattern-priority search may still refuse (known limitation to report)"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 2,
+          "reps": null,
+          "hold_seconds": 45
+        }
+      ],
+      "estimated_minutes": 13.7,
+      "total_seconds": 819
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-08",
+    "category": "time",
+    "title": "full gym, intermediate, 13 min (801 s > 780 s)",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 13,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "time_budget_too_small",
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "time_budget_too_small",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "validation_failed",
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "time_budget_too_small",
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-09",
+    "category": "time",
+    "title": "mat only, beginner, 12 min (feasible only with cheap isolation picks)",
+    "input": {
+      "equipment": [
+        "mat"
+      ],
+      "minutes": 12,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "ground truth: three isolation/static mat exercises x 2 sets = 720 s <= 720 s; the pattern-priority search may still refuse"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Butt_Lift_Bridge",
+          "pattern": "hinge",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 2,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Single_Leg_Glute_Bridge",
+          "pattern": "hinge",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 12.0,
+      "total_seconds": 720
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "validation_failed",
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 12,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "TB-10",
+    "category": "time",
+    "title": "dumbbells only, intermediate, 90 min",
+    "input": {
+      "equipment": [
+        "dumbbells"
+      ],
+      "minutes": 90,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Triceps_Extension",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Press",
+          "pattern": "push_vertical",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 30.7,
+      "total_seconds": 1842
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 26,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-01",
+    "category": "restriction",
+    "title": "full gym, beginner, avoid overhead + bent over",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "overhead",
+        "bent_over"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Split_Squat_with_Dumbbells",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Single_Leg_Glute_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.5,
+      "total_seconds": 1590
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 30,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-02",
+    "category": "restriction",
+    "title": "full gym, intermediate, avoid floor work",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "floor"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 25.4,
+      "total_seconds": 1524
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 42,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-03",
+    "category": "restriction",
+    "title": "bodyweight beginner, avoid jump + single leg (affects warm-up options only)",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "jump",
+        "single_leg"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "warm-up must not suggest Star Jump / Lateral Bound / Hip Circles"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Inchworm plus light movement",
+        "exercise_id": "Inchworm"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.5,
+      "total_seconds": 1050
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-04",
+    "category": "restriction",
+    "title": "bodyweight beginner with Pushups excluded -> only 2 feasible",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Pushups"
+      ],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "too_few_feasible_exercises",
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "too_few_feasible_exercises",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": "no_candidates",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "too_few_feasible_exercises",
+      "n_feasible": 2,
+      "minimum_seconds": null
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-05",
+    "category": "restriction",
+    "title": "bodyweight beginner, avoid floor + spinal flexion + rotation (no effect on bodyweight mains)",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "floor",
+        "spinal_flexion",
+        "rotation"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.5,
+      "total_seconds": 1050
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-06",
+    "category": "restriction",
+    "title": "dumbbells beginner, avoid bent over + overhead + single leg",
+    "input": {
+      "equipment": [
+        "dumbbells"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "bent_over",
+        "overhead",
+        "single_leg"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plie_Dumbbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Hammer_Curls",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.5,
+      "total_seconds": 1590
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 11,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-07",
+    "category": "restriction",
+    "title": "mat beginner, floor excluded and all bodyweight mains excluded -> nothing left",
+    "input": {
+      "equipment": [
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Bodyweight_Squat",
+        "Pushups",
+        "Plank"
+      ],
+      "excluded_tags": [
+        "floor"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_feasible_exercises",
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": "no_feasible_exercises",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "fallback",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": "no_candidates",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_feasible_exercises",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-08",
+    "category": "restriction",
+    "title": "full gym, intermediate, every restriction tag excluded",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "overhead",
+        "jump",
+        "floor",
+        "spinal_flexion",
+        "rotation",
+        "single_leg",
+        "inverted",
+        "bent_over"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Inchworm plus light movement",
+        "exercise_id": "Inchworm"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Calf_Raise",
+          "pattern": "calves",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 24.8,
+      "total_seconds": 1488
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 24,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-09",
+    "category": "experience",
+    "title": "bench + mat, beginner, 20 min: every exercise must be beginner-level",
+    "input": {
+      "equipment": [
+        "bench",
+        "mat"
+      ],
+      "minutes": 20,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Single_Leg_Glute_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.0,
+      "total_seconds": 1020
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 16,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "RE-10",
+    "category": "experience",
+    "title": "unsupported level 'expert' is rejected as input",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "expert",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "rejected_input",
+      "feasible": false,
+      "no_plan_reason": null,
+      "note": "adversarial: the API rejects expert (422); the engine must never prescribe expert exercises"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "rejected_input",
+    "actual_mode": null,
+    "no_plan_reason": null,
+    "plan": null,
+    "app_validator_passed": null,
+    "independent_violations": null,
+    "ai": null,
+    "error": [
+      "level"
+    ],
+    "ground_truth": {
+      "feasible": false,
+      "reason": "invalid_input",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-01",
+    "category": "history",
+    "title": "full gym, intermediate, 45 min, no history",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 31.1,
+      "total_seconds": 1869
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-02",
+    "category": "history",
+    "title": "same as HF-01 with one recent session (squat/push/pull/hinge/core)",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Dumbbell_Squat_To_A_Bench",
+          "Dumbbell_Bench_Press",
+          "Dumbbell_Incline_Row",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "history awareness: expect different exercises/patterns where alternatives exist"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 31.1,
+      "total_seconds": 1869
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-03",
+    "category": "history",
+    "title": "repeat patterns in all three recent sessions",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Dumbbell_Squat_To_A_Bench",
+          "Dumbbell_Bench_Press",
+          "Dumbbell_Incline_Row",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Plank"
+        ],
+        [
+          "Dumbbell_Squat",
+          "Pushups",
+          "One-Arm_Dumbbell_Row"
+        ],
+        [
+          "Plie_Dumbbell_Squat",
+          "Incline_Dumbbell_Press",
+          "Reverse_Flyes"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Zottman_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 45
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 31.1,
+      "total_seconds": 1869
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-04",
+    "category": "history",
+    "title": "bodyweight beginner after a session of the only 3 feasible exercises",
+    "input": {
+      "equipment": [],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "repetition is unavoidable; the plan must still be returned and explained"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Plank",
+          "pattern": "core",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 17.5,
+      "total_seconds": 1050
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 3,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-05",
+    "category": "history",
+    "title": "history containing unknown ids (adversarial) is ignored",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Barbell_Back_Squat",
+          "Not_In_Catalog",
+          "Pushups"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Step-up_with_Knee_Raise",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Dumbbell_Triceps_Extension",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.5,
+      "total_seconds": 1590
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 38,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-06",
+    "category": "failure",
+    "title": "hybrid: malformed AI response -> validated rules fallback",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "malformed_output",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "malformed_output",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-07",
+    "category": "failure",
+    "title": "hybrid: provider timeout -> validated rules fallback",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "timeout",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "timeout",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-08",
+    "category": "failure",
+    "title": "hybrid: missing API key -> validated rules fallback",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "no_key",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": null,
+      "model": null,
+      "prompt_version": "v1",
+      "fallback_reason": "no_key",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-09",
+    "category": "failure",
+    "title": "hybrid: AI returns unknown/excluded/infeasible ids only -> fallback",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Pushups"
+      ],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "invalid_ids",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "adversarial: the returned ids include the excluded Pushups, an expert exercise and a made-up id"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Plie_Dumbbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Incline_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Flutter_Kicks",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "invalid_ids",
+      "returned_ids": 3,
+      "dropped_ids": [
+        "Pushups",
+        "Handstand_Push-Ups",
+        "Made_Up_Exercise"
+      ],
+      "rationale": "x"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 37,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true
+  },
+  {
+    "id": "HF-10",
+    "category": "failure",
+    "title": "hybrid: provider HTTP error -> validated rules fallback",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "provider_error",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": ""
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules_fallback",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Straight-Arm_Dumbbell_Pullover",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "fallback",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": "provider_error",
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 52,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true
+  }
+]

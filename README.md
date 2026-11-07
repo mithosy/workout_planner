@@ -5,11 +5,12 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issues #1–#5 — skeleton, pinned exercise catalog, locations/equipment, the
+> Status: issues #1–#6 — skeleton, pinned exercise catalog, locations/equipment, the
 > single-user write gate, the explainable rules-only planner, optional AI reranking with rules
-> fallback, and session logging with recent history feeding the planner. Evaluation and
-> deployment follow in issues #6 and #7 (see [docs/project-links.md](docs/project-links.md)).
-> No live AI call has been run yet: the owner has not authorised a provider key or cost.
+> fallback, session logging with recent history feeding the planner, and the reproducible
+> 40-scenario evaluation. Deployment follows in issue #7 (see
+> [docs/project-links.md](docs/project-links.md)). No live AI call has been run yet: the owner
+> has not authorised a provider key or cost, so the AI-quality metrics are `not evaluated`.
 
 ## Authors and contributions
 
@@ -24,7 +25,7 @@ bypass the rules), log what you did, and see recent history.
 backend/     FastAPI app (app/), tests (tests/), uv-locked dependencies
 frontend/    Next.js App Router app, npm-locked dependencies
 data/sample/ synthetic data and the pinned exercise catalog subset (#2)
-evaluation/  40-scenario suite, rubric, runner, results (#6)
+evaluation/  frozen 40-scenario suite, rubric, independent validator, runner, results, comparison
 docs/        implementation brief, architecture, GitHub tracking, deployment (#7)
 .github/     CI workflow, PR and issue templates
 ```
@@ -104,6 +105,10 @@ cd backend && uv run python -m app.catalog.importer check   # committed catalog 
 ```
 
 ```bash
+cd backend && uv run python ../evaluation/run_evaluation.py --check   # evaluation results reproduce byte-identically
+```
+
+```bash
 cd frontend && npm run lint && npm run typecheck && npm run build
 ```
 
@@ -142,7 +147,19 @@ Interactive docs: http://localhost:8000/docs
 
 ## Evaluation
 
-Added by issue #6 (`evaluation/`).
+Reproducible 40-scenario suite (`evaluation/`, brief §5): frozen `scenarios.json` and `rubric.md`
+(committed before measurement), an independent validator (`eval_validator.py`, imports nothing
+from the planner), the runner and the committed results. Reproduce the baseline and the
+mock-provider hybrid arm, byte-identical, with:
+
+```bash
+cd backend && uv run python ../evaluation/run_evaluation.py --check
+```
+
+Individual arms: `--mode rules`, `--mode hybrid` (mock), `--mode hybrid --live` (real model;
+needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--review-sheet` then
+`--score`. Metrics, the finding that led to a planner fix, and limitations are in
+[evaluation/comparison.md](evaluation/comparison.md).
 
 ## Deployment, external services and grader access
 
@@ -157,5 +174,6 @@ submission.
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback
+- [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

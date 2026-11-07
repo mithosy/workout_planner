@@ -185,3 +185,17 @@ def test_warm_up_present_and_feasible() -> None:
     assert wu.minutes == rules.WARM_UP_MINUTES and wu.suggestion
     if wu.exercise_id:
         assert Tag.jump not in BY_ID[wu.exercise_id].tags
+
+
+def test_tight_budget_uses_cheapest_fit_before_refusing() -> None:
+    """Found by the #6 evaluation (TB-09): mat-only beginner at 12 min is feasible only with
+    cheap isolation/static picks; the pattern-priority mix (780 s) does not fit 720 s."""
+    res = gen(available_equipment=BW | {Equipment.mat}, minutes=12)
+    assert res.status == "plan", res.no_plan
+    plan = res.plan
+    assert plan.time.total_seconds <= 12 * 60 and res.validator.passed
+    assert all(ex.sets == rules.REDUCED_SETS for ex in plan.exercises)
+    assert any("Tight budget" in line for line in res.explanation)
+    # still refuses when nothing fits
+    assert gen(available_equipment=BW, minutes=12).status == "no_plan"
+    assert gen(available_equipment=BW | {Equipment.mat}, minutes=11).status == "no_plan"

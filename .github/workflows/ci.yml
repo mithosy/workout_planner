@@ -29,6 +29,8 @@ jobs:
         run: uv run python -m app.catalog.importer check
       - name: Tests
         run: uv run pytest
+      - name: Evaluation reproducibility (rules + hybrid-mock arms byte-identical to committed results)
+        run: uv run python ../evaluation/run_evaluation.py --check
 
   frontend:
     name: Frontend (lint + typecheck + build)

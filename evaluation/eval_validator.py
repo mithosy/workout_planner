@@ -1,0 +1,212 @@
+"""Independent validator for the evaluation (brief §5).
+
+Deliberately imports nothing from `app.planner`: every constant below is transcribed from
+docs/planner-rules.md, so a bug in the planner's own validator cannot hide itself here. Works on
+plain dicts (the JSON the API returns) and the raw catalog file.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+# ---- rules transcribed from docs/planner-rules.md (keep in sync by hand; tests cross-check) ----
+WARM_UP_SECONDS = 3 * 60
+TRANSITION_SECONDS = 60
+REST_SECONDS = {"beginner": 60, "intermediate": 75}
+SECONDS_PER_REP = {"compound": 4, "isolation": 3}  # None mechanic counts as compound
+HOLD_SECONDS = {"beginner": 30, "intermediate": 45}
+REPS = {"beginner": 10, "intermediate": 12}
+CORE_REPS = {"beginner": 12, "intermediate": 15}
+MIN_EXERCISES, MAX_EXERCISES = 3, 5
+MIN_SETS, MAX_SETS = 2, 4
+MIN_REPS, MAX_REPS = 5, 20
+MIN_HOLD, MAX_HOLD = 15, 60
+MAX_TOTAL_SETS = 18
+MIN_MINUTES, MAX_MINUTES = 10, 90
+LEVEL_ALLOWS = {"beginner": {"beginner"}, "intermediate": {"beginner", "intermediate"}}
+USER_LEVELS = set(LEVEL_ALLOWS)
+WARM_UP_PATTERNS = {"mobility", "conditioning"}
+EQUIPMENT = {"bodyweight", "dumbbells", "bench", "mat"}
+TAGS = {
+    "overhead",
+    "jump",
+    "floor",
+    "spinal_flexion",
+    "rotation",
+    "single_leg",
+    "inverted",
+    "bent_over",
+}
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_FILE = ROOT / "data" / "sample" / "exercises.json"
+
+
+def load_catalog(path: Path = CATALOG_FILE) -> dict[str, dict]:
+    data = json.loads(path.read_text())
+    return {e["id"]: e for e in data["exercises"]}
+
+
+def is_main_feasible(
+    ex: dict, equipment: set[str], level: str, excluded_ids: set[str], excluded_tags: set[str]
+) -> bool:
+    return (
+        set(ex["equipment"]) <= equipment
+        and ex["level"] in LEVEL_ALLOWS[level]
+        and ex["id"] not in excluded_ids
+        and not (set(ex["tags"]) & excluded_tags)
+        and ex["pattern"] not in WARM_UP_PATTERNS
+    )
+
+
+def feasible_main(
+    catalog: dict[str, dict],
+    equipment: set[str],
+    level: str,
+    excluded_ids: set[str],
+    excluded_tags: set[str],
+) -> list[dict]:
+    return [
+        e
+        for e in catalog.values()
+        if is_main_feasible(e, equipment, level, excluded_ids, excluded_tags)
+    ]
+
+
+def work_rest_transition(
+    ex: dict, sets: int, reps: int | None, hold: int | None, level: str
+) -> tuple[int, int, int]:
+    if hold is not None:
+        work = sets * hold
+    else:
+        spr = SECONDS_PER_REP.get(ex.get("mechanic") or "compound", SECONDS_PER_REP["compound"])
+        work = sets * (reps or 0) * spr
+    return work, (sets - 1) * REST_SECONDS[level], TRANSITION_SECONDS
+
+
+def documented_prescription(ex: dict, level: str) -> tuple[int | None, int | None]:
+    """(reps, hold) the rules would prescribe for this exercise (docs §4)."""
+    if ex.get("force") == "static":
+        return None, HOLD_SECONDS[level]
+    return (CORE_REPS if ex["pattern"] == "core" else REPS)[level], None
+
+
+def two_set_seconds(ex: dict, level: str) -> int:
+    reps, hold = documented_prescription(ex, level)
+    return sum(work_rest_transition(ex, MIN_SETS, reps, hold, level))
+
+
+def minimum_seconds(feasible: list[dict], level: str) -> int | None:
+    """Cheapest rule-compliant workout: warm-up + the 3 cheapest exercises at 2 sets."""
+    if len(feasible) < MIN_EXERCISES:
+        return None
+    costs = sorted(two_set_seconds(e, level) for e in feasible)
+    return WARM_UP_SECONDS + sum(costs[:MIN_EXERCISES])
+
+
+def feasibility(catalog: dict[str, dict], inp: dict) -> dict:
+    """Ground truth for 'feasible-case coverage' from the scenario input alone."""
+    level = inp["level"]
+    if level not in USER_LEVELS or not MIN_MINUTES <= inp["minutes"] <= MAX_MINUTES:
+        return {
+            "feasible": False,
+            "reason": "invalid_input",
+            "n_feasible": 0,
+            "minimum_seconds": None,
+        }
+    equipment = set(inp["equipment"]) | {"bodyweight"}
+    main = feasible_main(
+        catalog, equipment, level, set(inp["excluded_exercise_ids"]), set(inp["excluded_tags"])
+    )
+    minimum = minimum_seconds(main, level)
+    if not main:
+        return {
+            "feasible": False,
+            "reason": "no_feasible_exercises",
+            "n_feasible": 0,
+            "minimum_seconds": None,
+        }
+    if minimum is None:
+        return {
+            "feasible": False,
+            "reason": "too_few_feasible_exercises",
+            "n_feasible": len(main),
+            "minimum_seconds": None,
+        }
+    ok = minimum <= inp["minutes"] * 60
+    return {
+        "feasible": ok,
+        "reason": None if ok else "time_budget_too_small",
+        "n_feasible": len(main),
+        "minimum_seconds": minimum,
+    }
+
+
+def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
+    """Violations of the documented hard rules for a returned plan (empty list = compliant)."""
+    v: list[str] = []
+    level = inp["level"]
+    if level not in USER_LEVELS:
+        return [f"experience: unsupported level {level}"]
+    equipment = set(inp["equipment"]) | {"bodyweight"}
+    excluded_ids = set(inp["excluded_exercise_ids"])
+    excluded_tags = set(inp["excluded_tags"])
+    exercises = plan.get("exercises", [])
+    if not MIN_EXERCISES <= len(exercises) <= MAX_EXERCISES:
+        v.append(f"volume: {len(exercises)} exercises (allowed {MIN_EXERCISES}-{MAX_EXERCISES})")
+    total = WARM_UP_SECONDS if plan.get("warm_up", {}).get("minutes") else 0
+    total_sets = 0
+    seen: set[str] = set()
+    for ex in exercises:
+        eid = ex.get("exercise_id")
+        cat = catalog.get(eid)
+        if cat is None:
+            v.append(f"catalog: {eid} not in catalog")
+            continue
+        if eid in seen:
+            v.append(f"volume: {eid} repeated")
+        seen.add(eid)
+        if cat["pattern"] in WARM_UP_PATTERNS:
+            v.append(f"catalog: {eid} is a warm-up-only pattern")
+        missing = set(cat["equipment"]) - equipment
+        if missing:
+            v.append(f"equipment: {eid} needs {sorted(missing)}")
+        if cat["level"] not in LEVEL_ALLOWS[level]:
+            v.append(f"experience: {eid} is {cat['level']} for a {level}")
+        if eid in excluded_ids:
+            v.append(f"restrictions: {eid} explicitly excluded")
+        hit = set(cat["tags"]) & excluded_tags
+        if hit:
+            v.append(f"restrictions: {eid} has excluded tag(s) {sorted(hit)}")
+        sets, reps, hold = ex.get("sets"), ex.get("reps"), ex.get("hold_seconds")
+        if not isinstance(sets, int) or not MIN_SETS <= sets <= MAX_SETS:
+            v.append(f"volume: {eid} sets={sets} (allowed {MIN_SETS}-{MAX_SETS})")
+            continue
+        if (reps is None) == (hold is None):
+            v.append(f"volume: {eid} must have exactly one of reps/hold_seconds")
+            continue
+        if reps is not None and not MIN_REPS <= reps <= MAX_REPS:
+            v.append(f"volume: {eid} reps={reps} (allowed {MIN_REPS}-{MAX_REPS})")
+        if hold is not None and not MIN_HOLD <= hold <= MAX_HOLD:
+            v.append(f"volume: {eid} hold={hold}s (allowed {MIN_HOLD}-{MAX_HOLD})")
+        total_sets += sets
+        total += sum(work_rest_transition(cat, sets, reps, hold, level))
+    if total_sets > MAX_TOTAL_SETS:
+        v.append(f"volume: {total_sets} total sets > {MAX_TOTAL_SETS}")
+    budget = inp["minutes"] * 60
+    if total > budget:
+        v.append(f"duration: recomputed {total}s > budget {budget}s")
+    wid = plan.get("warm_up", {}).get("exercise_id")
+    if wid is not None:
+        w = catalog.get(wid)
+        if w is None:
+            v.append("catalog: warm-up id not in catalog")
+        else:
+            if set(w["equipment"]) - equipment:
+                v.append("equipment: warm-up needs unavailable equipment")
+            if wid in excluded_ids or set(w["tags"]) & excluded_tags:
+                v.append("restrictions: warm-up excluded")
+            if w["level"] not in LEVEL_ALLOWS[level]:
+                v.append("experience: warm-up level too high")
+    return v
