@@ -374,6 +374,32 @@ def generate(
                     ai=ai,
                     **base,
                 )
+
+    # Tight-budget fallback (found by the #6 evaluation): the pattern-priority pick above can
+    # miss a budget that cheaper feasible exercises would fit. Try the cheapest rule-compliant
+    # combinations at the reduced set count before refusing. Deterministic; same validator.
+    def cost(ex: CatalogExercise) -> tuple[int, str, str]:
+        pe = prescribe(ex, inp.level, rules.REDUCED_SETS)
+        return pe.estimated_seconds, _tiebreak(inp.seed, ex.id), ex.id
+
+    cheapest = sorted(f.main, key=cost)
+    for n in range(min(rules.MAX_EXERCISES, len(cheapest)), rules.MIN_EXERCISES - 1, -1):
+        chosen = [
+            (ex, ["cheapest rule-compliant option for a tight budget"]) for ex in cheapest[:n]
+        ]
+        plan = build_plan(chosen, inp, rules.REDUCED_SETS, warm_up)
+        minimum_needed = min(minimum_needed or plan.time.total_seconds, plan.time.total_seconds)
+        result = _fits_and_validates(plan, catalog, inp)
+        if result is not None and result.passed:
+            explanation.append(
+                f"Tight budget: the preferred pattern mix did not fit, so the {n} cheapest "
+                f"feasible exercises x {rules.REDUCED_SETS} sets were chosen "
+                f"({plan.estimated_minutes} of {inp.minutes} min)."
+            )
+            return GenerateResponse(
+                status="plan", validator=result, explanation=explanation, plan=plan, ai=ai, **base
+            )
+
     minimum = -(-(minimum_needed or 0) // 60)
     return no_plan(
         "time_budget_too_small",

@@ -107,6 +107,17 @@ prescription rather than trusting the planner:
 will call these directly with fixed inputs and seeds; the independent evaluation validator in #6
 re-implements the checks separately from this module.
 
+### Tight-budget fallback (added after the #6 evaluation)
+
+The search above picks one exercise per pattern in priority order and only then checks the
+time. Two frozen evaluation scenarios (TB-07, TB-09) showed that this can refuse a budget that
+*cheaper* feasible exercises would fit (e.g. three isolation exercises × 2 sets). When the whole
+search fails, the engine now tries the cheapest feasible combinations at 2 sets (5 → 3 exercises,
+ordered by estimated seconds, then the seeded tie-break) and returns the first one that fits and
+validates, with the explanation "Tight budget: …". Only when that also fails is
+`time_budget_too_small` returned. This makes the planner's `no_plan` consistent with the
+independent feasibility definition used by the evaluation (`evaluation/eval_validator.py`).
+
 ## 6. Hybrid variant: AI reranking with the same validation (#4)
 
 `mode: "hybrid"` changes only **who orders the feasible candidates**; everything else is the
