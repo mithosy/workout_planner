@@ -5,7 +5,8 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issue #1 skeleton. The feature journey is delivered by issues #2–#7
+> Status: issues #1–#2 — skeleton, pinned exercise catalog, locations/equipment and the
+> single-user write gate. The rest of the journey is delivered by issues #3–#7
 > (see [docs/project-links.md](docs/project-links.md)).
 
 ## Authors and contributions
@@ -60,7 +61,12 @@ cp .env.example .env.local     # optional; defaults to http://localhost:8000
 npm run dev
 ```
 
-Open http://localhost:3000 — the page shows the backend health, including database readiness.
+Open http://localhost:3000 — the home page shows the catalog summary and backend health;
+**Locations** (`/locations`) lets you create locations and tick their equipment.
+
+To exercise the write gate locally, set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and
+restart the backend; the Locations page then asks for it before saving. Without it, writes are
+open in development only — in production the backend refuses writes until the secret is set.
 
 The SQLite file is created at `backend/data/awp.db` on first start (git-ignored).
 
@@ -76,11 +82,34 @@ cd backend && uv run ruff check . && uv run ruff format --check . && uv run pyte
 ```
 
 ```bash
+cd backend && uv run python -m app.catalog.importer check   # committed catalog vs schema + selection
+```
+
+```bash
 cd frontend && npm run lint && npm run typecheck && npm run build
 ```
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same commands plus a health
 smoke test and a repo-hygiene check on every pull request.
+
+## Data
+
+The exercise catalog (`data/sample/exercises.json`, 57 entries) is a curated subset of
+[`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
+`f00c92c` (Unlicense; metadata only, no images). Selection rules, licence notes and the
+regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
+
+## API (so far)
+
+| Method | Path | Gate |
+|---|---|---|
+| GET | `/api/health` | — |
+| GET | `/api/auth/status` · POST `/api/auth/login` · POST `/api/auth/logout` | — |
+| GET | `/api/exercises` | — |
+| GET | `/api/locations` | — |
+| POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
+
+Interactive docs: http://localhost:8000/docs
 
 ## Evaluation
 
@@ -96,5 +125,6 @@ submission.
 
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
+- [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

@@ -111,3 +111,127 @@ ol.journey .todo {
 a {
   color: var(--accent);
 }
+
+/* ---- forms, chips, buttons (issue #2) ---- */
+.muted {
+  color: var(--muted);
+}
+.error {
+  color: var(--err);
+  margin: 8px 0;
+}
+.crumbs {
+  margin: 0 0 8px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+input[type="text"],
+input[type="password"],
+input:not([type]) {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 8px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--accent);
+}
+.btn-danger {
+  color: var(--err);
+  border-color: var(--err);
+}
+fieldset.equipment {
+  border: 0;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+fieldset.equipment legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+.chip input {
+  margin: 0;
+}
+.chip-on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip-fixed {
+  border-style: dashed;
+  color: var(--muted);
+  cursor: default;
+}
+.location-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.location-list > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.location-list > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gate-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

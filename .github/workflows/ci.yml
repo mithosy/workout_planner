@@ -25,6 +25,8 @@ jobs:
         run: uv sync --locked
       - name: Lint
         run: uv run ruff check . && uv run ruff format --check .
+      - name: Catalog check (committed subset vs selection + schema)
+        run: uv run python -m app.catalog.importer check
       - name: Tests
         run: uv run pytest
 

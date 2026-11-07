@@ -30,13 +30,16 @@ class Location(Base):
 class Exercise(Base):
     __tablename__ = "exercises"
 
-    id: Mapped[str] = mapped_column(String(80), primary_key=True)  # pinned catalog id (#2)
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)  # pinned catalog id
     name: Mapped[str] = mapped_column(String(120))
     level: Mapped[str] = mapped_column(String(20))
-    equipment: Mapped[str] = mapped_column(String(255))
+    equipment: Mapped[str] = mapped_column(String(255), default="")  # csv of required items
+    pattern: Mapped[str] = mapped_column(String(40), default="")
+    tags: Mapped[str] = mapped_column(String(255), default="")  # csv of restriction tags
     primary_muscles: Mapped[str] = mapped_column(String(255), default="")
-    movement_tags: Mapped[str] = mapped_column(String(255), default="")
-    instructions: Mapped[str] = mapped_column(Text, default="")
+    category: Mapped[str] = mapped_column(String(40), default="")
+    instructions: Mapped[str] = mapped_column(Text, default="[]")  # JSON list of steps
+    source_id: Mapped[str] = mapped_column(String(80), default="")
 
 
 class WorkoutSession(Base):
