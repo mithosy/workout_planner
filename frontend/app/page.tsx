@@ -14,7 +14,9 @@ export default function HomePage() {
           <li>
             <Link href="/locations">Choose a location and tick its equipment</Link>
           </li>
-          <li className="todo">Pick time, experience level and exclusions; generate a workout (issue #3)</li>
+          <li>
+            <Link href="/plan">Pick time, experience level and exclusions; generate a workout</Link>
+          </li>
           <li className="todo">Optional AI reranking with rules fallback (issue #4)</li>
           <li className="todo">Log sets and see recent history (issue #5)</li>
         </ol>
