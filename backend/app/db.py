@@ -36,7 +36,35 @@ def init_db(engine: Engine | None = None) -> list[str]:
     """
     engine = engine or get_engine()
     Base.metadata.create_all(engine, checkfirst=True)
+    add_missing_columns(engine)
     return sorted(inspect(engine).get_table_names())
+
+
+def add_missing_columns(engine: Engine) -> list[str]:
+    """Additive schema sync (#17): give existing tables any **nullable** column the models have
+    gained since the database file was created, so data is kept instead of deleting the file.
+
+    Deliberately minimal — no renames, drops, type changes or NOT NULL columns; those raise so a
+    real migration is written on purpose. Returns the "table.column" names it added.
+    """
+    added: list[str] = []
+    inspector = inspect(engine)
+    with engine.begin() as conn:
+        for table in Base.metadata.sorted_tables:
+            existing = {c["name"] for c in inspector.get_columns(table.name)}
+            for column in table.columns:
+                if column.name in existing:
+                    continue
+                if not column.nullable:
+                    raise RuntimeError(
+                        f"{table.name}.{column.name} is missing and NOT NULL: write a migration"
+                    )
+                ddl_type = column.type.compile(dialect=engine.dialect)
+                conn.execute(
+                    text(f'ALTER TABLE "{table.name}" ADD COLUMN "{column.name}" {ddl_type}')
+                )
+                added.append(f"{table.name}.{column.name}")
+    return added
 
 
 def database_ready(engine: Engine | None = None) -> bool:

@@ -4,7 +4,7 @@ medically certified limits (brief §4)."""
 from app.catalog.schema import Level, Pattern
 
 MIN_MINUTES, MAX_MINUTES = 10, 90
-TIME_PRESETS = (20, 30, 45)
+TIME_PRESETS = (15, 20, 30, 45, 60)
 
 # --- time model (seconds) ---
 WARM_UP_MINUTES = 3  # fixed allowance; a mobility/conditioning exercise is suggested if feasible

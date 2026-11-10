@@ -15,6 +15,7 @@ from app.models import WorkoutSession
 
 WEEKS = 8
 TOP_EXERCISES = 5
+MAX_SESSION_MINUTES = 180  # a session left open by mistake counts as at most this long
 
 
 class WeekBucket(BaseModel):
@@ -40,6 +41,7 @@ class StatsOut(BaseModel):
     completed_sessions: int
     sets_logged: int
     total_volume_kg: float  # sum of reps x weight over sets that recorded a weight
+    total_minutes: int  # elapsed start→finish time, each session capped at MAX_SESSION_MINUTES
     sessions_last_7_days: int
     sessions_last_30_days: int
     average_effort: float | None  # mean of the 1-10 effort ratings that were recorded
@@ -66,6 +68,7 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
 
     sets_logged = 0
     volume = 0.0
+    seconds = 0.0
     efforts: list[int] = []
     last: datetime | None = None
     last_7 = last_30 = 0
@@ -77,6 +80,8 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
             continue
         done = _utc(s.completed_at)
         last = done if last is None or done > last else last
+        elapsed = (done - _utc(s.started_at)).total_seconds()
+        seconds += min(max(elapsed, 0.0), MAX_SESSION_MINUTES * 60)
         age = now - done
         if timedelta(0) <= age <= timedelta(days=7):
             last_7 += 1
@@ -120,6 +125,7 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
         completed_sessions=sum(1 for s in sessions if s.completed_at is not None),
         sets_logged=sets_logged,
         total_volume_kg=round(volume, 1),
+        total_minutes=round(seconds / 60),
         sessions_last_7_days=last_7,
         sessions_last_30_days=last_30,
         average_effort=round(sum(efforts) / len(efforts), 1) if efforts else None,

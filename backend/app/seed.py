@@ -34,6 +34,7 @@ from app.planner.models import PlannerInput
 DEMO_LOCATION = "Demo gym (synthetic data)"
 DEMO_EQUIPMENT = [Equipment.dumbbells, Equipment.bench, Equipment.mat]
 MINUTES = (30, 45, 20, 30)
+NOTES = ("Felt strong today", "Last set was tough", "Form felt better", "A bit tired")
 LEVELS = (Level.beginner, Level.intermediate)
 
 
@@ -135,6 +136,7 @@ def seed_demo(
                 planned_reps=ex.reps,
                 planned_hold_seconds=ex.hold_seconds,
                 reason=ex.reason,
+                note=NOTES[(i + pos) % len(NOTES)] if (i + pos) % 4 == 0 else None,
             )
             weighted = Equipment.dumbbells in by_id[ex.exercise_id].equipment
             weight = _base_weight(ex.exercise_id) + 2.0 * (i // 4) if weighted else None

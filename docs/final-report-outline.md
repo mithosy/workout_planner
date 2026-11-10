@@ -16,8 +16,8 @@ structure and the numbers.
 
 ## 1. Problem and scope (source: proposal PDF; `docs/IMPLEMENTATION_BRIEF.md` §1–2)
 - Problem: reduce workout preparation effort — choose a workout from location, equipment, time and recent activity.
-- **Scope changes from the proposal, stated as changes:** photo-based equipment recognition, exercise images and YouTube guides are deferred; the progress dashboard is reduced to one summary card on the History page (issue #15: totals, workouts per week, sets per pattern, most-trained exercises), verified with synthetic seed records as the proposal planned; logging/history kept minimal. The main AI contribution is recommendation + rule checking, not image recognition.
-- Source discrepancy to note: the unrelated *Portable Meeting Transcriber* slides were not used for requirements.
+- **Scope changes from the proposal and the plan presentation, stated as changes:** equipment-photo recognition, exercise images, embedded YouTube videos with "another video", outdoor activities (cycling, running) and calorie estimates are **not built**. Restored in reduced form: the progress dashboard as one summary card (#15, verified with synthetic seed records as the proposal planned); the single home flow with navigation, a per-exercise "how it felt" note, a YouTube search link per exercise, 15/60-minute presets and total minutes (#17). Logging/history kept minimal. The main AI contribution is recommendation + rule checking, not image recognition.
+- Source note: the file `Project Proposal.pptx` contains unrelated *Portable Meeting Transcriber* slides and was not used. The real plan presentation (`workout_planner_presentation.pptx`, provided by the owner on 2026-11-10, seven slides plus a UI mockup) matches the proposal PDF and was used for the gap review that led to #15 and #17.
 
 ## 2. System overview (source: `docs/architecture.md`, README)
 - Next.js 16 frontend, FastAPI backend, SQLite on a durable volume; single-user HMAC-cookie access gate; exact-origin CORS; safe errors.

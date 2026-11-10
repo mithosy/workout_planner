@@ -570,3 +570,131 @@ input[type="number"] {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- navigation, home quick start, notes (issue #17) ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.site-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.site-brand {
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  padding: 10px 0;
+}
+.site-nav ul {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav li a {
+  display: block;
+  padding: 12px 10px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-nav li a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+@media (max-width: 480px) {
+  .site-brand {
+    display: none; /* four links fit one row on a phone */
+  }
+  .site-nav {
+    justify-content: center;
+  }
+}
+.location-cards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.loc-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.loc-card input {
+  margin: 4px 0 0;
+}
+.loc-card strong,
+.loc-card .muted {
+  display: block;
+}
+.loc-card .muted {
+  font-size: 0.85rem;
+}
+.loc-card.chip-on {
+  color: var(--fg);
+}
+.more-options {
+  margin: 10px 0;
+}
+.more-options > summary {
+  margin-bottom: 6px;
+}
+.guide-link {
+  white-space: nowrap;
+}
+.note-form label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.note-form .row {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+.note-form input {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .note-form .row {
+    flex-wrap: wrap;
+  }
+  .note-form input {
+    flex-basis: 100%;
+  }
+}
+.note {
+  margin: 6px 0 0;
+  font-style: italic;
+}
+.about > summary {
+  font-weight: 600;
+}
+.about h2 {
+  margin-top: 14px;
+}
+.tiles {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 480px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

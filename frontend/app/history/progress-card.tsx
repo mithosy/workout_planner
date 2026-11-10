@@ -130,6 +130,10 @@ export function ProgressCard({ stats }: { stats: Stats }) {
           <span className="tile-value">{stats.sessions_last_7_days}</span>
         </div>
         <div className="tile">
+          <span className="tile-label">Total minutes</span>
+          <span className="tile-value">{compact(stats.total_minutes)}</span>
+        </div>
+        <div className="tile">
           <span className="tile-label">Sets logged</span>
           <span className="tile-value">{compact(stats.sets_logged)}</span>
         </div>
@@ -140,10 +144,16 @@ export function ProgressCard({ stats }: { stats: Stats }) {
             {stats.average_effort !== null && <span className="tile-unit"> / 10</span>}
           </span>
         </div>
+        <div className="tile">
+          <span className="tile-label">Total volume</span>
+          <span className="tile-value">
+            {stats.total_volume_kg > 0 ? compact(stats.total_volume_kg) : "—"}
+            {stats.total_volume_kg > 0 && <span className="tile-unit"> kg</span>}
+          </span>
+        </div>
       </div>
       <p className="muted">
         {plural(stats.sessions_last_30_days, "workout")} in the last 30 days
-        {stats.total_volume_kg > 0 && ` · ${compact(stats.total_volume_kg)} kg total volume`}
       </p>
 
       <WeeklyChart weeks={stats.weeks} />

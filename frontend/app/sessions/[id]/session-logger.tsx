@@ -11,11 +11,13 @@ import {
   getAuthStatus,
   getSession,
   logSet,
+  setExerciseNote,
   type AuthStatus,
   type SessionExercise,
   type SetLog,
   type WorkoutSession,
 } from "@/lib/api";
+import { youtubeGuideUrl } from "@/lib/links";
 
 function describe(err: unknown): string {
   if (err instanceof ApiError) return err.status === 401 ? "Sign in to log workouts." : err.message;
@@ -147,6 +149,69 @@ function SetRow({
   );
 }
 
+/** Optional "how it felt" note for one exercise (issue #17). */
+function NoteField({
+  sessionId,
+  exercise,
+  editable,
+  onSaved,
+}: {
+  sessionId: number;
+  exercise: SessionExercise;
+  editable: boolean;
+  onSaved: (note: string | null) => void;
+}) {
+  const [value, setValue] = useState(exercise.note ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const saved = (exercise.note ?? "") === value.trim().replace(/\s+/g, " ");
+  const id = `note-${exercise.id}`;
+
+  if (!editable) {
+    return exercise.note ? <p className="note">How it felt: {exercise.note}</p> : null;
+  }
+  return (
+    <form
+      className="note-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setError(null);
+        try {
+          const res = await setExerciseNote(sessionId, exercise.id, value);
+          setValue(res.note ?? "");
+          onSaved(res.note);
+        } catch (err) {
+          setError(describe(err));
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <label htmlFor={id}>How did it feel? (optional)</label>
+      <div className="row">
+        <input
+          id={id}
+          type="text"
+          maxLength={280}
+          placeholder="e.g. felt strong, last set was hard"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" className="btn btn-quiet" disabled={busy || saved}>
+          {busy ? "Saving…" : "Save note"}
+        </button>
+        {saved && exercise.note && <span className="saved">Note saved ✓</span>}
+      </div>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}
+
 export function SessionLogger({ id }: { id: number }) {
   const router = useRouter();
   const [auth, setAuth] = useState<AuthStatus | null>(null);
@@ -239,7 +304,15 @@ export function SessionLogger({ id }: { id: number }) {
                 </strong>
                 <p className="muted">
                   Plan: {ex.sets} ×{" "}
-                  {ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`}
+                  {ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`} ·{" "}
+                  <a
+                    className="guide-link"
+                    href={youtubeGuideUrl(ex.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Guide on YouTube ↗
+                  </a>
                 </p>
                 <ul className="set-list">
                   {Array.from({ length: ex.sets }, (_, i) => i + 1).map((n) => (
@@ -254,6 +327,22 @@ export function SessionLogger({ id }: { id: number }) {
                     />
                   ))}
                 </ul>
+                <NoteField
+                  key={`note-${ex.id}-${editable ? "edit" : "done"}`}
+                  sessionId={session.id}
+                  exercise={ex}
+                  editable={editable}
+                  onSaved={(note) =>
+                    setSession((s) =>
+                      s
+                        ? {
+                            ...s,
+                            exercises: s.exercises.map((x) => (x.id === ex.id ? { ...x, note } : x)),
+                          }
+                        : s,
+                    )
+                  }
+                />
               </li>
             ))}
           </ol>

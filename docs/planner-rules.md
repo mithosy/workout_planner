@@ -13,7 +13,7 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 | Field | Source | Notes |
 |---|---|---|
 | available equipment | the chosen location (+ bodyweight, always) | `dumbbells`, `bench`, `mat` |
-| minutes | user; 10–90, presets 20 / 30 / 45 | |
+| minutes | user; 10–90, presets 15 / 20 / 30 / 45 / 60 | |
 | level | user: `beginner` or `intermediate` | catalog has `expert` entries that are never prescribed |
 | excluded exercise ids | user | must be catalog ids (422 otherwise) |
 | excluded tags | user | `overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over` |
