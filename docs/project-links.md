@@ -24,6 +24,7 @@ Verified on 2026-11-07 via the GitHub CLI (`gh` 2.102.1), authenticated as **`mi
 | 5 | [#5 Minimal workout completion and recent history](https://github.com/mithosy/workout_planner/issues/5) | #3 | Done |
 | 6 | [#6 Evaluation suite and baseline-vs-hybrid results](https://github.com/mithosy/workout_planner/issues/6) | #3, #4, #5 | Done |
 | 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | Blocked |
+| 8 | [#15 Progress summary on History and synthetic seed data](https://github.com/mithosy/workout_planner/issues/15) (P1 Later) | #5, #6 | In Progress |
 
 All seven are real GitHub Issues, labelled `priority:P0`, assigned to `mithosy`, added to the Project
 with `Priority = P0 Required` and `Rank` = delivery order, and linked with native issue dependencies.

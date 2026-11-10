@@ -19,6 +19,7 @@ from app.db import get_session
 from app.models import Location, SessionExercise, SetLog, WorkoutSession
 from app.planner import rules
 from app.planner.models import ActualMode, Mode
+from app.stats import StatsOut, compute_stats
 
 router = APIRouter(
     prefix="/api/sessions", tags=["sessions"], dependencies=[Depends(require_access)]
@@ -209,7 +210,7 @@ def _load(db: Session, session_id: int) -> WorkoutSession:
     return row
 
 
-def _completed_sessions(db: Session, limit: int) -> list[WorkoutSession]:
+def _completed_sessions(db: Session, limit: int | None) -> list[WorkoutSession]:
     return list(
         db.scalars(
             select(WorkoutSession)
@@ -297,6 +298,13 @@ def list_history(
             )
         )
     return items
+
+
+@router.get("/stats", response_model=StatsOut)
+def progress_stats(db: Session = Depends(get_session)) -> StatsOut:
+    """Progress summary over all completed sessions (issue #15). Declared before
+    `/{session_id}` so the literal path wins."""
+    return compute_stats(_completed_sessions(db, None))
 
 
 @router.get("/{session_id}", response_model=SessionOut)

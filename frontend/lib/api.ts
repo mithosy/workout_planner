@@ -278,3 +278,25 @@ export const completeSession = (id: number) =>
 export const discardSession = (id: number) =>
   request<void>(`/api/sessions/${id}`, { method: "DELETE" });
 export const listHistory = (limit = 10) => request<HistoryItem[]>(`/api/sessions?limit=${limit}`);
+
+// ---- progress summary (issue #15) ----
+export type WeekBucket = { week_start: string; sessions: number; sets: number };
+export type Stats = {
+  completed_sessions: number;
+  sets_logged: number;
+  total_volume_kg: number;
+  sessions_last_7_days: number;
+  sessions_last_30_days: number;
+  average_effort: number | null;
+  last_completed_at: string | null;
+  weeks: WeekBucket[];
+  patterns: { pattern: string; sets: number }[];
+  top_exercises: {
+    exercise_id: string;
+    name: string;
+    sessions: number;
+    sets: number;
+    best_weight_kg: number | null;
+  }[];
+};
+export const getStats = () => request<Stats>("/api/sessions/stats");

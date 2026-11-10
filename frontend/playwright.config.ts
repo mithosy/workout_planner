@@ -7,6 +7,11 @@ import path from "node:path";
  */
 const backendDir = path.resolve(__dirname, "../backend");
 export const E2E_SECRET = "e2e-test-secret"; // test-only value, never a real credential
+// Defaults match the README. Override both to run next to your own dev servers, e.g.
+//   NEXT_PUBLIC_API_URL=http://localhost:8001 npm run build
+//   E2E_WEB_PORT=3001 E2E_API_PORT=8001 npm run test:e2e
+const WEB_PORT = process.env.E2E_WEB_PORT ?? "3000";
+const API_PORT = process.env.E2E_API_PORT ?? "8000";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -17,7 +22,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: `http://localhost:${WEB_PORT}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -36,22 +41,22 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "rm -f data/e2e.db && uv run uvicorn app.main:app --port 8000",
+      command: `rm -f data/e2e.db && uv run uvicorn app.main:app --port ${API_PORT}`,
       cwd: backendDir,
-      url: "http://localhost:8000/api/health",
+      url: `http://localhost:${API_PORT}/api/health`,
       reuseExistingServer: false,
       timeout: 120_000,
       env: {
         AWP_ENVIRONMENT: "test",
         AWP_DATABASE_URL: "sqlite:///./data/e2e.db",
-        AWP_CORS_ORIGINS: '["http://localhost:3000"]',
+        AWP_CORS_ORIGINS: `["http://localhost:${WEB_PORT}"]`,
         AWP_ACCESS_SECRET: E2E_SECRET,
       },
     },
     {
-      command: "npm run start -- --port 3000",
+      command: `npm run start -- --port ${WEB_PORT}`,
       cwd: __dirname,
-      url: "http://localhost:3000",
+      url: `http://localhost:${WEB_PORT}`,
       reuseExistingServer: false,
       timeout: 120_000,
     },
