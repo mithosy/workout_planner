@@ -87,7 +87,7 @@ export const deleteLocation = (id: number) =>
 export const getCatalog = () => request<Catalog>("/api/exercises");
 
 // ---- workout generation (issue #3) ----
-export const TIME_PRESETS = [20, 30, 45] as const;
+export const TIME_PRESETS = [15, 20, 30, 45, 60] as const;
 export const LEVELS = ["beginner", "intermediate"] as const;
 export type UserLevel = (typeof LEVELS)[number];
 export const RESTRICTION_TAGS = [
@@ -194,6 +194,7 @@ export type SessionExercise = {
   reps: number | null;
   hold_seconds: number | null;
   reason: string;
+  note: string | null;
   set_logs: SetLog[];
 };
 export type WorkoutSession = {
@@ -273,6 +274,11 @@ export const logSet = (sessionId: number, sessionExerciseId: number, body: SetIn
     method: "POST",
     body: JSON.stringify(body),
   });
+export const setExerciseNote = (sessionId: number, sessionExerciseId: number, note: string) =>
+  request<{ session_exercise_id: number; note: string | null }>(
+    `/api/sessions/${sessionId}/exercises/${sessionExerciseId}/note`,
+    { method: "PUT", body: JSON.stringify({ note }) },
+  );
 export const completeSession = (id: number) =>
   request<WorkoutSession>(`/api/sessions/${id}/complete`, { method: "POST" });
 export const discardSession = (id: number) =>
@@ -285,6 +291,7 @@ export type Stats = {
   completed_sessions: number;
   sets_logged: number;
   total_volume_kg: number;
+  total_minutes: number;
   sessions_last_7_days: number;
   sessions_last_30_days: number;
   average_effort: number | null;

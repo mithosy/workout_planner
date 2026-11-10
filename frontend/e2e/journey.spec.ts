@@ -25,6 +25,11 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await page.getByText("30 min").click();
   await page.getByRole("button", { name: "Generate workout" }).click();
   await expect(page.getByRole("heading", { name: /Your workout/ })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Guide on YouTube/ }).first()).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.youtube\.com\/results\?search_query=.+/,
+  );
   const planned = await page.locator(".exercise-list .exercise").count();
   expect(planned).toBeGreaterThanOrEqual(3);
 
@@ -39,6 +44,10 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await firstForm.getByRole("button", { name: "Save set" }).click();
   await expect(firstForm.getByRole("button", { name: "Update" })).toBeVisible();
   await expect(page.getByText("1 set logged")).toBeVisible();
+  const note = page.getByLabel("How did it feel? (optional)").first();
+  await note.fill("Felt strong");
+  await page.getByRole("button", { name: "Save note" }).first().click();
+  await expect(page.getByText("Note saved ✓").first()).toBeVisible();
 
   // 4. refresh: the logged set is still there (loaded from the API)
   await page.reload();
@@ -46,12 +55,14 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(reloaded.getByLabel(/Reps|Seconds/)).toHaveValue("8");
   await expect(reloaded.getByLabel("Weight kg")).toHaveValue("12.5");
   await expect(reloaded.getByLabel("Effort")).toHaveValue("7");
+  await expect(page.getByLabel("How did it feel? (optional)").first()).toHaveValue("Felt strong");
   await expect(page.getByText("1 set logged")).toBeVisible();
 
   // 5. finish → immutable, then listed in history
   await page.getByRole("button", { name: "Finish workout" }).click();
   await expect(page.getByText("completed", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Finish workout" })).toHaveCount(0);
+  await expect(page.getByText("How it felt: Felt strong")).toBeVisible();
 
   await page.goto("/history");
   const item = page.locator(".history-list > li", { hasText: name }).first();
@@ -62,9 +73,12 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByRole("group", { name: /Workouts per week/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Week of .*: [1-9]\d* workouts?, / })).toHaveCount(1);
 
-  // 6. the next plan is varied against this session
-  await page.goto("/plan");
-  await page.getByLabel("Location").selectOption({ label: `${name} — bodyweight, dumbbells, mat` });
+  // 6. home quick start: the remembered location card is selected; the next plan is varied
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Today's workout" })).toBeVisible();
+  const card = page.getByRole("radio", { name: new RegExp(name) });
+  await expect(card).toBeChecked();
+  await page.getByText("15 min").click();
   await page.getByRole("button", { name: "Generate workout" }).click();
   // the mobile project runs after desktop on the same database, so 1 or more sessions
   await expect(page.getByText(/varied against your last [1-3] sessions?/)).toBeVisible();

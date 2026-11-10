@@ -1,40 +1,25 @@
-import Link from "next/link";
 import { BackendStatus } from "./backend-status";
 import { CatalogSummary } from "./catalog-summary";
+import { HomeGlance } from "./home-glance";
+import { PlanForm } from "./plan/plan-form";
 
+/** Home follows the original plan's flow: choose today's place → time → generate → start. */
 export default function HomePage() {
   return (
     <main>
-      <h1>AI Workout Planner</h1>
-      <p className="subtitle">Workout plan anywhere — lean MVP</p>
+      <h1>Workout Plan Anywhere</h1>
+      <p className="subtitle">Pick where you are and how long you have. Start in a minute.</p>
 
-      <section className="card" aria-labelledby="journey-heading">
-        <h2 id="journey-heading">MVP journey</h2>
-        <ol className="journey">
-          <li>
-            <Link href="/locations">Choose a location and tick its equipment</Link>
-          </li>
-          <li>
-            <Link href="/plan">Pick time, experience level and exclusions; generate a workout</Link>
-          </li>
-          <li>
-            <Link href="/plan">Optionally let an AI model order the exercises; rules always win</Link>
-          </li>
-          <li>
-            <Link href="/history">Log sets during the workout and review recent history</Link>
-          </li>
-        </ol>
-      </section>
+      <PlanForm compact />
+      <HomeGlance />
 
-      <section className="card" aria-labelledby="catalog-heading">
+      <details className="card about">
+        <summary>About this build</summary>
         <h2 id="catalog-heading">Exercise catalog</h2>
         <CatalogSummary />
-      </section>
-
-      <section className="card" aria-labelledby="backend-heading">
         <h2 id="backend-heading">Backend</h2>
         <BackendStatus />
-      </section>
+      </details>
     </main>
   );
 }

@@ -35,6 +35,7 @@ LOGGED_REPS = (1, 100)
 LOGGED_HOLD_SECONDS = (1, 600)
 WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight sets
 EFFORT = (1, 10)
+NOTE_MAX = 280
 HISTORY_DEFAULT, HISTORY_MAX = 10, 20
 
 
@@ -95,6 +96,24 @@ class SetIn(BaseModel):
         return self
 
 
+class NoteIn(BaseModel):
+    """Optional "how it felt" note for one exercise; blank clears it."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    note: str = Field(max_length=NOTE_MAX)
+
+    @field_validator("note")
+    @classmethod
+    def _tidy(cls, v: str) -> str:
+        return " ".join(v.split())
+
+
+class NoteOut(BaseModel):
+    session_exercise_id: int
+    note: str | None
+
+
 class SetOut(BaseModel):
     id: int
     set_number: int
@@ -114,6 +133,7 @@ class SessionExerciseOut(BaseModel):
     reps: int | None
     hold_seconds: int | None
     reason: str
+    note: str | None
     set_logs: list[SetOut]
 
 
@@ -177,6 +197,7 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 reps=se.planned_reps,
                 hold_seconds=se.planned_hold_seconds,
                 reason=se.reason,
+                note=se.note,
                 set_logs=[
                     SetOut(
                         id=s.id,
@@ -346,6 +367,22 @@ def log_set(
         effort=log.effort,
         logged_at=_utc(log.logged_at),
     )
+
+
+@router.put("/{session_id}/exercises/{session_exercise_id}/note", response_model=NoteOut)
+def set_exercise_note(
+    session_id: int, session_exercise_id: int, body: NoteIn, db: Session = Depends(get_session)
+) -> NoteOut:
+    """Save, change or clear the "how it felt" note while the session is still started."""
+    row = _load(db, session_id)
+    if row.status != "started":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
+    se = next((x for x in row.exercises if x.id == session_exercise_id), None)
+    if se is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise is not part of this session")
+    se.note = body.note or None
+    db.commit()
+    return NoteOut(session_exercise_id=se.id, note=se.note)
 
 
 @router.post("/{session_id}/complete", response_model=SessionOut)

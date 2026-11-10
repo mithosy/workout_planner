@@ -1,4 +1,5 @@
 import type { AiInfo, GenerateResponse } from "@/lib/api";
+import { youtubeGuideUrl } from "@/lib/links";
 
 const mins = (s: number) => `${Math.round((s / 60) * 10) / 10} min`;
 
@@ -127,6 +128,14 @@ export function PlanView({ result, canStart = false, starting = false, startErro
                 ))}
               </ol>
             </details>
+            <a
+              className="guide-link"
+              href={youtubeGuideUrl(ex.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Guide on YouTube ↗
+            </a>
           </li>
         ))}
       </ol>

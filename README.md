@@ -5,14 +5,15 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issues #1–#6 and #15 — skeleton, pinned exercise catalog, locations/equipment, the
-> single-user write gate, the explainable rules-only planner, optional AI reranking with rules
-> fallback, session logging with recent history feeding the planner, and the reproducible
-> 40-scenario evaluation, plus a small progress summary on the History page (a P1 item restored
-> from the proposal). Issue #7 (online deployment) is prepared but **not provisioned**: it
-> waits for the owner's hosting authorisation (see [docs/deployment.md](docs/deployment.md)). No
-> live AI call has been run yet: the owner has not authorised a provider key or cost, so the
-> AI-quality metrics are `not evaluated`.
+> Status: P0 issues #1–#6 are merged — skeleton, pinned exercise catalog, locations/equipment,
+> the single-user write gate, the explainable rules-only planner, optional AI reranking with
+> rules fallback, session logging with history feeding the planner, and the reproducible
+> 40-scenario evaluation. Two P1 items restore parts of the original plan: a progress summary
+> (#15) and navigation, a home quick start, a "how it felt" note, YouTube guide links and
+> 15/60-minute presets (#17). Issue #7 (online deployment): the frontend is live at
+> https://awp-frontend-orcin.vercel.app; the backend is **not yet provisioned** (owner's Render
+> step, see [docs/deployment.md](docs/deployment.md)). No live AI call has been run yet: the owner
+> has not authorised a provider key or cost, so the AI-quality metrics are `not evaluated`.
 
 ## Authors and contributions
 
@@ -66,14 +67,22 @@ cp .env.example .env.local     # optional; defaults to http://localhost:8000
 npm run dev
 ```
 
-Open http://localhost:3000 — the home page shows the catalog summary and backend health;
-**Locations** (`/locations`) lets you create locations and tick their equipment; **Generate**
-(`/plan`) builds a rule-compliant workout for a location, time budget and level, or says
-clearly why no workout is feasible; **Start this workout** opens the logging page
-(`/sessions/{id}`) where you save reps/seconds, optional weight and effort per set and finish
-the session; **History** (`/history`) shows a progress summary (totals, workouts per week for the last eight
-weeks, sets per movement pattern, most-trained exercises) and lists completed workouts. The planner automatically varies
-the next plan against your last three completed sessions. On the Generate page, **AI
+Open http://localhost:3000. A navigation bar links the four screens:
+
+- **Home** — the quick start from the original plan: choose today's location, how much time you
+  have (15, 20, 30, 45 or 60 minutes) and your level, then generate and start. Your last choices
+  are remembered in the browser. A short progress glance appears once you have logged workouts.
+- **Locations** (`/locations`) — create locations and tick their equipment.
+- **Generate** (`/plan`) — the full form with planner mode, movements to avoid and exercises to
+  exclude; it builds a rule-compliant workout or says clearly why none is feasible. Each exercise
+  has instructions and a "Guide on YouTube" link (a search, opened in a new tab).
+- **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
+  weight and effort per set, an optional "how it felt" note per exercise, then finish.
+- **History** (`/history`) — a progress summary (totals including minutes and volume, workouts
+  per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
+  completed workouts.
+
+The planner automatically varies the next plan against your last three completed sessions. On the Generate page, **AI
 reranking (hybrid)** asks a Claude model to order the feasible exercises; the plan is still
 prescribed and checked by the same rules, and the page shows whether the AI was used or the
 planner fell back to rules and why.
@@ -92,9 +101,10 @@ cd backend && uv run python -m app.seed
 
 `--reset` regenerates it; `--sessions`, `--days` and `--seed` change the shape.
 
-The SQLite file is created at `backend/data/awp.db` on first start (git-ignored). The schema
-is created by `init_db()` and not migrated: a database file created before issue #5 lacks the
-hold-seconds columns — delete it and restart.
+The SQLite file is created at `backend/data/awp.db` on first start (git-ignored). On start,
+`init_db()` creates missing tables and adds any new **nullable** column to existing tables, so
+upgrades such as the #17 note column keep your data. There are no full migrations: a database
+file created before issue #5 must still be deleted once.
 
 ## Configuration
 
@@ -154,7 +164,7 @@ regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.m
 | POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | — (reads the location; uses stored history only for a signed-in caller) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
 | GET | `/api/sessions?limit=` (history) · GET `/api/sessions/stats` (progress summary) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
-| POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
+| POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · PUT `/api/sessions/{id}/exercises/{session_exercise_id}/note` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
 
 Interactive docs: http://localhost:8000/docs
 

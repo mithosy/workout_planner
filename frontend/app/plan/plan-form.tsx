@@ -25,7 +25,27 @@ import {
 } from "@/lib/api";
 import { PlanView } from "./plan-view";
 
-export function PlanForm() {
+const PREFS_KEY = "awp.plan-prefs";
+type Prefs = { locationId?: number; minutes?: number; level?: UserLevel };
+
+function readPrefs(): Prefs {
+  try {
+    return JSON.parse(window.localStorage.getItem(PREFS_KEY) ?? "{}") as Prefs;
+  } catch {
+    return {}; // private mode or blocked storage: the form simply starts from its defaults
+  }
+}
+function writePrefs(prefs: Prefs): void {
+  try {
+    window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  } catch {
+    /* a convenience only */
+  }
+}
+
+/** `compact` is the home-screen quick start: location cards, time, level, and the rest of the
+ *  options folded under "More options". The full form lives on /plan. */
+export function PlanForm({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const [auth, setAuth] = useState<AuthStatus | null>(null);
   const [locations, setLocations] = useState<Location[] | null>(null);
@@ -49,7 +69,16 @@ export function PlanForm() {
         setLocations(locs);
         setCatalog(cat.exercises);
         setAuth(a);
-        if (locs.length > 0) setLocationId(locs[0].id);
+        // start from the last choices (fewer decisions before a workout)
+        const prefs = readPrefs();
+        const remembered = locs.find((l) => l.id === prefs.locationId);
+        if (locs.length > 0) setLocationId((remembered ?? locs[0]).id);
+        if ((TIME_PRESETS as readonly number[]).includes(prefs.minutes ?? -1)) {
+          setMinutes(prefs.minutes as number);
+        }
+        if (prefs.level && (LEVELS as readonly string[]).includes(prefs.level)) {
+          setLevel(prefs.level);
+        }
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
@@ -80,6 +109,70 @@ export function PlanForm() {
   const toggle = <T,>(list: T[], item: T) =>
     list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
+  const advanced = (
+    <>
+      <fieldset className="equipment">
+        <legend>Planner</legend>
+        {(["rules", "hybrid"] as const).map((m) => (
+          <label key={m} className={`chip ${mode === m ? "chip-on" : ""}`} htmlFor={`mode-${m}`}>
+            <input
+              id={`mode-${m}`}
+              type="radio"
+              name="mode"
+              checked={mode === m}
+              onChange={() => setMode(m)}
+            />
+            {m === "rules" ? "rules only" : "AI reranking (hybrid)"}
+          </label>
+        ))}
+        <p className="muted mode-help">
+          Hybrid lets an AI model order the already-feasible exercises; every plan still passes
+          the same rule checks, and the rules planner is used when the AI is unavailable.
+        </p>
+      </fieldset>
+
+      <fieldset className="equipment">
+        <legend>Avoid movements (optional)</legend>
+        {RESTRICTION_TAGS.map((t) => (
+          <label key={t} className={`chip ${tags.includes(t) ? "chip-on" : ""}`} htmlFor={`tag-${t}`}>
+            <input
+              id={`tag-${t}`}
+              type="checkbox"
+              checked={tags.includes(t)}
+              onChange={() => setTags(toggle(tags, t))}
+            />
+            {t.replace("_", " ")}
+          </label>
+        ))}
+      </fieldset>
+
+      <button type="button" className="btn btn-quiet" onClick={() => setShowExcluded((s) => !s)}>
+        {showExcluded ? "Hide" : "Exclude specific exercises"}
+        {excluded.length ? ` (${excluded.length})` : ""}
+      </button>
+      {showExcluded && (
+        <fieldset className="equipment exclude-list">
+          <legend>Excluded exercises</legend>
+          {catalog.map((ex) => (
+            <label
+              key={ex.id}
+              className={`chip ${excluded.includes(ex.id) ? "chip-on" : ""}`}
+              htmlFor={`ex-${ex.id}`}
+            >
+              <input
+                id={`ex-${ex.id}`}
+                type="checkbox"
+                checked={excluded.includes(ex.id)}
+                onChange={() => setExcluded(toggle(excluded, ex.id))}
+              />
+              {ex.name}
+            </label>
+          ))}
+        </fieldset>
+      )}
+    </>
+  );
+
   return (
     <>
       {auth?.gate_enabled && (
@@ -98,6 +191,7 @@ export function PlanForm() {
           if (locationId === null) return;
           setBusy(true);
           setError(null);
+          writePrefs({ locationId, minutes, level });
           try {
             setResult(
               await generateWorkout({
@@ -116,15 +210,40 @@ export function PlanForm() {
           }
         }}
       >
-        <h2>Settings</h2>
+        <h2>{compact ? "Today's workout" : "Settings"}</h2>
 
-        <label htmlFor="location">Location</label>
+        {!compact && <label htmlFor="location">Location</label>}
         {locations === null ? (
           <p className="muted">Loading…</p>
         ) : locations.length === 0 ? (
           <p className="muted">
             No locations yet — <Link href="/locations">add one</Link> first.
           </p>
+        ) : compact ? (
+          <fieldset className="equipment location-cards">
+            <legend>Choose today&apos;s location</legend>
+            {locations.map((l) => (
+              <label
+                key={l.id}
+                className={`loc-card ${locationId === l.id ? "chip-on" : ""}`}
+                htmlFor={`loc-${l.id}`}
+              >
+                <input
+                  id={`loc-${l.id}`}
+                  type="radio"
+                  name="location"
+                  checked={locationId === l.id}
+                  onChange={() => setLocationId(l.id)}
+                />
+                <span>
+                  <strong>{l.name}</strong>
+                  <span className="muted">
+                    bodyweight{l.equipment.length ? `, ${l.equipment.join(", ")}` : ""}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
         ) : (
           <select
             id="location"
@@ -140,7 +259,7 @@ export function PlanForm() {
         )}
 
         <fieldset className="equipment">
-          <legend>Time</legend>
+          <legend>{compact ? "How much time do you have today?" : "Time"}</legend>
           {TIME_PRESETS.map((m) => (
             <label key={m} className={`chip ${minutes === m ? "chip-on" : ""}`} htmlFor={`min-${m}`}>
               <input
@@ -171,64 +290,13 @@ export function PlanForm() {
           ))}
         </fieldset>
 
-        <fieldset className="equipment">
-          <legend>Planner</legend>
-          {(["rules", "hybrid"] as const).map((m) => (
-            <label key={m} className={`chip ${mode === m ? "chip-on" : ""}`} htmlFor={`mode-${m}`}>
-              <input
-                id={`mode-${m}`}
-                type="radio"
-                name="mode"
-                checked={mode === m}
-                onChange={() => setMode(m)}
-              />
-              {m === "rules" ? "rules only" : "AI reranking (hybrid)"}
-            </label>
-          ))}
-          <p className="muted mode-help">
-            Hybrid lets an AI model order the already-feasible exercises; every plan still passes
-            the same rule checks, and the rules planner is used when the AI is unavailable.
-          </p>
-        </fieldset>
-
-        <fieldset className="equipment">
-          <legend>Avoid movements (optional)</legend>
-          {RESTRICTION_TAGS.map((t) => (
-            <label key={t} className={`chip ${tags.includes(t) ? "chip-on" : ""}`} htmlFor={`tag-${t}`}>
-              <input
-                id={`tag-${t}`}
-                type="checkbox"
-                checked={tags.includes(t)}
-                onChange={() => setTags(toggle(tags, t))}
-              />
-              {t.replace("_", " ")}
-            </label>
-          ))}
-        </fieldset>
-
-        <button type="button" className="btn btn-quiet" onClick={() => setShowExcluded((s) => !s)}>
-          {showExcluded ? "Hide" : "Exclude specific exercises"}
-          {excluded.length ? ` (${excluded.length})` : ""}
-        </button>
-        {showExcluded && (
-          <fieldset className="equipment exclude-list">
-            <legend>Excluded exercises</legend>
-            {catalog.map((ex) => (
-              <label
-                key={ex.id}
-                className={`chip ${excluded.includes(ex.id) ? "chip-on" : ""}`}
-                htmlFor={`ex-${ex.id}`}
-              >
-                <input
-                  id={`ex-${ex.id}`}
-                  type="checkbox"
-                  checked={excluded.includes(ex.id)}
-                  onChange={() => setExcluded(toggle(excluded, ex.id))}
-                />
-                {ex.name}
-              </label>
-            ))}
-          </fieldset>
+        {compact ? (
+          <details className="more-options">
+            <summary>More options</summary>
+            {advanced}
+          </details>
+        ) : (
+          advanced
         )}
 
         <div className="row">

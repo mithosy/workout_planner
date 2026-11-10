@@ -75,6 +75,8 @@ class SessionExercise(Base):
     planned_reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
     planned_hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     reason: Mapped[str] = mapped_column(Text, default="")
+    # optional "how it felt" note for this exercise (#17); nullable so init_db can add it
+    note: Mapped[str | None] = mapped_column(String(280), nullable=True)
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
     exercise: Mapped[Exercise] = relationship()
