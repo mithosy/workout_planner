@@ -15,22 +15,27 @@ bypass the rules), log what you did, and see recent history.
 > step, see [docs/deployment.md](docs/deployment.md)). No live AI call has been run yet: the owner
 > has not authorised a provider key or cost, so the AI-quality metrics are `not evaluated`.
 
-## Authors and contributions
+## Team members and contributions
 
-| Member | Contribution |
+| Team member | Contribution |
 |---|---|
-| Nayef Alblooshi (`mithosy`) | Project owner: requirements, scope decisions, reviews and merges every PR, human evaluation |
-| Claude Code (AI assistant) | Implementation, tests, CI, documentation drafts under the owner's review |
+| Nayef Alblooshi (`mithosy`) | Sole team member and project owner: problem and proposal, requirements and scope decisions, review and approval of every pull request, hosting and cost decisions, human evaluation, final report |
+
+**AI assistance disclosure.** Implementation, tests, CI and documentation drafts were produced
+with Claude Code (an AI coding assistant) under the owner's direction. Every change went through
+a pull request with a written handover that the owner reviewed before merging; the history is in
+the repository's issues and pull requests ([docs/project-links.md](docs/project-links.md)).
 
 ## Project structure
 
 ```text
 backend/     FastAPI app (app/), tests (tests/), uv-locked dependencies
-frontend/    Next.js App Router app, npm-locked dependencies
-data/sample/ synthetic data and the pinned exercise catalog subset (#2)
+frontend/    Next.js App Router app, end-to-end test (e2e/), npm-locked dependencies
+data/sample/ pinned exercise catalog subset and its selection file (small sample inputs)
 evaluation/  frozen 40-scenario suite, rubric, independent validator, runner, results, comparison
-docs/        implementation brief, architecture, GitHub tracking, deployment (#7)
+docs/        architecture, planner rules, dataset notes, deployment, report outline, tracking
 .github/     CI workflow, PR and issue templates
+render.yaml  backend hosting blueprint
 ```
 
 ## Prerequisites (tested versions)
@@ -42,29 +47,63 @@ docs/        implementation brief, architecture, GitHub tracking, deployment (#7
 | Node.js / npm | Node 26.5.0, npm 11.17.0 (CI uses Node 22; `engines.node >= 22`) |
 | Git | 2.50.1 |
 
-No GPU or other hardware is required.
+**Required hardware:** any laptop or desktop; no GPU, no special hardware. Everything runs on
+CPU in a few seconds.
 
-## Setup and run (local)
+## Installation
 
-Backend:
+Clone the repository, then install the locked dependencies of both parts:
 
 ```bash
-cd backend
-uv sync --locked
-cp ../.env.example .env        # optional; defaults work for local development
-uv run uvicorn app.main:app --reload --port 8000
+cd backend && uv sync --locked
+```
+
+```bash
+cd frontend && npm ci
+```
+
+Nothing else is needed: the exercise catalog is in the repository, the SQLite database is
+created on first start, and no account or API key is required to run the app.
+
+## Configuration
+
+The defaults work for local development, so configuration is optional. All variables are
+documented in [`.env.example`](.env.example) (backend, prefix `AWP_`) and
+[`frontend/.env.example`](frontend/.env.example). To change them, copy the templates and edit
+the copies; never commit real `.env` files:
+
+```bash
+cp .env.example backend/.env
+```
+
+```bash
+cp frontend/.env.example frontend/.env.local
+```
+
+- **Sign-in gate.** Set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and restart the
+  backend; saving then requires signing in with it. Without it, writes are open in development
+  only. In production the backend refuses writes until the secret is set.
+- **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` (a Claude API key from
+  https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
+  is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say
+  so. `AWP_AI_PROVIDER=mock` exercises the hybrid code path deterministically without any
+  provider (integration check only, not AI quality). Tests and CI never call a live provider.
+
+## Usage
+
+Start the backend:
+
+```bash
+cd backend && uv run uvicorn app.main:app --reload --port 8000
 ```
 
 Check it: `curl -s http://localhost:8000/api/health` →
 `{"status":"ok","app":"AI Workout Planner","version":"0.1.0","environment":"development","database_ready":true}`
 
-Frontend (second terminal):
+Start the frontend in a second terminal:
 
 ```bash
-cd frontend
-npm ci
-cp .env.example .env.local     # optional; defaults to http://localhost:8000
-npm run dev
+cd frontend && npm run dev
 ```
 
 Open http://localhost:3000. A navigation bar links the four screens:
@@ -82,14 +121,10 @@ Open http://localhost:3000. A navigation bar links the four screens:
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
   completed workouts.
 
-The planner automatically varies the next plan against your last three completed sessions. On the Generate page, **AI
-reranking (hybrid)** asks a Claude model to order the feasible exercises; the plan is still
-prescribed and checked by the same rules, and the page shows whether the AI was used or the
-planner fell back to rules and why.
-
-To exercise the write gate locally, set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and
-restart the backend; the Locations page then asks for it before saving. Without it, writes are
-open in development only — in production the backend refuses writes until the secret is set.
+The planner automatically varies the next plan against your last three completed sessions. On
+the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible
+exercises; the plan is still prescribed and checked by the same rules, and the page shows
+whether the AI was used or the planner fell back to rules and why.
 
 To try History and Progress without logging real workouts, load synthetic demo data (12
 back-dated workouts in a location named "Demo gym (synthetic data)"; deterministic; refuses to
@@ -106,18 +141,9 @@ The SQLite file is created at `backend/data/awp.db` on first start (git-ignored)
 upgrades such as the #17 note column keep your data. There are no full migrations: a database
 file created before issue #5 must still be deleted once.
 
-## Configuration
+## Testing
 
-All variables are documented in [`.env.example`](.env.example) (backend, prefix `AWP_`) and
-[`frontend/.env.example`](frontend/.env.example). Never commit real `.env` files.
-
-**AI reranking (optional, paid):** set `AWP_AI_API_KEY` in `backend/.env` (Claude API key from
-https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
-is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say so.
-`AWP_AI_PROVIDER=mock` exercises the hybrid code path deterministically without any provider
-(integration check only, not AI quality). Tests and CI never call a live provider.
-
-## Tests and checks
+Backend lint and tests:
 
 ```bash
 cd backend && uv run ruff check . && uv run ruff format --check . && uv run pytest
@@ -146,14 +172,41 @@ cd frontend && npx playwright install chromium && npm run build && npm run test:
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same commands plus a health
 smoke test, the end-to-end journey and a repo-hygiene check on every pull request.
 
-## Data
+## Evaluation
 
-The exercise catalog (`data/sample/exercises.json`, 57 entries) is a curated subset of
-[`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
-`f00c92c` (Unlicense; metadata only, no images). Selection rules, licence notes and the
-regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
+Reproducible 40-scenario suite (`evaluation/`): frozen `scenarios.json` and `rubric.md`
+(committed before measurement), an independent validator (`eval_validator.py`, imports nothing
+from the planner), the runner and the committed results. Reproduce the baseline and the
+mock-provider hybrid arm, byte-identical, with:
 
-## API (so far)
+```bash
+cd backend && uv run python ../evaluation/run_evaluation.py --check
+```
+
+Individual arms: `--mode rules`, `--mode hybrid` (mock), `--mode hybrid --live` (real model;
+needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--review-sheet` then
+`--score`. Metrics, the finding that led to a planner fix, and limitations are in
+[evaluation/comparison.md](evaluation/comparison.md). The live-model arm and the human scores
+are **not evaluated** yet and are reported as such.
+
+## Data, models and external services
+
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 57 entries) is a curated subset
+  of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
+  `f00c92c` (Unlicense; metadata only, no images). It is in the repository, so nothing has to be
+  downloaded. Selection rules, licence notes and the regeneration command are in
+  [docs/dataset-and-scope.md](docs/dataset-and-scope.md). There are no large datasets.
+- **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
+  Claude model through the API; the model id is set by `AWP_AI_MODEL` and recorded in every
+  hybrid response.
+- **Paid services.** None is required to install, run, test or reproduce the evaluation. The only
+  paid service is optional: the Claude API for hybrid mode (see Configuration), billed per call
+  to the key's owner. Hosting the backend online costs about $7.25 per month
+  ([docs/deployment.md](docs/deployment.md)); running locally is free.
+- **Other external services.** "Guide on YouTube" links open a YouTube search in a new tab; the
+  app itself never contacts YouTube.
+
+## API reference
 
 | Method | Path | Gate |
 |---|---|---|
@@ -168,46 +221,28 @@ regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.m
 
 Interactive docs: http://localhost:8000/docs
 
-## Evaluation
-
-Reproducible 40-scenario suite (`evaluation/`, brief §5): frozen `scenarios.json` and `rubric.md`
-(committed before measurement), an independent validator (`eval_validator.py`, imports nothing
-from the planner), the runner and the committed results. Reproduce the baseline and the
-mock-provider hybrid arm, byte-identical, with:
-
-```bash
-cd backend && uv run python ../evaluation/run_evaluation.py --check
-```
-
-Individual arms: `--mode rules`, `--mode hybrid` (mock), `--mode hybrid --live` (real model;
-needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--review-sheet` then
-`--score`. Metrics, the finding that led to a planner fix, and limitations are in
-[evaluation/comparison.md](evaluation/comparison.md).
-
-## Deployment, external services and grader access
+## Deployment and grader access
 
 Plan, configuration (`render.yaml`), costs, procedures and the security checklist are in
-[docs/deployment.md](docs/deployment.md). **Status: not yet provisioned** — hosting needs the
-owner's authorisation of the provider and cost (≈ $7.25/month for the backend on Render Starter
-with a 1 GB durable disk; the frontend on Vercel Hobby is free for non-commercial use). No paid or
-external service is required to run the app locally: the only optional paid service is the
-Claude API for hybrid mode (see Configuration), and the app is fully functional without it.
-Hardware: any laptop; no GPU.
+[docs/deployment.md](docs/deployment.md). **Status:** the frontend is deployed at
+https://awp-frontend-orcin.vercel.app (Vercel Hobby, free for non-commercial use); the backend
+on Render (Starter with a 1 GB durable disk, about $7.25 per month) is authorised by the owner
+but **not yet created**, so the hosted page cannot generate or save until it is. Running locally
+needs neither.
 
 Grader access: the repository is private; the owner invites graders as read-only collaborators
 or makes it public at submission time, and shares the demo access secret through the course
-channel. See [docs/final-report-outline.md](docs/final-report-outline.md) for the submission
-checklist. The repository is private; grader access is arranged by the owner before
-submission.
+channel. The submission checklist is in
+[docs/final-report-outline.md](docs/final-report-outline.md).
 
 ## Documents
 
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
-- [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback
+- [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [Deployment](docs/deployment.md) — provider options and costs, blueprint, procedures, security checklist, evidence
-- [Final report outline](docs/final-report-outline.md) — report structure from the evidence, submission checklist
+- [Final report outline](docs/final-report-outline.md) — the course's required five-section structure, page budget, formatting and submission checklists
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)

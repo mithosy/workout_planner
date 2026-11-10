@@ -107,7 +107,7 @@ prescription rather than trusting the planner:
 will call these directly with fixed inputs and seeds; the independent evaluation validator in #6
 re-implements the checks separately from this module.
 
-### Tight-budget fallback (added after the #6 evaluation)
+## 8. Tight-budget fallback (added after the #6 evaluation)
 
 The search above picks one exercise per pattern in priority order and only then checks the
 time. Two frozen evaluation scenarios (TB-07, TB-09) showed that this can refuse a budget that
@@ -118,7 +118,7 @@ validates, with the explanation "Tight budget: …". Only when that also fails i
 `time_budget_too_small` returned. This makes the planner's `no_plan` consistent with the
 independent feasibility definition used by the evaluation (`evaluation/eval_validator.py`).
 
-## 6. Hybrid variant: AI reranking with the same validation (#4)
+## 9. Hybrid variant: AI reranking with the same validation (#4)
 
 `mode: "hybrid"` changes only **who orders the feasible candidates**; everything else is the
 rules planner above.
@@ -134,7 +134,7 @@ rules planner above.
    **dropped** and counted (`ai.dropped_ids`); duplicates collapse. Fewer than 3 valid ids is
    `invalid_ids`.
 4. The engine prescribes the AI-ordered exercises with the same §4 rules and runs the same
-   search (5→3 exercises, 3 then 2 sets) and the same validator (§5). If nothing fits, the reason
+   search (5→3 exercises, 3 then 2 sets) and the same validator (§7). If nothing fits, the reason
    is `validation_failed`.
 5. On any failure — `disabled` (provider `none`), `no_key`, `timeout`, `provider_error`,
    `refusal`, `malformed_output`, `invalid_ids`, `validation_failed` — the rules planner runs and
@@ -147,3 +147,42 @@ the model's truncated `rationale` for the evaluation (#6). The API key is read f
 (`AWP_AI_TIMEOUT_SECONDS`, default 15 s) per request. `AWP_AI_PROVIDER=mock` is a deterministic
 stand-in (candidates in reverse order) for integration checks and demos; it proves the
 plumbing, not AI quality.
+
+## 10. Where each rule comes from
+
+The instructor asked how workout quality and safety are checked. The honest answer has two
+parts: the checks are the validator rules in §7, and the numbers behind them are **project
+rules**. No public dataset maps exercises to injuries or safe limits, so nothing here is learned
+from data. Where published exercise guidance exists, the table says whether a rule follows it or
+departs from it. Passing these rules means *rule-compliant*, not safe, and nothing here is
+medical advice.
+
+| Rule in this project | Published guidance | Relationship |
+|---|---|---|
+| Cover different movement patterns (priority list in §2, one exercise per pattern first) | WHO 2020: adults should do muscle-strengthening activities at moderate or greater intensity that involve all major muscle groups on 2 or more days a week [W] | Follows the intent (all major groups). Weekly frequency is the user's choice and is not enforced |
+| 3 sets by default, 2 when time is tight; validator allows 2–4 | ACSM 2011: 2–4 sets for most adults; a single set can be effective for novices [A11] | Within the range |
+| 10 or 12 repetitions (core 12 or 15); validator allows 5–20 | ACSM 2011: 8–12 repetitions for strength in most adults, 10–15 for beginners and middle-aged or older people, 15–20 for muscular endurance [A11]. ACSM 2009: novice loads in an 8–12 repetition-maximum range [A09] | Within the ranges. The app prescribes repetitions only; the load is chosen by the user |
+| Rest between sets: 60 s beginner, 75 s intermediate | ACSM 2011: 2–3 minutes between sets in multiple-set training [A11] | **Departs from the guidance.** Shorter rests are a project choice so that short sessions fit; a limitation to state in the report |
+| Recovery heuristic: patterns and exercises from the last sessions are ranked lower (§2–3) | ACSM 2011: about 48 hours of rest between sessions for the same muscle group [A11] | **Weaker than the guidance.** The app has no time-based rule: it demotes recent work but never forbids it, and does not know how long ago the last session was |
+| Warm-up: fixed 3-minute allowance with a suggested movement | No source checked | Project choice, kept short on purpose |
+| Level rule: beginners get only beginner-labelled exercises; expert-labelled exercises are never prescribed | None. Uses the `level` label in free-exercise-db | Project choice. The dataset's labels are themselves unvalidated |
+| Restriction tags (`overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over`) | None | Assigned by the project from each exercise's description so a user can avoid movements. Not a list of contraindications |
+| Volume caps: 3–5 exercises, at most 18 sets in total | None specific | Project choice to keep sessions modest |
+| Holds: 30 s or 45 s; validator allows 15–60 s | No source checked | Project choice |
+| Time model: 4 s per compound repetition, 3 s per isolation repetition, 60 s per transition | None | Project estimate, not measured on real workouts |
+
+References (the ACSM figures above were taken from secondary summaries; check the primary papers
+before citing them in the report):
+
+- **[W]** Bull FC et al. *World Health Organization 2020 guidelines on physical activity and
+  sedentary behaviour.* Br J Sports Med 2020;54:1451–1462.
+  https://www.ncbi.nlm.nih.gov/books/NBK566048/
+- **[A11]** Garber CE et al. *Quantity and quality of exercise for developing and maintaining
+  cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults.*
+  ACSM position stand. Med Sci Sports Exerc 2011;43(7):1334–1359.
+  doi:10.1249/MSS.0b013e318213fefb. Summary table used here:
+  https://www.unm.edu/~lkravitz/Article%20folder/ACSMGuidelinesUNM.pdf
+- **[A09]** American College of Sports Medicine. *Progression models in resistance training for
+  healthy adults.* Position stand. Med Sci Sports Exerc 2009;41(3):687–708.
+  https://pubmed.ncbi.nlm.nih.gov/19204579/ — ACSM has since published an update to this stand;
+  check it before relying on the 2009 figures.
