@@ -11,7 +11,8 @@ export default function HistoryPage() {
       </p>
       <h1>Recent history</h1>
       <p className="subtitle">
-        Your last completed workouts. The planner uses the three most recent to vary the next plan.
+        Your progress and last completed workouts. The planner uses the three most recent to vary
+        the next plan.
       </p>
       <HistoryList />
     </main>

@@ -16,7 +16,7 @@ structure and the numbers.
 
 ## 1. Problem and scope (source: proposal PDF; `docs/IMPLEMENTATION_BRIEF.md` §1–2)
 - Problem: reduce workout preparation effort — choose a workout from location, equipment, time and recent activity.
-- **Scope changes from the proposal, stated as changes:** photo-based equipment recognition, YouTube guides and the analytics dashboard are deferred; logging/history kept minimal. The main AI contribution is recommendation + rule checking, not image recognition.
+- **Scope changes from the proposal, stated as changes:** photo-based equipment recognition, exercise images and YouTube guides are deferred; the progress dashboard is reduced to one summary card on the History page (issue #15: totals, workouts per week, sets per pattern, most-trained exercises), verified with synthetic seed records as the proposal planned; logging/history kept minimal. The main AI contribution is recommendation + rule checking, not image recognition.
 - Source discrepancy to note: the unrelated *Portable Meeting Transcriber* slides were not used for requirements.
 
 ## 2. System overview (source: `docs/architecture.md`, README)

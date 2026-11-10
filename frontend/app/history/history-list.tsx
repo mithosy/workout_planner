@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AccessGate } from "@/components/access-gate";
-import { ApiError, getAuthStatus, listHistory, type AuthStatus, type HistoryItem } from "@/lib/api";
+import {
+  ApiError,
+  getAuthStatus,
+  getStats,
+  listHistory,
+  type AuthStatus,
+  type HistoryItem,
+  type Stats,
+} from "@/lib/api";
+import { ProgressCard } from "./progress-card";
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -11,6 +20,7 @@ const when = (iso: string) =>
 export function HistoryList() {
   const [auth, setAuth] = useState<AuthStatus | null>(null);
   const [items, setItems] = useState<HistoryItem[] | null>(null);
+  const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -18,11 +28,15 @@ export function HistoryList() {
     let active = true;
     getAuthStatus()
       .then(async (status) => {
-        const list = !status.gate_enabled || status.authenticated ? await listHistory(10) : null;
+        const allowed = !status.gate_enabled || status.authenticated;
+        const [list, summary] = allowed
+          ? await Promise.all([listHistory(10), getStats()])
+          : [null, null];
         if (!active) return;
         setError(null);
         setAuth(status);
         setItems(list);
+        setStats(summary);
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof ApiError ? err.message : "Could not load history");
@@ -52,6 +66,7 @@ export function HistoryList() {
           {error}
         </p>
       )}
+      {stats && stats.completed_sessions > 0 && <ProgressCard stats={stats} />}
       {items && (
         <section className="card" aria-live="polite">
           <h2>Completed workouts</h2>

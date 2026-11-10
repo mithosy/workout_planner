@@ -5,10 +5,11 @@ In a mobile or desktop browser: pick a location and its equipment, choose a time
 experience level, get a rule-compliant workout (optionally reranked by an AI model that can never
 bypass the rules), log what you did, and see recent history.
 
-> Status: issues #1–#6 — skeleton, pinned exercise catalog, locations/equipment, the
+> Status: issues #1–#6 and #15 — skeleton, pinned exercise catalog, locations/equipment, the
 > single-user write gate, the explainable rules-only planner, optional AI reranking with rules
 > fallback, session logging with recent history feeding the planner, and the reproducible
-> 40-scenario evaluation. Issue #7 (online deployment) is prepared but **not provisioned**: it
+> 40-scenario evaluation, plus a small progress summary on the History page (a P1 item restored
+> from the proposal). Issue #7 (online deployment) is prepared but **not provisioned**: it
 > waits for the owner's hosting authorisation (see [docs/deployment.md](docs/deployment.md)). No
 > live AI call has been run yet: the owner has not authorised a provider key or cost, so the
 > AI-quality metrics are `not evaluated`.
@@ -70,7 +71,8 @@ Open http://localhost:3000 — the home page shows the catalog summary and backe
 (`/plan`) builds a rule-compliant workout for a location, time budget and level, or says
 clearly why no workout is feasible; **Start this workout** opens the logging page
 (`/sessions/{id}`) where you save reps/seconds, optional weight and effort per set and finish
-the session; **History** (`/history`) lists completed workouts. The planner automatically varies
+the session; **History** (`/history`) shows a progress summary (totals, workouts per week for the last eight
+weeks, sets per movement pattern, most-trained exercises) and lists completed workouts. The planner automatically varies
 the next plan against your last three completed sessions. On the Generate page, **AI
 reranking (hybrid)** asks a Claude model to order the feasible exercises; the plan is still
 prescribed and checked by the same rules, and the page shows whether the AI was used or the
@@ -79,6 +81,16 @@ planner fell back to rules and why.
 To exercise the write gate locally, set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and
 restart the backend; the Locations page then asks for it before saving. Without it, writes are
 open in development only — in production the backend refuses writes until the secret is set.
+
+To try History and Progress without logging real workouts, load synthetic demo data (12
+back-dated workouts in a location named "Demo gym (synthetic data)"; deterministic; refuses to
+run in production):
+
+```bash
+cd backend && uv run python -m app.seed
+```
+
+`--reset` regenerates it; `--sessions`, `--days` and `--seed` change the shape.
 
 The SQLite file is created at `backend/data/awp.db` on first start (git-ignored). The schema
 is created by `init_db()` and not migrated: a database file created before issue #5 lacks the
@@ -141,7 +153,7 @@ regeneration command are in [docs/dataset-and-scope.md](docs/dataset-and-scope.m
 | GET | `/api/locations` | — |
 | POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | — (reads the location; uses stored history only for a signed-in caller) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
-| GET | `/api/sessions?limit=` (history) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
+| GET | `/api/sessions?limit=` (history) · GET `/api/sessions/stats` (progress summary) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
 | POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
 
 Interactive docs: http://localhost:8000/docs
