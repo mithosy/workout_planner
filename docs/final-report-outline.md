@@ -1,69 +1,181 @@
 # Final report outline and submission checklist
 
-Built from the evidence in this repository only. Every claim points at a file; items that are
-not measured are marked **not evaluated**. The owner writes the prose; this outline fixes the
-structure and the numbers.
+This outline follows the course's **required report structure** (`Project Requirements.docx`):
+title and team on the first page, an unnumbered Abstract, then five numbered sections in a fixed
+order, **four pages maximum** for the main report. It is built from the evidence in this
+repository only; every item points at a file, and anything not measured is marked
+**not evaluated**. The owner writes the prose; this outline fixes the structure, the page budget
+and the numbers.
 
-## 0. Submission checklist (fill from the real final commit)
+An earlier version of this file used an eleven-section structure that did not match the course
+requirements. It was replaced on 2026-11-10.
 
-- [ ] Repository URL: https://github.com/mithosy/workout_planner (private → grader access per `docs/deployment.md` §7)
-- [ ] Final commit hash: `__________` (`git rev-parse HEAD` on `main` after the last merge)
-- [ ] Hosted frontend URL: `__________` · hosted backend health: `__________/api/health`
-- [ ] README complete (authors/contributions, structure, prerequisites, exact steps, tested OS/Python, hardware, data/model versions, external/paid services, grader access)
-- [ ] `evaluation/results/` committed and `run_evaluation.py --check` green in CI at the final commit
-- [ ] `docs/deployment.md` §6 evidence filled (restart + redeploy persistence, mobile smoke)
-- [ ] Report PDF uploaded before **30 Nov 2026 23:59 AoE (1 Dec 2026 15:59 Dubai)**
+## A. Submission checklist
 
-## 1. Problem and scope (source: proposal PDF; `docs/IMPLEMENTATION_BRIEF.md` §1–2)
-- Problem: reduce workout preparation effort — choose a workout from location, equipment, time and recent activity.
-- **Scope changes from the proposal and the plan presentation, stated as changes:** equipment-photo recognition, exercise images, embedded YouTube videos with "another video", outdoor activities (cycling, running) and calorie estimates are **not built**. Restored in reduced form: the progress dashboard as one summary card (#15, verified with synthetic seed records as the proposal planned); the single home flow with navigation, a per-exercise "how it felt" note, a YouTube search link per exercise, 15/60-minute presets and total minutes (#17). Logging/history kept minimal. The main AI contribution is recommendation + rule checking, not image recognition.
-- Source note: the file `Project Proposal.pptx` contains unrelated *Portable Meeting Transcriber* slides and was not used. The real plan presentation (`workout_planner_presentation.pptx`, provided by the owner on 2026-11-10, seven slides plus a UI mockup) matches the proposal PDF and was used for the gap review that led to #15 and #17.
+- [ ] One PDF (≤ 100 MB): main report ≤ 4 pages + optional appendices, formatted per section C
+- [ ] **Clickable repository URL and exact commit hash inside section 4 of the report**:
+      https://github.com/mithosy/workout_planner · commit `__________`
+      (`git rev-parse HEAD` on `main` after the last merge)
+- [ ] The repository at that commit matches the report (numbers, features, URLs)
+- [ ] Repository accessible to the graders (currently **private**: invite graders or make it public)
+- [ ] README at that commit has: team members and contributions, structure, prerequisites,
+      installation, configuration, usage, testing, evaluation, exact commands, tested OS and Python
+      version, required hardware, data/model/external-service access, paid API statement
+- [ ] `run_evaluation.py --check` green in CI at that commit; fresh-clone check repeated on it
+- [ ] No virtual environments, caches, passwords or API keys in the repository (CI hygiene job)
+- [ ] Hosted URLs filled in if the backend is deployed (`docs/deployment.md` §6); otherwise the
+      report says the app runs locally and the hosted frontend has no backend
+- [ ] Uploaded before **30 Nov 2026 23:59 AoE = 1 Dec 2026 15:59 Dubai**
+- [ ] Separate deliverable, not part of this PDF: the final presentation (15 % of the course)
 
-## 2. System overview (source: `docs/architecture.md`, README)
-- Next.js 16 frontend, FastAPI backend, SQLite on a durable volume; single-user HMAC-cookie access gate; exact-origin CORS; safe errors.
-- Journey: locations/equipment → generate (rules or hybrid) → start → log sets → finish → history → next plan varied.
-- Entities: Location, Exercise, WorkoutSession, SessionExercise, SetLog.
+## B. Report structure and page budget
 
-## 3. Data (source: `docs/dataset-and-scope.md`, `data/sample/exercises.json`)
-- 57-exercise curated subset of free-exercise-db at commit `f00c92c7` (Unlicense; metadata only), validated schema, pinned by SHA-256; equipment enum {bodyweight, dumbbells, bench, mat}; 12 patterns; 8 restriction tags.
+Rough budget at the required formatting: about 500 words per page, less where a figure or table
+sits. Essential explanations and main results must be in the main report, not only in appendices.
 
-## 4. Rules-based planner (source: `docs/planner-rules.md`, `backend/app/planner/`)
-- Filter → pattern order (recovery heuristic) → score → select → prescribe → estimate → validate; explicit `no_plan` reason codes; deterministic (seeded tie-breaks).
-- Time model and volume bounds (table from `planner-rules.md` §4–5).
-- Tight-budget fallback added after the evaluation (`planner-rules.md` "Tight-budget fallback").
+### First page, before section 1
 
-## 5. Hybrid AI variant (source: `planner-rules.md` §6, `backend/app/ai/`)
-- Model orders only already-feasible ids; strict JSON schema; invalid ids dropped; same validator; fallback reasons; `actual_mode` reported in API and UI; key only in host configuration.
-- **Live model status:** not run as of this outline (no key/cost authorised) → say so.
+- **Project title** — "AI Workout Planner: Workout Plan Anywhere"
+- **Team members** — Nayef Alblooshi
+- **Abstract** (unnumbered, ~120 words): the problem (too many small decisions before a workout);
+  the solution (web app: location and equipment → time → rule-compliant plan → log → history;
+  optional AI reranking that cannot bypass the rules); the main results (the numbers from
+  section 3, plus an honest sentence on what was not evaluated).
 
-## 6. Logging and history (source: `backend/app/routes/sessions.py`, `frontend/app/sessions`, `/history`)
-- started → completed, immutable; bounded validation; history feeds the planner for signed-in users; Playwright journey on desktop and 375 px.
+### 1. Motivation and objectives (~0.5 page)
 
-## 7. Evaluation (source: `evaluation/comparison.md`, `evaluation/results/*/summary.json`)
-Report exactly these, with denominators:
-| Metric | rules | hybrid_mock |
+Required content: the problem, intended users, practical value, project objectives.
+
+- Problem and value: `Project/AI Workout Planner - Nayef Alblooshi.pdf` §1–2.
+- Intended users: the owner first; people who train in several places with different equipment.
+- State objectives so that section 3 can test them:
+  1. For any location, time budget and level, return a rule-compliant workout or an explicit
+     refusal with a reason (never an invalid plan).
+  2. Reduce pre-workout decisions: from the home screen to a started workout in one short flow.
+  3. Record what was done and use recent history to vary the next plan.
+  4. Make rule-based and AI-assisted planning comparable in a reproducible experiment.
+  5. Usable from a laptop and a phone.
+
+### 2. Architecture and implementation (~1.25 pages)
+
+Required content: the implemented solution, **an architecture diagram**, main technologies and
+design decisions, and **significant changes from the proposal**.
+
+- **Figure 1 — architecture diagram**: export the Mermaid diagram in `docs/architecture.md`
+  (GitHub renders it; screenshot it or paste the code into a Mermaid renderer). Caption ≥ 10 pt.
+- Technologies: Next.js 16 + TypeScript, FastAPI + Pydantic + SQLAlchemy, SQLite, uv and npm
+  lockfiles, GitHub Actions (`docs/architecture.md` → Decisions).
+- Component responsibilities and interfaces (grading: "clear component responsibilities,
+  interfaces and justified design choices"): planner pipeline filter → order → select →
+  prescribe → estimate → validate (`docs/planner-rules.md` §1–7); shared validator; AI adapter
+  that only orders feasible ids, with fallback reasons (`planner-rules.md` §9); sessions and
+  stats; access gate.
+- Three or four design decisions with the reason, e.g. deterministic rules as the baseline, the
+  model never prescribes, one validator for both modes, an independent validator for evaluation.
+- How quality and safety are checked (instructor feedback): the validator's rules and the
+  sources table (`planner-rules.md` §7 and §10). Use "rule-compliant", not "safe".
+- **Significant changes from the proposal** (must be stated): equipment-photo recognition,
+  exercise images, embedded YouTube videos with "another video", outdoor activities and calorie
+  estimates were not built; equipment is ticked manually; the dashboard is one progress card
+  (#15); the YouTube guide is a search link (#17); the main AI contribution is recommendation
+  with rule checking instead of image recognition. Give the reason: instructor feedback on scope
+  and on the missing evaluation of recognition.
+
+### 3. Testing, evaluation and results (~1.25 pages)
+
+Required content: methods, success criteria, main results, relevant comparisons.
+
+- Methods: automated tests (`backend/tests/`, 348 at the time of writing), end-to-end journey on
+  desktop and 375 px (`frontend/e2e/`), the frozen 40-scenario suite with pre-labelled outcomes
+  (`evaluation/scenarios.json`), an independent validator (`evaluation/eval_validator.py`), the
+  rubric committed before results (`evaluation/rubric.md`).
+- Success criteria: the proposed targets in `evaluation/rubric.md` §1.
+- **Table 1 — main results** (from `evaluation/results/*/summary.json`; keep the denominators):
+
+  | Metric | Target | rules | hybrid (mock provider) |
+  |---|---|---|---|
+  | Hard-rule compliance of returned plans | 100 % | 33/33 | 33/33 |
+  | Defined outcome, no unhandled error | 40/40 | 40/40 | 40/40 |
+  | Feasible-case coverage | ≥ 90 % | 33/33 | 33/33 |
+  | Refusals that were correct | all | 6/6 | 6/6 |
+  | Injected AI failures that fell back to rules | all | — | 5/5, 0 violations |
+  | Recommendation quality, human 1–5 rubric | mean ≥ 4 | **not yet scored** | **not yet scored** |
+  | AI value added with a real model | positive | — | **not evaluated** |
+
+- Comparison: rules vs hybrid on the same scenarios (`evaluation/comparison.md` §2). Say plainly
+  that the hybrid arm used a mock provider, which shows integration and fallback only.
+- One finding worth a sentence: the suite exposed two wrong refusals on tight budgets; the
+  planner was fixed and the unchanged suite rerun (`comparison.md` §4).
+- Tie results back to the objectives in section 1 (objective 1 ↔ rows 1–4; objective 3 ↔ history
+  tests; objective 4 ↔ `--check` reproducibility; objective 5 ↔ the phone-width journey).
+- Limitations in two sentences (`comparison.md` §7): synthetic scenarios, single rater, no
+  clinical validation, no significance claim.
+- **Before writing, decide these two, because they change this section:**
+  score the rules-only plans with the rubric (possible today, no AI key needed), and run or do
+  not run the live AI arm. Report whichever is true; do not leave a claim without a result.
+
+### 4. Deliverables, setup and use (~0.5 page)
+
+Required content: delivered software, **repository and submitted version**, brief setup overview
+and main usage workflow, referring to the README for commands.
+
+- Delivered: web app (frontend + API), tests, evaluation suite and results, documentation.
+- **Repository:** https://github.com/mithosy/workout_planner (clickable) · **commit:** `__________`
+- Hosted: frontend https://awp-frontend-orcin.vercel.app; backend URL if provisioned.
+- Setup in three lines (backend `uv sync --locked` + `uvicorn`, frontend `npm ci` + `npm run dev`,
+  optional `python -m app.seed`), then "see README → Installation / Usage".
+- Main workflow in one sentence: Home → choose location and time → Generate → Start → log sets
+  and a note → Finish → History.
+- Paid services: none required; the Claude API is optional for hybrid mode.
+
+### 5. Conclusion (~0.25 page)
+
+What was achieved, the main findings from section 3, and one sentence on what remains
+(live AI evaluation, human scoring, the deferred proposal features).
+
+### Appendices (optional, excluded from the four pages, same formatting)
+
+- A. Per-scenario results (`evaluation/results/rules/per_scenario.csv`)
+- B. Human rubric (`evaluation/rubric.md` §2–3)
+- C. Rule sources table (`docs/planner-rules.md` §10)
+- D. API table (README → API reference) and two or three screenshots (home, logging, progress)
+
+## C. Formatting checklist (from the course requirements)
+
+| Element | Required |
+|---|---|
+| Page | A4, single column, 2.5 cm margins on all sides |
+| Body text and abstract | Times New Roman 12 pt, justified |
+| Line spacing | 1.15 |
+| Paragraph spacing | 0 pt before, 6 pt after; no first-line indent, no extra blank lines |
+| Project title | 16 pt, bold, centred |
+| Team members | 12 pt, centred, below the title |
+| Main section headings | 14 pt, bold, left-aligned |
+| Subsection headings | 12 pt, bold, left-aligned |
+| Spacing around headings | 12 pt before, 6 pt after |
+| Tables and figure captions | Times New Roman, at least 10 pt, single-spaced |
+| Code snippets | monospace, at least 10 pt, single-spaced |
+| Page numbers | bottom right |
+| First page | title, team members and abstract; no separate cover page |
+| Length | main report ≤ 4 pages including abstract and conclusion |
+
+## D. How the report maps to the grading criteria
+
+| Criterion | Weight | Where it is earned |
 |---|---|---|
-| Hard-rule compliance | 33/33 | 33/33 |
-| Generator reliability | 40/40, 0 unhandled | 40/40, 0 unhandled |
-| Feasible-case coverage | 33/33 | 33/33 |
-| No-plan appropriateness | 6/6 | 6/6 |
-| Injected failures that fell back | — | 5/5, 0 violations |
-| Recommendation quality (human, 1–5) | **not yet scored** | **not yet scored** |
-| AI value added (real model) | — | **not evaluated** (no live run) |
-- Finding → fix → rerun (TB-07, TB-09): before 31/33 coverage, after 33/33; scenarios unchanged.
-- Reproducibility: `run_evaluation.py --check` byte-identical, in CI.
-- UI smoke: Playwright desktop + mobile pass; backend restart pass; redeploy → from `docs/deployment.md` §6.
+| Architecture and design | 20 % | Section 2: diagram, component responsibilities, justified decisions, changes from the proposal |
+| Implementation, code quality and documentation | 30 % | The repository itself (working features, tests, README, docs); section 4 points to it |
+| Testing and evaluation | 30 % | Section 3: methods, criteria, Table 1, comparison; no claim without a result |
+| Reproducibility, ease of setup and use | 10 % | README commands, `--check`, fresh-clone verification; section 4 |
+| Clarity, specificity and formatting | 10 % | Sections in the required order, section C formatting, ≤ 4 pages |
 
-## 8. Deployment and reproducibility (source: `docs/deployment.md`, README)
-- Provider, cost (≈ $7.25/month), durable disk, security checklist results, persistence evidence.
-- Fresh-clone verification: date, OS, commands, outcome.
+## E. Source notes
 
-## 9. Limitations and threats to validity (source: `comparison.md` §7, `rubric.md` §4)
-- Synthetic scenarios; small catalog; single rater; no clinical validation; no significance claims; mock ≠ AI quality; hand-transcribed rules in the independent validator.
-
-## 10. Contributions and process (source: README "Authors", `docs/project-links.md`)
-- Owner: requirements, scope, reviews, every merge, human evaluation, hosting authorisation.
-- AI assistant: implementation, tests, CI, docs under review. Seven P0 issues, one PR each, handover comments, Project board.
-
-## 11. Appendix
-- API table (README), scenario list (`evaluation/scenarios.json`), rubric (`evaluation/rubric.md`), per-scenario results CSV.
+- The file `Project Proposal.pptx` contains unrelated *Portable Meeting Transcriber* slides and
+  was not used. The real plan presentation (`workout_planner_presentation.pptx`, provided by the
+  owner on 2026-11-10, seven slides plus a UI mockup) matches the proposal PDF and was used for
+  the gap review that led to #15 and #17.
+- Instructor feedback on the proposal asked for: an evaluation of equipment recognition (the
+  feature was dropped, state it), measurable metrics and test sets (section 3), an explanation of
+  how workouts are generated and how quality and safety are checked (section 2), and fewer
+  features (changes from the proposal).

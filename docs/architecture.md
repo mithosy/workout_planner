@@ -5,6 +5,50 @@ adding ADRs (brief §9).
 
 ## System diagram
 
+Figure source for the report (GitHub renders it; export it as an image for the PDF):
+
+```mermaid
+flowchart TB
+    U["Browser<br/>laptop or phone"]
+
+    subgraph FE["Frontend: Next.js 16, TypeScript (Vercel)"]
+        P["Pages: Home, Locations, Generate, Log workout, History"]
+        C["API client<br/>lib/api.ts"]
+    end
+
+    subgraph BE["Backend: FastAPI, Python 3.12 (Render)"]
+        R["Routes: health, auth, locations,<br/>exercises, workouts, sessions, stats"]
+        G["Access gate<br/>signed cookie"]
+        PL["Rules planner<br/>filter, order, select, prescribe, estimate"]
+        AI["AI adapter (optional)<br/>orders feasible ids only"]
+        V["Shared validator<br/>equipment, level, restrictions, volume, time"]
+        ST["Sessions and progress stats"]
+    end
+
+    DB[("SQLite file on a durable disk<br/>locations, exercises, sessions,<br/>session_exercises, set_logs")]
+    CAT["Pinned exercise catalog<br/>57 entries from free-exercise-db"]
+    LLM["Claude API<br/>optional, paid"]
+    EV["Evaluation suite<br/>40 scenarios, independent validator"]
+
+    U -->|HTTPS| P
+    P --> C
+    C -->|"JSON over HTTPS, exact-origin CORS"| R
+    R --> G
+    R --> PL
+    PL --> AI
+    AI -.->|"one bounded call, falls back to rules"| LLM
+    PL --> V
+    AI --> V
+    R --> ST
+    ST --> DB
+    R --> DB
+    CAT --> PL
+    EV -.->|"calls planner directly"| PL
+    EV -.->|"re-checks every plan"| V
+```
+
+Text version:
+
 ```text
  Mobile / desktop browser
             │  HTTPS
