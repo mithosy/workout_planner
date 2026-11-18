@@ -1,0 +1,61 @@
+import type { SVGProps } from "react";
+
+/** Small inline icon set (outline, 24-unit grid), so the UI needs no icon dependency. */
+type Props = SVGProps<SVGSVGElement>;
+
+const base = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+  focusable: false,
+};
+
+export const HouseIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9.5V21h14V9.5" />
+    <path d="M10 21v-6h4v6" />
+  </svg>
+);
+
+export const ChartIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M3 3v18h18" />
+    <path d="M7 15l4-4 4 3 5-6" />
+  </svg>
+);
+
+export const PinIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+);
+
+export const ActivityIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M22 12h-4l-3 8-6-16-3 8H2" />
+  </svg>
+);
+
+export const FlameIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-1.8-5-3.2-7-.5 1.6-1.4 2.6-2.3 3 .1-3-1-6.2-3.8-8.5C9.6 7 5 9.2 5 15.5 5 19.2 7.6 22 12 22Z" />
+  </svg>
+);
+
+export const PlayIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M7 4.5v15l12-7.5Z" />
+  </svg>
+);
+
+export const ChevronRightIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="m9 6 6 6-6 6" />
+  </svg>
+);

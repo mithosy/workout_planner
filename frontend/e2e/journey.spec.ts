@@ -73,11 +73,15 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByRole("group", { name: /Workouts per week/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Week of .*: [1-9]\d* workouts?, / })).toHaveCount(1);
 
-  // 6. home quick start: the remembered location card is selected; the next plan is varied
+  // 6. Today dashboard: the finished workout is the last workout; Start workout opens the plan
+  //    form with the remembered location; the next plan is varied
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Today's workout" })).toBeVisible();
-  const card = page.getByRole("radio", { name: new RegExp(name) });
-  await expect(card).toBeChecked();
+  await expect(page.getByRole("heading", { name: /Ready when/ })).toBeVisible();
+  await expect(page.getByRole("group", { name: /Daily workout time/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Last workout:/ })).toContainText(name);
+  await page.getByRole("link", { name: "Start workout" }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+  await expect(page.getByLabel("Location").locator("option:checked")).toHaveText(new RegExp(name));
   await page.getByText("15 min").click();
   await page.getByRole("button", { name: "Generate workout" }).click();
   // the mobile project runs after desktop on the same database, so 1 or more sessions

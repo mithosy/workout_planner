@@ -1,6 +1,6 @@
 import { LocationsManager } from "./locations-manager";
 
-export const metadata = { title: "Locations — AI Workout Planner" };
+export const metadata = { title: "Locations — Workout Plan Anywhere" };
 
 export default function LocationsPage() {
   return (

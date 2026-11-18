@@ -12,7 +12,7 @@ flowchart TB
     U["Browser<br/>laptop or phone"]
 
     subgraph FE["Frontend: Next.js 16, TypeScript (Vercel)"]
-        P["Pages: Home, Locations, Generate, Log workout, History"]
+        P["Pages: Today dashboard, Generate, Log workout, Progress, Locations"]
         C["API client<br/>lib/api.ts"]
     end
 

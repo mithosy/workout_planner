@@ -1,6 +1,6 @@
 import { SessionLogger } from "./session-logger";
 
-export const metadata = { title: "Log your workout — AI Workout Planner" };
+export const metadata = { title: "Log your workout — Workout Plan Anywhere" };
 
 export default async function SessionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

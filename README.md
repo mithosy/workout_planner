@@ -106,20 +106,25 @@ Start the frontend in a second terminal:
 cd frontend && npm run dev
 ```
 
-Open http://localhost:3000. A navigation bar links the four screens:
+Open http://localhost:3000. The layout is a phone-width column with a bottom navigation bar
+(Today · Progress · Locations), following the design in `docs/design/handoff`:
 
-- **Home** — the quick start from the original plan: choose today's location, how much time you
-  have (15, 20, 30, 45 or 60 minutes) and your level, then generate and start. Your last choices
-  are remembered in the browser. A short progress glance appears once you have logged workouts.
-- **Locations** (`/locations`) — create locations and tick their equipment.
-- **Generate** (`/plan`) — the full form with planner mode, movements to avoid and exercises to
-  exclude; it builds a rule-compliant workout or says clearly why none is feasible. Each exercise
-  has instructions and a "Guide on YouTube" link (a search, opened in a new tab).
+- **Today** (`/`) — the dashboard: your streak, active workout time today or this week with a
+  day-by-day chart (hover, tap or focus a day), your last workout and a suggested next location
+  (a simple rule: a saved location other than the last one used, preferring more equipment).
+  Everything is computed in the browser from your completed workouts. **Start workout** opens
+  the plan form.
+- **Start workout / Generate** (`/plan`) — choose the location, how much time you have (15, 20,
+  30, 45 or 60 minutes), your level and, optionally, the planner mode, movements to avoid and
+  exercises to exclude; it builds a rule-compliant workout or says clearly why none is feasible.
+  Your last choices are remembered in the browser. Each exercise has instructions and a "Guide on
+  YouTube" link (a search, opened in a new tab).
 - **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
   weight and effort per set, an optional "how it felt" note per exercise, then finish.
-- **History** (`/history`) — a progress summary (totals including minutes and volume, workouts
+- **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
   completed workouts.
+- **Locations** (`/locations`) — create locations and tick their equipment.
 
 The planner automatically varies the next plan against your last three completed sessions. On
 the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible
