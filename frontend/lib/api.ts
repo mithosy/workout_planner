@@ -283,7 +283,15 @@ export const completeSession = (id: number) =>
   request<WorkoutSession>(`/api/sessions/${id}/complete`, { method: "POST" });
 export const discardSession = (id: number) =>
   request<void>(`/api/sessions/${id}`, { method: "DELETE" });
-export const listHistory = (limit = 10) => request<HistoryItem[]>(`/api/sessions?limit=${limit}`);
+/** Without a window: the last `limit` (≤ 20). With one: sessions completed in [from, to) (≤ 200). */
+export const listHistory = (limit = 10, window?: { from: string; to: string }) => {
+  const q = new URLSearchParams({ limit: String(limit) });
+  if (window) {
+    q.set("from", window.from);
+    q.set("to", window.to);
+  }
+  return request<HistoryItem[]>(`/api/sessions?${q.toString()}`);
+};
 
 // ---- progress summary (issue #15) ----
 export type WeekBucket = { week_start: string; sessions: number; sets: number };
@@ -296,6 +304,7 @@ export type Stats = {
   sessions_last_30_days: number;
   average_effort: number | null;
   last_completed_at: string | null;
+  first_completed_at: string | null;
   weeks: WeekBucket[];
   patterns: { pattern: string; sets: number }[];
   top_exercises: {

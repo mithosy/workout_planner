@@ -46,6 +46,7 @@ class StatsOut(BaseModel):
     sessions_last_30_days: int
     average_effort: float | None  # mean of the 1-10 effort ratings that were recorded
     last_completed_at: datetime | None
+    first_completed_at: datetime | None  # earliest completion: the first month the UI can show
     weeks: list[WeekBucket]  # the last 8 weeks, oldest first, current week last
     patterns: list[PatternCount]  # sets per movement pattern, most first
     top_exercises: list[TopExercise]  # by sets, then sessions, then name
@@ -71,6 +72,7 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
     seconds = 0.0
     efforts: list[int] = []
     last: datetime | None = None
+    first: datetime | None = None
     last_7 = last_30 = 0
     patterns: dict[str, int] = {}
     per_exercise: dict[str, TopExercise] = {}
@@ -80,6 +82,7 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
             continue
         done = _utc(s.completed_at)
         last = done if last is None or done > last else last
+        first = done if first is None or done < first else first
         elapsed = (done - _utc(s.started_at)).total_seconds()
         seconds += min(max(elapsed, 0.0), MAX_SESSION_MINUTES * 60)
         age = now - done
@@ -130,6 +133,7 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
         sessions_last_30_days=last_30,
         average_effort=round(sum(efforts) / len(efforts), 1) if efforts else None,
         last_completed_at=last,
+        first_completed_at=first,
         weeks=[weeks[s] for s in starts],
         patterns=[
             PatternCount(pattern=p, sets=n)

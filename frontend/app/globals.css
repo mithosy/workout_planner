@@ -377,6 +377,17 @@ input[type="number"] {
 .history-head .muted {
   font-size: 0.85rem;
 }
+.month-filter select {
+  width: auto;
+  min-height: 38px;
+  padding: 7px 28px 7px 10px;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+.history-count {
+  margin: 4px 0 6px;
+  font-size: 0.85rem;
+}
 /* One tappable row per workout (issue #26): date badge, location + duration, counts, exercises. */
 .history-row {
   display: grid;

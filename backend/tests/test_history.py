@@ -1,5 +1,7 @@
 """Issue #5: recent history, access gating and the planner's recovery heuristic."""
 
+from urllib.parse import quote
+
 from fastapi.testclient import TestClient
 
 from tests.conftest import TEST_SECRET
@@ -51,6 +53,37 @@ def test_history_lists_completed_sessions_newest_first(client: TestClient) -> No
     assert client.get("/api/sessions?limit=1").json()[0]["id"] == second["id"]
     assert client.get("/api/sessions?limit=0").status_code == 422
     assert client.get("/api/sessions?limit=21").status_code == 422
+
+
+def test_history_window_filters_by_completed_at(client: TestClient) -> None:
+    """Issue #30: a half-open [from, to) window on completed_at, with a larger limit."""
+    loc = _location(client)
+    _, first = _complete_one(client, loc)
+    _, second = _complete_one(client, loc)
+    a, b = first["completed_at"], second["completed_at"]
+
+    assert [i["id"] for i in client.get(f"/api/sessions?from={a}&to={b}").json()] == [first["id"]]
+    far = "2099-01-01T00:00:00Z"
+    assert [i["id"] for i in client.get(f"/api/sessions?from={a}&to={far}").json()] == [
+        second["id"],
+        first["id"],
+    ]
+    empty = "/api/sessions?from=2099-01-01T00:00:00Z&to=2099-02-01T00:00:00Z"
+    assert client.get(empty).json() == []
+    # an offset in the client's zone selects the same instants
+    plus4 = quote("2099-01-01T04:00:00+04:00")  # "+" must be encoded in a query string
+    assert [i["id"] for i in client.get(f"/api/sessions?from={a}&to={plus4}").json()] == [
+        second["id"],
+        first["id"],
+    ]
+    # window rules: both bounds, from before to; the window allows a longer list
+    assert client.get(f"/api/sessions?from={a}").status_code == 422
+    assert client.get(f"/api/sessions?to={b}").status_code == 422
+    assert client.get(f"/api/sessions?from={b}&to={a}").status_code == 422
+    assert client.get(f"/api/sessions?from={a}&to={far}&limit=200").status_code == 200
+    assert client.get(f"/api/sessions?from={a}&to={far}&limit=201").status_code == 422
+    assert client.get(f"/api/sessions?from={a}&to={far}&limit=1").json()[0]["id"] == second["id"]
+    assert client.get("/api/sessions?from=not-a-date&to=2099-01-01T00:00:00Z").status_code == 422
 
 
 def test_history_and_writes_require_login_when_gated(gated_client: TestClient) -> None:

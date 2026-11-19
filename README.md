@@ -124,7 +124,8 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   weight and effort per set, an optional "how it felt" note per exercise, then finish.
 - **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
-  completed workouts.
+  completed workouts of one month, chosen with a month selector that covers every month since
+  your first workout.
 - **Locations** (`/locations`) — create locations and tick their equipment.
 
 The planner automatically varies the next plan against your last three completed sessions. On

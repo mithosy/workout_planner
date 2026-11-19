@@ -37,6 +37,8 @@ WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight
 EFFORT = (1, 10)
 NOTE_MAX = 280
 HISTORY_DEFAULT, HISTORY_MAX = 10, 20
+# With a completed-at window (one month in the UI) the list may be longer.
+HISTORY_WINDOW_MAX = 200
 
 
 class ExerciseIn(BaseModel):
@@ -231,12 +233,25 @@ def _load(db: Session, session_id: int) -> WorkoutSession:
     return row
 
 
-def _completed_sessions(db: Session, limit: int | None) -> list[WorkoutSession]:
+def _naive_utc(dt: datetime) -> datetime:
+    """SQLite stores the UTC wall time without an offset, so compare against the same shape."""
+    return (dt.astimezone(UTC) if dt.tzinfo else dt).replace(tzinfo=None)
+
+
+def _completed_sessions(
+    db: Session,
+    limit: int | None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> list[WorkoutSession]:
+    query = select(WorkoutSession).where(WorkoutSession.status == "completed")
+    if since is not None:
+        query = query.where(WorkoutSession.completed_at >= _naive_utc(since))
+    if until is not None:
+        query = query.where(WorkoutSession.completed_at < _naive_utc(until))
     return list(
         db.scalars(
-            select(WorkoutSession)
-            .where(WorkoutSession.status == "completed")
-            .order_by(WorkoutSession.completed_at.desc(), WorkoutSession.id.desc())
+            query.order_by(WorkoutSession.completed_at.desc(), WorkoutSession.id.desc())
             .limit(limit)
             .options(
                 selectinload(WorkoutSession.location),
@@ -292,12 +307,29 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
 
 @router.get("", response_model=list[HistoryItem])
 def list_history(
-    limit: int = Query(default=HISTORY_DEFAULT, ge=1, le=HISTORY_MAX),
+    limit: int | None = Query(default=None, ge=1),
+    since: datetime | None = Query(default=None, alias="from"),
+    until: datetime | None = Query(default=None, alias="to"),
     db: Session = Depends(get_session),
 ) -> list[HistoryItem]:
-    """Most recent completed sessions first. Started-but-unfinished sessions are not listed."""
+    """Most recent completed sessions first. Started-but-unfinished sessions are not listed.
+
+    Without a window: the last `limit` sessions (default 10, at most 20). With `from`/`to`
+    (both required, half-open [from, to), instants): the sessions completed in that window,
+    at most `limit` (default and maximum 200). The client picks the window in its own time zone.
+    """
+    windowed = since is not None or until is not None
+    if windowed and (since is None or until is None or since >= until):
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "give both from and to, with from before to"
+        )
+    cap = HISTORY_WINDOW_MAX if windowed else HISTORY_MAX
+    if limit is None:
+        limit = HISTORY_WINDOW_MAX if windowed else HISTORY_DEFAULT
+    if limit > cap:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"limit must be at most {cap}")
     items: list[HistoryItem] = []
-    for s in _completed_sessions(db, limit):
+    for s in _completed_sessions(db, limit, since, until):
         assert s.completed_at is not None
         exercises = [
             HistoryExercise(

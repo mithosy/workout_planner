@@ -34,6 +34,7 @@ def test_empty_stats(client: TestClient) -> None:
     assert s["completed_sessions"] == 0 and s["sets_logged"] == 0 and s["total_volume_kg"] == 0
     assert s["sessions_last_7_days"] == 0 and s["sessions_last_30_days"] == 0
     assert s["average_effort"] is None and s["last_completed_at"] is None
+    assert s["first_completed_at"] is None
     assert s["patterns"] == [] and s["top_exercises"] == []
     assert len(s["weeks"]) == WEEKS
     assert all(w["sessions"] == 0 and w["sets"] == 0 for w in s["weeks"])
@@ -53,6 +54,9 @@ def test_stats_after_completed_sessions(client: TestClient) -> None:
     assert s["completed_sessions"] == 2 and s["sets_logged"] == total_sets
     assert s["sessions_last_7_days"] == 2 and s["sessions_last_30_days"] == 2
     assert s["last_completed_at"] is not None
+    # issue #30: the earliest completion anchors the month filter
+    assert s["first_completed_at"] == first["completed_at"]
+    assert s["last_completed_at"] == second["completed_at"]
     assert s["weeks"][-1] == {
         "week_start": _monday(datetime.now(UTC).date()).isoformat(),
         "sessions": 2,
