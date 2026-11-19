@@ -1,17 +1,17 @@
 /**
- * Exercise photos come from the catalog's own source, yuhonas/free-exercise-db, which hosts two
- * frames per exercise (start and end position) under the same ids this app uses. They are loaded
- * from GitHub at view time and never copied into this repository (docs/dataset-and-scope.md).
+ * Exercise photos: two frames per exercise (start and end position) imported with the catalog
+ * from yuhonas/free-exercise-db at its pinned commit, stored in the app database and served by
+ * the backend (#35). Nothing is fetched from GitHub while the app runs.
  */
+import { API_BASE_URL } from "./api";
+
 export const EXERCISE_MEDIA_SOURCE = {
   name: "free-exercise-db",
   url: "https://github.com/yuhonas/free-exercise-db",
 } as const;
 
-const BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
-
-/** The two frames for an exercise id such as "Air_Bike". */
+/** The two frames for an exercise id such as "Air_Bike", served by this app's backend. */
 export const exerciseFrames = (id: string): [string, string] => [
-  `${BASE}/${encodeURIComponent(id)}/0.jpg`,
-  `${BASE}/${encodeURIComponent(id)}/1.jpg`,
+  `${API_BASE_URL}/api/exercises/${encodeURIComponent(id)}/images/0`,
+  `${API_BASE_URL}/api/exercises/${encodeURIComponent(id)}/images/1`,
 ];

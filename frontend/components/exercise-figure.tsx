@@ -7,7 +7,7 @@ type Size = "thumb" | "small" | "large";
 const FRAME_MS = 1100;
 
 /**
- * A looping two-frame demonstration (start → end position) built from the source's photos.
+ * A looping two-frame demonstration (start → end position) from the photos shipped with the app.
  * Stays on the first frame under prefers-reduced-motion or when `loop` is false, and renders
  * nothing if a photo fails to load, so a missing picture never leaves a broken box behind.
  */
@@ -36,7 +36,7 @@ export function ExerciseFigure({
   if (failed) return null;
   return (
     <span className={`figure figure-${size}`} role="img" aria-label={`${name}: start and end position`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- hotlinked source photos, not app assets */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- served by the backend, not a static asset */}
       <img
         src={start}
         alt=""
@@ -46,7 +46,7 @@ export function ExerciseFigure({
         data-shown={frame === 0}
         onError={() => setFailed(true)}
       />
-      {/* eslint-disable-next-line @next/next/no-img-element -- hotlinked source photos, not app assets */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- served by the backend, not a static asset */}
       <img
         src={end}
         alt=""

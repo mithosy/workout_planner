@@ -62,8 +62,9 @@ cd backend && uv sync --locked
 cd frontend && npm ci
 ```
 
-Nothing else is needed: the exercise catalog is in the repository, the SQLite database is
-created on first start, and no account or API key is required to run the app.
+Nothing else is needed: the exercise catalog and its photos are in the repository, the SQLite
+database is created (and the catalog and photos loaded into it) on first start, and no account or
+API key is required to run the app. The app makes no request to any third party while running.
 
 ## Configuration
 
@@ -120,8 +121,8 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   exercises from a sheet that only lists what is feasible at that location; it builds a
   rule-compliant workout or says clearly why none is feasible. Your level and whether the AI may
   order the exercises come from your profile. Last choices are remembered in the browser. Each
-  exercise shows the source's two photos as a loop, its instructions and a "Guide on YouTube"
-  link (a search, opened in a new tab).
+  exercise shows its two photos (start and end position, served from the app's database) as a
+  loop, its instructions and a "Guide on YouTube" link (a search, opened in a new tab).
 - **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
   weight and effort per set, an optional "how it felt" note per exercise, then finish.
 - **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts

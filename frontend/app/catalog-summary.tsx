@@ -35,8 +35,9 @@ export function CatalogSummary() {
       </dd>
       <dt>Photos</dt>
       <dd>
-        Shown from the same repository at view time (two frames per exercise); not imported, and
-        the photos&rsquo; original rights are not verified by this project.
+        Two frames per exercise imported from the same repository at the pinned commit and served
+        from this app&rsquo;s database; the repository publishes them under the Unlicense, though
+        the photos&rsquo; original authorship is not documented there.
       </dd>
     </dl>
   );

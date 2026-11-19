@@ -149,7 +149,7 @@ export function PlanView({ result, canStart = false, starting = false, startErro
         <a href={EXERCISE_MEDIA_SOURCE.url} target="_blank" rel="noopener noreferrer">
           {EXERCISE_MEDIA_SOURCE.name}
         </a>
-        , the catalog&rsquo;s source, loaded at view time.
+        , the catalog&rsquo;s source, shipped with the app.
       </p>
 
       <dl>

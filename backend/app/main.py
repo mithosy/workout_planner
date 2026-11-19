@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app import __version__, auth
-from app.catalog.loader import sync_catalog_to_db
+from app.catalog.loader import sync_catalog_to_db, sync_images_to_db
 from app.config import get_settings
 from app.db import get_engine, init_db
 from app.routes import exercises, health, locations, sessions, workouts
@@ -19,6 +19,7 @@ async def lifespan(_: FastAPI):
     init_db()  # idempotent (see app/db.py)
     with Session(get_engine()) as session:
         sync_catalog_to_db(session)  # idempotent upsert of the pinned catalog
+        sync_images_to_db(session)  # the committed photos, rewritten only when a hash changes
     yield
 
 

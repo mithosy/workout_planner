@@ -5,7 +5,15 @@ Schema baseline from #1; logging/history behaviour and the hold-seconds columns 
 
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -40,6 +48,20 @@ class Exercise(Base):
     category: Mapped[str] = mapped_column(String(40), default="")
     instructions: Mapped[str] = mapped_column(Text, default="[]")  # JSON list of steps
     source_id: Mapped[str] = mapped_column(String(80), default="")
+
+
+class ExerciseImage(Base):
+    """One photo of an exercise (position 0 = start, 1 = end), imported with the catalog (#35)."""
+
+    __tablename__ = "exercise_images"
+    __table_args__ = (UniqueConstraint("exercise_id", "position", name="uq_exercise_image"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    exercise_id: Mapped[str] = mapped_column(ForeignKey("exercises.id"))
+    position: Mapped[int] = mapped_column(Integer)
+    content_type: Mapped[str] = mapped_column(String(40), default="image/jpeg")
+    sha256: Mapped[str] = mapped_column(String(64))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
 
 
 class WorkoutSession(Base):
