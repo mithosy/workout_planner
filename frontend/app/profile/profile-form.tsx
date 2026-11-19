@@ -135,7 +135,7 @@ function Fields({ initial }: { initial: Profile }) {
           </label>
         ))}
       </fieldset>
-      <p className="muted">Pre-selected when you plan a workout; you can still change it there.</p>
+      <p className="muted">Used whenever you plan a workout; change it here when you progress.</p>
 
       <label className={`chip ${ai ? "chip-on" : ""}`} htmlFor="profile-ai">
         <input
