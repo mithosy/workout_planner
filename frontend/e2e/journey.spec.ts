@@ -68,7 +68,7 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await page.goto("/history");
   const item = page.locator(".history-list > li", { hasText: name }).first();
   await expect(item).toBeVisible();
-  await expect(item).toContainText("1 set logged");
+  await expect(item).toContainText(/1 set\b/);
   // progress summary (issue #15): tiles and the weekly chart reflect the logged workout
   await expect(page.getByRole("heading", { name: "Progress" })).toBeVisible();
   await expect(page.getByRole("group", { name: /Workouts per week/ })).toBeVisible();

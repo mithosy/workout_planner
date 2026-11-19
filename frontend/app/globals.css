@@ -49,7 +49,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans, ui-sans-serif), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    var(--font-sans, ui-sans-serif),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
@@ -358,15 +363,113 @@ input[type="number"] {
   margin: 0;
 }
 .history-list > li {
-  padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 .history-list > li:first-child {
   border-top: 0;
-  padding-top: 0;
 }
-.history-list p {
-  margin: 4px 0;
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.history-head .muted {
+  font-size: 0.85rem;
+}
+/* One tappable row per workout (issue #26): date badge, location + duration, counts, exercises. */
+.history-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 20px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.history-row:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.history-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.history-date span {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1;
+}
+.history-date strong {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.history-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.history-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.history-title strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-title .muted {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+/* Counts wrap as whole items ("Intermediate" moves down alone), separated by middle dots. */
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 5px;
+  font-size: 0.82rem;
+}
+.history-meta span + span::before {
+  content: "· ";
+  color: var(--muted);
+}
+.history-exercises {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.history-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ---- planner mode (issue #4) ---- */
