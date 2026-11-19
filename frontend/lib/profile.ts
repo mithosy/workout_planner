@@ -20,9 +20,17 @@ export type Profile = {
   level: UserLevel;
   /** Small square JPEG as a data URL, or null for an initials avatar. */
   photo: string | null;
+  /** Let the AI reranker order exercises when a provider is configured (rules still validate). */
+  ai: boolean;
 };
 
-export const DEFAULT_PROFILE: Profile = { name: "", goal: "fitness", level: "beginner", photo: null };
+export const DEFAULT_PROFILE: Profile = {
+  name: "",
+  goal: "fitness",
+  level: "beginner",
+  photo: null,
+  ai: true,
+};
 export const PROFILE_KEY = "awp.profile";
 export const NAME_MAX = 40;
 /** Side of the stored photo in pixels; keeps the data URL around 10 KB. */
@@ -40,6 +48,7 @@ function parse(raw: string | null): Profile {
       goal: p.goal && p.goal in GOALS ? p.goal : "fitness",
       level: p.level === "intermediate" ? "intermediate" : "beginner",
       photo: typeof p.photo === "string" && p.photo.startsWith("data:image/") ? p.photo : null,
+      ai: p.ai !== false,
     };
   } catch {
     return DEFAULT_PROFILE;

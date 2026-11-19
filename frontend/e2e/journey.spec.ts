@@ -22,9 +22,9 @@ test("configure → generate → log sets → refresh → history", async ({ pag
 
   // 2. generate a 30-minute beginner plan for it
   await page.goto("/plan");
-  await page.getByLabel("Location").selectOption({ label: `${name} — bodyweight, dumbbells, mat` });
-  await page.getByText("30 min").click();
-  await page.getByRole("button", { name: "Generate workout" }).click();
+  await page.getByRole("radio", { name: new RegExp(name) }).check();
+  await page.getByLabel("Time available").fill("30");
+  await page.getByRole("button", { name: "Build my workout" }).click();
   await expect(page.getByRole("heading", { name: /Your workout/ })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Guide on YouTube/ }).first()).toHaveAttribute(
@@ -82,9 +82,9 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByRole("link", { name: /^Last workout:/ })).toContainText(name);
   await page.getByRole("link", { name: "Start workout" }).click();
   await expect(page).toHaveURL(/\/plan$/);
-  await expect(page.getByLabel("Location").locator("option:checked")).toHaveText(new RegExp(name));
-  await page.getByText("15 min").click();
-  await page.getByRole("button", { name: "Generate workout" }).click();
+  await expect(page.getByRole("radio", { name: new RegExp(name) })).toBeChecked();
+  await page.getByLabel("Time available").fill("15");
+  await page.getByRole("button", { name: "Build my workout" }).click();
   // the mobile project runs after desktop on the same database, so 1 or more sessions
   await expect(page.getByText(/varied against your last [1-3] sessions?/)).toBeVisible();
 });

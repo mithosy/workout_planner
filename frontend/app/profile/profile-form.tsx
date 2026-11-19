@@ -34,16 +34,17 @@ function Fields({ initial }: { initial: Profile }) {
   const [goal, setGoal] = useState<Goal>(initial.goal);
   const [level, setLevel] = useState(initial.level);
   const [photo, setPhoto] = useState<string | null>(initial.photo);
+  const [ai, setAi] = useState(initial.ai);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const preview: Profile = { name, goal, level, photo };
+  const preview: Profile = { name, goal, level, photo, ai };
 
   return (
     <form
       className="card"
       onSubmit={(e) => {
         e.preventDefault();
-        writeProfile({ name: name.trim().replace(/\s+/g, " "), goal, level, photo });
+        writeProfile({ name: name.trim().replace(/\s+/g, " "), goal, level, photo, ai });
         setSaved(true);
       }}
     >
@@ -135,6 +136,23 @@ function Fields({ initial }: { initial: Profile }) {
         ))}
       </fieldset>
       <p className="muted">Pre-selected when you plan a workout; you can still change it there.</p>
+
+      <label className={`chip ${ai ? "chip-on" : ""}`} htmlFor="profile-ai">
+        <input
+          id="profile-ai"
+          type="checkbox"
+          checked={ai}
+          onChange={(e) => {
+            setAi(e.target.checked);
+            setSaved(false);
+          }}
+        />
+        Let AI order my exercises when available
+      </label>
+      <p className="muted">
+        The rules planner always checks the result and takes over when no AI provider is
+        configured. Off means rules only, every time.
+      </p>
 
       {error && (
         <p className="error" role="alert">

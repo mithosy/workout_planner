@@ -115,11 +115,13 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   (a simple rule: a saved location other than the last one used, preferring more equipment).
   Everything is computed in the browser from your completed workouts. **Start workout** opens
   the plan form.
-- **Start workout / Generate** (`/plan`) — choose the location, how much time you have (15, 20,
-  30, 45 or 60 minutes), your level and, optionally, the planner mode, movements to avoid and
-  exercises to exclude; it builds a rule-compliant workout or says clearly why none is feasible.
-  Your last choices are remembered in the browser. Each exercise has instructions and a "Guide on
-  YouTube" link (a search, opened in a new tab).
+- **Start workout / Generate** (`/plan`) — pick the location, slide the time (15–60 minutes),
+  optionally say what to go easy on today (no jumping, no floor work, …) and skip specific
+  exercises from a sheet that only lists what is feasible at that location; it builds a
+  rule-compliant workout or says clearly why none is feasible. Your level and whether the AI may
+  order the exercises come from your profile. Last choices are remembered in the browser. Each
+  exercise shows the source's two photos as a loop, its instructions and a "Guide on YouTube"
+  link (a search, opened in a new tab).
 - **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
   weight and effort per set, an optional "how it felt" note per exercise, then finish.
 - **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts
