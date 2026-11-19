@@ -59,3 +59,31 @@ export const ChevronRightIcon = (p: Props) => (
     <path d="m9 6 6 6-6 6" />
   </svg>
 );
+
+export const UserIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+);
+
+export const PencilIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+    <path d="m13.5 6.5 3 3" />
+  </svg>
+);
+
+export const LogOutIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M10 4H5v16h5" />
+    <path d="M14 8l4 4-4 4" />
+    <path d="M18 12H9" />
+  </svg>
+);
+
+export const CloseIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);

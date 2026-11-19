@@ -21,6 +21,7 @@ import {
   type RestrictionTag,
   type UserLevel,
 } from "@/lib/api";
+import { readProfile } from "@/lib/profile";
 import { PlanView } from "./plan-view";
 
 const PREFS_KEY = "awp.plan-prefs";
@@ -75,6 +76,8 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
         }
         if (prefs.level && (LEVELS as readonly string[]).includes(prefs.level)) {
           setLevel(prefs.level);
+        } else {
+          setLevel(readProfile().level); // the profile's default until a plan has been made
         }
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));

@@ -25,6 +25,7 @@ import {
   weekBuckets,
   wholeMinutes,
 } from "@/lib/dashboard";
+import { useProfile } from "@/lib/profile";
 import { BackendStatus } from "./backend-status";
 import { CatalogSummary } from "./catalog-summary";
 
@@ -40,6 +41,8 @@ const weekday = (d: Date) => d.toLocaleDateString(undefined, { weekday: "long" }
 export function TodayDashboard() {
   const [now, setNow] = useState<Date | null>(null);
   const { auth, error: authError } = useAuth();
+  const profile = useProfile();
+  const firstName = profile.name.trim().split(/\s+/)[0] ?? "";
   const allowed = canRead(auth);
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [items, setItems] = useState<HistoryItem[] | null>(null);
@@ -78,7 +81,7 @@ export function TodayDashboard() {
       <h1>
         Ready when
         <br />
-        you are.
+        you are{firstName ? `, ${firstName}` : ""}.
       </h1>
 
       {(error ?? authError) && (
