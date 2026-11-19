@@ -58,7 +58,7 @@ body {
 main {
   max-width: 520px;
   margin: 0 auto;
-  padding: 20px 20px calc(92px + env(safe-area-inset-bottom));
+  padding: 8px 20px calc(92px + env(safe-area-inset-bottom));
 }
 
 h1 {
@@ -594,6 +594,55 @@ input[type="number"] {
 .rank-value {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---- app header: logo + access control ---- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--bg);
+}
+.app-header-row {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 20px 8px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app-header .brand {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.app-header .gate-row {
+  margin: 0;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.app-header .status {
+  font-size: 0.75rem;
+  padding: 2px 9px;
+}
+.btn-small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+.access-panel {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px 6px;
+}
+.access-panel .card {
+  margin-bottom: 0;
+}
+.access-panel label {
+  margin-top: 0;
 }
 
 /* ---- bottom navigation (design handoff): Today · Progress · Locations ---- */

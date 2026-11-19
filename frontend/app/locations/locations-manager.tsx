@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
+import { useAuth } from "@/components/auth-context";
 import { EquipmentPicker } from "@/components/equipment-picker";
 import {
   ApiError,
   createLocation,
   deleteLocation,
-  getAuthStatus,
   listLocations,
   updateLocation,
-  type AuthStatus,
   type Equipment,
   type Location,
 } from "@/lib/api";
@@ -23,7 +21,7 @@ function describe(err: unknown): string {
 }
 
 export function LocationsManager() {
-  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const { auth } = useAuth();
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
@@ -31,11 +29,8 @@ export function LocationsManager() {
   const [editing, setEditing] = useState<Location | null>(null);
 
   useEffect(() => {
-    Promise.all([getAuthStatus(), listLocations()])
-      .then(([a, l]) => {
-        setAuth(a);
-        setLocations(l);
-      })
+    listLocations()
+      .then(setLocations)
       .catch((err) => setError(describe(err)));
   }, []);
 
@@ -53,19 +48,6 @@ export function LocationsManager() {
 
   return (
     <>
-      <section className="card">
-        <h2>Access</h2>
-        {auth ? (
-          auth.gate_enabled ? (
-            <AccessGate status={auth} onChange={setAuth} />
-          ) : (
-            <p className="muted">Write gate disabled (local development).</p>
-          )
-        ) : (
-          <p className="muted">Checking…</p>
-        )}
-      </section>
-
       {error && (
         <p className="error" role="alert">
           {error}
@@ -188,7 +170,7 @@ export function LocationsManager() {
             Add location
           </button>
           {!canWrite && auth?.gate_enabled && (
-            <p className="muted">Sign in above to add or change locations.</p>
+            <p className="muted">Sign in (top right) to add or change locations.</p>
           )}
         </form>
       </section>

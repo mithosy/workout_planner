@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { AppHeader } from "@/components/app-header";
+import { AuthProvider } from "@/components/auth-context";
 import { BottomNav } from "@/components/bottom-nav";
 import "./globals.css";
 
@@ -23,8 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body>
-        {children}
-        <BottomNav />
+        <AuthProvider>
+          <AppHeader />
+          {children}
+          <BottomNav />
+        </AuthProvider>
       </body>
     </html>
   );

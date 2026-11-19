@@ -10,9 +10,10 @@ test("configure → generate → log sets → refresh → history", async ({ pag
 
   // 1. sign in and create a location
   await page.goto("/locations");
+  await page.getByRole("button", { name: "Sign in" }).click(); // opens the header's access panel
   await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText("signed in")).toBeVisible();
+  await expect(page.getByRole("banner").getByText("signed in")).toBeVisible();
   await page.getByLabel("Name").fill(name);
   await page.locator("#new-dumbbells").check();
   await page.locator("#new-mat").check();

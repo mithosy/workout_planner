@@ -3,16 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
+import { canRead, useAuth } from "@/components/auth-context";
 import {
   ApiError,
   completeSession,
   discardSession,
-  getAuthStatus,
   getSession,
   logSet,
   setExerciseNote,
-  type AuthStatus,
   type SessionExercise,
   type SetLog,
   type WorkoutSession,
@@ -214,21 +212,20 @@ function NoteField({
 
 export function SessionLogger({ id }: { id: number }) {
   const router = useRouter();
-  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const { auth } = useAuth();
+  const allowed = canRead(auth);
   const [session, setSession] = useState<WorkoutSession | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (!allowed) return;
     let active = true;
-    getAuthStatus()
-      .then(async (status) => {
-        const data = !status.gate_enabled || status.authenticated ? await getSession(id) : null;
+    getSession(id)
+      .then((data) => {
         if (!active) return;
         setError(null);
-        setAuth(status);
-        if (data) setSession(data);
+        setSession(data);
       })
       .catch((err: unknown) => {
         if (active) setError(describe(err));
@@ -236,7 +233,7 @@ export function SessionLogger({ id }: { id: number }) {
     return () => {
       active = false;
     };
-  }, [id, reloadKey]);
+  }, [id, allowed]);
 
   const onSaved = (exerciseId: number, log: SetLog) =>
     setSession((s) =>
@@ -264,26 +261,17 @@ export function SessionLogger({ id }: { id: number }) {
   return (
     <>
       {auth?.gate_enabled && !auth.authenticated && (
-        <section className="card">
-          <h2>Access</h2>
-          <AccessGate
-            status={auth}
-            onChange={(next) => {
-              setAuth(next);
-              setReloadKey((k) => k + 1);
-            }}
-          />
-        </section>
+        <p className="muted">This workout is personal: sign in (top right) to log it.</p>
       )}
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-      {!session && !error && auth && (auth.authenticated || !auth.gate_enabled) && (
+      {!session && !error && allowed && (
         <p className="muted">Loading…</p>
       )}
-      {session && (
+      {allowed && session && (
         <section className="card" aria-live="polite">
           <h2>
             {session.location_name} · {session.minutes} min · {session.level}{" "}

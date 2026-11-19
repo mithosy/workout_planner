@@ -2,19 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
-import {
-  ActivityIcon,
-  ChevronRightIcon,
-  FlameIcon,
-  PlayIcon,
-} from "@/components/icons";
+import { canRead, useAuth } from "@/components/auth-context";
+import { ChevronRightIcon, FlameIcon, PlayIcon } from "@/components/icons";
 import {
   ApiError,
-  getAuthStatus,
   listHistory,
   listLocations,
-  type AuthStatus,
   type HistoryItem,
   type Location,
 } from "@/lib/api";
@@ -46,24 +39,22 @@ const weekday = (d: Date) => d.toLocaleDateString(undefined, { weekday: "long" }
  */
 export function TodayDashboard() {
   const [now, setNow] = useState<Date | null>(null);
-  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const { auth, error: authError } = useAuth();
+  const allowed = canRead(auth);
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [items, setItems] = useState<HistoryItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState<"day" | "week">("week");
   const [day, setDay] = useState<number | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (auth === null) return; // wait for the sign-in state from the header
     let active = true;
-    Promise.all([getAuthStatus(), listLocations()])
-      .then(async ([status, locs]) => {
-        const allowed = !status.gate_enabled || status.authenticated;
-        const history = allowed ? await listHistory(HISTORY_LIMIT) : null;
+    Promise.all([listLocations(), allowed ? listHistory(HISTORY_LIMIT) : Promise.resolve(null)])
+      .then(([locs, history]) => {
         if (!active) return;
         setNow(new Date()); // client-only: the server render has no "today"
         setError(null);
-        setAuth(status);
         setLocations(locs);
         setItems(history);
       })
@@ -73,51 +64,35 @@ export function TodayDashboard() {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
-
-  const allowed = auth !== null && (!auth.gate_enabled || auth.authenticated);
+  }, [auth, allowed]);
   const last = items?.[0] ?? null;
   const rec = locations ? recommendLocation(locations, last) : null;
 
   return (
     <>
-      <header className="today-top">
-        <span className="brand">
-          <ActivityIcon />
-          Anywhere
-        </span>
-        {now && (
-          <span className="overline">
-            {now.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}
-          </span>
-        )}
-      </header>
-
-      <span className="overline">Your day, your pace</span>
+      <span className="overline">
+        {now &&
+          `${now.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })} · `}
+        Your day, your pace
+      </span>
       <h1>
         Ready when
         <br />
         you are.
       </h1>
 
-      {error && (
+      {(error ?? authError) && (
         <p className="error" role="alert">
-          {error}
+          {error ?? authError}
         </p>
       )}
 
       {auth?.gate_enabled && !auth.authenticated && (
         <section className="card" aria-labelledby="gate-heading">
           <h2 id="gate-heading">Sign in to see your week</h2>
-          <AccessGate
-            status={auth}
-            onChange={(next) => {
-              setAuth(next);
-              setReloadKey((k) => k + 1);
-            }}
-          />
-          <p className="muted gate-note">
-            Your workouts are personal. Planning works without signing in; saving needs it.
+          <p className="muted">
+            Use Sign in at the top right. Your workouts are personal: planning works without
+            signing in, saving needs it.
           </p>
         </section>
       )}

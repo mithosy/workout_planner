@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
+import { useAuth } from "@/components/auth-context";
 import {
   ApiError,
   generateWorkout,
-  getAuthStatus,
   getCatalog,
   LEVELS,
   listLocations,
@@ -15,7 +14,6 @@ import {
   sessionFromPlan,
   startSession,
   TIME_PRESETS,
-  type AuthStatus,
   type CatalogExercise,
   type GenerateResponse,
   type Location,
@@ -47,7 +45,7 @@ function writePrefs(prefs: Prefs): void {
  *  options folded under "More options". The full form lives on /plan. */
 export function PlanForm({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
-  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const { auth } = useAuth();
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
   const [locationId, setLocationId] = useState<number | null>(null);
@@ -64,11 +62,10 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
   const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([listLocations(), getCatalog(), getAuthStatus()])
-      .then(([locs, cat, a]) => {
+    Promise.all([listLocations(), getCatalog()])
+      .then(([locs, cat]) => {
         setLocations(locs);
         setCatalog(cat.exercises);
-        setAuth(a);
         // start from the last choices (fewer decisions before a workout)
         const prefs = readPrefs();
         const remembered = locs.find((l) => l.id === prefs.locationId);
@@ -175,14 +172,10 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <>
-      {auth?.gate_enabled && (
-        <section className="card">
-          <h2>Access</h2>
-          <AccessGate status={auth} onChange={setAuth} />
-          {!auth.authenticated && (
-            <p className="muted">Generating is open; sign in to start and log a workout.</p>
-          )}
-        </section>
+      {auth?.gate_enabled && !auth.authenticated && (
+        <p className="muted gate-note">
+          Generating is open; sign in (top right) to start and log a workout.
+        </p>
       )}
       <form
         className="card"
