@@ -716,6 +716,33 @@ input[type="number"] {
   margin-top: 12px;
 }
 
+/* ---- back control on detail pages ---- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin: 0 0 6px -6px;
+  padding: 4px 8px 4px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.back-link:hover {
+  color: var(--fg);
+}
+.back-link:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.back-link svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* ---- app header: logo + access control ---- */
 .app-header {
   position: sticky;

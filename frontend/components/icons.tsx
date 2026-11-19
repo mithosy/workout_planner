@@ -54,6 +54,12 @@ export const PlayIcon = (p: Props) => (
   </svg>
 );
 
+export const ChevronLeftIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="m15 6-6 6 6 6" />
+  </svg>
+);
+
 export const ChevronRightIcon = (p: Props) => (
   <svg {...base} {...p}>
     <path d="m9 6 6 6-6 6" />
