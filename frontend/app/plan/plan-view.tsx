@@ -1,4 +1,6 @@
+import { ExerciseFigure } from "@/components/exercise-figure";
 import type { AiInfo, GenerateResponse } from "@/lib/api";
+import { EXERCISE_MEDIA_SOURCE } from "@/lib/exercise-media";
 import { youtubeGuideUrl } from "@/lib/links";
 
 const mins = (s: number) => `${Math.round((s / 60) * 10) / 10} min`;
@@ -111,9 +113,12 @@ export function PlanView({ result, canStart = false, starting = false, startErro
       <ol className="exercise-list">
         {plan.exercises.map((ex, i) => (
           <li key={ex.exercise_id} className="exercise">
-            <strong>
-              {i + 1}. {ex.name}
-            </strong>
+            <div className="exercise-head">
+              <ExerciseFigure id={ex.exercise_id} name={ex.name} size="small" />
+              <strong>
+                {i + 1}. {ex.name}
+              </strong>
+            </div>
             <p>
               {ex.sets} × {ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`} · rest{" "}
               {ex.rest_seconds}s · ≈{mins(ex.estimated_seconds)}
@@ -139,6 +144,13 @@ export function PlanView({ result, canStart = false, starting = false, startErro
           </li>
         ))}
       </ol>
+      <p className="muted media-credit">
+        Photos:{" "}
+        <a href={EXERCISE_MEDIA_SOURCE.url} target="_blank" rel="noopener noreferrer">
+          {EXERCISE_MEDIA_SOURCE.name}
+        </a>
+        , the catalog&rsquo;s source, loaded at view time.
+      </p>
 
       <dl>
         <dt>Warm-up</dt>

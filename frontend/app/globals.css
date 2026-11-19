@@ -967,6 +967,239 @@ input[type="number"] {
   margin-bottom: 6px;
 }
 
+/* ---- Generate page: slider, go-easy chips, skipped picks, exclude sheet, exercise figures ---- */
+.plan-title {
+  margin: 4px 0 2px;
+}
+.plan-form .location-cards {
+  margin-top: 16px;
+}
+.slider-block {
+  margin: 18px 0 6px;
+}
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.row-between .label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.metric-inline {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.slider-block input[type="range"] {
+  width: 100%;
+  height: 36px;
+  margin: 8px 0 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.plan-level {
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+}
+.easy-on {
+  margin: 12px 0;
+}
+.easy-on > summary {
+  padding: 8px 0;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.easy-on > summary .muted {
+  font-weight: 400;
+}
+.not-today {
+  margin: 12px 0 18px;
+}
+.not-today .label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pick-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.pick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.pick-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.plan-form .btn-primary {
+  margin: 6px 0 0;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  max-width: 520px;
+  max-height: 85vh;
+  margin: 0 auto;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.14);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform 0.24s ease,
+    visibility 0s linear 0.24s;
+}
+.sheet.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.24s ease;
+}
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sheet-head h2 {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+}
+.sheet-head p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.sheet-search {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.sheet-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.sheet-row {
+  display: grid;
+  grid-template-columns: auto 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-weight: 400;
+  cursor: pointer;
+}
+.sheet-list li:first-child .sheet-row {
+  border-top: 0;
+}
+.sheet-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.sheet-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+.sheet-text .muted {
+  font-size: 0.78rem;
+}
+.sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+.figure {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+}
+.figure img[data-shown="false"] {
+  opacity: 0;
+}
+.figure-thumb {
+  width: 56px;
+  height: 42px;
+  border-radius: 8px;
+}
+.figure-small {
+  width: 96px;
+  height: 72px;
+}
+.figure-large {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  margin: 6px 0 10px;
+}
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.exercise-head strong {
+  flex: 1;
+}
+.media-credit {
+  margin-top: 10px;
+  font-size: 0.75rem;
+}
+
 /* ---- bottom navigation (design handoff): Today · Progress · Locations ---- */
 .bottom-nav {
   position: fixed;

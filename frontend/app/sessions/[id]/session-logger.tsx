@@ -15,6 +15,7 @@ import {
   type SetLog,
   type WorkoutSession,
 } from "@/lib/api";
+import { ExerciseFigure } from "@/components/exercise-figure";
 import { youtubeGuideUrl } from "@/lib/links";
 
 function describe(err: unknown): string {
@@ -287,6 +288,7 @@ export function SessionLogger({ id }: { id: number }) {
           <ol className="exercise-list">
             {session.exercises.map((ex) => (
               <li key={ex.id} className="exercise">
+                <ExerciseFigure id={ex.exercise_id} name={ex.name} size="large" />
                 <strong>
                   {ex.position}. {ex.name}
                 </strong>

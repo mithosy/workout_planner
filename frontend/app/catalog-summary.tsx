@@ -33,6 +33,11 @@ export function CatalogSummary() {
         </a>{" "}
         @ {provenance.commit.slice(0, 7)} — {provenance.license}
       </dd>
+      <dt>Photos</dt>
+      <dd>
+        Shown from the same repository at view time (two frames per exercise); not imported, and
+        the photos&rsquo; original rights are not verified by this project.
+      </dd>
     </dl>
   );
 }

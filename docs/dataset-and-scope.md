@@ -8,7 +8,7 @@
 | Pinned revision | commit `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5` (default branch `main`, fetched 2026-11-07) |
 | Source checksum | SHA-256 of the pinned `dist/exercises.json` is recorded in `data/sample/exercises.json → provenance.source_sha256` |
 | Licence (metadata) | **Unlicense** — public domain (`LICENSE.md` in the source repo). Exercise names, levels, muscles and instructions are therefore reused freely. |
-| Images | **Not imported.** The repo's README states the data was restructured from `wrkout/exercises.json`; the photos' original authorship is not documented there, so their rights are **not verified**. The MVP does not need images (brief §3). |
+| Images | **Hotlinked at view time, not imported** (issue #34). The app shows the repository's two photos per exercise (`exercises/<id>/0.jpg`, `1.jpg`, start and end position) straight from GitHub as a two-frame loop, with attribution. The README states the data was restructured from `wrkout/exercises.json`; the photos' original authorship is not documented there, so their rights remain **not verified** and nothing is copied into this repository. Without internet access the figures simply do not appear. |
 | Upstream caveat | The source README notes `force`, `mechanic` and `equipment` are incomplete (`null`) for some entries; the selection avoids such entries. |
 
 ## What was imported
