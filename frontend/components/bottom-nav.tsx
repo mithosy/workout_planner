@@ -10,9 +10,15 @@ const LINKS = [
     href: "/",
     label: "Today",
     Icon: HouseIcon,
-    current: (p: string) => p === "/" || p.startsWith("/plan") || p.startsWith("/sessions"),
+    current: (p: string) => p === "/" || p.startsWith("/plan"),
   },
-  { href: "/history", label: "Progress", Icon: ChartIcon, current: (p: string) => p.startsWith("/history") },
+  {
+    href: "/history",
+    label: "Progress",
+    Icon: ChartIcon,
+    // a workout's page belongs to Progress whether it is being logged or reviewed
+    current: (p: string) => p.startsWith("/history") || p.startsWith("/sessions"),
+  },
   {
     href: "/locations",
     label: "Locations",
