@@ -1200,6 +1200,356 @@ input[type="number"] {
   font-size: 0.75rem;
 }
 
+/* ---- plan result (issue #36): header, time card, body map, cards ---- */
+.plan-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.plan-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.plan-head .plan-title {
+  font-size: 1.9rem;
+  margin: 2px 0 0;
+}
+.plan-head .muted {
+  margin: 0;
+}
+.time-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.time-big {
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.time-bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.time-seg {
+  display: block;
+  flex-basis: 0;
+  min-width: 0;
+}
+.time-seg-warm {
+  background: #8fc99b;
+}
+.time-seg-work {
+  background: var(--accent);
+}
+.time-seg-rest {
+  background: #b7cbb9;
+}
+.time-seg-move {
+  background: var(--muted);
+}
+.time-seg-spare {
+  background: transparent;
+}
+.time-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.time-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.time-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.time-dot.time-seg-spare {
+  border: 1px solid #b7cbb9;
+  box-sizing: border-box;
+}
+.mode-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.mode-chip svg {
+  width: 14px;
+  height: 14px;
+}
+.mode-chip-ok {
+  background: var(--soft);
+  border-color: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.mode-chip-warn {
+  border-color: var(--warn);
+  color: var(--warn);
+  font-weight: 600;
+}
+.mode-chip-ai {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--deep-fg);
+  font-weight: 600;
+}
+.ai-why {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.body-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.body-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.body-map {
+  width: 150px;
+  height: 192px;
+  flex-shrink: 0;
+}
+.body-base {
+  fill: #24493a;
+  stroke: #9fb8a6;
+  stroke-width: 1.5;
+}
+.body-lit {
+  fill: #bde9bb;
+}
+.body-caption {
+  font-size: 9px;
+  fill: var(--deep-muted);
+}
+.muscle-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+.muscle-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.muscle-list strong {
+  color: #bde9bb;
+  text-transform: none;
+}
+.body-card p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.plan-start {
+  margin: 4px 0 0;
+}
+.plan-result .btn-primary {
+  margin: 4px 0 0;
+}
+.reshuffle {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.reshuffle svg {
+  width: 16px;
+  height: 16px;
+}
+.warmup-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--soft);
+}
+.warmup-card .figure-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 10px;
+}
+.warmup-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.warmup-text strong {
+  font-size: 0.95rem;
+}
+.warmup-text .muted {
+  font-size: 0.8rem;
+}
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.ex-card p {
+  margin: 0;
+}
+.ex-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ex-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ex-title strong {
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.ex-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.tag-muted {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+.ex-why {
+  font-size: 0.85rem;
+}
+.ex-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.ex-cells > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ex-cells > div + div {
+  border-left: 1px solid var(--border);
+}
+.ex-cells strong {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ex-cells span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.ex-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 16px;
+  font-size: 0.85rem;
+}
+.ex-links .guide-link {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+.ex-howto > summary {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ex-howto ol {
+  padding-left: 20px;
+  margin: 4px 0 8px;
+  font-size: 0.85rem;
+}
+.plan-details {
+  margin-top: 4px;
+}
+.plan-details > summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.plan-details ul {
+  padding-left: 20px;
+  margin: 6px 0;
+  font-size: 0.85rem;
+}
+.plan-details dl {
+  font-size: 0.85rem;
+}
+
 /* ---- bottom navigation (design handoff): Today · Progress · Locations ---- */
 .bottom-nav {
   position: fixed;

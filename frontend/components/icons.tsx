@@ -88,6 +88,26 @@ export const LogOutIcon = (p: Props) => (
   </svg>
 );
 
+export const CheckIcon = (p: Props) => (
+  <svg {...base} {...p} strokeWidth={2.2}>
+    <path d="m5 12 5 5L20 7" />
+  </svg>
+);
+
+export const SparkIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
+  </svg>
+);
+
+export const ShuffleIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M3 7h3.5c1.4 0 2.7.7 3.5 1.8L14 15.2c.8 1.1 2.1 1.8 3.5 1.8H21" />
+    <path d="M21 7h-3.5c-1.4 0-2.7.7-3.5 1.8L13 10M3 17h3.5c1.4 0 2.7-.7 3.5-1.8L11 14" />
+    <path d="m18 4 3 3-3 3M18 14l3 3-3 3" />
+  </svg>
+);
+
 export const CloseIcon = (p: Props) => (
   <svg {...base} {...p}>
     <path d="M6 6l12 12M18 6 6 18" />

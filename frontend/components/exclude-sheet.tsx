@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CatalogExercise } from "@/lib/api";
-import { EXERCISE_MEDIA_SOURCE } from "@/lib/exercise-media";
 import { ExerciseFigure } from "./exercise-figure";
 import { CloseIcon } from "./icons";
 
@@ -96,12 +95,7 @@ export function ExcludeSheet({ open, onClose, exercises, selected, onToggle, loc
           {shown.length === 0 && <li className="muted">Nothing matches.</li>}
         </ul>
         <div className="sheet-foot">
-          <span className="muted">
-            {selected.length} skipped · Photos:{" "}
-            <a href={EXERCISE_MEDIA_SOURCE.url} target="_blank" rel="noopener noreferrer">
-              {EXERCISE_MEDIA_SOURCE.name}
-            </a>
-          </span>
+          <span className="muted">{selected.length} skipped</span>
           <button type="button" className="btn btn-small" onClick={onClose}>
             Done
           </button>

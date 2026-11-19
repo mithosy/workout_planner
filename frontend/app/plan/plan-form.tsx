@@ -119,6 +119,30 @@ export function PlanForm() {
   const toggle = <T,>(list: T[], item: T) =>
     list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
+  async function build(seed?: number) {
+    if (locationId === null) return;
+    setBusy(true);
+    setError(null);
+    writePrefs({ locationId, minutes });
+    try {
+      setResult(
+        await generateWorkout({
+          location_id: locationId,
+          minutes,
+          level,
+          excluded_tags: tags,
+          excluded_exercise_ids: skipped,
+          mode,
+          ...(seed === undefined ? {} : { seed }),
+        }),
+      );
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not build a workout");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function start() {
     if (!result || locationId === null) return;
     const body = sessionFromPlan(locationId, level, result);
@@ -144,28 +168,9 @@ export function PlanForm() {
     <>
       <form
         className="card plan-form"
-        onSubmit={async (e) => {
+        onSubmit={(e) => {
           e.preventDefault();
-          if (locationId === null) return;
-          setBusy(true);
-          setError(null);
-          writePrefs({ locationId, minutes });
-          try {
-            setResult(
-              await generateWorkout({
-                location_id: locationId,
-                minutes,
-                level,
-                excluded_tags: tags,
-                excluded_exercise_ids: skipped,
-                mode,
-              }),
-            );
-          } catch (err) {
-            setError(err instanceof ApiError ? err.message : "Could not build a workout");
-          } finally {
-            setBusy(false);
-          }
+          void build();
         }}
       >
         <span className="overline">Today&rsquo;s session</span>
@@ -322,10 +327,13 @@ export function PlanForm() {
       {result && (
         <PlanView
           result={result}
+          catalog={catalog}
           canStart={canStart}
           starting={starting}
           startError={startError}
           onStart={start}
+          onReshuffle={() => void build(1 + Math.floor(Math.random() * 1_000_000))}
+          reshuffling={busy}
         />
       )}
     </>
