@@ -81,8 +81,9 @@ cp frontend/.env.example frontend/.env.local
 ```
 
 - **Sign-in gate.** Set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and restart the
-  backend; saving then requires signing in with it. Without it, writes are open in development
-  only. In production the backend refuses writes until the secret is set.
+  backend; the app then shows a sign-in screen before any tab, and saving requires the signed-in
+  cookie. Without it, writes are open in development only. In production the backend refuses
+  writes until the secret is set.
 - **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` (a Claude API key from
   https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
   is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say

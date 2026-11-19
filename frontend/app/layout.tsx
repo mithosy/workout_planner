@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { AppHeader } from "@/components/app-header";
 import { AuthProvider } from "@/components/auth-context";
 import { BottomNav } from "@/components/bottom-nav";
+import { RequireSignIn } from "@/components/require-sign-in";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -26,9 +27,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body>
         <AuthProvider>
-          <AppHeader />
-          {children}
-          <BottomNav />
+          <RequireSignIn>
+            <AppHeader />
+            {children}
+            <BottomNav />
+          </RequireSignIn>
         </AuthProvider>
       </body>
     </html>

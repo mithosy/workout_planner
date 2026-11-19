@@ -10,7 +10,7 @@ test("configure → generate → log sets → refresh → history", async ({ pag
 
   // 1. sign in and create a location
   await page.goto("/locations");
-  await page.getByRole("button", { name: "Sign in" }).click(); // opens the header's access panel
+  await expect(page.getByRole("heading", { name: "Sign in to continue." })).toBeVisible();
   await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("banner").getByRole("button", { name: "Account menu" })).toBeVisible();
@@ -89,8 +89,11 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByText(/varied against your last [1-3] sessions?/)).toBeVisible();
 });
 
-test("history and logging are gated", async ({ page }) => {
-  await page.goto("/history");
-  await expect(page.getByText("History is personal: sign in to see it.")).toBeVisible();
-  await expect(page.locator(".history-list")).toHaveCount(0);
+test("every screen is behind the sign-in while the gate is on", async ({ page }) => {
+  for (const path of ["/history", "/plan", "/locations", "/sessions/1", "/profile"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "Sign in to continue." })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
+    await expect(page.locator(".history-list")).toHaveCount(0);
+  }
 });
