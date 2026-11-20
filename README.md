@@ -135,7 +135,10 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
   completed workouts of one month, chosen with a month selector that covers every month since
   your first workout.
-- **Locations** (`/locations`) — create locations and tick their equipment.
+- **Locations** (`/locations`) — one card per place you train: the equipment there, how many catalog
+  exercises the planner can pick at your level, workouts logged there and the last one, with
+  "Plan a workout here". Add or edit in a sheet with a searchable equipment list and a live count; a
+  location with logged workouts cannot be deleted (the API refuses it).
 
 The planner automatically varies the next plan against your last three completed sessions. On
 the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible

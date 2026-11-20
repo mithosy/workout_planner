@@ -1,17 +1,43 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/components/auth-context";
-import { EquipmentPicker } from "@/components/equipment-picker";
+import { canRead, useAuth } from "@/components/auth-context";
+import { PlayIcon, PlusIcon } from "@/components/icons";
+import { LocationSheet } from "@/components/location-sheet";
 import {
   ApiError,
   createLocation,
   deleteLocation,
+  getCatalog,
+  listHistory,
   listLocations,
   updateLocation,
+  type CatalogExercise,
   type Equipment,
+  type HistoryItem,
   type Location,
+  type LocationInput,
+  type UserLevel,
 } from "@/lib/api";
+import { plural, recommendLocation, sameDay } from "@/lib/dashboard";
+import { bestAddition, countFeasible, gearWords } from "@/lib/equipment";
+import { readPlanPrefs, writePlanPrefs } from "@/lib/plan-prefs";
+import { useProfile } from "@/lib/profile";
+
+/** The history endpoint's cap with a window; per-location counts stop there and say so. */
+const HISTORY_MAX = 200;
+/** Below this many feasible exercises the card says plans will be short and names the best add. */
+const LOW_COUNT = 12;
+const PRESETS = ["Home", "Gym", "Hotel room", "Park"];
+/** Subject of the low-count hint, one per selectable item. */
+const ADD_WORDS: Partial<Record<Equipment, string>> = {
+  mat: "A mat",
+  bench: "A bench",
+  dumbbells: "Dumbbells",
+};
+
+type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
 
 function describe(err: unknown): string {
   if (err instanceof ApiError) {
@@ -20,31 +46,86 @@ function describe(err: unknown): string {
   return err instanceof Error ? err.message : "Something went wrong";
 }
 
+const shortDate = (iso: string, now: Date) => {
+  const d = new Date(iso);
+  if (sameDay(d, now)) return "Today";
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+};
+
+/**
+ * Locations tab (issue #43): one card per location built around what the app does with it —
+ * what the planner can pick there, what was logged there, and a way to plan there — plus the
+ * add/edit sheet with searchable equipment. Counts come from the catalog and the history the
+ * app already fetches; nothing is computed on the server.
+ */
 export function LocationsManager() {
+  const router = useRouter();
   const { auth } = useAuth();
+  const profile = useProfile();
+  const allowed = canRead(auth);
   const [locations, setLocations] = useState<Location[] | null>(null);
+  const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
+  const [history, setHistory] = useState<HistoryItem[] | null>(null);
+  const [now, setNow] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [newName, setNewName] = useState("");
-  const [newEquipment, setNewEquipment] = useState<Equipment[]>([]);
-  const [editing, setEditing] = useState<Location | null>(null);
+  const [sheet, setSheet] = useState<Sheet>({ mode: "add" });
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetSession, setSheetSession] = useState(0);
 
   useEffect(() => {
-    listLocations()
-      .then(setLocations)
+    const to = new Date();
+    to.setDate(to.getDate() + 1);
+    const window = { from: "2000-01-01T00:00:00.000Z", to: to.toISOString() };
+    Promise.all([
+      listLocations(),
+      getCatalog(),
+      allowed ? listHistory(HISTORY_MAX, window) : Promise.resolve(null),
+    ])
+      .then(([locs, cat, hist]) => {
+        setLocations(locs);
+        setCatalog(cat.exercises);
+        setHistory(hist);
+        setNow(new Date());
+      })
       .catch((err) => setError(describe(err)));
-  }, []);
+  }, [allowed]);
 
   const canWrite = auth?.authenticated ?? false;
+  const level: UserLevel = profile.level;
 
-  async function run(action: () => Promise<void>) {
-    setError(null);
-    try {
-      await action();
-      setLocations(await listLocations());
-    } catch (err) {
-      setError(describe(err));
-    }
+  function openSheet(next: Sheet) {
+    setSheet(next);
+    setSheetOpen(true);
+    setSheetSession((s) => s + 1);
   }
+  async function refresh() {
+    setLocations(await listLocations());
+  }
+  async function save(input: LocationInput) {
+    if (sheet.mode === "edit") await updateLocation(sheet.location.id, input);
+    else await createLocation(input);
+    await refresh();
+    setSheetOpen(false);
+  }
+  async function remove() {
+    if (sheet.mode !== "edit") return;
+    await deleteLocation(sheet.location.id);
+    await refresh();
+    setSheetOpen(false);
+  }
+  function planHere(loc: Location) {
+    writePlanPrefs({ ...readPlanPrefs(), locationId: loc.id });
+    router.push("/plan");
+  }
+
+  const loggedAt = (loc: Location) => (history ?? []).filter((h) => h.location_name === loc.name);
+  const last = history?.[0] ?? null;
+  const rec = locations && locations.length > 1 ? recommendLocation(locations, last) : null;
+  const sheetInitial =
+    sheet.mode === "edit"
+      ? { name: sheet.location.name, equipment: sheet.location.equipment }
+      : { name: sheet.name ?? "", equipment: [] as Equipment[] };
+  const sheetWorkouts = sheet.mode === "edit" ? loggedAt(sheet.location).length : 0;
 
   return (
     <>
@@ -54,125 +135,162 @@ export function LocationsManager() {
         </p>
       )}
 
-      <section className="card" aria-labelledby="list-heading">
-        <h2 id="list-heading">Your locations</h2>
-        {locations === null ? (
-          <p className="muted">Loading…</p>
-        ) : locations.length === 0 ? (
-          <p className="muted">No locations yet. Add one below.</p>
-        ) : (
-          <ul className="location-list">
-            {locations.map((loc) =>
-              editing?.id === loc.id ? (
-                <li key={loc.id} className="location-edit">
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      run(async () => {
-                        await updateLocation(loc.id, {
-                          name: editing.name,
-                          equipment: editing.equipment,
-                        });
-                        setEditing(null);
-                      });
-                    }}
-                  >
-                    <label htmlFor={`edit-name-${loc.id}`}>Name</label>
-                    <input
-                      id={`edit-name-${loc.id}`}
-                      value={editing.name}
-                      maxLength={80}
-                      required
-                      onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-                    />
-                    <EquipmentPicker
-                      idPrefix={`edit-${loc.id}`}
-                      value={editing.equipment}
-                      onChange={(equipment) => setEditing({ ...editing, equipment })}
-                    />
-                    <div className="row">
-                      <button type="submit" className="btn" disabled={!canWrite}>
-                        Save
-                      </button>
-                      <button type="button" className="btn btn-quiet" onClick={() => setEditing(null)}>
-                        Cancel
-                      </button>
-                    </div>
-                  </form>
-                </li>
-              ) : (
-                <li key={loc.id}>
-                  <div className="location-row">
-                    <div>
-                      <strong>{loc.name}</strong>
-                      <div className="chips">
-                        <span className="chip chip-fixed">bodyweight</span>
-                        {loc.equipment.map((e) => (
-                          <span key={e} className="chip chip-on">
-                            {e}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="row">
-                      <button
-                        type="button"
-                        className="btn btn-quiet"
-                        disabled={!canWrite}
-                        onClick={() => setEditing({ ...loc })}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-quiet btn-danger"
-                        disabled={!canWrite}
-                        onClick={() => {
-                          if (window.confirm(`Delete "${loc.name}"?`)) {
-                            run(() => deleteLocation(loc.id));
-                          }
-                        }}
-                      >
-                        Delete
-                      </button>
-                    </div>
+      {locations === null ? (
+        <p className="muted">Loading…</p>
+      ) : locations.length === 0 ? (
+        <FirstRun
+          catalog={catalog}
+          level={level}
+          onPreset={(name) => openSheet({ mode: "add", name })}
+        />
+      ) : (
+        <div className="loc-list">
+          {locations.map((loc) => {
+            const count = countFeasible(catalog, loc.equipment, level);
+            const logged = loggedAt(loc);
+            const better = count < LOW_COUNT ? bestAddition(catalog, loc.equipment, level) : null;
+            const suggested = rec?.location.id === loc.id;
+            return (
+              <section key={loc.id} className="loc" aria-labelledby={`loc-${loc.id}`}>
+                <div className="loc-head">
+                  <div>
+                    {suggested && <span className="loc-badge">Suggested next</span>}
+                    <h2 id={`loc-${loc.id}`}>{loc.name}</h2>
+                    <p className="muted">{gearWords(loc.equipment)}</p>
                   </div>
-                </li>
-              ),
-            )}
-          </ul>
-        )}
-      </section>
+                  <button
+                    type="button"
+                    className="link-button"
+                    aria-label={`Edit ${loc.name}`}
+                    onClick={() => openSheet({ mode: "edit", location: loc })}
+                  >
+                    Edit
+                  </button>
+                </div>
+                <div className="loc-cells">
+                  <div>
+                    <strong className={count < LOW_COUNT ? "is-low" : ""}>{count}</strong>
+                    <span>exercises at your level</span>
+                  </div>
+                  <div>
+                    <strong>
+                      {history
+                        ? `${logged.length}${history.length >= HISTORY_MAX ? "+" : ""}`
+                        : "—"}
+                    </strong>
+                    <span>{logged.length === 1 ? "workout" : "workouts"}</span>
+                  </div>
+                  <div>
+                    <strong>
+                      {logged[0] && now ? shortDate(logged[0].completed_at, now) : "—"}
+                    </strong>
+                    <span>last workout</span>
+                  </div>
+                </div>
+                {better && (
+                  <p className="loc-hint">
+                    Short plans here. {ADD_WORDS[better.item]} would make it {better.count}{" "}
+                    exercises.
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className={`plan-here ${suggested || locations.length === 1 ? "is-primary" : ""}`}
+                  onClick={() => planHere(loc)}
+                >
+                  <PlayIcon />
+                  Plan a workout here
+                </button>
+              </section>
+            );
+          })}
+        </div>
+      )}
 
-      <section className="card" aria-labelledby="add-heading">
-        <h2 id="add-heading">Add a location</h2>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            run(async () => {
-              await createLocation({ name: newName, equipment: newEquipment });
-              setNewName("");
-              setNewEquipment([]);
-            });
-          }}
+      {locations !== null && (
+        <button
+          type="button"
+          className="loc-add"
+          disabled={!canWrite}
+          onClick={() => openSheet({ mode: "add" })}
         >
-          <label htmlFor="new-name">Name</label>
-          <input
-            id="new-name"
-            value={newName}
-            placeholder="Home, Gym, Hotel…"
-            maxLength={80}
-            required
-            onChange={(e) => setNewName(e.target.value)}
-          />
-          <EquipmentPicker idPrefix="new" value={newEquipment} onChange={setNewEquipment} />
-          <button type="submit" className="btn" disabled={!canWrite || !newName.trim()}>
-            Add location
-          </button>
-          {!canWrite && auth?.gate_enabled && (
-            <p className="muted">Sign in (top right) to add or change locations.</p>
-          )}
-        </form>
+          <PlusIcon />
+          Add a location
+        </button>
+      )}
+      {!canWrite && auth?.gate_enabled && (
+        <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
+      )}
+      <p className="muted loc-note">
+        The catalog knows dumbbells, bench and mat. Anything else counts as bodyweight.
+      </p>
+
+      <LocationSheet
+        open={sheetOpen}
+        session={sheetSession}
+        mode={sheet.mode}
+        initial={sheetInitial}
+        workouts={sheetWorkouts}
+        catalog={catalog}
+        level={level}
+        canWrite={canWrite}
+        onClose={() => setSheetOpen(false)}
+        onSave={save}
+        onDelete={remove}
+      />
+    </>
+  );
+}
+
+function FirstRun({
+  catalog,
+  level,
+  onPreset,
+}: {
+  catalog: CatalogExercise[];
+  level: UserLevel;
+  onPreset: (name: string) => void;
+}) {
+  const rows: { label: string; equipment: Equipment[] }[] = [
+    { label: "Bodyweight", equipment: [] },
+    { label: "+ Mat", equipment: ["mat"] },
+    { label: "+ Dumbbells", equipment: ["dumbbells"] },
+    { label: "All three", equipment: ["dumbbells", "bench", "mat"] },
+  ];
+  const counts = rows.map((r) => countFeasible(catalog, r.equipment, level));
+  const max = Math.max(1, ...counts);
+  return (
+    <>
+      <section className="rec first-run" aria-labelledby="first-title">
+        <span className="overline">First step</span>
+        <h2 id="first-title">Add one place you train and what is there.</h2>
+        <p>
+          Every plan starts from a location. Add a second one later and Today will suggest between
+          them.
+        </p>
+        <div className="presets">
+          {PRESETS.map((name) => (
+            <button key={name} type="button" className="preset" onClick={() => onPreset(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="unlock" aria-labelledby="unlock-title">
+        <h2 id="unlock-title">What equipment unlocks at your level</h2>
+        {rows.map((r, i) => (
+          <div key={r.label} className="unlock-row">
+            <span>{r.label}</span>
+            <span className="unlock-bar" aria-hidden="true">
+              <span style={{ width: `${(counts[i] / max) * 100}%` }} />
+            </span>
+            <strong>{counts[i]}</strong>
+          </div>
+        ))}
+        <p className="muted small">
+          {plural(catalog.length, "exercise")} in the catalog; counts are for the {level} level. The
+          same numbers update live in the add sheet as you tick equipment.
+        </p>
       </section>
     </>
   );

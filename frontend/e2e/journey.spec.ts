@@ -14,15 +14,24 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("banner").getByRole("button", { name: "Account menu" })).toBeVisible();
-  await page.getByLabel("Name").fill(name);
-  await page.locator("#new-dumbbells").check();
-  await page.locator("#new-mat").check();
-  await page.getByRole("button", { name: "Add location" }).click();
-  await expect(page.locator(".location-list").getByText(name)).toBeVisible();
+  await page.getByRole("button", { name: "Add a location" }).click();
+  const sheet = page.getByRole("dialog", { name: "Add a location" });
+  await sheet.getByLabel("Name").fill(name);
+  await sheet.getByLabel("Search equipment").fill("dumb");
+  await expect(sheet.getByRole("checkbox", { name: /^Mat/ })).toHaveCount(0);
+  await sheet.getByRole("checkbox", { name: /^Dumbbells/ }).check();
+  await sheet.getByRole("button", { name: "Clear search" }).click();
+  await sheet.getByRole("checkbox", { name: /^Mat/ }).check();
+  await expect(sheet.getByRole("button", { name: "Remove Mat" })).toBeVisible();
+  await sheet.getByRole("button", { name: "Add location" }).click();
+  const card = page.getByRole("region", { name });
+  await expect(card).toBeVisible();
+  await expect(card.getByText("Dumbbells · Mat")).toBeVisible();
 
-  // 2. generate a 30-minute beginner plan for it
-  await page.goto("/plan");
-  await page.getByRole("radio", { name: new RegExp(name) }).check();
+  // 2. "Plan a workout here" opens the plan form with the location selected; 30-minute plan
+  await card.getByRole("button", { name: "Plan a workout here" }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+  await expect(page.getByRole("radio", { name: new RegExp(name) })).toBeChecked();
   await page.getByLabel("Time available").fill("30");
   await page.getByRole("button", { name: "Build my workout" }).click();
   await expect(page.getByRole("heading", { name: /Your workout/ })).toBeVisible();

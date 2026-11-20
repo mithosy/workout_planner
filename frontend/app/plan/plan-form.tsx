@@ -19,29 +19,14 @@ import {
   type RestrictionTag,
   type UserLevel,
 } from "@/lib/api";
+import { feasibleWith } from "@/lib/equipment";
+import { readPlanPrefs as readPrefs, writePlanPrefs as writePrefs } from "@/lib/plan-prefs";
 import { useProfile } from "@/lib/profile";
 import { PlanView } from "./plan-view";
 
-const PREFS_KEY = "awp.plan-prefs";
-type Prefs = { locationId?: number; minutes?: number };
 const MIN_MINUTES = 15;
 const MAX_MINUTES = 60;
 const STEP_MINUTES = 5;
-
-function readPrefs(): Prefs {
-  try {
-    return JSON.parse(window.localStorage.getItem(PREFS_KEY) ?? "{}") as Prefs;
-  } catch {
-    return {}; // private mode or blocked storage: the form simply starts from its defaults
-  }
-}
-function writePrefs(prefs: Prefs): void {
-  try {
-    window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
-  } catch {
-    /* a convenience only */
-  }
-}
 
 /** Plain words for the catalog's restriction tags, one to one. */
 const EASY_ON: { tag: RestrictionTag; label: string }[] = [
@@ -55,18 +40,9 @@ const EASY_ON: { tag: RestrictionTag; label: string }[] = [
   { tag: "inverted", label: "Nothing upside down" },
 ];
 
-/** Mirrors backend rules.LEVEL_ALLOWS: expert-tagged exercises are never prescribed. */
-const LEVEL_ALLOWS: Record<UserLevel, string[]> = {
-  beginner: ["beginner"],
-  intermediate: ["beginner", "intermediate"],
-};
-
 /** What the planner could pick at this location for this level (same test as the backend). */
 export function feasibleAt(ex: CatalogExercise, location: Location, level: UserLevel): boolean {
-  return (
-    LEVEL_ALLOWS[level].includes(ex.level) &&
-    ex.equipment.every((e) => e === "bodyweight" || location.equipment.includes(e))
-  );
+  return feasibleWith(ex, location.equipment, level);
 }
 
 export function PlanForm() {

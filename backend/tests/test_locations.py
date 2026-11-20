@@ -58,3 +58,32 @@ def test_locations_persist_across_backend_restart(tmp_path: Path, monkeypatch) -
     with make_client(db, monkeypatch) as second:  # fresh app process, same file
         locs = second.get("/api/locations").json()
     assert [(loc["name"], loc["equipment"]) for loc in locs] == [("Home", ["dumbbells", "mat"])]
+
+
+def test_delete_refused_while_workouts_are_logged_there(client: TestClient) -> None:
+    """Issue #43: Progress keeps the location's name, so a used location cannot be deleted."""
+    loc = client.post("/api/locations", json={"name": "Home", "equipment": ["dumbbells"]}).json()
+    plan = client.post(
+        "/api/workouts/generate",
+        json={"location_id": loc["id"], "minutes": 20, "level": "beginner", "use_history": False},
+    ).json()["plan"]
+    first = plan["exercises"][0]
+    started = client.post(
+        "/api/sessions",
+        json={
+            "location_id": loc["id"],
+            "level": "beginner",
+            "minutes": 20,
+            "exercises": [
+                {k: first[k] for k in ("exercise_id", "sets", "reps", "hold_seconds", "reason")}
+            ],
+        },
+    )
+    assert started.status_code == 201, started.text
+
+    res = client.delete(f"/api/locations/{loc['id']}")
+    assert res.status_code == 409
+    assert "1 logged workout" in res.json()["detail"]
+
+    assert client.delete(f"/api/sessions/{started.json()['id']}").status_code == 204
+    assert client.delete(f"/api/locations/{loc['id']}").status_code == 204
