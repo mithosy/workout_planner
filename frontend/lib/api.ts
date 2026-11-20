@@ -202,6 +202,8 @@ export type SessionExercise = {
   exercise_id: string;
   name: string;
   position: number;
+  /** The session's warm-up is one timed block; everything else is a main exercise (#42). */
+  role: "main" | "warm_up";
   sets: number;
   reps: number | null;
   hold_seconds: number | null;
@@ -239,6 +241,7 @@ export type SessionStart = {
     hold_seconds: number | null;
     reason: string;
     load?: LoadSuggestion | null;
+    role?: "main" | "warm_up";
   }[];
 };
 export type SetInput = {
@@ -269,20 +272,39 @@ export function sessionFromPlan(
   result: GenerateResponse,
 ): SessionStart | null {
   if (!result.plan) return null;
+  const { warm_up } = result.plan;
+  // the warm-up is the session's first timed block when the planner picked a catalog exercise (#42)
+  const warmUp: SessionStart["exercises"] = warm_up.exercise_id
+    ? [
+        {
+          exercise_id: warm_up.exercise_id,
+          sets: 1,
+          reps: null,
+          hold_seconds: warm_up.minutes * 60,
+          reason: warm_up.suggestion,
+          load: null,
+          role: "warm_up",
+        },
+      ]
+    : [];
   return {
     location_id: locationId,
     level,
     minutes: result.plan.minutes_budget,
     requested_mode: result.requested_mode,
     actual_mode: result.actual_mode,
-    exercises: result.plan.exercises.map((e) => ({
-      exercise_id: e.exercise_id,
-      sets: e.sets,
-      reps: e.reps,
-      hold_seconds: e.hold_seconds,
-      reason: e.reason,
-      load: e.load,
-    })),
+    exercises: [
+      ...warmUp,
+      ...result.plan.exercises.map((e) => ({
+        exercise_id: e.exercise_id,
+        sets: e.sets,
+        reps: e.reps,
+        hold_seconds: e.hold_seconds,
+        reason: e.reason,
+        load: e.load,
+        role: "main" as const,
+      })),
+    ],
   };
 }
 

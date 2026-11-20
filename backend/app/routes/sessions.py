@@ -61,6 +61,7 @@ class ExerciseIn(BaseModel):
     )
     reason: str = Field(default="", max_length=500)
     load: LoadSuggestion | None = None  # what the plan showed; kept with the session (#39)
+    role: Literal["main", "warm_up"] = "main"  # the warm-up is one timed block (#42)
 
     @model_validator(mode="after")
     def _one_unit(self) -> "ExerciseIn":
@@ -150,6 +151,7 @@ class SessionExerciseOut(BaseModel):
     exercise_id: str
     name: str
     position: int
+    role: Literal["main", "warm_up"]
     sets: int
     reps: int | None
     hold_seconds: int | None
@@ -228,6 +230,7 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 exercise_id=se.exercise_id,
                 name=se.exercise.name,
                 position=se.position,
+                role="warm_up" if se.role == "warm_up" else "main",
                 sets=se.planned_sets,
                 reps=se.planned_reps,
                 hold_seconds=se.planned_hold_seconds,
@@ -341,7 +344,7 @@ def recent_exercise_ids(db: Session, limit: int = rules.HISTORY_WINDOW) -> list[
     """Exercise ids actually performed (≥ 1 logged set) in the last completed sessions, most
     recent first. This is the planner's `recent_sessions` input (docs/planner-rules.md §2)."""
     return [
-        [se.exercise_id for se in s.exercises if se.set_logs]
+        [se.exercise_id for se in s.exercises if se.set_logs and se.role != "warm_up"]
         for s in _completed_sessions(db, limit)
     ]
 
@@ -373,6 +376,7 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
                 planned_reps=e.reps,
                 planned_hold_seconds=e.hold_seconds,
                 reason=e.reason,
+                role=e.role,
                 suggested_weight_kg=e.load.weight_kg if e.load else None,
                 suggestion_change=e.load.change if e.load else None,
                 suggestion_source=e.load.source if e.load else None,

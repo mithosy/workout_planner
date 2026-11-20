@@ -166,6 +166,51 @@ def test_exercise_finish_requires_login_when_gated(gated_client: TestClient) -> 
     assert gated_client.post("/api/sessions/1/exercises/1/finish").status_code == 401
 
 
+def test_warm_up_is_a_timed_block_outside_the_history(client: TestClient) -> None:
+    """Issue #42: the warm-up joins the session as one block and never skews variety."""
+    from sqlalchemy.orm import Session
+
+    from app.db import get_engine
+    from app.routes.sessions import recent_exercise_ids
+
+    loc = _location(client)
+    plan = _plan(client, loc)
+    assert plan["warm_up"]["exercise_id"], "the test location has a catalog warm-up"
+    body = _start_body(loc, plan)
+    body["exercises"].insert(
+        0,
+        {
+            "exercise_id": plan["warm_up"]["exercise_id"],
+            "sets": 1,
+            "reps": None,
+            "hold_seconds": plan["warm_up"]["minutes"] * 60,
+            "reason": plan["warm_up"]["suggestion"],
+            "role": "warm_up",
+        },
+    )
+    res = client.post("/api/sessions", json=body)
+    assert res.status_code == 201, res.text
+    s = res.json()
+    warm, first_main = s["exercises"][0], s["exercises"][1]
+    assert warm["role"] == "warm_up" and warm["hold_seconds"] == 180 and warm["sets"] == 1
+    assert first_main["role"] == "main" and warm["position"] == 1
+    for ex, unit in ((warm, {"hold_seconds": 170, "active_seconds": 170}), (first_main, None)):
+        unit = unit or (
+            {"reps": ex["reps"]} if ex["reps"] is not None else {"hold_seconds": ex["hold_seconds"]}
+        )
+        ok = client.post(
+            f"/api/sessions/{s['id']}/exercises/{ex['id']}/sets", json={"set_number": 1, **unit}
+        )
+        assert ok.status_code == 200, ok.text
+    assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 200
+    again = client.get(f"/api/sessions/{s['id']}").json()
+    assert again["exercises"][0]["role"] == "warm_up"
+    with Session(get_engine()) as db:
+        recent = recent_exercise_ids(db)
+    assert recent and first_main["exercise_id"] in recent[0]
+    assert warm["exercise_id"] not in recent[0]
+
+
 def test_complete_requires_a_logged_set(client: TestClient) -> None:
     s = _start(client)
     assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 422

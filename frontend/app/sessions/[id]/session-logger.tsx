@@ -43,8 +43,12 @@ const clock = (ms: number, ceil = false) => {
   const s = Math.max(0, (ceil ? Math.ceil : Math.floor)(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
+const isWarmUp = (ex: SessionExercise) => ex.role === "warm_up";
+const warmMinutes = (ex: SessionExercise) => Math.max(1, Math.round((ex.hold_seconds ?? 0) / 60));
 const planText = (ex: SessionExercise) =>
-  `${ex.sets} × ${ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`}`;
+  isWarmUp(ex)
+    ? `${warmMinutes(ex)} min · easy pace`
+    : `${ex.sets} × ${ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`}`;
 const setText = (l: SetLog) =>
   [
     l.reps !== null ? `${l.reps} reps` : `${l.hold_seconds}s hold`,
@@ -148,6 +152,13 @@ export function SessionLogger({ id }: { id: number }) {
   const logged = session?.exercises.reduce((n, ex) => n + ex.set_logs.length, 0) ?? 0;
   const done = session?.exercises.filter((ex) => ex.completed_at !== null).length ?? 0;
   const current = session?.exercises.find((ex) => view.kind !== "overview" && ex.id === view.id) ?? null;
+  const mains = session?.exercises.filter((ex) => !isWarmUp(ex)) ?? [];
+  /** "Warm-up" or "Exercise 2 of 4", counting main exercises only. */
+  const headingOf = (ex: SessionExercise) =>
+    isWarmUp(ex) ? "Warm-up" : `Exercise ${mains.findIndex((m) => m.id === ex.id) + 1} of ${mains.length}`;
+  /** "Warm-up · Star Jump" or "2. Dumbbell Row" for lists. */
+  const titleOf = (ex: SessionExercise) =>
+    isWarmUp(ex) ? `Warm-up · ${ex.name}` : `${mains.findIndex((m) => m.id === ex.id) + 1}. ${ex.name}`;
 
   const reload = async () => setSession(await getSession(id));
 
@@ -167,7 +178,7 @@ export function SessionLogger({ id }: { id: number }) {
   if (current && editable && view.kind === "player") {
     return (
       <Player
-        session={session}
+        heading={headingOf(current)}
         exercise={current}
         instructions={catalog.get(current.exercise_id)?.instructions ?? []}
         onBack={() => setView({ kind: "overview" })}
@@ -179,6 +190,7 @@ export function SessionLogger({ id }: { id: number }) {
     return (
       <Review
         session={session}
+        heading={headingOf(current)}
         exercise={current}
         logs={view.logs}
         onBack={() => setView({ kind: "player", id: current.id })}
@@ -196,7 +208,7 @@ export function SessionLogger({ id }: { id: number }) {
         <TopBar
           back="Session"
           onBack={() => setView({ kind: "overview" })}
-          middle={`Exercise ${current.position} of ${session.exercises.length}`}
+          middle={headingOf(current)}
           right={editable ? "finished" : "logged"}
         />
         <h2 className="plan-title">{current.name}</h2>
@@ -260,9 +272,7 @@ export function SessionLogger({ id }: { id: number }) {
               <button type="button" className={`session-row ${finished ? "is-done" : ""}`} onClick={open}>
                 <ExerciseFigure id={ex.exercise_id} name={ex.name} size="thumb" loop={false} />
                 <span className="session-text">
-                  <strong>
-                    {ex.position}. {ex.name}
-                  </strong>
+                  <strong>{titleOf(ex)}</strong>
                   <span className="muted">{planText(ex)}</span>
                   <span className={finished ? "session-status is-done" : "session-status"}>
                     {finished && <CheckIcon />}
@@ -323,9 +333,7 @@ export function SessionLogger({ id }: { id: number }) {
             <h3>What you logged</h3>
             {session.exercises.map((ex) => (
               <div key={ex.id} className="done-block">
-                <strong>
-                  {ex.position}. {ex.name}
-                </strong>
+                <strong>{titleOf(ex)}</strong>
                 <ul className="done-sets">
                   {ex.set_logs.length === 0 && <li className="muted">No sets logged</li>}
                   {ex.set_logs.map((l) => (
@@ -353,13 +361,13 @@ export function SessionLogger({ id }: { id: number }) {
 // ---------------------------------------------------------------------------------------------
 
 function Player({
-  session,
+  heading,
   exercise,
   instructions,
   onBack,
   onFinish,
 }: {
-  session: WorkoutSession;
+  heading: string;
   exercise: SessionExercise;
   instructions: string[];
   onBack: () => void;
@@ -431,13 +439,14 @@ function Player({
       <TopBar
         back="Session"
         onBack={onBack}
-        middle={`Exercise ${exercise.position} of ${session.exercises.length}`}
+        middle={heading}
         right={`${clock(totalActive)} active`}
       />
       <div>
         <h2 className="plan-title">{exercise.name}</h2>
         <p className="muted player-line">
-          {planText(exercise)} · {exercise.rest_seconds} s rest
+          {planText(exercise)}
+          {!isWarmUp(exercise) && ` · ${exercise.rest_seconds} s rest`}
           {instructions.length > 0 && (
             <>
               {" · "}
@@ -473,13 +482,24 @@ function Player({
             {t.setIndex + 1}
             <span className="cell-of"> / {exercise.sets}</span>
           </strong>
-          <span>set</span>
+          <span>{isWarmUp(exercise) ? "block" : "set"}</span>
         </div>
         <div>
-          <strong>{exercise.reps !== null ? exercise.reps : `${exercise.hold_seconds}s`}</strong>
-          <span>{exercise.reps !== null ? "reps" : "hold"}</span>
+          <strong>
+            {isWarmUp(exercise)
+              ? `${warmMinutes(exercise)} min`
+              : exercise.reps !== null
+                ? exercise.reps
+                : `${exercise.hold_seconds}s`}
+          </strong>
+          <span>{isWarmUp(exercise) ? "target" : exercise.reps !== null ? "reps" : "hold"}</span>
         </div>
-        {exercise.load ? (
+        {isWarmUp(exercise) ? (
+          <div>
+            <strong>easy</strong>
+            <span>effort</span>
+          </div>
+        ) : exercise.load ? (
           <div className="cell-load">
             <strong>{exercise.load.weight_kg !== null ? `${exercise.load.weight_kg} kg` : "your pick"}</strong>
             <span>
@@ -520,9 +540,11 @@ function Player({
         </button>
       </div>
       <p className="muted center small">
-        {resting
-          ? "Rest is recorded separately. Press Start when you are ready."
-          : `Next set starts a ${exercise.rest_seconds} s rest. Back a set clears the previous one.`}
+        {isWarmUp(exercise)
+          ? "Move easily until the target, then press Finish."
+          : resting
+            ? "Rest is recorded separately. Press Start when you are ready."
+            : `Next set starts a ${exercise.rest_seconds} s rest. Back a set clears the previous one.`}
       </p>
     </section>
   );
@@ -534,6 +556,7 @@ type Draft = { value: string; weight: string; effort: string };
 
 function Review({
   session,
+  heading,
   exercise,
   logs,
   onBack,
@@ -541,6 +564,7 @@ function Review({
   onSaved,
 }: {
   session: WorkoutSession;
+  heading: string;
   exercise: SessionExercise;
   logs: SetTime[];
   onBack: () => void;
@@ -602,7 +626,7 @@ function Review({
       <TopBar
         back="Exercise"
         onBack={onBack}
-        middle={`Exercise ${exercise.position} of ${session.exercises.length}`}
+        middle={heading}
         right={`${clock(totalActive)} active`}
       />
       <div className="review-head">
@@ -612,7 +636,7 @@ function Review({
         <div>
           <h2 className="plan-title">Nice work.</h2>
           <p className="muted">
-            {exercise.name} · {timed.length} of {exercise.sets} sets recorded
+            {exercise.name} · {timed.length} of {exercise.sets} {isWarmUp(exercise) ? "blocks" : "sets"} recorded
           </p>
         </div>
       </div>
@@ -645,18 +669,22 @@ function Review({
                 value={drafts[i].value}
                 onChange={(e) => edit(i, { value: e.target.value })}
               />
-              <input
-                id={`${prefix}-weight`}
-                aria-label={`Weight kg, set ${l.setNumber}`}
-                type="number"
-                inputMode="decimal"
-                min={0.5}
-                max={500}
-                step={0.5}
-                placeholder="—"
-                value={drafts[i].weight}
-                onChange={(e) => edit(i, { weight: e.target.value })}
-              />
+              {isWarmUp(exercise) ? (
+                <span className="muted center">—</span>
+              ) : (
+                <input
+                  id={`${prefix}-weight`}
+                  aria-label={`Weight kg, set ${l.setNumber}`}
+                  type="number"
+                  inputMode="decimal"
+                  min={0.5}
+                  max={500}
+                  step={0.5}
+                  placeholder="—"
+                  value={drafts[i].weight}
+                  onChange={(e) => edit(i, { weight: e.target.value })}
+                />
+              )}
               <select
                 id={`${prefix}-effort`}
                 aria-label={`Effort, set ${l.setNumber}`}

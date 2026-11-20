@@ -41,8 +41,11 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByText(/0 of \d+ exercises completed/)).toBeVisible();
   const rows = page.locator(".session-list .session-row");
   expect(await rows.count()).toBeGreaterThanOrEqual(3);
-  await expect(rows.first()).toContainText("Not yet");
-  await rows.first().click();
+  // the warm-up is the first row (issue #42); the journey times the first main exercise
+  await expect(rows.first()).toContainText("Warm-up");
+  const mainRows = rows.filter({ hasNotText: "Warm-up" });
+  await expect(mainRows.first()).toContainText("Not yet");
+  await mainRows.first().click();
   await page.getByRole("button", { name: "Start set" }).click();
   await page.waitForTimeout(1300); // the set has to be timed to count
   await page.getByRole("button", { name: "Finish exercise" }).click();
@@ -55,11 +58,11 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await page.getByLabel("Add a note (optional)").fill("Felt strong");
   await page.getByRole("button", { name: "Save and back to session" }).click();
   await expect(page.getByText(/1 of \d+ exercises completed/)).toBeVisible();
-  await expect(rows.first()).toContainText("Completed · 1 set");
+  await expect(mainRows.first()).toContainText("Completed · 1 set");
 
   // 4. refresh: the timed set, its numbers and the note are still there (loaded from the API)
   await page.reload();
-  const reloadedRows = page.locator(".session-list .session-row");
+  const reloadedRows = page.locator(".session-list .session-row").filter({ hasNotText: "Warm-up" });
   await expect(reloadedRows.first()).toContainText("Completed · 1 set");
   await reloadedRows.first().click();
   await expect(page.getByText(/8 reps · 12\.5 kg · effort 7\/10|8s hold · 12\.5 kg · effort 7\/10/)).toBeVisible();
