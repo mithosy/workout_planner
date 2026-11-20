@@ -123,8 +123,11 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   order the exercises come from your profile. Last choices are remembered in the browser. Each
   exercise shows its two photos (start and end position, served from the app's database) as a
   loop, its instructions and a "Guide on YouTube" link (a search, opened in a new tab).
-- **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
-  weight and effort per set, an optional "how it felt" note per exercise, then finish.
+- **Start this workout** opens the session (`/sessions/{id}`): an overview of the exercises with
+  their status, in any order. Opening one shows its photo loop and a set timer: Start/Pause/Resume
+  (paused time never counts), Next starts the planned rest, Back redoes the previous set, Finish
+  reviews the timed sets (reps or seconds, optional weight and effort, "how it felt") and saves
+  them with their active and rest time. Finish workout closes the session.
 - **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
   completed workouts of one month, chosen with a month selector that covers every month since

@@ -108,6 +108,26 @@ export const ShuffleIcon = (p: Props) => (
   </svg>
 );
 
+export const PauseIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M8 5v14M16 5v14" />
+  </svg>
+);
+
+export const SkipBackIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M7 5v14" />
+    <path d="M18 6.5v11L9.5 12Z" />
+  </svg>
+);
+
+export const SkipForwardIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M17 5v14" />
+    <path d="M6 6.5v11l8.5-5.5Z" />
+  </svg>
+);
+
 export const CloseIcon = (p: Props) => (
   <svg {...base} {...p}>
     <path d="M6 6l12 12M18 6 6 18" />

@@ -34,30 +34,38 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   const planned = await page.locator(".exercise-list .exercise").count();
   expect(planned).toBeGreaterThanOrEqual(3);
 
-  // 3. start it and log the first set of the first exercise
+  // 3. start it: the session overview lists every exercise; open the first one, time a set,
+  //    finish the exercise and correct the numbers in the review (issues #37, #38)
   await page.getByRole("button", { name: "Start this workout" }).click();
   await expect(page).toHaveURL(/\/sessions\/\d+$/);
-  await expect(page.getByText("started", { exact: true })).toBeVisible();
-  const firstForm = page.locator("form.set-row").first();
-  await firstForm.getByLabel(/Reps|Seconds/).fill("8");
-  await firstForm.getByLabel("Weight kg").fill("12.5");
-  await firstForm.getByLabel("Effort").selectOption("7");
-  await firstForm.getByRole("button", { name: "Save set" }).click();
-  await expect(firstForm.getByRole("button", { name: "Update" })).toBeVisible();
-  await expect(page.getByText("1 set logged")).toBeVisible();
-  const note = page.getByLabel("How did it feel? (optional)").first();
-  await note.fill("Felt strong");
-  await page.getByRole("button", { name: "Save note" }).first().click();
-  await expect(page.getByText("Note saved ✓").first()).toBeVisible();
+  await expect(page.getByText(/0 of \d+ exercises completed/)).toBeVisible();
+  const rows = page.locator(".session-list .session-row");
+  expect(await rows.count()).toBeGreaterThanOrEqual(3);
+  await expect(rows.first()).toContainText("Not yet");
+  await rows.first().click();
+  await page.getByRole("button", { name: "Start set" }).click();
+  await page.waitForTimeout(1300); // the set has to be timed to count
+  await page.getByRole("button", { name: "Finish exercise" }).click();
+  await expect(page.getByRole("heading", { name: "Nice work." })).toBeVisible();
+  await expect(page.getByText(/1 of \d+ sets recorded/)).toBeVisible();
+  const firstSet = page.locator(".review-set").first();
+  await firstSet.getByLabel(/Reps|Seconds/).fill("8");
+  await firstSet.getByLabel("Weight kg").fill("12.5");
+  await firstSet.getByLabel("Effort").selectOption("7");
+  await page.getByLabel("How did it feel? (optional)").fill("Felt strong");
+  await page.getByRole("button", { name: "Save & back to session" }).click();
+  await expect(page.getByText(/1 of \d+ exercises completed/)).toBeVisible();
+  await expect(rows.first()).toContainText("Completed · 1 set");
 
-  // 4. refresh: the logged set is still there (loaded from the API)
+  // 4. refresh: the timed set, its numbers and the note are still there (loaded from the API)
   await page.reload();
-  const reloaded = page.locator("form.set-row").first();
-  await expect(reloaded.getByLabel(/Reps|Seconds/)).toHaveValue("8");
-  await expect(reloaded.getByLabel("Weight kg")).toHaveValue("12.5");
-  await expect(reloaded.getByLabel("Effort")).toHaveValue("7");
-  await expect(page.getByLabel("How did it feel? (optional)").first()).toHaveValue("Felt strong");
-  await expect(page.getByText("1 set logged")).toBeVisible();
+  const reloadedRows = page.locator(".session-list .session-row");
+  await expect(reloadedRows.first()).toContainText("Completed · 1 set");
+  await reloadedRows.first().click();
+  await expect(page.getByText(/8 reps · 12\.5 kg · effort 7\/10|8s hold · 12\.5 kg · effort 7\/10/)).toBeVisible();
+  await expect(page.getByText(/0:0[1-9] active · 0:00 rest/)).toBeVisible();
+  await expect(page.getByText("How it felt: Felt strong")).toBeVisible();
+  await page.getByRole("button", { name: "Back to session" }).click();
 
   // 5. finish → immutable, then listed in history
   await page.getByRole("button", { name: "Finish workout" }).click();
