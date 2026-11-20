@@ -4,7 +4,10 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-CATALOG_MIN, CATALOG_MAX = 30, 60  # brief §3: small validated subset
+CATALOG_MIN, CATALOG_MAX = (
+    30,
+    100,
+)  # brief §3 suggests 30-60; cap raised for the #44 equipment import
 
 
 class Equipment(StrEnum):
@@ -12,6 +15,11 @@ class Equipment(StrEnum):
     dumbbells = "dumbbells"
     bench = "bench"
     mat = "mat"
+    kettlebells = "kettlebells"  # #44: one or two kettlebells
+    barbell = (
+        "barbell"  # #44: a bar with plates (and a rack where the source starts at the shoulders)
+    )
+    bands = "bands"  # #44: resistance bands (some entries anchor them to a post or bench)
 
 
 class Level(StrEnum):

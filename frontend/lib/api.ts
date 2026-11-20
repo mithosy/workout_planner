@@ -3,7 +3,16 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
 
-export const EQUIPMENT = ["bodyweight", "dumbbells", "bench", "mat"] as const;
+/** Mirrors the backend `Equipment` enum, in its order (#2; kettlebells, barbell, bands from #44). */
+export const EQUIPMENT = [
+  "bodyweight",
+  "dumbbells",
+  "bench",
+  "mat",
+  "kettlebells",
+  "barbell",
+  "bands",
+] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 /** Items the user can toggle; bodyweight is always available and never stored. */
 export const SELECTABLE_EQUIPMENT = EQUIPMENT.filter((e) => e !== "bodyweight");

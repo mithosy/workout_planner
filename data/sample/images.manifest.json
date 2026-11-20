@@ -5,7 +5,7 @@
     "path": "exercises/<id>/<n>.jpg",
     "license": "Unlicense (public domain) \u2014 metadata and the two photos per exercise, imported at the pinned commit; the photos' original authorship is not documented upstream"
   },
-  "fetched_at": "2026-11-19",
+  "fetched_at": "2026-11-20",
   "frames": {
     "Air_Bike": [
       {
@@ -17,6 +17,30 @@
         "file": "Air_Bike/1.jpg",
         "bytes": 64017,
         "sha256": "8a6f4a03370c60591236c404ca587cffcc99dc9043197efcb6ad13afe1ba75b5"
+      }
+    ],
+    "Alternating_Floor_Press": [
+      {
+        "file": "Alternating_Floor_Press/0.jpg",
+        "bytes": 36188,
+        "sha256": "eab274fa6d8b6db1f55ba381af4d6bc52170bf51baf8348e5353fefee904371c"
+      },
+      {
+        "file": "Alternating_Floor_Press/1.jpg",
+        "bytes": 35685,
+        "sha256": "82534ca9ec9efc5426401484bdbd9d0e5e02639d2b5fa56401ba277452019646"
+      }
+    ],
+    "Alternating_Kettlebell_Row": [
+      {
+        "file": "Alternating_Kettlebell_Row/0.jpg",
+        "bytes": 34659,
+        "sha256": "50c11172c80de0db8e5407c4b708cd4f46dab230a841b629cba9c081ad436720"
+      },
+      {
+        "file": "Alternating_Kettlebell_Row/1.jpg",
+        "bytes": 35050,
+        "sha256": "4eafb869ecd2194c0513cfa4cbf5045ffd9f554fe1b99cd03113f27443f7d9cf"
       }
     ],
     "Arnold_Dumbbell_Press": [
@@ -31,6 +55,150 @@
         "sha256": "9a59d4eb25dbaf14ff5c5a193a890ff9c976c386cc5605dcabd5b9243da35ff4"
       }
     ],
+    "Back_Flyes_-_With_Bands": [
+      {
+        "file": "Back_Flyes_-_With_Bands/0.jpg",
+        "bytes": 51085,
+        "sha256": "1fff5ca22ea03739988d79622209c6d8d731e1fa079ef58e29ac238c9c4bd5e3"
+      },
+      {
+        "file": "Back_Flyes_-_With_Bands/1.jpg",
+        "bytes": 53114,
+        "sha256": "f0d7eea2d4c76ba3e2709e1c7381f3ca0280e4de395cf7abce8b7c4cea8d225c"
+      }
+    ],
+    "Band_Good_Morning": [
+      {
+        "file": "Band_Good_Morning/0.jpg",
+        "bytes": 37616,
+        "sha256": "e84e33b0e6f57adf01a57e550e6b97188dccaf1ee2d64889fb0d8266c695ce3b"
+      },
+      {
+        "file": "Band_Good_Morning/1.jpg",
+        "bytes": 33763,
+        "sha256": "014c059d4aa6e45b6f57dfa0a3cbf0639182d9139eea7d33b0011712ebe16bab"
+      }
+    ],
+    "Band_Pull_Apart": [
+      {
+        "file": "Band_Pull_Apart/0.jpg",
+        "bytes": 67230,
+        "sha256": "6cacd32e6ea091ad8627ec8416dd129d16219ca23f39513b89eca3b720d9331f"
+      },
+      {
+        "file": "Band_Pull_Apart/1.jpg",
+        "bytes": 67007,
+        "sha256": "7c15e495d007835da36e17a671a048a31a56d0cfd9da2beab85a234e1493133b"
+      }
+    ],
+    "Band_Skull_Crusher": [
+      {
+        "file": "Band_Skull_Crusher/0.jpg",
+        "bytes": 82834,
+        "sha256": "96094529fe698463c40603fce3e5f0048b6c8190b243db8996500b1fdc17501e"
+      },
+      {
+        "file": "Band_Skull_Crusher/1.jpg",
+        "bytes": 83214,
+        "sha256": "0981454f029833fddf5cd89f7a8e4ed62cff9c31d3111fa81b0b4008ec40e665"
+      }
+    ],
+    "Barbell_Bench_Press_-_Medium_Grip": [
+      {
+        "file": "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+        "bytes": 72816,
+        "sha256": "44ba81b3ea124f625c555ae812b37263f82ae460749bbc9ebbeb55a6309f6663"
+      },
+      {
+        "file": "Barbell_Bench_Press_-_Medium_Grip/1.jpg",
+        "bytes": 72202,
+        "sha256": "5056475ae5def865dbe52882d30d2730142de2b03231bda304f82fd0b088f608"
+      }
+    ],
+    "Barbell_Curl": [
+      {
+        "file": "Barbell_Curl/0.jpg",
+        "bytes": 60608,
+        "sha256": "eb409ec1cced4d85c91c41920e66d8b2f0e4736dee43c01eab953fdcbeace673"
+      },
+      {
+        "file": "Barbell_Curl/1.jpg",
+        "bytes": 62920,
+        "sha256": "27474187c68680520d3c6dbd3a452bb11f1e77b5474d9143517f43d02f5d8c0e"
+      }
+    ],
+    "Barbell_Deadlift": [
+      {
+        "file": "Barbell_Deadlift/0.jpg",
+        "bytes": 69854,
+        "sha256": "f032a7e4566eb3e73258580add64bf2756cb465bfcee22fdfffbed0f43f1eae6"
+      },
+      {
+        "file": "Barbell_Deadlift/1.jpg",
+        "bytes": 67563,
+        "sha256": "cf206d0738830af831872cfb054c7cf91a43b435f4cc20f4fdb00a2664654e90"
+      }
+    ],
+    "Barbell_Glute_Bridge": [
+      {
+        "file": "Barbell_Glute_Bridge/0.jpg",
+        "bytes": 50945,
+        "sha256": "d1df1bd592523e68881b59a9f7530227401ecf641be8510ca2560b0c30d96b85"
+      },
+      {
+        "file": "Barbell_Glute_Bridge/1.jpg",
+        "bytes": 48064,
+        "sha256": "c6028b123f187e350d30bbfaab48f0a41f2c928557424504ca49d31eec6fd8ee"
+      }
+    ],
+    "Barbell_Incline_Bench_Press_-_Medium_Grip": [
+      {
+        "file": "Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+        "bytes": 72311,
+        "sha256": "4a306bb94d93afc0356252001b24e9f7defc13ab85e3c55fc3dbcb678247ffb9"
+      },
+      {
+        "file": "Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg",
+        "bytes": 71198,
+        "sha256": "f803aa1a085cbeea3ab1d11865ab239c243f6f2ccb3e90aad91cce50f349909d"
+      }
+    ],
+    "Barbell_Shrug": [
+      {
+        "file": "Barbell_Shrug/0.jpg",
+        "bytes": 60819,
+        "sha256": "3ab3561fcb372ee7c92be8974c6fc2f9488a15bcfe2b40f261ff4531a9fe4e83"
+      },
+      {
+        "file": "Barbell_Shrug/1.jpg",
+        "bytes": 62383,
+        "sha256": "0ada57b816f6994399fce6a6b80d194bcafd0976b4006b255383432b99fe7ee7"
+      }
+    ],
+    "Barbell_Squat": [
+      {
+        "file": "Barbell_Squat/0.jpg",
+        "bytes": 72823,
+        "sha256": "469a3c5a6eb35b88c45cda9fa7f9086032976fa3d45f5d844a0cc09a95574db5"
+      },
+      {
+        "file": "Barbell_Squat/1.jpg",
+        "bytes": 71334,
+        "sha256": "8663a34f2d0a0a33d3d39b505cf3cdd38e282c1c9020d39d5587976e8d8a3020"
+      }
+    ],
+    "Barbell_Walking_Lunge": [
+      {
+        "file": "Barbell_Walking_Lunge/0.jpg",
+        "bytes": 77083,
+        "sha256": "4320e3392c98ef3e1c536294a5bf2651c20c7838d1dc2b4b15c5e9ad181a5c94"
+      },
+      {
+        "file": "Barbell_Walking_Lunge/1.jpg",
+        "bytes": 74351,
+        "sha256": "2bc0b2eddc6d9855c46fa4f0a8453e3d9a25f53d9ab9ba6ad50e53c753d320bc"
+      }
+    ],
     "Bench_Dips": [
       {
         "file": "Bench_Dips/0.jpg",
@@ -41,6 +209,30 @@
         "file": "Bench_Dips/1.jpg",
         "bytes": 58433,
         "sha256": "d34b8ba2e2c45eca8ab77b514bc156b436b220e8c3fc414ae0ea48ccb1cf6fa0"
+      }
+    ],
+    "Bench_Press_-_With_Bands": [
+      {
+        "file": "Bench_Press_-_With_Bands/0.jpg",
+        "bytes": 72390,
+        "sha256": "c0bf8ecd36c6b905110af289dcc2d5901eecb1899a3a7be6039431cc5616513a"
+      },
+      {
+        "file": "Bench_Press_-_With_Bands/1.jpg",
+        "bytes": 72007,
+        "sha256": "a69322ee5fd3802555cf5df85391ad5eac25c2b81108bfd644f4027314151c12"
+      }
+    ],
+    "Bent_Over_Barbell_Row": [
+      {
+        "file": "Bent_Over_Barbell_Row/0.jpg",
+        "bytes": 64589,
+        "sha256": "09abbeb2fca7006d0e072bdc802158b34acf7923bd3069bb835951e49a95de41"
+      },
+      {
+        "file": "Bent_Over_Barbell_Row/1.jpg",
+        "bytes": 66556,
+        "sha256": "3c323601573df29cc9c6343765e0d21e7cd99a2dc830105099ac95ecba2cea72"
       }
     ],
     "Bent_Over_Two-Dumbbell_Row": [
@@ -79,6 +271,18 @@
         "sha256": "3eacd0851b56e3e1ea29a0a73c596b0d10e4bc746dd64afaed50d7255eae0819"
       }
     ],
+    "Calf_Raises_-_With_Bands": [
+      {
+        "file": "Calf_Raises_-_With_Bands/0.jpg",
+        "bytes": 56330,
+        "sha256": "191de322712de217e8f5e84cf59544eb977b8a14d35483e23b4f5c20001a6c16"
+      },
+      {
+        "file": "Calf_Raises_-_With_Bands/1.jpg",
+        "bytes": 58359,
+        "sha256": "68e9867158ad41af96bdf35491635b2ea52583a4149145b7391b6ee6530683b5"
+      }
+    ],
     "Clock_Push-Up": [
       {
         "file": "Clock_Push-Up/0.jpg",
@@ -89,6 +293,18 @@
         "file": "Clock_Push-Up/1.jpg",
         "bytes": 34586,
         "sha256": "23db6fb18b81a96cb920ff0b699e7bfde90c0258a04346bb98ebf14477273aab"
+      }
+    ],
+    "Cross_Over_-_With_Bands": [
+      {
+        "file": "Cross_Over_-_With_Bands/0.jpg",
+        "bytes": 60034,
+        "sha256": "ec8a37b4286962c922d8a15ddd758f3d21e382bcb7f97c7deaf75bbe08443716"
+      },
+      {
+        "file": "Cross_Over_-_With_Bands/1.jpg",
+        "bytes": 60350,
+        "sha256": "85e2c3bb4d7a04484ed38b36a32a2992a9cf9f99ff6b784dc9302a5289b72604"
       }
     ],
     "Crunches": [
@@ -259,6 +475,18 @@
         "sha256": "8fd899686805d4165937628846ebf2a6499ea1636623579d8e88234b4a1aa64c"
       }
     ],
+    "Extended_Range_One-Arm_Kettlebell_Floor_Press": [
+      {
+        "file": "Extended_Range_One-Arm_Kettlebell_Floor_Press/0.jpg",
+        "bytes": 35309,
+        "sha256": "0675bee781dd3e786445bff7218d86414d6ad8fa6b13808c82f0b37bd41d7b2c"
+      },
+      {
+        "file": "Extended_Range_One-Arm_Kettlebell_Floor_Press/1.jpg",
+        "bytes": 35879,
+        "sha256": "777e119a544e9fdac273304f0f19a27f1fdc891fbb1f3f88bc6247a2a7e0ad9c"
+      }
+    ],
     "Flutter_Kicks": [
       {
         "file": "Flutter_Kicks/0.jpg",
@@ -295,6 +523,18 @@
         "sha256": "17e600ed721cc2a6c20c5d5e43a00b2959661574ab84afa4db655891d36736dc"
       }
     ],
+    "Front_Squats_With_Two_Kettlebells": [
+      {
+        "file": "Front_Squats_With_Two_Kettlebells/0.jpg",
+        "bytes": 35792,
+        "sha256": "7ed3596bffe6d6b8aaf32940d9f920c11c2c2f8db9d74f9e20973764ada7e44b"
+      },
+      {
+        "file": "Front_Squats_With_Two_Kettlebells/1.jpg",
+        "bytes": 35511,
+        "sha256": "dc96e205357bdab15d1f2b03a7d56e0ea912e9090e9df4ce4279fc9c06a2d712"
+      }
+    ],
     "Glute_Kickback": [
       {
         "file": "Glute_Kickback/0.jpg",
@@ -305,6 +545,18 @@
         "file": "Glute_Kickback/1.jpg",
         "bytes": 68709,
         "sha256": "daae648a3c6f51d1d1c497694cb7280d6b2b7ed8c1b34287c6663362873659cb"
+      }
+    ],
+    "Goblet_Squat": [
+      {
+        "file": "Goblet_Squat/0.jpg",
+        "bytes": 34299,
+        "sha256": "342ea87afb9fa03d9b1ac9c28c269f9ad2536d40b5a73b0bfb1ea25c9d605d02"
+      },
+      {
+        "file": "Goblet_Squat/1.jpg",
+        "bytes": 34362,
+        "sha256": "49d5facb019c3be9302134edf1e4b786cc88fbe25413ee7ba3e8d278952ded85"
       }
     ],
     "Hammer_Curls": [
@@ -379,6 +631,66 @@
         "sha256": "3f9119875b57305c7e932fe9d222c5568def33da1bd38df7d5aa982c27e24541"
       }
     ],
+    "Kettlebell_Dead_Clean": [
+      {
+        "file": "Kettlebell_Dead_Clean/0.jpg",
+        "bytes": 34618,
+        "sha256": "34bb7924075215c11bd5478db45aab0a77b1d96294fb98feb5226eb4d8d96548"
+      },
+      {
+        "file": "Kettlebell_Dead_Clean/1.jpg",
+        "bytes": 32073,
+        "sha256": "cb0f10d8215dde56f5e4153f9d9b7b7401352549e6ef1e3e73b3831fdaa26b83"
+      }
+    ],
+    "Kettlebell_One-Legged_Deadlift": [
+      {
+        "file": "Kettlebell_One-Legged_Deadlift/0.jpg",
+        "bytes": 38772,
+        "sha256": "f796a6b337fa3825af48e339eda70c4f34a03881bfd37e8d856fbe07ffdd1ff4"
+      },
+      {
+        "file": "Kettlebell_One-Legged_Deadlift/1.jpg",
+        "bytes": 42018,
+        "sha256": "ae1cff14ecbdaf1d3f12b9ce065fc472c84663c9db033f56be80117f9d9bb49f"
+      }
+    ],
+    "Kettlebell_Pirate_Ships": [
+      {
+        "file": "Kettlebell_Pirate_Ships/0.jpg",
+        "bytes": 53936,
+        "sha256": "11657a8135f105bf2043b545f187dc6b5d287d9855462b47649303a9c43b82ed"
+      },
+      {
+        "file": "Kettlebell_Pirate_Ships/1.jpg",
+        "bytes": 53996,
+        "sha256": "5c300661cc8b7ef593a29defdbf8ba911d63d493ab32211dc5bd58f5286fbcb0"
+      }
+    ],
+    "Kettlebell_Thruster": [
+      {
+        "file": "Kettlebell_Thruster/0.jpg",
+        "bytes": 35804,
+        "sha256": "b4b7fab07f3cae1994c0adf999ae6e8d979e8e3785d57368cec2449072218149"
+      },
+      {
+        "file": "Kettlebell_Thruster/1.jpg",
+        "bytes": 37473,
+        "sha256": "92acb4917c7f600418561c8a18f35609d8a6824125b69eb54e6e751f02187d16"
+      }
+    ],
+    "Kettlebell_Windmill": [
+      {
+        "file": "Kettlebell_Windmill/0.jpg",
+        "bytes": 34988,
+        "sha256": "5b4ec258e0f7be4cc21827480e91b5035fdb9a7443dfc061b6486438de51d56c"
+      },
+      {
+        "file": "Kettlebell_Windmill/1.jpg",
+        "bytes": 37301,
+        "sha256": "c8567970896915261677deadc0205646fcc3838ee43face860ee204c283b4447"
+      }
+    ],
     "Lateral_Bound": [
       {
         "file": "Lateral_Bound/0.jpg",
@@ -391,6 +703,30 @@
         "sha256": "aed75d51ea6b9ebc85bd4517fb85a94df26a276ddd617f491c56d8d40c5b0110"
       }
     ],
+    "Lateral_Raise_-_With_Bands": [
+      {
+        "file": "Lateral_Raise_-_With_Bands/0.jpg",
+        "bytes": 60418,
+        "sha256": "19168b746d0e2e250401e050462ec06f01ef85ca304594f6f598db1b1ac8d4ed"
+      },
+      {
+        "file": "Lateral_Raise_-_With_Bands/1.jpg",
+        "bytes": 63808,
+        "sha256": "57e6a6b69fe004784a5da689311ceb6e4e1461b6b5abf6675f7ca96800207a8f"
+      }
+    ],
+    "Lunge_Pass_Through": [
+      {
+        "file": "Lunge_Pass_Through/0.jpg",
+        "bytes": 46805,
+        "sha256": "375cef19a0c54878304208e508d870470e0b5260e84a59b6cbd116fcb0b5b4ef"
+      },
+      {
+        "file": "Lunge_Pass_Through/1.jpg",
+        "bytes": 46734,
+        "sha256": "fd9a2b3d647c6e9f5c4919e3f170fb4daeaed915c18eea75d9c2390e4dfa05e8"
+      }
+    ],
     "Lying_Dumbbell_Tricep_Extension": [
       {
         "file": "Lying_Dumbbell_Tricep_Extension/0.jpg",
@@ -401,6 +737,18 @@
         "file": "Lying_Dumbbell_Tricep_Extension/1.jpg",
         "bytes": 68005,
         "sha256": "52dce4a85c0ab148348c8830e105c5ab8195a46a69a9f1fd042aee6ee60d9189"
+      }
+    ],
+    "Monster_Walk": [
+      {
+        "file": "Monster_Walk/0.jpg",
+        "bytes": 42236,
+        "sha256": "678270397cff6264520bb9da3d382d5636aecc47846ffddc1a0b47bcaabbebdb"
+      },
+      {
+        "file": "Monster_Walk/1.jpg",
+        "bytes": 42050,
+        "sha256": "0f9bcb3068cfb76d38fca224be11577243cd8217d66b5bc30efa4c6456ce0135"
       }
     ],
     "One-Arm_Dumbbell_Row": [
@@ -499,6 +847,18 @@
         "sha256": "298365210924b9c519078ee55d06d38167777dbb1483bfc08d4a2eae9e2dd278"
       }
     ],
+    "Romanian_Deadlift": [
+      {
+        "file": "Romanian_Deadlift/0.jpg",
+        "bytes": 59859,
+        "sha256": "cd62a031d395afa1f63f660370e79d812ca0f9cf52718a33ee24d9fec2a9709f"
+      },
+      {
+        "file": "Romanian_Deadlift/1.jpg",
+        "bytes": 57367,
+        "sha256": "156406c703e8d4a172034e413b317b93907be82deaad5ea2f3cc0a9f181c7b9b"
+      }
+    ],
     "Russian_Twist": [
       {
         "file": "Russian_Twist/0.jpg",
@@ -521,6 +881,18 @@
         "file": "Seated_Dumbbell_Press/1.jpg",
         "bytes": 61379,
         "sha256": "c61aba91d6ecb5c34bdec0086123c11a7b987a40314727a1fefe3e365210cb23"
+      }
+    ],
+    "Shoulder_Press_-_With_Bands": [
+      {
+        "file": "Shoulder_Press_-_With_Bands/0.jpg",
+        "bytes": 65053,
+        "sha256": "7a712a6c3369350611bb8ab0650456160bb6c043d297f3dc3fca3382e4953784"
+      },
+      {
+        "file": "Shoulder_Press_-_With_Bands/1.jpg",
+        "bytes": 64965,
+        "sha256": "81f007ed8ff8034836c1422be70b8d5454b0cf3e56cc04448291221982497a70"
       }
     ],
     "Side_Lateral_Raise": [
@@ -557,6 +929,18 @@
         "file": "Split_Squat_with_Dumbbells/1.jpg",
         "bytes": 143547,
         "sha256": "376ed996e650ce4d796ca75a4c0de1ec2133ecc9a3e9b7a285bdd718309e4c08"
+      }
+    ],
+    "Squats_-_With_Bands": [
+      {
+        "file": "Squats_-_With_Bands/0.jpg",
+        "bytes": 64925,
+        "sha256": "9d744c8d78de91dc91220d6c93e43225690685d164b29bba6510842e21fecd78"
+      },
+      {
+        "file": "Squats_-_With_Bands/1.jpg",
+        "bytes": 63090,
+        "sha256": "ff7010e74496e512c3591be3885701d0e7fba3cc8eea4f6ee621f8d262dfa401"
       }
     ],
     "Standing_Dumbbell_Calf_Raise": [
@@ -605,6 +989,30 @@
         "file": "Standing_Hip_Circles/1.jpg",
         "bytes": 42873,
         "sha256": "b4aced722e4385ada1ff785503304267070c71aad69da9c3d70bfca8c5237e72"
+      }
+    ],
+    "Standing_Military_Press": [
+      {
+        "file": "Standing_Military_Press/0.jpg",
+        "bytes": 56692,
+        "sha256": "fb258efda95067b243b1c5033b1ff7b72a0f8cef8607477b71b969d3f72a8471"
+      },
+      {
+        "file": "Standing_Military_Press/1.jpg",
+        "bytes": 60380,
+        "sha256": "b9419884fa57bd7de1dff2d0f811aa61d4cd5547b3c6ebafaca01c7017d8be1a"
+      }
+    ],
+    "Standing_Overhead_Barbell_Triceps_Extension": [
+      {
+        "file": "Standing_Overhead_Barbell_Triceps_Extension/0.jpg",
+        "bytes": 54213,
+        "sha256": "b79a7ef7c40ce842e700ba0433ec9d068531ee36fcb8bb2603c980947082a173"
+      },
+      {
+        "file": "Standing_Overhead_Barbell_Triceps_Extension/1.jpg",
+        "bytes": 55085,
+        "sha256": "a3c2c7182bb59ae1908bbc49d51157693353d410926da3d6f401994729253193"
       }
     ],
     "Star_Jump": [
@@ -677,6 +1085,54 @@
         "file": "Tricep_Dumbbell_Kickback/1.jpg",
         "bytes": 50368,
         "sha256": "fd3cabcb145d7e6f7cae7da1a8863390d8f10f92342939ae05bcecc7b1150e3c"
+      }
+    ],
+    "Two-Arm_Kettlebell_Military_Press": [
+      {
+        "file": "Two-Arm_Kettlebell_Military_Press/0.jpg",
+        "bytes": 36625,
+        "sha256": "b3b7586c4ec1ca80cce155b2c49fb9302b6d5d5b4f1862d4be475ed0fa1798c6"
+      },
+      {
+        "file": "Two-Arm_Kettlebell_Military_Press/1.jpg",
+        "bytes": 36638,
+        "sha256": "f1e0cd13dff0481fd66257c88b4da98ac60318f9bfe78d3bc4fb00e5d4569611"
+      }
+    ],
+    "Two-Arm_Kettlebell_Row": [
+      {
+        "file": "Two-Arm_Kettlebell_Row/0.jpg",
+        "bytes": 35353,
+        "sha256": "c94a3cdbac45ddcad089a782f734bc689fc346cb13b8532e41f9feb720ddf0e4"
+      },
+      {
+        "file": "Two-Arm_Kettlebell_Row/1.jpg",
+        "bytes": 35787,
+        "sha256": "a3f55f1745f2e21dd2993d0734a675c230f64c59fbd347e144ce7c393596a233"
+      }
+    ],
+    "Upright_Barbell_Row": [
+      {
+        "file": "Upright_Barbell_Row/0.jpg",
+        "bytes": 55002,
+        "sha256": "7fcef07cc8cc51e8788a26b69e8ad9c17524c0149207485d664116034710751b"
+      },
+      {
+        "file": "Upright_Barbell_Row/1.jpg",
+        "bytes": 54626,
+        "sha256": "357c45246057e372b55a381b5e2ddc882df53aa1d3215c479362e8ac6903ccad"
+      }
+    ],
+    "Upright_Row_-_With_Bands": [
+      {
+        "file": "Upright_Row_-_With_Bands/0.jpg",
+        "bytes": 64787,
+        "sha256": "ad897999884410ed3f46451084ae560b09aaf6395884863b841dd1d1032d5a4e"
+      },
+      {
+        "file": "Upright_Row_-_With_Bands/1.jpg",
+        "bytes": 65016,
+        "sha256": "b65283d98c45603c7c14bdd58f8efd9f6a9f6e7e825c723e0c8df0577abb26a4"
       }
     ],
     "Zottman_Curl": [

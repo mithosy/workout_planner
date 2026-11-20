@@ -5,9 +5,9 @@
     "file": "dist/exercises.json",
     "source_sha256": "5bb747e3fc658f095a60dcbf6d53c96627acdcc6ffb6fffde86f7e26995d40bf",
     "license": "Unlicense (public domain) — metadata and the two photos per exercise, imported at the pinned commit; the photos' original authorship is not documented upstream",
-    "imported_at": "2026-11-07",
+    "imported_at": "2026-11-20",
     "selection_file": "data/sample/catalog_selection.json",
-    "count": 57
+    "count": 95
   },
   "exercises": [
     {
@@ -41,6 +41,65 @@
       "source_id": "Air_Bike"
     },
     {
+      "id": "Alternating_Floor_Press",
+      "name": "Alternating Floor Press",
+      "level": "beginner",
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "abdominals",
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Lie on the floor with two kettlebells next to your shoulders.",
+        "Position one in place on your chest and then the other, gripping the kettlebells on the handle with the palms facing forward.",
+        "Extend both arms, so that the kettlebells are being held above your chest. Lower one kettlebell, bringing it to your chest and turn the wrist in the direction of the locked out kettlebell.",
+        "Raise the kettlebell and repeat on the opposite side."
+      ],
+      "source_id": "Alternating_Floor_Press"
+    },
+    {
+      "id": "Alternating_Kettlebell_Row",
+      "name": "Alternating Kettlebell Row",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Place two kettlebells in front of your feet. Bend your knees slightly and push your butt out as much as possible. As you bend over to get into the starting position grab both kettlebells by the handles.",
+        "Pull one kettlebell off of the floor while holding on to the other kettlebell. Retract the shoulder blade of the working side, as you flex the elbow, drawing the kettlebell towards your stomach or rib cage.",
+        "Lower the kettlebell in the working arm and repeat with your other arm."
+      ],
+      "source_id": "Alternating_Kettlebell_Row"
+    },
+    {
       "id": "Arnold_Dumbbell_Press",
       "name": "Arnold Dumbbell Press",
       "level": "intermediate",
@@ -71,6 +130,349 @@
       "source_id": "Arnold_Dumbbell_Press"
     },
     {
+      "id": "Back_Flyes_-_With_Bands",
+      "name": "Back Flyes - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "middle back",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Run a band around a stationary post like that of a squat rack.",
+        "Grab the band by the handles and stand back so that the tension in the band rises.",
+        "Extend and lift the arms straight in front of you. Tip: Your arms should be straight and parallel to the floor while perpendicular to your torso. Your feet should be firmly planted on the floor spread at shoulder width. This will be your starting position.",
+        "As you exhale, move your arms to the sides and back. Keep your arms extended and parallel to the floor. Continue the movement until the arms are extended to your sides.",
+        "After a pause, go back to the original position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Back_Flyes_-_With_Bands"
+    },
+    {
+      "id": "Band_Good_Morning",
+      "name": "Band Good Morning",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower back"
+      ],
+      "category": "powerlifting",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Using a 41 inch band, stand on one end, spreading your feet a small amount. Bend at the hips to loop the end of the band behind your neck. This will be your starting position.",
+        "Keeping your legs straight, extend through the hips to come to a near vertical position.",
+        "Ensure that you do not round your back as you go down back to the starting position."
+      ],
+      "source_id": "Band_Good_Morning"
+    },
+    {
+      "id": "Band_Pull_Apart",
+      "name": "Band Pull Apart",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "middle back",
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Begin with your arms extended straight out in front of you, holding the band with both hands.",
+        "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
+        "Keep your elbows extended as you perform the movement, bringing the band to your chest. Ensure that you keep your shoulders back during the exercise.",
+        "Pause as you complete the movement, returning to the starting position under control."
+      ],
+      "source_id": "Band_Pull_Apart"
+    },
+    {
+      "id": "Band_Skull_Crusher",
+      "name": "Band Skull Crusher",
+      "level": "beginner",
+      "equipment": [
+        "bands",
+        "bench"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "Secure a band to the base of a rack or the bench. Lay on the bench so that the band is lined up with your head.",
+        "Take hold of the band, raising your elbows so that the upper arm is perpendicular to the floor. With the elbow flexed, the band should be above your head. This will be your starting position.",
+        "Extend through the elbow to straighten your arm, keeping your upper arm in place. Pause at the top of the motion, and return to the starting position."
+      ],
+      "source_id": "Band_Skull_Crusher"
+    },
+    {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "name": "Barbell Bench Press - Medium Grip",
+      "level": "beginner",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+        "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source_id": "Barbell_Bench_Press_-_Medium_Grip"
+    },
+    {
+      "id": "Barbell_Curl",
+      "name": "Barbell Curl",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.",
+        "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
+        "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.",
+        "Slowly begin to bring the bar back to starting position as your breathe in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Barbell_Curl"
+    },
+    {
+      "id": "Barbell_Deadlift",
+      "name": "Barbell Deadlift",
+      "level": "intermediate",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "lower back"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "lats",
+        "middle back",
+        "quadriceps",
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Stand in front of a loaded barbell.",
+        "While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.",
+        "While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention.",
+        "Go back to the starting position by bending at the knees while simultaneously leaning the torso forward at the waist while keeping the back straight. When the weights on the bar touch the floor you are back at the starting position and ready to perform another repetition.",
+        "Perform the amount of repetitions prescribed in the program."
+      ],
+      "source_id": "Barbell_Deadlift"
+    },
+    {
+      "id": "Barbell_Glute_Bridge",
+      "name": "Barbell Glute Bridge",
+      "level": "intermediate",
+      "equipment": [
+        "barbell",
+        "mat"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "hamstrings"
+      ],
+      "category": "powerlifting",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Begin seated on the ground with a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise. Roll the bar so that it is directly above your hips, and lay down flat on the floor.",
+        "Begin the movement by driving through with your heels, extending your hips vertically through the bar. Your weight should be supported by your upper back and the heels of your feet.",
+        "Extend as far as possible, then reverse the motion to return to the starting position."
+      ],
+      "source_id": "Barbell_Glute_Bridge"
+    },
+    {
+      "id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "name": "Barbell Incline Bench Press - Medium Grip",
+      "level": "beginner",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Lie back on an incline bench. Using a medium-width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "As you breathe in, come down slowly until you feel the bar on you upper chest.",
+        "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly again. Tip: it should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source_id": "Barbell_Incline_Bench_Press_-_Medium_Grip"
+    },
+    {
+      "id": "Barbell_Shrug",
+      "name": "Barbell Shrug",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "traps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Stand up straight with your feet at shoulder width as you hold a barbell with both hands in front of you using a pronated grip (palms facing the thighs). Tip: Your hands should be a little wider than shoulder width apart. You can use wrist wraps for this exercise for a better grip. This will be your starting position.",
+        "Raise your shoulders up as far as you can go as you breathe out and hold the contraction for a second. Tip: Refrain from trying to lift the barbell by using your biceps.",
+        "Slowly return to the starting position as you breathe in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Barbell_Shrug"
+    },
+    {
+      "id": "Barbell_Squat",
+      "name": "Barbell Squat",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+        "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+        "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+        "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Barbell_Squat"
+    },
+    {
+      "id": "Barbell_Walking_Lunge",
+      "name": "Barbell Walking Lunge",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "lunge",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Begin standing with your feet shoulder width apart and a barbell across your upper back.",
+        "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+        "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+        "Step forward with your rear foot, repeating the lunge on the opposite leg."
+      ],
+      "source_id": "Barbell_Walking_Lunge"
+    },
+    {
       "id": "Bench_Dips",
       "name": "Bench Dips",
       "level": "beginner",
@@ -96,6 +498,67 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Bench_Dips"
+    },
+    {
+      "id": "Bench_Press_-_With_Bands",
+      "name": "Bench Press - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Using a flat bench secure a band under the leg of the bench that is nearest to your head.",
+        "Once the band is secure, grab it by both handles and lie down on the bench.",
+        "Extend your arms so that you are holding the band handles in front of you at shoulder width.",
+        "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+        "Bring down the handles slowly until your elbow forms a 90 degree angle. Keep full control at all times.",
+        "As you breathe out, bring the handles up using your pectoral muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly. Tip: It should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions of your training program."
+      ],
+      "source_id": "Bench_Press_-_With_Bands"
+    },
+    {
+      "id": "Bent_Over_Barbell_Row",
+      "name": "Bent Over Barbell Row",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+        "Then inhale and slowly lower the barbell back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Bent_Over_Barbell_Row"
     },
     {
       "id": "Bent_Over_Two-Dumbbell_Row",
@@ -179,6 +642,31 @@
       "source_id": "Butt_Lift_Bridge"
     },
     {
+      "id": "Calf_Raises_-_With_Bands",
+      "name": "Calf Raises - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "calves",
+      "tags": [],
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "Grab an exercise band and stand on it with your toes making sure that the length of the band between the foot and the arms is the same for both sides.",
+        "While holding the handles of the band, raise the arms to the side of your head as if you were getting ready to perform a shoulder press. The palms should be facing forward with the elbows bent and to the sides. This movement will create tension on the band. This will be your starting position.",
+        "Keeping the hands by your shoulder, stand up on your toes as you exhale and contract the calves hard at the top of the movement.",
+        "After a one second contraction, slowly go back down to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Calf_Raises_-_With_Bands"
+    },
+    {
       "id": "Clock_Push-Up",
       "name": "Clock Push-Up",
       "level": "intermediate",
@@ -204,6 +692,35 @@
         "Return to the starting position and repeat the exercise, working all the way around until you are back where you started."
       ],
       "source_id": "Clock_Push-Up"
+    },
+    {
+      "id": "Cross_Over_-_With_Bands",
+      "name": "Cross Over - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Secure an exercise band around a stationary post.",
+        "While facing away from the post, grab the handles on both ends of the band and step forward enough to create tension on the band.",
+        "Raise your arms to the sides, parallel to the floor, perpendicular to your torso (your torso and the arms should resemble the letter \"T\") and with the palms facing forward. Have them extended with a slight bend at the elbows. This will be your starting position.",
+        "While keeping your arms straight, bring them across your chest in a semicircular motion to the front as you exhale and flex your pecs. Hold the contraction for a second.",
+        "Slowly return to the starting position as you inhale.",
+        "Perform for the recommended amount of repetitions."
+      ],
+      "source_id": "Cross_Over_-_With_Bands"
     },
     {
       "id": "Crunches",
@@ -610,6 +1127,34 @@
       "source_id": "Dumbbell_Step_Ups"
     },
     {
+      "id": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+      "name": "Extended Range One-Arm Kettlebell Floor Press",
+      "level": "beginner",
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Lie on the floor and position a kettlebell for one arm to press. The kettlebell should be held by the handle. The leg on the same side that you are pressing should be bent, with the knee crossing over the midline of the body.",
+        "Press the kettlebell by extending the elbow and adducting the arm, pressing it above your body. Return to the starting position."
+      ],
+      "source_id": "Extended_Range_One-Arm_Kettlebell_Floor_Press"
+    },
+    {
       "id": "Flutter_Kicks",
       "name": "Flutter Kicks",
       "level": "beginner",
@@ -693,6 +1238,32 @@
       "source_id": "Front_Dumbbell_Raise"
     },
     {
+      "id": "Front_Squats_With_Two_Kettlebells",
+      "name": "Front Squats With Two Kettlebells",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you pull the kettlebells towards your shoulders. Rotate your wrists as you do so.",
+        "Looking straight ahead at all times, squat as low as you can and pause at the bottom. As you squat down, push your knees out. You should squat between your legs, keeping an upright torso, with your head and chest up.",
+        "Rise back up by driving through your heels and repeat."
+      ],
+      "source_id": "Front_Squats_With_Two_Kettlebells"
+    },
+    {
       "id": "Glute_Kickback",
       "name": "Glute Kickback",
       "level": "beginner",
@@ -720,6 +1291,34 @@
         "Continue to alternate legs until all of the recommended repetitions have been performed."
       ],
       "source_id": "Glute_Kickback"
+    },
+    {
+      "id": "Goblet_Squat",
+      "name": "Goblet Squat",
+      "level": "beginner",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+        "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+        "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+      ],
+      "source_id": "Goblet_Squat"
     },
     {
       "id": "Hammer_Curls",
@@ -885,6 +1484,155 @@
       "source_id": "Incline_Push-Up"
     },
     {
+      "id": "Kettlebell_Dead_Clean",
+      "name": "Kettlebell Dead Clean",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "lower back",
+        "quadriceps",
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Place kettlebell between your feet. To get in the starting position, push your butt back and look straight ahead.",
+        "Clean the kettlebell to your shoulder. Clean the kettlebell to your shoulders by extending through the legs and hips as you raise the kettlebell towards your shoulder. The wrist should rotate as you do so.",
+        "Lower the kettlebell, keeping the hamstrings loaded by keeping your back straight and your butt out."
+      ],
+      "source_id": "Kettlebell_Dead_Clean"
+    },
+    {
+      "id": "Kettlebell_One-Legged_Deadlift",
+      "name": "Kettlebell One-Legged Deadlift",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over",
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Hold a kettlebell by the handle in one hand. Stand on one leg, on the same side that you hold the kettlebell.",
+        "Keeping that knee slightly bent, perform a stiff legged deadlift by bending at the hip, extending your free leg behind you for balance.",
+        "Continue lowering the kettlebell until you are parallel to the ground, and then return to the upright position."
+      ],
+      "source_id": "Kettlebell_One-Legged_Deadlift"
+    },
+    {
+      "id": "Kettlebell_Pirate_Ships",
+      "name": "Kettlebell Pirate Ships",
+      "level": "beginner",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "shoulders",
+      "tags": [
+        "rotation"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "abdominals"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "With a wide stance, hold a kettlebell with both hands. Allow it to hang at waist level with your arms extended. This will be your starting position.",
+        "Initiate the movement by turning to one side, swinging the kettlebell to head height. Briefly pause at the top of the motion.",
+        "Allow the bell to drop as you rotate to the opposite side, again raising the kettlebell to head height.",
+        "Repeat for the desired amount of repetitions."
+      ],
+      "source_id": "Kettlebell_Pirate_Ships"
+    },
+    {
+      "id": "Kettlebell_Thruster",
+      "name": "Kettlebell Thruster",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "squat",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "quadriceps",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you pull the kettlebells towards your shoulders. Rotate your wrists as you do so. This will be your starting position.",
+        "Begin to squat by flexing your hips and knees, lowering your hips between your legs. Maintain an upright, straight back as you descend as low as you can.",
+        "At the bottom, reverse direction and squat by extending your knees and hips, driving through your heels. As you do so, press both kettlebells overhead by extending your arms straight up, using the momentum from the squat to help drive the weights upward.",
+        "As you begin the next repetition, return the weights to the shoulders."
+      ],
+      "source_id": "Kettlebell_Thruster"
+    },
+    {
+      "id": "Kettlebell_Windmill",
+      "name": "Kettlebell Windmill",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "core",
+      "tags": [
+        "overhead",
+        "rotation",
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "hamstrings",
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Place a kettlebell in front of your lead foot and clean and press it overhead with your opposite arm. Clean the kettlebell to your shoulder by extending through the legs and hips as you pull the kettlebell towards your shoulders. Rotate your wrist as you do so, so that the palm faces forward. Press it overhead by extending the elbow.",
+        "Keeping the kettlebell locked out at all times, push your butt out in the direction of the locked out kettlebell. Turn your feet out at a forty-five degree angle from the arm with the locked out kettlebell. Bending at the hip to one side, sticking your butt out, slowly lean until you can touch the floor with your free hand. Keep your eyes on the kettlebell that you hold over your head at all times.",
+        "Pause for a second after reaching the ground and reverse the motion back to the starting position."
+      ],
+      "source_id": "Kettlebell_Windmill"
+    },
+    {
       "id": "Lateral_Bound",
       "name": "Lateral Bound",
       "level": "beginner",
@@ -917,6 +1665,61 @@
       "source_id": "Lateral_Bound"
     },
     {
+      "id": "Lateral_Raise_-_With_Bands",
+      "name": "Lateral Raise - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles using a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The handles should be resting on the sides of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.",
+        "Use your side shoulders to lift the handles to the sides as you exhale. Continue to lift the handles until they are slightly above parallel. Tip: As you lift the handles, slightly tilt the hand as if you were pouring water and keep your arms extended. Also, keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Lateral_Raise_-_With_Bands"
+    },
+    {
+      "id": "Lunge_Pass_Through",
+      "name": "Lunge Pass Through",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "lunge",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "quadriceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Stand with your torso upright holding a kettlebell in your right hand. This will be your starting position.",
+        "Step forward with your left foot and lower your upper body down by flexing the hip and the knee, keeping the torso upright. Lower your back knee until it nearly touches the ground.",
+        "As you lunge, pass the kettlebell under your front leg to your opposite hand.",
+        "Pressing through the heel of your foot, return to the starting position.",
+        "Repeat the movement for the recommended amount of repetitions, alternating legs."
+      ],
+      "source_id": "Lunge_Pass_Through"
+    },
+    {
       "id": "Lying_Dumbbell_Tricep_Extension",
       "name": "Lying Dumbbell Tricep Extension",
       "level": "intermediate",
@@ -943,6 +1746,29 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Lying_Dumbbell_Tricep_Extension"
+    },
+    {
+      "id": "Monster_Walk",
+      "name": "Monster Walk",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "mobility",
+      "tags": [],
+      "primary_muscles": [
+        "abductors"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Place a band around both ankles and another around both knees. There should be enough tension that they are tight when your feet are shoulder width apart.",
+        "To begin, take short steps forward alternating your left and right foot.",
+        "After several steps, do just the opposite and walk backward to where you started."
+      ],
+      "source_id": "Monster_Walk"
     },
     {
       "id": "One-Arm_Dumbbell_Row",
@@ -1163,6 +1989,37 @@
       "source_id": "Reverse_Flyes"
     },
     {
+      "id": "Romanian_Deadlift",
+      "name": "Romanian Deadlift",
+      "level": "intermediate",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
+        "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
+        "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
+        "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Romanian_Deadlift"
+    },
+    {
       "id": "Russian_Twist",
       "name": "Russian Twist",
       "level": "intermediate",
@@ -1222,6 +2079,33 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Seated_Dumbbell_Press"
+    },
+    {
+      "id": "Shoulder_Press_-_With_Bands",
+      "name": "Shoulder Press - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles and lift them so that the hands are at shoulder height at each side.",
+        "Rotate the wrists so that the palms of your hands are facing forward. Your elbows should be bent, with the upper arms and forearms in line to the torso. This is your starting position.",
+        "As you exhale, lift the handles up until your arms are fully extended overhead."
+      ],
+      "source_id": "Shoulder_Press_-_With_Bands"
     },
     {
       "id": "Side_Lateral_Raise",
@@ -1304,6 +2188,36 @@
         "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
       ],
       "source_id": "Split_Squat_with_Dumbbells"
+    },
+    {
+      "id": "Squats_-_With_Bands",
+      "name": "Squats - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To start out, make sure that the exercise band is at an even split between both the left and right side of the body. To do this, use your hands to grab both sides of the band and place both feet in the middle of the band. Your feet should be shoulder width apart from each other.",
+        "When holding the bands, they should be the same height on each side. You should be using a pronated grip (palms facing forward) and have the handles of the bands next to your face for this exercise. This is the starting position.",
+        "Slowly start to bend the knees and lower the legs so that your thighs are parallel to the floor while exhaling.",
+        "Use the heel of your feet to push your body up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Squats_-_With_Bands"
     },
     {
       "id": "Standing_Dumbbell_Calf_Raise",
@@ -1408,6 +2322,65 @@
         "Perform this movement slowly for a number of repetitions, and repeat on the other side."
       ],
       "source_id": "Standing_Hip_Circles"
+    },
+    {
+      "id": "Standing_Military_Press",
+      "name": "Standing Military Press",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Start by placing a barbell that is about chest high on a squat rack. Once you have selected the weights, grab the barbell using a pronated (palms facing forward) grip. Make sure to grip the bar wider than shoulder width apart from each other.",
+        "Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.",
+        "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+        "Lower the bar down to the collarbone slowly as you inhale.",
+        "Lift the bar back up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Standing_Military_Press"
+    },
+    {
+      "id": "Standing_Overhead_Barbell_Triceps_Extension",
+      "name": "Standing Overhead Barbell Triceps Extension",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "arms",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "To begin, stand up holding a barbell or e-z bar using a pronated grip (palms facing forward) with your hands closer than shoulder width apart from each other. Your feet should be about shoulder width apart.",
+        "Now elevate the barbell above your head until your arms are fully extended. Keep your elbows in. This will be your starting position.",
+        "Keeping your upper arms close to your head and elbows in, perpendicular to the floor, lower the resistance in a semicircular motion behind your head until your forearms touch your biceps. Tip: The upper arms should remain stationary and only the forearms should move. Breathe in as you perform this step.",
+        "Go back to the starting position by using the triceps to raise the barbell. Breathe out as you perform this step.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Standing_Overhead_Barbell_Triceps_Extension"
     },
     {
       "id": "Star_Jump",
@@ -1582,6 +2555,111 @@
         "Repeat the movement for the prescribed amount of repetitions."
       ],
       "source_id": "Tricep_Dumbbell_Kickback"
+    },
+    {
+      "id": "Two-Arm_Kettlebell_Military_Press",
+      "name": "Two-Arm Kettlebell Military Press",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you swing the kettlebells towards your shoulders. Rotate your wrists as you do so, so that the palms face forward.",
+        "Press the kettlebells up and out. As the kettlebells pass your head, lean into the weights so that the kettlebells are racked behind your head. Make sure to contract your lats, butt, and stomach for added stability."
+      ],
+      "source_id": "Two-Arm_Kettlebell_Military_Press"
+    },
+    {
+      "id": "Two-Arm_Kettlebell_Row",
+      "name": "Two-Arm Kettlebell Row",
+      "level": "intermediate",
+      "equipment": [
+        "kettlebells"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Place two kettlebells in front of your feet. Bend your knees slightly and then push your butt out as much as possible as you bend over to get in the starting position.",
+        "Grab both kettlebells and pull them to your stomach, retracting your shoulder blades and flexing the elbows. Keep your back straight. Lower and repeat."
+      ],
+      "source_id": "Two-Arm_Kettlebell_Row"
+    },
+    {
+      "id": "Upright_Barbell_Row",
+      "name": "Upright Barbell Row",
+      "level": "beginner",
+      "equipment": [
+        "barbell"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Grasp a barbell with an overhand grip that is slightly less than shoulder width. The bar should be resting on the top of your thighs with your arms extended and a slight bend in your elbows. Your back should also be straight. This will be your starting position.",
+        "Now exhale and use the sides of your shoulders to lift the bar, raising your elbows up and to the side. Keep the bar close to your body as you raise it. Continue to lift the bar until it nearly touches your chin. Tip: Your elbows should drive the motion, and should always be higher than your forearms. Remember to keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Upright_Barbell_Row"
+    },
+    {
+      "id": "Upright_Row_-_With_Bands",
+      "name": "Upright Row - With Bands",
+      "level": "beginner",
+      "equipment": [
+        "bands"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "traps"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles using a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The handles should be resting on top of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.",
+        "Use your side shoulders to lift the handles as you exhale. The handles should be close to the body as you move them up. Continue to lift the handles until they nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the handles, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Upright_Row_-_With_Bands"
     },
     {
       "id": "Zottman_Curl",

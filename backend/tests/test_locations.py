@@ -21,6 +21,13 @@ def test_create_list_update_delete(client: TestClient) -> None:
     assert res.status_code == 200
     assert res.json()["equipment"] == ["dumbbells", "bench"]  # bodyweight implicit; enum order
 
+    res = client.put(
+        f"/api/locations/{home['id']}",
+        json={"name": "Home", "equipment": ["bands", "kettlebells", "barbell", "mat"]},
+    )
+    assert res.status_code == 200  # #44: the imported items are accepted, in enum order
+    assert res.json()["equipment"] == ["mat", "kettlebells", "barbell", "bands"]
+
     assert client.delete(f"/api/locations/{home['id']}").status_code == 204
     assert client.get("/api/locations").json() == []
 
@@ -28,7 +35,7 @@ def test_create_list_update_delete(client: TestClient) -> None:
 @pytest.mark.parametrize(
     "payload",
     [
-        {"name": "Gym", "equipment": ["barbell"]},
+        {"name": "Gym", "equipment": ["cable"]},
         {"name": "   ", "equipment": []},
         {"name": "x" * 81, "equipment": []},
         {"name": "Gym", "equipment": "dumbbells"},

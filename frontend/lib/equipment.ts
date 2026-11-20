@@ -12,6 +12,9 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   dumbbells: "Dumbbells",
   bench: "Bench",
   mat: "Mat",
+  kettlebells: "Kettlebells",
+  barbell: "Barbell",
+  bands: "Resistance bands",
 };
 
 /**
@@ -20,9 +23,6 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
  * the search already covers the list it will grow into; picking one changes nothing.
  */
 export const PENDING_EQUIPMENT = [
-  "Barbell",
-  "Kettlebells",
-  "Resistance bands",
   "Cable station",
   "Machine",
   "Medicine ball",
