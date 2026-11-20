@@ -183,6 +183,9 @@ export type SetLog = {
   hold_seconds: number | null;
   weight_kg: number | null;
   effort: number | null;
+  /** Measured by the exercise player; null for sets logged without a timer. */
+  active_seconds: number | null;
+  rest_seconds: number | null;
   logged_at: string;
 };
 export type SessionExercise = {
@@ -195,6 +198,9 @@ export type SessionExercise = {
   hold_seconds: number | null;
   reason: string;
   note: string | null;
+  /** Planned rest between sets, from the level's rule. */
+  rest_seconds: number;
+  completed_at: string | null;
   set_logs: SetLog[];
 };
 export type WorkoutSession = {
@@ -230,6 +236,8 @@ export type SetInput = {
   hold_seconds?: number | null;
   weight_kg?: number | null;
   effort?: number | null;
+  active_seconds?: number | null;
+  rest_seconds?: number | null;
 };
 export type HistoryItem = {
   id: number;
@@ -278,6 +286,11 @@ export const setExerciseNote = (sessionId: number, sessionExerciseId: number, no
   request<{ session_exercise_id: number; note: string | null }>(
     `/api/sessions/${sessionId}/exercises/${sessionExerciseId}/note`,
     { method: "PUT", body: JSON.stringify({ note }) },
+  );
+export const finishExercise = (sessionId: number, sessionExerciseId: number) =>
+  request<{ session_exercise_id: number; completed_at: string }>(
+    `/api/sessions/${sessionId}/exercises/${sessionExerciseId}/finish`,
+    { method: "POST" },
   );
 export const completeSession = (id: number) =>
   request<WorkoutSession>(`/api/sessions/${id}/complete`, { method: "POST" });

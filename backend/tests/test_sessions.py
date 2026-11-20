@@ -122,6 +122,50 @@ def test_log_sets_upsert_and_complete(client: TestClient) -> None:
     assert client.delete(f"/api/sessions/{sid}").status_code == 409
 
 
+def test_set_timing_and_exercise_finish(client: TestClient) -> None:
+    """Issue #37: measured active/rest seconds per set and a per-exercise finish."""
+    loc = _location(client)
+    plan = _plan(client, loc)
+    s = client.post("/api/sessions", json=_start_body(loc, plan)).json()
+    first, second = s["exercises"][0], s["exercises"][1]
+    assert first["rest_seconds"] == 60 and first["completed_at"] is None  # beginner rule
+    unit = {"reps": first["reps"]} if first["reps"] is not None else {"hold_seconds": 30}
+
+    # finishing before any set is logged is refused
+    url = f"/api/sessions/{s['id']}/exercises/{first['id']}"
+    assert client.post(f"{url}/finish").status_code == 422
+
+    logged = client.post(
+        f"{url}/sets", json={"set_number": 1, **unit, "active_seconds": 42, "rest_seconds": 60}
+    )
+    assert logged.status_code == 200, logged.text
+    assert logged.json()["active_seconds"] == 42 and logged.json()["rest_seconds"] == 60
+    untimed = client.post(f"{url}/sets", json={"set_number": 2, **unit})
+    assert untimed.json()["active_seconds"] is None and untimed.json()["rest_seconds"] is None
+    for bad in ({"active_seconds": -1}, {"rest_seconds": 3601}):
+        res = client.post(f"{url}/sets", json={"set_number": 3, **unit, **bad})
+        assert res.status_code == 422, res.text
+
+    done = client.post(f"{url}/finish")
+    assert done.status_code == 200, done.text
+    stamp = done.json()["completed_at"]
+    assert client.post(f"{url}/finish").json()["completed_at"] == stamp  # idempotent
+
+    body = client.get(f"/api/sessions/{s['id']}").json()
+    ex = {e["id"]: e for e in body["exercises"]}
+    assert ex[first["id"]]["completed_at"] == stamp
+    assert ex[first["id"]]["set_logs"][0]["active_seconds"] == 42
+    assert ex[second["id"]]["completed_at"] is None
+    assert client.post(f"/api/sessions/{s['id']}/exercises/999/finish").status_code == 404
+
+    client.post(f"/api/sessions/{s['id']}/complete")
+    assert client.post(f"{url}/finish").status_code == 409
+
+
+def test_exercise_finish_requires_login_when_gated(gated_client: TestClient) -> None:
+    assert gated_client.post("/api/sessions/1/exercises/1/finish").status_code == 401
+
+
 def test_complete_requires_a_logged_set(client: TestClient) -> None:
     s = _start(client)
     assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 422

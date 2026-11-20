@@ -99,6 +99,8 @@ class SessionExercise(Base):
     reason: Mapped[str] = mapped_column(Text, default="")
     # optional "how it felt" note for this exercise (#17); nullable so init_db can add it
     note: Mapped[str | None] = mapped_column(String(280), nullable=True)
+    # set by the exercise player's Finish (#37); nullable so init_db can add it
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
     exercise: Mapped[Exercise] = relationship()
@@ -120,6 +122,9 @@ class SetLog(Base):
     hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     weight_kg: Mapped[float | None] = mapped_column(nullable=True)
     effort: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1–10 (RPE-style)
+    # measured by the exercise player (#37): time the set was actively worked, and the rest after it
+    active_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rest_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     logged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     session_exercise: Mapped[SessionExercise] = relationship(back_populates="set_logs")

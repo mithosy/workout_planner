@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.auth import require_access
 from app.catalog.loader import load_catalog
+from app.catalog.schema import Level
 from app.db import get_session
 from app.models import Location, SessionExercise, SetLog, WorkoutSession
 from app.planner import rules
@@ -35,6 +36,7 @@ LOGGED_REPS = (1, 100)
 LOGGED_HOLD_SECONDS = (1, 600)
 WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight sets
 EFFORT = (1, 10)
+SET_SECONDS = (0, 3600)  # measured active or rest time of one set
 NOTE_MAX = 280
 HISTORY_DEFAULT, HISTORY_MAX = 10, 20
 # With a completed-at window (one month in the UI) the list may be longer.
@@ -90,6 +92,8 @@ class SetIn(BaseModel):
         default=None, gt=WEIGHT_KG[0], le=WEIGHT_KG[1], allow_inf_nan=False
     )
     effort: int | None = Field(default=None, ge=EFFORT[0], le=EFFORT[1])
+    active_seconds: int | None = Field(default=None, ge=SET_SECONDS[0], le=SET_SECONDS[1])
+    rest_seconds: int | None = Field(default=None, ge=SET_SECONDS[0], le=SET_SECONDS[1])
 
     @model_validator(mode="after")
     def _one_unit(self) -> "SetIn":
@@ -123,7 +127,14 @@ class SetOut(BaseModel):
     hold_seconds: int | None
     weight_kg: float | None
     effort: int | None
+    active_seconds: int | None
+    rest_seconds: int | None
     logged_at: datetime
+
+
+class FinishOut(BaseModel):
+    session_exercise_id: int
+    completed_at: datetime
 
 
 class SessionExerciseOut(BaseModel):
@@ -136,6 +147,8 @@ class SessionExerciseOut(BaseModel):
     hold_seconds: int | None
     reason: str
     note: str | None
+    rest_seconds: int  # planned rest between sets, from the level's rule
+    completed_at: datetime | None
     set_logs: list[SetOut]
 
 
@@ -200,6 +213,8 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 hold_seconds=se.planned_hold_seconds,
                 reason=se.reason,
                 note=se.note,
+                rest_seconds=rules.REST_SECONDS[Level(row.level)],
+                completed_at=_utc(se.completed_at) if se.completed_at else None,
                 set_logs=[
                     SetOut(
                         id=s.id,
@@ -208,6 +223,8 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                         hold_seconds=s.hold_seconds,
                         weight_kg=s.weight_kg,
                         effort=s.effort,
+                        active_seconds=s.active_seconds,
+                        rest_seconds=s.rest_seconds,
                         logged_at=_utc(s.logged_at),
                     )
                     for s in se.set_logs
@@ -387,6 +404,7 @@ def log_set(
         db.add(log)
     log.reps, log.hold_seconds = body.reps, body.hold_seconds
     log.weight_kg, log.effort = body.weight_kg, body.effort
+    log.active_seconds, log.rest_seconds = body.active_seconds, body.rest_seconds
     log.logged_at = datetime.now(UTC)
     db.commit()
     db.refresh(log)
@@ -397,8 +415,31 @@ def log_set(
         hold_seconds=log.hold_seconds,
         weight_kg=log.weight_kg,
         effort=log.effort,
+        active_seconds=log.active_seconds,
+        rest_seconds=log.rest_seconds,
         logged_at=_utc(log.logged_at),
     )
+
+
+@router.post("/{session_id}/exercises/{session_exercise_id}/finish", response_model=FinishOut)
+def finish_exercise(
+    session_id: int, session_exercise_id: int, db: Session = Depends(get_session)
+) -> FinishOut:
+    """Mark an exercise finished (#37). Idempotent; needs at least one logged set."""
+    row = _load(db, session_id)
+    if row.status != "started":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
+    se = next((x for x in row.exercises if x.id == session_exercise_id), None)
+    if se is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise is not part of this session")
+    if not se.set_logs:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Log at least one set before finishing"
+        )
+    if se.completed_at is None:
+        se.completed_at = datetime.now(UTC)
+        db.commit()
+    return FinishOut(session_exercise_id=se.id, completed_at=_utc(se.completed_at))
 
 
 @router.put("/{session_id}/exercises/{session_exercise_id}/note", response_model=NoteOut)
