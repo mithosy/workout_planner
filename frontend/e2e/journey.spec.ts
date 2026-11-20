@@ -52,8 +52,8 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await firstSet.getByLabel(/Reps|Seconds/).fill("8");
   await firstSet.getByLabel("Weight kg").fill("12.5");
   await firstSet.getByLabel("Effort").selectOption("7");
-  await page.getByLabel("How did it feel? (optional)").fill("Felt strong");
-  await page.getByRole("button", { name: "Save & back to session" }).click();
+  await page.getByLabel("Add a note (optional)").fill("Felt strong");
+  await page.getByRole("button", { name: "Save and back to session" }).click();
   await expect(page.getByText(/1 of \d+ exercises completed/)).toBeVisible();
   await expect(rows.first()).toContainText("Completed · 1 set");
 
@@ -65,7 +65,7 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   await expect(page.getByText(/8 reps · 12\.5 kg · effort 7\/10|8s hold · 12\.5 kg · effort 7\/10/)).toBeVisible();
   await expect(page.getByText(/0:0[1-9] active · 0:00 rest/)).toBeVisible();
   await expect(page.getByText("How it felt: Felt strong")).toBeVisible();
-  await page.getByRole("button", { name: "Back to session" }).click();
+  await page.getByRole("button", { name: "Session" }).click();
 
   // 5. finish → immutable, then listed in history
   await page.getByRole("button", { name: "Finish workout" }).click();

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { canRead, useAuth } from "@/components/auth-context";
+import { BackLink } from "@/components/back-link";
 import { ExerciseFigure } from "@/components/exercise-figure";
 import {
   CheckIcon,
@@ -19,9 +20,11 @@ import {
   completeSession,
   discardSession,
   finishExercise,
+  getCatalog,
   getSession,
   logSet,
   setExerciseNote,
+  type CatalogExercise,
   type SessionExercise,
   type SetLog,
   type WorkoutSession,
@@ -54,6 +57,11 @@ const timeText = (l: SetLog) =>
   l.active_seconds === null
     ? "timing not recorded"
     : `${clock(l.active_seconds * 1000)} active · ${clock((l.rest_seconds ?? 0) * 1000)} rest`;
+/** "Last time 10 kg × 10/10/10 reps, effort 6/10 · one step up" → its two halves. */
+const splitBasis = (basis: string): [string, string | null] => {
+  const i = basis.lastIndexOf(" · ");
+  return i === -1 ? [basis, null] : [basis.slice(0, i), basis.slice(i + 3)];
+};
 
 // ---------------------------------------------------------------------------------------------
 // Timer model for one exercise (design handoff §Exercise player): per-set active and rest time,
@@ -78,13 +86,42 @@ function settled(t: Timer, restLimitMs: number, now = Date.now()): SetTime[] {
 
 // ---------------------------------------------------------------------------------------------
 
-type View = { kind: "overview" } | { kind: "player"; id: number } | { kind: "review"; id: number; logs: SetTime[] } | { kind: "done"; id: number };
+type View =
+  | { kind: "overview" }
+  | { kind: "player"; id: number }
+  | { kind: "review"; id: number; logs: SetTime[] }
+  | { kind: "done"; id: number };
+
+/** One top bar for the player and the review: back · "Exercise i of N" · elapsed. */
+function TopBar({
+  back,
+  onBack,
+  middle,
+  right,
+}: {
+  back: string;
+  onBack: () => void;
+  middle: string;
+  right: string;
+}) {
+  return (
+    <div className="player-top">
+      <button type="button" className="back-link" onClick={onBack}>
+        <ChevronLeftIcon />
+        {back}
+      </button>
+      <span className="overline">{middle}</span>
+      <span className="muted player-elapsed">{right}</span>
+    </div>
+  );
+}
 
 export function SessionLogger({ id }: { id: number }) {
   const router = useRouter();
   const { auth } = useAuth();
   const allowed = canRead(auth);
   const [session, setSession] = useState<WorkoutSession | null>(null);
+  const [catalog, setCatalog] = useState<Map<string, CatalogExercise>>(new Map());
   const [view, setView] = useState<View>({ kind: "overview" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,11 +129,12 @@ export function SessionLogger({ id }: { id: number }) {
   useEffect(() => {
     if (!allowed) return;
     let active = true;
-    getSession(id)
-      .then((data) => {
+    Promise.all([getSession(id), getCatalog()])
+      .then(([data, cat]) => {
         if (!active) return;
         setError(null);
         setSession(data);
+        setCatalog(new Map(cat.exercises.map((e) => [e.id, e])));
       })
       .catch((err: unknown) => {
         if (active) setError(describe(err));
@@ -131,6 +169,7 @@ export function SessionLogger({ id }: { id: number }) {
       <Player
         session={session}
         exercise={current}
+        instructions={catalog.get(current.exercise_id)?.instructions ?? []}
         onBack={() => setView({ kind: "overview" })}
         onFinish={(logs) => setView({ kind: "review", id: current.id, logs })}
       />
@@ -143,6 +182,7 @@ export function SessionLogger({ id }: { id: number }) {
         exercise={current}
         logs={view.logs}
         onBack={() => setView({ kind: "player", id: current.id })}
+        onDiscard={() => setView({ kind: "overview" })}
         onSaved={async () => {
           await reload();
           setView({ kind: "overview" });
@@ -152,8 +192,13 @@ export function SessionLogger({ id }: { id: number }) {
   }
   if (current && view.kind === "done") {
     return (
-      <section className="card">
-        <span className="overline">{editable ? "Finished exercise" : "Logged exercise"}</span>
+      <section className="player">
+        <TopBar
+          back="Session"
+          onBack={() => setView({ kind: "overview" })}
+          middle={`Exercise ${current.position} of ${session.exercises.length}`}
+          right={editable ? "finished" : "logged"}
+        />
         <h2 className="plan-title">{current.name}</h2>
         <ExerciseFigure id={current.exercise_id} name={current.name} size="large" />
         <ul className="done-sets">
@@ -166,16 +211,11 @@ export function SessionLogger({ id }: { id: number }) {
           ))}
         </ul>
         {current.note && <p className="note">How it felt: {current.note}</p>}
-        <div className="row">
-          <button type="button" className="btn btn-quiet" onClick={() => setView({ kind: "overview" })}>
-            Back to session
+        {editable && (
+          <button type="button" className="btn btn-quiet" onClick={() => setView({ kind: "player", id: current.id })}>
+            Redo this exercise
           </button>
-          {editable && (
-            <button type="button" className="btn btn-quiet" onClick={() => setView({ kind: "player", id: current.id })}>
-              Redo this exercise
-            </button>
-          )}
-        </div>
+        )}
       </section>
     );
   }
@@ -183,6 +223,7 @@ export function SessionLogger({ id }: { id: number }) {
   // ---- overview ------------------------------------------------------------------------------
   return (
     <>
+      <BackLink fallback="/history" />
       <header className="plan-head">
         <span className="overline">
           {editable ? "Session in progress" : "Completed workout"} · {session.location_name}
@@ -314,17 +355,20 @@ export function SessionLogger({ id }: { id: number }) {
 function Player({
   session,
   exercise,
+  instructions,
   onBack,
   onFinish,
 }: {
   session: WorkoutSession;
   exercise: SessionExercise;
+  instructions: string[];
   onBack: () => void;
   onFinish: (logs: SetTime[]) => void;
 }) {
   const restLimit = exercise.rest_seconds * 1000;
   const [t, setT] = useState<Timer>(FRESH);
   const [, setTick] = useState(0);
+  const [showHow, setShowHow] = useState(false);
 
   // one tick a quarter second while something runs; rest ends by itself
   useEffect(() => {
@@ -368,16 +412,10 @@ function Player({
       const target = prev.setIndex - 1;
       return { ...s, logs: s.logs.slice(0, target), setIndex: target, clock: "ready" };
     });
-  const finish = () => {
-    const s = settle(t);
-    onFinish(s.logs);
-  };
-  const leave = () => {
-    onBack();
-  };
+  const finish = () => onFinish(settle(t).logs);
 
   const label = resting
-    ? `Rest before set ${t.setIndex + 1}${running ? "" : " · paused"}`
+    ? `Rest before set ${t.setIndex + 1} · ${exercise.rest_seconds} s${running ? "" : " · paused"}`
     : t.clock === "ready"
       ? t.setIndex > 0
         ? `Rest done · ready for set ${t.setIndex + 1}`
@@ -386,25 +424,50 @@ function Player({
         ? "Set time · recording"
         : "Set time · paused";
   const primary = running ? "Pause" : resting ? "Resume rest" : t.clock === "work-paused" ? "Resume set" : "Start set";
+  const [lastTime, verdict] = exercise.load ? splitBasis(exercise.load.basis) : [null, null];
 
   return (
     <section className="player" aria-live="polite">
-      <div className="row-between">
-        <button type="button" className="back-link" onClick={leave}>
-          <ChevronLeftIcon />
-          Session
-        </button>
-        <span className="muted player-elapsed">{clock(totalActive)} active</span>
+      <TopBar
+        back="Session"
+        onBack={onBack}
+        middle={`Exercise ${exercise.position} of ${session.exercises.length}`}
+        right={`${clock(totalActive)} active`}
+      />
+      <div>
+        <h2 className="plan-title">{exercise.name}</h2>
+        <p className="muted player-line">
+          {planText(exercise)} · {exercise.rest_seconds} s rest
+          {instructions.length > 0 && (
+            <>
+              {" · "}
+              <button type="button" className="link-button" aria-expanded={showHow} onClick={() => setShowHow((s) => !s)}>
+                How to do it
+              </button>
+            </>
+          )}
+          <span className="nowrap">
+            {" · "}
+            <a className="guide-link" href={youtubeGuideUrl(exercise.name)} target="_blank" rel="noopener noreferrer">
+              YouTube ↗
+            </a>
+          </span>
+        </p>
+        {showHow && (
+          <ol className="player-howto">
+            {instructions.map((step, i) => (
+              <li key={i}>{step}</li>
+            ))}
+          </ol>
+        )}
       </div>
-      <span className="overline">
-        Exercise {exercise.position} of {session.exercises.length}
-      </span>
-      <h2 className="plan-title">{exercise.name}</h2>
-      <p className="muted">{exercise.reason}</p>
 
-      <ExerciseFigure id={exercise.exercise_id} name={exercise.name} size="large" />
+      <div className="player-photo">
+        <ExerciseFigure id={exercise.exercise_id} name={exercise.name} size="large" />
+        {lastTime && exercise.load?.change !== "start" && <span className="photo-cap">{lastTime}</span>}
+      </div>
 
-      <div className="ex-cells player-cells">
+      <div className="player-cells">
         <div>
           <strong>
             {t.setIndex + 1}
@@ -414,12 +477,16 @@ function Player({
         </div>
         <div>
           <strong>{exercise.reps !== null ? exercise.reps : `${exercise.hold_seconds}s`}</strong>
-          <span>{exercise.reps !== null ? "reps per set" : "hold per set"}</span>
+          <span>{exercise.reps !== null ? "reps" : "hold"}</span>
         </div>
         {exercise.load ? (
-          <div>
+          <div className="cell-load">
             <strong>{exercise.load.weight_kg !== null ? `${exercise.load.weight_kg} kg` : "your pick"}</strong>
-            <span>{exercise.load.source === "ai" ? "AI suggests" : "suggested load"}</span>
+            <span>
+              {exercise.load.change === "start"
+                ? "first time here"
+                : `${exercise.load.source === "ai" ? "AI suggests" : "suggested"}${verdict ? ` · ${verdict}` : ""}`}
+            </span>
           </div>
         ) : (
           <div>
@@ -428,7 +495,6 @@ function Player({
           </div>
         )}
       </div>
-      {exercise.load && <p className="muted small center player-basis">{exercise.load.basis}</p>}
 
       <div className="player-clock-block">
         <p className="player-label">{label}</p>
@@ -442,7 +508,7 @@ function Player({
         </button>
         <button type="button" className="btn btn-quiet ctl" disabled={t.setIndex === 0} onClick={back}>
           <SkipBackIcon />
-          Back
+          Back a set
         </button>
         <button type="button" className="btn btn-quiet ctl" disabled={resting || lastSet || currentWork === 0} onClick={next}>
           Next set
@@ -455,12 +521,9 @@ function Player({
       </div>
       <p className="muted center small">
         {resting
-          ? "Rest is recorded separately. The next set starts when you press Start."
-          : `Next starts a ${exercise.rest_seconds}-second rest. Back clears the previous set so you can redo it.`}
+          ? "Rest is recorded separately. Press Start when you are ready."
+          : `Next set starts a ${exercise.rest_seconds} s rest. Back a set clears the previous one.`}
       </p>
-      <a className="guide-link center" href={youtubeGuideUrl(exercise.name)} target="_blank" rel="noopener noreferrer">
-        Guide on YouTube ↗
-      </a>
     </section>
   );
 }
@@ -474,23 +537,27 @@ function Review({
   exercise,
   logs,
   onBack,
+  onDiscard,
   onSaved,
 }: {
   session: WorkoutSession;
   exercise: SessionExercise;
   logs: SetTime[];
   onBack: () => void;
+  onDiscard: () => void;
   onSaved: () => Promise<void>;
 }) {
   const isHold = exercise.reps === null;
   const planned = isHold ? (exercise.hold_seconds ?? 30) : (exercise.reps ?? 10);
   const timed = logs.map((l, i) => ({ ...l, setNumber: i + 1 })).filter((l) => l.workMs > 0);
+  const totalActive = logs.reduce((n, l) => n + l.workMs, 0);
+  const suggested = exercise.load?.weight_kg;
   const [drafts, setDrafts] = useState<Draft[]>(() =>
     timed.map((l) => {
       const existing = exercise.set_logs.find((s) => s.set_number === l.setNumber);
       return {
         value: String(existing ? (isHold ? existing.hold_seconds : existing.reps) : planned),
-        weight: existing?.weight_kg?.toString() ?? exercise.load?.weight_kg?.toString() ?? "",
+        weight: existing?.weight_kg?.toString() ?? suggested?.toString() ?? "",
         effort: existing?.effort?.toString() ?? "",
       };
     }),
@@ -500,6 +567,7 @@ function Review({
   const [error, setError] = useState<string | null>(null);
   const edit = (i: number, patch: Partial<Draft>) =>
     setDrafts((d) => d.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const feeling = FEELINGS.find((f) => f === note) ?? null;
 
   return (
     <form
@@ -531,98 +599,109 @@ function Review({
         }
       }}
     >
-      <button type="button" className="back-link" onClick={onBack}>
-        <ChevronLeftIcon />
-        Exercise
-      </button>
-      <span className="overline">Exercise finished</span>
-      <h2 className="plan-title">Nice work.</h2>
-      <p className="muted">{exercise.name}</p>
+      <TopBar
+        back="Exercise"
+        onBack={onBack}
+        middle={`Exercise ${exercise.position} of ${session.exercises.length}`}
+        right={`${clock(totalActive)} active`}
+      />
+      <div className="review-head">
+        <span className="badge-ok" aria-hidden="true">
+          <CheckIcon />
+        </span>
+        <div>
+          <h2 className="plan-title">Nice work.</h2>
+          <p className="muted">
+            {exercise.name} · {timed.length} of {exercise.sets} sets recorded
+          </p>
+        </div>
+      </div>
 
-      <section className="card">
-        <span className="overline">Your recorded sets</span>
-        <h3 className="review-count">
-          {timed.length} of {exercise.sets} sets recorded
-        </h3>
-        <ul className="review-sets">
-          {timed.map((l, i) => {
-            const prefix = `review-${exercise.id}-${l.setNumber}`;
-            return (
-              <li key={l.setNumber} className="review-set">
-                <div className="row-between">
-                  <strong>Set {l.setNumber}</strong>
-                  <span className="muted">
-                    {clock(l.workMs)} active · {clock(l.restMs)} rest
-                  </span>
-                </div>
-                <div className="review-fields">
-                  <div>
-                    <label htmlFor={`${prefix}-value`}>{isHold ? "Seconds" : "Reps"}</label>
-                    <input
-                      id={`${prefix}-value`}
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={isHold ? 600 : 100}
-                      required
-                      value={drafts[i].value}
-                      onChange={(e) => edit(i, { value: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${prefix}-weight`}>Weight kg</label>
-                    <input
-                      id={`${prefix}-weight`}
-                      type="number"
-                      inputMode="decimal"
-                      min={0.5}
-                      max={500}
-                      step={0.5}
-                      placeholder="—"
-                      value={drafts[i].weight}
-                      onChange={(e) => edit(i, { weight: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${prefix}-effort`}>Effort</label>
-                    <select id={`${prefix}-effort`} value={drafts[i].effort} onChange={(e) => edit(i, { effort: e.target.value })}>
-                      <option value="">—</option>
-                      {EFFORTS.map((n) => (
-                        <option key={n} value={n}>
-                          {n}/10
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="muted small">Only sets you timed are saved. Correct the numbers to what you actually did.</p>
+      <section className="card review-table" aria-label="Recorded sets">
+        <div className="review-row review-cols" aria-hidden="true">
+          <span />
+          <span>{isHold ? "Seconds" : "Reps"}</span>
+          <span>Weight kg</span>
+          <span>Effort</span>
+        </div>
+        {timed.map((l, i) => {
+          const prefix = `review-${exercise.id}-${l.setNumber}`;
+          return (
+            <div key={l.setNumber} className="review-row review-set">
+              <div className="review-setno">
+                <strong>Set {l.setNumber}</strong>
+                <span className="muted">
+                  {clock(l.workMs)} · {l.restMs > 0 ? clock(l.restMs) : "—"}
+                </span>
+              </div>
+              <input
+                id={`${prefix}-value`}
+                aria-label={`${isHold ? "Seconds" : "Reps"}, set ${l.setNumber}`}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={isHold ? 600 : 100}
+                required
+                value={drafts[i].value}
+                onChange={(e) => edit(i, { value: e.target.value })}
+              />
+              <input
+                id={`${prefix}-weight`}
+                aria-label={`Weight kg, set ${l.setNumber}`}
+                type="number"
+                inputMode="decimal"
+                min={0.5}
+                max={500}
+                step={0.5}
+                placeholder="—"
+                value={drafts[i].weight}
+                onChange={(e) => edit(i, { weight: e.target.value })}
+              />
+              <select
+                id={`${prefix}-effort`}
+                aria-label={`Effort, set ${l.setNumber}`}
+                value={drafts[i].effort}
+                onChange={(e) => edit(i, { effort: e.target.value })}
+              >
+                <option value="">—</option>
+                {EFFORTS.map((n) => (
+                  <option key={n} value={n}>
+                    {n}/10
+                  </option>
+                ))}
+              </select>
+            </div>
+          );
+        })}
+        <p className="muted small review-foot">
+          {suggested != null ? `Weight prefilled with the ${suggested} kg suggestion. ` : ""}
+          Times under each set are active · rest. Only timed sets are saved.
+        </p>
       </section>
 
-      <section className="card">
-        <h3 className="review-count">How did it feel?</h3>
-        <div className="chips">
+      <section className="card review-feel">
+        <span className="label">How did it feel?</span>
+        <div className="feel-chips">
           {FEELINGS.map((f) => (
             <button
               key={f}
               type="button"
-              className={`chip ${note === f ? "chip-on" : ""}`}
-              aria-pressed={note === f}
+              className={`feel-chip ${feeling === f ? "is-on" : ""}`}
+              aria-pressed={feeling === f}
               onClick={() => setNote(f)}
             >
               {f}
             </button>
           ))}
         </div>
-        <label htmlFor={`note-${exercise.id}`}>How did it feel? (optional)</label>
+        <label htmlFor={`note-${exercise.id}`} className="muted small">
+          Add a note (optional)
+        </label>
         <input
           id={`note-${exercise.id}`}
           type="text"
           maxLength={280}
-          placeholder="e.g. felt strong, last set was hard"
+          placeholder="e.g. last set was hard"
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
@@ -635,7 +714,10 @@ function Review({
       )}
       <button type="submit" className="btn btn-primary" disabled={busy}>
         <CheckIcon />
-        {busy ? "Saving…" : "Save & back to session"}
+        {busy ? "Saving…" : "Save and back to session"}
+      </button>
+      <button type="button" className="btn btn-quiet review-discard" disabled={busy} onClick={onDiscard}>
+        Discard these sets
       </button>
     </form>
   );

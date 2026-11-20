@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/back-link";
 import { SessionLogger } from "./session-logger";
 
 export const metadata = { title: "Your workout — Workout Plan Anywhere" };
@@ -8,7 +7,6 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   const sessionId = Number(id);
   return (
     <main>
-      <BackLink fallback="/history" />
       {Number.isInteger(sessionId) && sessionId > 0 ? (
         <SessionLogger id={sessionId} />
       ) : (
