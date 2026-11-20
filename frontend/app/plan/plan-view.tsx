@@ -261,15 +261,23 @@ export function PlanView({
                   <strong>{prescription(ex)}</strong>
                   <span>{ex.reps !== null ? "sets × reps" : "sets × hold"}</span>
                 </div>
-                <div>
-                  <strong>{ex.rest_seconds} s</strong>
-                  <span>rest</span>
-                </div>
+                {ex.load ? (
+                  <div>
+                    <strong>{ex.load.weight_kg !== null ? `${ex.load.weight_kg} kg` : "your pick"}</strong>
+                    <span>{ex.load.source === "ai" ? "AI suggests" : "suggested"}</span>
+                  </div>
+                ) : (
+                  <div>
+                    <strong>{ex.rest_seconds} s</strong>
+                    <span>rest</span>
+                  </div>
+                )}
                 <div>
                   <strong>≈{mins(ex.estimated_seconds)}</strong>
                   <span>in total</span>
                 </div>
               </div>
+              {ex.load && <p className="muted ex-load">{ex.load.basis}</p>}
               <div className="ex-links">
                 <details className="ex-howto">
                   <summary>How to do it</summary>

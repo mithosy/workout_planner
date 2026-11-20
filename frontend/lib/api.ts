@@ -114,6 +114,14 @@ export type GenerateRequest = {
   use_history?: boolean;
 };
 
+/** Suggested working weight (#39/#40): the progression rule's number, or the AI's within its band. */
+export type LoadSuggestion = {
+  weight_kg: number | null;
+  change: "up" | "same" | "down" | "start";
+  basis: string;
+  source: "rules" | "ai";
+};
+
 export type PlannedExercise = {
   exercise_id: string;
   name: string;
@@ -127,6 +135,7 @@ export type PlannedExercise = {
   estimated_seconds: number;
   reason: string;
   instructions: string[];
+  load: LoadSuggestion | null;
 };
 
 export type Plan = {
@@ -201,6 +210,7 @@ export type SessionExercise = {
   /** Planned rest between sets, from the level's rule. */
   rest_seconds: number;
   completed_at: string | null;
+  load: LoadSuggestion | null;
   set_logs: SetLog[];
 };
 export type WorkoutSession = {
@@ -228,6 +238,7 @@ export type SessionStart = {
     reps: number | null;
     hold_seconds: number | null;
     reason: string;
+    load?: LoadSuggestion | null;
   }[];
 };
 export type SetInput = {
@@ -270,6 +281,7 @@ export function sessionFromPlan(
       reps: e.reps,
       hold_seconds: e.hold_seconds,
       reason: e.reason,
+      load: e.load,
     })),
   };
 }

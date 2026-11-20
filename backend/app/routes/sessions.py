@@ -20,6 +20,13 @@ from app.db import get_session
 from app.models import Location, SessionExercise, SetLog, WorkoutSession
 from app.planner import rules
 from app.planner.models import ActualMode, Mode
+from app.planner.progression import (
+    LastPerformance,
+    LoadHint,
+    LoadSuggestion,
+    PastSet,
+    hint_from,
+)
 from app.stats import StatsOut, compute_stats
 
 router = APIRouter(
@@ -53,6 +60,7 @@ class ExerciseIn(BaseModel):
         default=None, ge=PLANNED_HOLD_SECONDS[0], le=PLANNED_HOLD_SECONDS[1]
     )
     reason: str = Field(default="", max_length=500)
+    load: LoadSuggestion | None = None  # what the plan showed; kept with the session (#39)
 
     @model_validator(mode="after")
     def _one_unit(self) -> "ExerciseIn":
@@ -149,6 +157,7 @@ class SessionExerciseOut(BaseModel):
     note: str | None
     rest_seconds: int  # planned rest between sets, from the level's rule
     completed_at: datetime | None
+    load: LoadSuggestion | None  # suggested working weight shown when the plan was made (#39)
     set_logs: list[SetOut]
 
 
@@ -190,6 +199,17 @@ def _utc(dt: datetime) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)  # SQLite drops the offset
 
 
+def _stored_load(se: SessionExercise) -> LoadSuggestion | None:
+    if se.suggestion_change is None or se.suggestion_source is None:
+        return None
+    return LoadSuggestion(
+        weight_kg=se.suggested_weight_kg,
+        change=se.suggestion_change,  # type: ignore[arg-type]
+        basis=se.suggestion_basis or "",
+        source=se.suggestion_source,  # type: ignore[arg-type]
+    )
+
+
 def _session_out(row: WorkoutSession) -> SessionOut:
     return SessionOut(
         id=row.id,
@@ -215,6 +235,7 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 note=se.note,
                 rest_seconds=rules.REST_SECONDS[Level(row.level)],
                 completed_at=_utc(se.completed_at) if se.completed_at else None,
+                load=_stored_load(se),
                 set_logs=[
                     SetOut(
                         id=s.id,
@@ -279,6 +300,43 @@ def _completed_sessions(
     )
 
 
+LOAD_HISTORY_SESSIONS = 20  # how far back the progression rule looks for an exercise
+
+
+def last_performances(
+    db: Session, limit: int = LOAD_HISTORY_SESSIONS
+) -> dict[str, LastPerformance]:
+    """Per exercise id, the sets of the most recent completed session that logged a weight."""
+    out: dict[str, LastPerformance] = {}
+    for s in _completed_sessions(db, limit):
+        for se in s.exercises:
+            if se.exercise_id in out or not any(log.weight_kg for log in se.set_logs):
+                continue
+            out[se.exercise_id] = LastPerformance(
+                planned_reps=se.planned_reps,
+                sets=[
+                    PastSet(
+                        reps=log.reps,
+                        hold_seconds=log.hold_seconds,
+                        weight_kg=log.weight_kg,
+                        effort=log.effort,
+                    )
+                    for log in se.set_logs
+                ],
+            )
+    return out
+
+
+def load_hints_from_history(db: Session) -> dict[str, LoadHint]:
+    """The progression rule's answer for every exercise with a weighted history (#39)."""
+    hints: dict[str, LoadHint] = {}
+    for eid, last in last_performances(db).items():
+        hint = hint_from(last)
+        if hint is not None:
+            hints[eid] = hint
+    return hints
+
+
 def recent_exercise_ids(db: Session, limit: int = rules.HISTORY_WINDOW) -> list[list[str]]:
     """Exercise ids actually performed (≥ 1 logged set) in the last completed sessions, most
     recent first. This is the planner's `recent_sessions` input (docs/planner-rules.md §2)."""
@@ -315,6 +373,10 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
                 planned_reps=e.reps,
                 planned_hold_seconds=e.hold_seconds,
                 reason=e.reason,
+                suggested_weight_kg=e.load.weight_kg if e.load else None,
+                suggestion_change=e.load.change if e.load else None,
+                suggestion_source=e.load.source if e.load else None,
+                suggestion_basis=e.load.basis if e.load else None,
             )
         )
     db.add(row)

@@ -101,6 +101,11 @@ class SessionExercise(Base):
     note: Mapped[str | None] = mapped_column(String(280), nullable=True)
     # set by the exercise player's Finish (#37); nullable so init_db can add it
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # the suggested working weight shown when the plan was made (#39/#40); nullable additions
+    suggested_weight_kg: Mapped[float | None] = mapped_column(nullable=True)
+    suggestion_change: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    suggestion_source: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    suggestion_basis: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
     exercise: Mapped[Exercise] = relationship()

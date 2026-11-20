@@ -31,6 +31,9 @@ class SelectionRequest:
     schema: dict
     candidate_ids: tuple[str, ...]  # only used by the mock; the live provider reads the text
     max_output_tokens: int = 600
+    # (exercise id, rule kg, step) for candidates with a progression hint (#40); empty = v1 prompt
+    load_hints: tuple[tuple[str, float, float], ...] = ()
+    prompt_version: str = "v1"
 
 
 class Provider(Protocol):
@@ -58,7 +61,17 @@ class MockProvider:
             return self.response
         ids = list(reversed(request.candidate_ids))[:10]
         rationale = "mock provider: candidates in reverse order (integration check, not AI quality)"
-        return '{"selected_ids": ' + _json_list(ids) + f', "rationale": "{rationale}"}}'
+        text = '{"selected_ids": ' + _json_list(ids) + f', "rationale": "{rationale}"'
+        if request.load_hints:  # one step above the rule, always inside the band (#40)
+            import json
+
+            loads = [
+                {"exercise_id": eid, "weight_kg": round(rule + step, 1)}
+                for eid, rule, step in request.load_hints
+                if eid in ids
+            ]
+            text += ', "loads": ' + json.dumps(loads)
+        return text + "}"
 
 
 def _json_list(items: list[str]) -> str:

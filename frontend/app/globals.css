@@ -1481,6 +1481,12 @@ input[type="number"] {
 .ex-why {
   font-size: 0.85rem;
 }
+.ex-load {
+  font-size: 0.78rem;
+}
+.player-basis {
+  margin: -4px 0 0;
+}
 .ex-cells {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -11,7 +11,8 @@ from app.models import Location
 from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput
-from app.routes.sessions import recent_exercise_ids
+from app.planner.progression import LoadHint, suggest
+from app.routes.sessions import load_hints_from_history, recent_exercise_ids
 
 router = APIRouter(prefix="/api/workouts", tags=["workouts"])
 
@@ -41,9 +42,13 @@ def generate_workout(
     # the last completed sessions from the database (#5). Anonymous callers never see history.
     recent = [s.exercise_ids for s in body.recent_sessions]
     history_used = 0
-    if not recent and body.use_history and has_access(request, settings):
+    hints: dict[str, LoadHint] = {}
+    personal = body.use_history and has_access(request, settings)
+    if not recent and personal:
         recent = recent_exercise_ids(session, rules.HISTORY_WINDOW)
         history_used = len(recent)
+    if personal:
+        hints = load_hints_from_history(session)  # the progression rule per exercise (#39)
     inp = PlannerInput(
         available_equipment=location_equipment(location),
         minutes=body.minutes,
@@ -52,8 +57,17 @@ def generate_workout(
         excluded_tags=set(body.excluded_tags),
         recent_sessions=recent,
         seed=body.seed,
+        load_hints=hints,
     )
     reranker = reranker_from_settings(settings) if body.mode == "hybrid" else None
     response = generate(catalog, inp, requested_mode=body.mode, reranker=reranker)
     response.history_sessions_used = history_used
+    if personal and response.plan:
+        for ex in response.plan.exercises:
+            ex.load = suggest(
+                hints.get(ex.exercise_id),
+                Equipment.dumbbells in ex.equipment,
+                ex.reps,
+                response.ai_loads.get(ex.exercise_id),
+            )
     return response

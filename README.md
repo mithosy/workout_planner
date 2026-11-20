@@ -120,7 +120,10 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   optionally say what to go easy on today (no jumping, no floor work, …) and skip specific
   exercises from a sheet that only lists what is feasible at that location; it builds a
   rule-compliant workout or says clearly why none is feasible. Your level and whether the AI may
-  order the exercises come from your profile. Last choices are remembered in the browser. Each
+  order the exercises come from your profile. Each exercise with a weight shows a suggested kg,
+  progressed from your own last session by a transparent rule (one step up, hold, or one step
+  down; see `docs/planner-rules.md` §11); with an AI provider configured the model may tune it
+  within one step either way. Last choices are remembered in the browser. Each
   exercise shows its two photos (start and end position, served from the app's database) as a
   loop, its instructions and a "Guide on YouTube" link (a search, opened in a new tab).
 - **Start this workout** opens the session (`/sessions/{id}`): an overview of the exercises with

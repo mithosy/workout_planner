@@ -416,11 +416,19 @@ function Player({
           <strong>{exercise.reps !== null ? exercise.reps : `${exercise.hold_seconds}s`}</strong>
           <span>{exercise.reps !== null ? "reps per set" : "hold per set"}</span>
         </div>
-        <div>
-          <strong>{exercise.rest_seconds} s</strong>
-          <span>rest</span>
-        </div>
+        {exercise.load ? (
+          <div>
+            <strong>{exercise.load.weight_kg !== null ? `${exercise.load.weight_kg} kg` : "your pick"}</strong>
+            <span>{exercise.load.source === "ai" ? "AI suggests" : "suggested load"}</span>
+          </div>
+        ) : (
+          <div>
+            <strong>{exercise.rest_seconds} s</strong>
+            <span>rest</span>
+          </div>
+        )}
       </div>
+      {exercise.load && <p className="muted small center player-basis">{exercise.load.basis}</p>}
 
       <div className="player-clock-block">
         <p className="player-label">{label}</p>
@@ -482,7 +490,7 @@ function Review({
       const existing = exercise.set_logs.find((s) => s.set_number === l.setNumber);
       return {
         value: String(existing ? (isHold ? existing.hold_seconds : existing.reps) : planned),
-        weight: existing?.weight_kg?.toString() ?? "",
+        weight: existing?.weight_kg?.toString() ?? exercise.load?.weight_kg?.toString() ?? "",
         effort: existing?.effort?.toString() ?? "",
       };
     }),

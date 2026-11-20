@@ -148,6 +148,39 @@ the model's truncated `rationale` for the evaluation (#6). The API key is read f
 stand-in (candidates in reverse order) for integration checks and demos; it proves the
 plumbing, not AI quality.
 
+## 11. Suggested load: progression from the user's own sets (#39, #40)
+
+Not a planner rule (it never changes which exercises are chosen) but shown next to each
+exercise that uses a weight, in the plan, the exercise player and the review.
+
+- **History used:** for each exercise, the most recent completed session (up to the last 20) in
+  which at least one set logged a weight. Nothing else is read.
+- **Rule (`app/planner/progression.py`):** working weight = the heaviest logged set. Step = 1 kg
+  below 10 kg, 2 kg from 10 kg (dumbbell increments). Mean of the recorded 1–10 efforts, when any.
+  - very hard (mean effort ≥ 9) **or** clearly short (a set under 80 % of the planned reps) →
+    **one step down**, never below one step;
+  - every logged set reached the planned reps **and** effort was ≤ 6 or not recorded →
+    **one step up**;
+  - otherwise → **hold**.
+  - No weight in history: for a dumbbell exercise, "first time with a weight here: pick one you
+    can do N reps with two in reserve" and no number; for a bodyweight exercise, nothing.
+- **Every suggestion carries its basis** ("Last time 12 kg × 10/10/10 reps, effort 6/10 · one
+  step up") and its source. A change in suggested load is bookkeeping about what was lifted, not a
+  measured change in strength.
+- **Hybrid mode (#40):** candidates with a hint are sent to the model with `rule_kg`, `step` and
+  the basis (prompt version `v2`; without hints the `v1` prompt is byte-identical to before). The
+  model may return `loads`; a load is kept only for a selected exercise that has a hint, is a
+  number, and lies within one step of `rule_kg`; everything else is dropped and counted in the
+  explanation. Kept loads show `source: "ai"` with "· tuned by AI" appended to the basis. The
+  mock provider proposes `rule_kg + step` for every selected hinted exercise, so the path is
+  exercised in tests without a live call.
+- **Persistence:** the suggestion shown when the plan was made is stored with the session
+  exercise (`suggested_weight_kg`, `suggestion_change`, `suggestion_source`,
+  `suggestion_basis`), so the player shows the same number later. The review prefills the
+  weight field with it.
+- **Anonymous callers** (gate on, not signed in) never see history, so their plans carry no
+  suggestion.
+
 ## 10. Where each rule comes from
 
 The instructor asked how workout quality and safety are checked. The honest answer has two

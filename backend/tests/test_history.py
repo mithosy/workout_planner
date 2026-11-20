@@ -129,10 +129,13 @@ def test_completed_sessions_influence_next_plan(client: TestClient) -> None:
         json={**base, "recent_sessions": [{"exercise_ids": sorted(done_ids)}]},
     ).json()
     assert explicit["history_sessions_used"] == 0
-    assert explicit["plan"]["exercises"] == after["plan"]["exercises"]
+    # `load` is a history-derived decoration (#39), not part of the selection being compared
+    strip = lambda exs: [{k: v for k, v in e.items() if k != "load"} for e in exs]  # noqa: E731
+    assert strip(explicit["plan"]["exercises"]) == strip(after["plan"]["exercises"])
     stateless = client.post("/api/workouts/generate", json={**base, "use_history": False}).json()
     assert stateless["history_sessions_used"] == 0
-    assert stateless["plan"]["exercises"] == before["plan"]["exercises"]
+    assert strip(stateless["plan"]["exercises"]) == strip(before["plan"]["exercises"])
+    assert all(e["load"] is None for e in stateless["plan"]["exercises"])  # stateless: no history
 
 
 def test_history_window_is_three_sessions(client: TestClient) -> None:
