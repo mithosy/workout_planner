@@ -4,10 +4,9 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-CATALOG_MIN, CATALOG_MAX = (
-    30,
-    100,
-)  # brief §3 suggests 30-60; cap raised for the #44 equipment import
+# brief §3 suggested 30-60 and #44 raised the cap to 100; #46 removed the upper bound: every
+# suitable source exercise is imported. The minimum only guards against a truncated file.
+CATALOG_MIN = 30
 
 
 class Equipment(StrEnum):
@@ -20,6 +19,11 @@ class Equipment(StrEnum):
         "barbell"  # #44: a bar with plates (and a rack where the source starts at the shoulders)
     )
     bands = "bands"  # #44: resistance bands (some entries anchor them to a post or bench)
+    pull_up_bar = "pull_up_bar"  # #46: a bar to hang from (doorway bar, rack, playground)
+    medicine_ball = "medicine_ball"  # #46
+    exercise_ball = "exercise_ball"  # #46: stability / swiss ball
+    ez_curl_bar = "ez_curl_bar"  # #46: an E-Z curl bar with plates
+    foam_roller = "foam_roller"  # #46: self-myofascial release (mobility entries only)
 
 
 class Level(StrEnum):
@@ -35,6 +39,7 @@ class Pattern(StrEnum):
     push_horizontal = "push_horizontal"
     push_vertical = "push_vertical"
     pull_horizontal = "pull_horizontal"
+    pull_vertical = "pull_vertical"  # #46: pull-ups, chin-ups (needs a pull-up bar)
     core = "core"
     arms = "arms"
     shoulders = "shoulders"
@@ -123,8 +128,8 @@ class Catalog(BaseModel):
             raise ValueError("duplicate exercise ids")
         if ids != sorted(ids):
             raise ValueError("exercises must be sorted by id for reproducible diffs")
-        if not CATALOG_MIN <= len(ids) <= CATALOG_MAX:
-            raise ValueError(f"catalog must contain {CATALOG_MIN}-{CATALOG_MAX} exercises")
+        if len(ids) < CATALOG_MIN:
+            raise ValueError(f"catalog must contain at least {CATALOG_MIN} exercises")
         if self.provenance.count != len(ids):
             raise ValueError("provenance.count does not match")
         return self

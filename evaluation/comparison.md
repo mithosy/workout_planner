@@ -1,5 +1,10 @@
 # Evaluation results: rules-only baseline vs hybrid (issue #6)
 
+> Frozen baseline **v1** on the 57-exercise catalog of #2. Since #46 `--check` reruns it against the
+> frozen copy `fixtures/catalog-v1.json`, so the numbers below stay reproducible whatever the live
+> catalog does. The expanded catalog is measured in baseline **v2**: `docs/evaluation.md` and
+> `baseline-v2/`.
+
 Brief §5. Everything here is produced by `evaluation/run_evaluation.py` from the frozen
 `scenarios.json` (version 1) and judged by the independent `eval_validator.py`; the raw
 per-scenario inputs, outcomes, modes, plans and failures are in `results/<arm>/per_scenario.json`

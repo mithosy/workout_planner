@@ -10,10 +10,19 @@ Run from the backend directory so the app's locked environment is used:
     uv run python ../evaluation/run_evaluation.py --check                # rerun + diff vs committed
     uv run python ../evaluation/run_evaluation.py --review-sheet         # blind A/B sheet
     uv run python ../evaluation/run_evaluation.py --score                # join human scores + key
+    uv run python ../evaluation/run_evaluation.py --v2                   # baseline-v2 (#46)
 
 Outputs under evaluation/results/<arm>/: per_scenario.json and .csv (deterministic: no timestamps,
 no latencies), summary.json (metrics with numerators and denominators), run_meta.json (timestamps,
 model, versions — not compared). Arms: rules, hybrid_mock, hybrid_live.
+
+The frozen v1 baseline (`results/`) is always computed against the 57-exercise catalog it was
+measured on (`fixtures/catalog-v1.json`), so a catalog change can never silently alter it. `--v2`
+runs the same 40 scenarios on that catalog and on the committed expanded catalog with the extra
+measurements of `metrics_v2.py` (violations by rule, eligible-exercise coverage, plan completeness,
+variety across repeated sessions) into `baseline-v2/<catalog>/<arm>/`, plus `comparison.json`;
+generation time goes to `timing.json`, which `--check` does not compare. `--check` verifies both
+baselines byte-for-byte.
 """
 
 from __future__ import annotations
@@ -26,6 +35,7 @@ import random
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -35,6 +45,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(EVAL_DIR))
 
 import eval_validator as ev  # noqa: E402
+import metrics_v2 as m2  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
 from app.ai.provider import ClaudeProvider, MockProvider, ProviderError  # noqa: E402
@@ -47,6 +58,13 @@ from app.planner.models import GenerateRequest, PlannerInput  # noqa: E402
 SCENARIOS_FILE = EVAL_DIR / "scenarios.json"
 RESULTS_DIR = EVAL_DIR / "results"
 REVIEW_SEED = 42
+V1_CATALOG = EVAL_DIR / "fixtures" / "catalog-v1.json"  # the 57 exercises the v1 results used
+LIVE_CATALOG = ROOT / "data" / "sample" / "exercises.json"
+BASELINE_V2_DIR = EVAL_DIR / "baseline-v2"
+V2_CATALOGS = {"catalog-v1": V1_CATALOG, "catalog-expanded": LIVE_CATALOG}
+ANNOTATION_REVIEW = EVAL_DIR / "annotation_review_sample.json"
+COMPARED_FILES = ("per_scenario.json", "summary.json", "per_scenario.csv")
+V2_COMPARED_FILES = COMPARED_FILES + ("metrics.json",)
 
 # failure injection for the mock provider (scenario field `ai_failure`)
 INJECTED = {
@@ -84,7 +102,16 @@ def _provider_for(scenario: dict, live: bool, settings) -> tuple[object | None, 
     return MockProvider(), ""
 
 
-def run_scenario(scenario: dict, mode: str, catalog, eval_catalog, live: bool, settings) -> dict:
+def run_scenario(
+    scenario: dict,
+    mode: str,
+    catalog,
+    eval_catalog,
+    live: bool,
+    settings,
+    extended: bool = False,
+    timings: dict[str, float] | None = None,
+) -> dict:
     inp = scenario["input"]
     rec: dict = {
         "id": scenario["id"],
@@ -106,6 +133,12 @@ def run_scenario(scenario: dict, mode: str, catalog, eval_catalog, live: bool, s
     truth = ev.feasibility(eval_catalog, inp)
     rec["ground_truth"] = truth
     rec["label_agrees"] = truth["feasible"] == scenario["expected"]["feasible"]
+    if extended:
+        rec["coverage"] = m2.coverage(eval_catalog, inp)
+        rec["violations_by_rule"] = None
+        rec["completeness"] = None
+        rec["variety"] = None
+    reranker = None
     try:
         try:
             GenerateRequest(
@@ -131,11 +164,13 @@ def run_scenario(scenario: dict, mode: str, catalog, eval_catalog, live: bool, s
             recent_sessions=[list(s) for s in inp["recent_sessions"]],
             seed=inp["seed"],
         )
-        reranker = None
         if mode == "hybrid":
             provider, reason = _provider_for(scenario, live, settings)
             reranker = make_reranker(provider, unavailable_reason=reason or "disabled")
+        started = time.perf_counter()
         res = generate(catalog, pinp, requested_mode=mode, reranker=reranker)
+        if timings is not None:
+            timings[scenario["id"]] = round((time.perf_counter() - started) * 1000, 3)
     except Exception as exc:  # the metric counts these; never hide them
         rec["outcome"] = "unhandled_error"
         rec["error"] = f"{type(exc).__name__}: {exc}"[:300]
@@ -160,6 +195,22 @@ def run_scenario(scenario: dict, mode: str, catalog, eval_catalog, live: bool, s
             "total_seconds": plan["time"]["total_seconds"],
         }
         rec["independent_violations"] = ev.validate(plan, eval_catalog, inp)
+        if extended:
+            rec["violations_by_rule"] = m2.violations_by_rule(rec["independent_violations"])
+            rec["completeness"] = m2.completeness(rec["plan"], eval_catalog, inp, rec["coverage"])
+
+            def plan_ids(recent: list[list[str]]) -> list[str] | None:
+                again = generate(
+                    catalog,
+                    pinp.model_copy(update={"recent_sessions": recent}),
+                    requested_mode=mode,
+                    reranker=reranker,
+                )
+                if again.status != "plan":
+                    return None
+                return [e.exercise_id for e in again.plan.exercises]
+
+            rec["variety"] = m2.variety(inp, plan_ids)
     return rec
 
 
@@ -294,17 +345,25 @@ def write_results(out: Path, records: list[dict], summary: dict, meta: dict) -> 
             )
 
 
-def run(mode: str, out_root: Path, live: bool = False) -> tuple[list[dict], dict]:
+def run(
+    mode: str,
+    out_root: Path,
+    live: bool = False,
+    catalog_path: Path = V1_CATALOG,
+    extended: bool = False,
+) -> tuple[list[dict], dict]:
     from app.config import get_settings
 
     settings = get_settings()
     doc = load_scenarios()
-    catalog = load_catalog()
-    eval_catalog = ev.load_catalog()
+    catalog = load_catalog(catalog_path)
+    eval_catalog = ev.load_catalog(catalog_path)
     arm = "rules" if mode == "rules" else ("hybrid_live" if live else "hybrid_mock")
     started = datetime.now(UTC)
+    timings: dict[str, float] = {}
     records = [
-        run_scenario(s, mode, catalog, eval_catalog, live, settings) for s in doc["scenarios"]
+        run_scenario(s, mode, catalog, eval_catalog, live, settings, extended, timings)
+        for s in doc["scenarios"]
     ]
     summary = summarise(records, mode, arm)
     meta = {
@@ -312,6 +371,7 @@ def run(mode: str, out_root: Path, live: bool = False) -> tuple[list[dict], dict
         "started_at": started.isoformat(),
         "finished_at": datetime.now(UTC).isoformat(),
         "scenarios_version": doc["version"],
+        "catalog_file": str(catalog_path.relative_to(ROOT)),
         "catalog_source_commit": catalog.provenance.commit,
         "catalog_count": catalog.provenance.count,
         "git_commit": _git_commit(),
@@ -328,23 +388,123 @@ def run(mode: str, out_root: Path, live: bool = False) -> tuple[list[dict], dict
         },
     }
     write_results(out_root / arm, records, summary, meta)
+    if extended:
+        (out_root / arm / "metrics.json").write_text(
+            json.dumps(m2.summarise(records), indent=2) + "\n"
+        )
+        (out_root / arm / "timing.json").write_text(json.dumps(_timing(timings), indent=2) + "\n")
     return records, summary
 
 
-def check(out_root: Path) -> int:
-    """Rerun the deterministic arms into a temp dir and compare with committed files."""
+def _timing(timings: dict[str, float]) -> dict:
+    """Generation time of the first call per scenario — machine-dependent, never compared."""
+    values = sorted(timings.values())
+    if not values:
+        return {"note": "no calls", "per_scenario_ms": {}}
+    return {
+        "note": "wall-clock ms of generate() per scenario on the machine in run_meta.json",
+        "calls": len(values),
+        "mean_ms": round(sum(values) / len(values), 3),
+        "median_ms": values[len(values) // 2],
+        "p95_ms": values[min(len(values) - 1, int(len(values) * 0.95))],
+        "max_ms": values[-1],
+        "per_scenario_ms": timings,
+    }
+
+
+def _diff_dir(fresh: Path, committed: Path, names: tuple[str, ...], label: str) -> int:
+    failures = 0
+    for name in names:
+        a, b = fresh / name, committed / name
+        if not b.exists() or a.read_bytes() != b.read_bytes():
+            print(f"DIFF: {label}/{name} differs from committed results")
+            failures += 1
+    return failures
+
+
+def check(out_root: Path, v2_root: Path = BASELINE_V2_DIR) -> int:
+    """Rerun the deterministic arms into a temp dir and compare with the committed files.
+
+    v1 (`results/`) is checked against the frozen 57-exercise catalog; baseline-v2 is checked when
+    it exists (every file except run_meta.json and timing.json).
+    """
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
         for mode in ("rules", "hybrid"):
             run(mode, Path(tmp))
             arm = "rules" if mode == "rules" else "hybrid_mock"
-            for name in ("per_scenario.json", "summary.json", "per_scenario.csv"):
-                a, b = Path(tmp) / arm / name, out_root / arm / name
-                if not b.exists() or a.read_bytes() != b.read_bytes():
-                    print(f"DIFF: {arm}/{name} differs from committed results")
-                    failures += 1
+            failures += _diff_dir(Path(tmp) / arm, out_root / arm, COMPARED_FILES, arm)
+    if v2_root.exists():
+        with tempfile.TemporaryDirectory() as tmp:
+            run_v2(Path(tmp))
+            for label in V2_CATALOGS:
+                for arm in ("rules", "hybrid_mock"):
+                    failures += _diff_dir(
+                        Path(tmp) / label / arm,
+                        v2_root / label / arm,
+                        V2_COMPARED_FILES,
+                        f"baseline-v2/{label}/{arm}",
+                    )
+            failures += _diff_dir(Path(tmp), v2_root, ("comparison.json",), "baseline-v2")
     print("check: OK (byte-identical)" if not failures else f"check: {failures} file(s) differ")
     return 1 if failures else 0
+
+
+def run_v2(root: Path) -> dict:
+    """Baseline v2: both catalogs x both deterministic arms, plus the comparison file."""
+    comparison: dict = {
+        "version": 2,
+        "scenarios_version": load_scenarios()["version"],
+        "note": (
+            "Same 40 frozen scenarios on the 57-exercise catalog the v1 results used and on the "
+            "committed expanded catalog. The scenarios' pre-labelled expectations describe the "
+            "57-exercise catalog, so 'expected_outcome_match' is reported but is not a target for "
+            "the expanded catalog; ground truth comes from eval_validator on each catalog. "
+            "Generation time is in <catalog>/<arm>/timing.json and is machine-dependent."
+        ),
+        "catalogs": {},
+    }
+    for label, path in V2_CATALOGS.items():
+        comparison["catalogs"][label] = {"file": str(path.relative_to(ROOT)), "arms": {}}
+        for mode in ("rules", "hybrid"):
+            arm = "rules" if mode == "rules" else "hybrid_mock"
+            records, summary = run(mode, root / label, catalog_path=path, extended=True)
+            metrics = json.loads((root / label / arm / "metrics.json").read_text())
+            comparison["catalogs"][label]["catalog_size"] = metrics["coverage"]["catalog_size"]
+            comparison["catalogs"][label]["arms"][arm] = {
+                "plans": metrics["plans_returned"],
+                "no_plans": metrics["no_plans"],
+                "feasible_per_ground_truth": metrics["feasible_per_ground_truth"],
+                "expected_outcome_match": summary["expected_outcome_match"]["matched"],
+                "violations_total": metrics["constraint_violations"]["total"],
+                "violations_by_rule": metrics["constraint_violations"]["by_rule"],
+                "mean_eligible": metrics["coverage"]["mean_eligible"],
+                "min_eligible": metrics["coverage"]["min_eligible"],
+                "mean_eligible_share": metrics["coverage"]["mean_eligible_share"],
+                "scenarios_with_all_five_families": metrics["coverage"][
+                    "scenarios_with_all_five_families"
+                ],
+                "mean_distinct_patterns": metrics["completeness"]["mean_distinct_patterns"],
+                "mean_families_covered": metrics["completeness"]["mean_families_covered"],
+                "plans_covering_all_available_families": metrics["completeness"][
+                    "plans_covering_all_available_families"
+                ],
+                "plans_within_budget": metrics["completeness"]["plans_within_budget"],
+                "mean_budget_utilisation": metrics["completeness"]["mean_budget_utilisation"],
+                "variety_mean_consecutive_overlap": metrics["variety"]["mean_consecutive_overlap"],
+                "variety_identical_consecutive": metrics["variety"][
+                    "scenarios_with_identical_consecutive_plans"
+                ],
+                "variety_mean_distinct_share": metrics["variety"]["mean_distinct_share"],
+            }
+    if ANNOTATION_REVIEW.exists():
+        review = json.loads(ANNOTATION_REVIEW.read_text())
+        comparison["annotation_review_sample"] = {
+            "file": str(ANNOTATION_REVIEW.relative_to(ROOT)),
+            **review["summary"],
+        }
+    (root / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
+    return comparison
 
 
 def review_sheet(out_root: Path, hybrid_arm: str) -> None:
@@ -482,13 +642,29 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", choices=["rules", "hybrid"])
     ap.add_argument("--live", action="store_true", help="hybrid: call the configured real provider")
     ap.add_argument("--out", type=Path, default=RESULTS_DIR)
+    ap.add_argument(
+        "--catalog",
+        type=Path,
+        default=V1_CATALOG,
+        help="catalog for --mode runs (default: the frozen 57-exercise catalog of the v1 results)",
+    )
     ap.add_argument("--check", action="store_true")
+    ap.add_argument(
+        "--v2",
+        action="store_true",
+        help="run baseline-v2 (both catalogs, extended metrics) into --out",
+    )
     ap.add_argument("--review-sheet", action="store_true")
     ap.add_argument("--hybrid-arm", default="hybrid_mock", choices=["hybrid_mock", "hybrid_live"])
     ap.add_argument("--score", action="store_true")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.out)
+    if args.v2:
+        out = args.out if args.out != RESULTS_DIR else BASELINE_V2_DIR
+        comparison = run_v2(out)
+        print(json.dumps(comparison, indent=2))
+        return 0
     if args.review_sheet:
         review_sheet(args.out, args.hybrid_arm)
         return 0
@@ -497,7 +673,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.mode:
         ap.error("--mode is required")
-    _, summary = run(args.mode, args.out, live=args.live)
+    _, summary = run(args.mode, args.out, live=args.live, catalog_path=args.catalog)
     print(json.dumps(summary, indent=2))
     return 0
 

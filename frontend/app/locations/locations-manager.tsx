@@ -39,6 +39,11 @@ const ADD_WORDS: Partial<Record<Equipment, string>> = {
   kettlebells: "Kettlebells",
   barbell: "A barbell",
   bands: "Resistance bands",
+  pull_up_bar: "A pull-up bar",
+  medicine_ball: "A medicine ball",
+  exercise_ball: "An exercise ball",
+  ez_curl_bar: "An E-Z curl bar",
+  foam_roller: "A foam roller",
 };
 
 type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
@@ -226,8 +231,9 @@ export function LocationsManager() {
         <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
       )}
       <p className="muted loc-note">
-        The catalog knows dumbbells, bench, mat, kettlebells, barbell and resistance bands. Anything
-        else counts as bodyweight.
+        The catalog knows dumbbells, bench, mat, kettlebells, barbell, resistance bands, a pull-up
+        bar, medicine and exercise balls, an E-Z curl bar and a foam roller. Cable stations and
+        machines are not imported; anything else counts as bodyweight.
       </p>
 
       <LocationSheet
@@ -261,6 +267,7 @@ function FirstRun({
     { label: "+ Mat", equipment: ["mat"] },
     { label: "+ Dumbbells", equipment: ["dumbbells"] },
     { label: "+ Resistance bands", equipment: ["bands"] },
+    { label: "+ Pull-up bar", equipment: ["pull_up_bar"] },
     { label: "Everything", equipment: [...SELECTABLE_EQUIPMENT] },
   ];
   const counts = rows.map((r) => countFeasible(catalog, r.equipment, level));

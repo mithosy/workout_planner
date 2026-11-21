@@ -1,0 +1,775 @@
+{
+ "version": 1,
+ "purpose": "Independent check of the automated annotation layer (data/sample/annotations.v1.json) so the evaluation does not only trust the planner's own metadata. A seeded random sample of entries with status 'auto' was reviewed by reading each source entry's name, muscles and instructions and judging equipment, pattern and tags without looking at which rules fired.",
+ "rules_version_reviewed": "2026-11-21 (first propose run after the two tuning passes; 416 auto entries)",
+ "sampling": {
+  "seed": 46,
+  "method": "random.Random(46).sample(sorted(auto_ids), 40)",
+  "population_size": 416
+ },
+ "reviewer": "Claude (the same session that wrote the rules). The verdicts are independent of the rule output but not of the rule author; the owner can re-score the same sample from the source text.",
+ "after_review": "Four verdicts exposed systematic gaps and the rules were changed afterwards (led_to_rule_change: true): bands attached to any bar are required; an E-Z curl bar named in the title of a 'barbell' entry replaces the barbell; a bench offered as an alternative to standing is optional; a standing single-ankle hip extension is single_leg, not bent_over; a twist described in the text tags rotation. The proposals recorded here are the ones reviewed, before those changes. The remaining disagreements are known limitations listed in docs/catalog-audit.md.",
+ "summary": {
+  "sample_size": 40,
+  "agree_all_fields": 32,
+  "equipment_ok": 36,
+  "pattern_ok": 39,
+  "tags_ok": 36,
+  "tag_misses_that_remove_a_restriction": [
+   "Hip_Extension_with_Bands",
+   "Push_Up_to_Side_Plank"
+  ],
+  "tag_over_tags": [
+   "Anti-Gravity_Press",
+   "Hip_Extension_with_Bands",
+   "Windmills"
+  ],
+  "verdicts_that_led_to_rule_changes": [
+   "Close-Grip_EZ-Bar_Curl_with_Band",
+   "Close-Grip_EZ_Bar_Curl",
+   "Dumbbell_One-Arm_Shoulder_Press",
+   "Hip_Extension_with_Bands",
+   "Push_Up_to_Side_Plank"
+  ]
+ },
+ "verdicts": {
+  "Anti-Gravity_Press": {
+   "proposed": {
+    "equipment": [
+     "barbell",
+     "bench"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": false,
+   "tags_ok": false,
+   "agree": false,
+   "corrected": {
+    "pattern": "shoulders",
+    "tags": []
+   },
+   "note": "Prone on an incline bench, the bar is pressed forward in front of the head with the arms parallel to the ground: a shoulder press variant, not overhead. Over-tag (harmless) and a debatable pattern.",
+   "led_to_rule_change": false
+  },
+  "Arm_Circles": {
+   "proposed": {
+    "equipment": [],
+    "pattern": "mobility",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Band_Good_Morning_Pull_Through": {
+   "proposed": {
+    "equipment": [
+     "bands"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Band anchored to a post, as the source says.",
+   "led_to_rule_change": false
+  },
+  "Barbell_Hip_Thrust": {
+   "proposed": {
+    "equipment": [
+     "barbell",
+     "bench",
+     "mat"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "floor"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Seated on the ground against a bench: mat and bench both right.",
+   "led_to_rule_change": false
+  },
+  "Barbell_Side_Bend": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "core",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Lateral flexion; no rotation or spinal_flexion tag is right.",
+   "led_to_rule_change": false
+  },
+  "Barbell_Step_Ups": {
+   "proposed": {
+    "equipment": [
+     "barbell",
+     "bench"
+    ],
+    "pattern": "lunge",
+    "tags": [
+     "single_leg"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Platform read as bench (box_as_bench rule).",
+   "led_to_rule_change": false
+  },
+  "Bench_Jump": {
+   "proposed": {
+    "equipment": [
+     "bench"
+    ],
+    "pattern": "conditioning",
+    "tags": [
+     "jump"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Bent_Over_Two-Arm_Long_Bar_Row": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "pull_horizontal",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "One end of the bar wedged in a corner; barbell is the fair requirement.",
+   "led_to_rule_change": false
+  },
+  "Chest_Push_single_response": {
+   "proposed": {
+    "equipment": [
+     "medicine_ball",
+     "mat"
+    ],
+    "pattern": "conditioning",
+    "tags": [
+     "floor"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Kneeling: mat and floor tag are right.",
+   "led_to_rule_change": false
+  },
+  "Close-Grip_EZ-Bar_Curl_with_Band": {
+   "proposed": {
+    "equipment": [
+     "ez_curl_bar"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": false,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": false,
+   "corrected": {
+    "equipment": [
+     "ez_curl_bar",
+     "bands"
+    ]
+   },
+   "note": "A band is attached to each end of the bar and stood on: bands are required, not optional.",
+   "led_to_rule_change": true
+  },
+  "Close-Grip_EZ_Bar_Curl": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": false,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": false,
+   "corrected": {
+    "equipment": [
+     "ez_curl_bar"
+    ]
+   },
+   "note": "Source labels the equipment 'barbell' but the title and text say E-Z curl bar (source mislabel).",
+   "led_to_rule_change": true
+  },
+  "Dumbbell_One-Arm_Shoulder_Press": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": false,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": false,
+   "corrected": {
+    "equipment": [
+     "dumbbells"
+    ]
+   },
+   "note": "'sit on a … bench … or stand up straight': the bench is optional.",
+   "led_to_rule_change": true
+  },
+  "Front_Raise_And_Pullover": {
+   "proposed": {
+    "equipment": [
+     "barbell",
+     "bench"
+    ],
+    "pattern": "push_horizontal",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Pullover with chest as primary: push_horizontal acceptable; bar travels above the head so overhead is right.",
+   "led_to_rule_change": false
+  },
+  "Hip_Extension_with_Bands": {
+   "proposed": {
+    "equipment": [
+     "bands"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": false,
+   "agree": false,
+   "corrected": {
+    "tags": [
+     "single_leg"
+    ]
+   },
+   "note": "Standing upright holding a column, one ankle banded: single_leg, not bent_over.",
+   "led_to_rule_change": true
+  },
+  "Incline_Barbell_Triceps_Extension": {
+   "proposed": {
+    "equipment": [
+     "barbell",
+     "bench"
+    ],
+    "pattern": "arms",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Kettlebell_Arnold_Press": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Leg_Lift": {
+   "proposed": {
+    "equipment": [
+     "bench"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "single_leg"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Holds a chair or rack for balance: bench as a stand-in is acceptable; standing hip extension on one leg.",
+   "led_to_rule_change": false
+  },
+  "Leg_Pull-In": {
+   "proposed": {
+    "equipment": [
+     "mat"
+    ],
+    "pattern": "core",
+    "tags": [
+     "floor"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Mostly hip flexion lying on a mat; no spinal_flexion tag is acceptable.",
+   "led_to_rule_change": false
+  },
+  "One-Arm_Kettlebell_Jerk": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "'in essence jumping' describes the drive, not a jump; no jump tag is right.",
+   "led_to_rule_change": false
+  },
+  "One-Arm_Kettlebell_Push_Press": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "One-Arm_Kettlebell_Split_Jerk": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "push_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Receives the weight in a split stance; a single_leg tag would be defensible but the stance is brief.",
+   "led_to_rule_change": false
+  },
+  "One-Arm_Open_Palm_Kettlebell_Clean": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench",
+     "mat"
+    ],
+    "pattern": "arms",
+    "tags": [
+     "floor"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Kneeling in front of the bench: mat right.",
+   "led_to_rule_change": false
+  },
+  "Plyo_Kettlebell_Pushups": {
+   "proposed": {
+    "equipment": [
+     "kettlebells"
+    ],
+    "pattern": "push_horizontal",
+    "tags": [
+     "jump"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Explosive push-up switching hands; jump tag is conservative but fair.",
+   "led_to_rule_change": false
+  },
+  "Preacher_Hammer_Dumbbell_Curl": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Needs a preacher bench specifically; 'bench' is the closest item.",
+   "led_to_rule_change": false
+  },
+  "Push-Up_Wide": {
+   "proposed": {
+    "equipment": [],
+    "pattern": "push_horizontal",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Push_Up_to_Side_Plank": {
+   "proposed": {
+    "equipment": [],
+    "pattern": "push_horizontal",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": false,
+   "agree": false,
+   "corrected": {
+    "tags": [
+     "rotation"
+    ]
+   },
+   "note": "Twists into a side plank each repetition: rotation missed.",
+   "led_to_rule_change": true
+  },
+  "Rocking_Standing_Calf_Raise": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "calves",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Bar taken from a rack (assumed with a barbell, #44).",
+   "led_to_rule_change": false
+  },
+  "Runners_Stretch": {
+   "proposed": {
+    "equipment": [],
+    "pattern": "mobility",
+    "tags": [
+     "single_leg"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Scapular_Pull-Up": {
+   "proposed": {
+    "equipment": [
+     "pull_up_bar"
+    ],
+    "pattern": "pull_vertical",
+    "tags": [
+     "overhead"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Seated_Good_Mornings": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "hinge",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": false,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": false,
+   "corrected": {
+    "equipment": [
+     "barbell",
+     "bench"
+    ]
+   },
+   "note": "Sits back onto a box in a power rack: a box/bench is required.",
+   "led_to_rule_change": false
+  },
+  "Seated_Palms-Down_Barbell_Wrist_Curl": {
+   "proposed": {
+    "equipment": [
+     "barbell"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "Seated, but the seat is not named; barbell alone accepted.",
+   "led_to_rule_change": false
+  },
+  "Seated_Side_Lateral_Raise": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench"
+    ],
+    "pattern": "shoulders",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+   "proposed": {
+    "equipment": [
+     "dumbbells"
+    ],
+    "pattern": "arms",
+    "tags": [
+     "bent_over"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Standing_Dumbbell_Upright_Row": {
+   "proposed": {
+    "equipment": [
+     "dumbbells"
+    ],
+    "pattern": "shoulders",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Standing_Hip_Flexors": {
+   "proposed": {
+    "equipment": [],
+    "pattern": "mobility",
+    "tags": [
+     "single_leg"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Tate_Press": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Two-Arm_Dumbbell_Preacher_Curl": {
+   "proposed": {
+    "equipment": [
+     "dumbbells",
+     "bench"
+    ],
+    "pattern": "arms",
+    "tags": []
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Weighted_Crunches": {
+   "proposed": {
+    "equipment": [
+     "medicine_ball",
+     "mat"
+    ],
+    "pattern": "core",
+    "tags": [
+     "floor",
+     "spinal_flexion"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": true,
+   "agree": true,
+   "corrected": null,
+   "note": "",
+   "led_to_rule_change": false
+  },
+  "Windmills": {
+   "proposed": {
+    "equipment": [
+     "mat"
+    ],
+    "pattern": "mobility",
+    "tags": [
+     "overhead",
+     "floor",
+     "rotation",
+     "single_leg"
+    ]
+   },
+   "equipment_ok": true,
+   "pattern_ok": true,
+   "tags_ok": false,
+   "agree": false,
+   "corrected": {
+    "tags": [
+     "floor",
+     "rotation",
+     "single_leg"
+    ]
+   },
+   "note": "A lying leg-crossover stretch; arms are out to the sides, not overhead (the name matched the kettlebell windmill rule). Over-tag, harmless.",
+   "led_to_rule_change": false
+  }
+ }
+}
