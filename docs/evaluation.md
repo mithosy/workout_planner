@@ -13,8 +13,9 @@ provider says nothing about AI quality, see v1 §2).
 
 Reproduce: `cd backend && uv run python ../evaluation/run_evaluation.py --v2` (writes
 `baseline-v2/<catalog>/<arm>/{per_scenario.json,.csv,summary.json,metrics.json,timing.json,run_meta.json}`
-and `baseline-v2/comparison.json`); `--check` verifies v1 and v2 byte-for-byte (except the two
-machine-dependent files). CI runs `--check`.
+and `baseline-v2/comparison.json`, plus the second scenario set under `baseline-v2/scenarios-v2/`,
+see below); `--check` verifies v1 and v2 byte-for-byte (except the two machine-dependent files).
+CI runs `--check`.
 
 ## What is measured (`evaluation/metrics_v2.py`)
 
@@ -96,11 +97,76 @@ over-tags. Five verdicts led to rule fixes afterwards; the verdicts are kept as 
 the remaining known limits and the rules' 88 / 95 agreement with the hand-made entries are in
 `docs/catalog-audit.md` §6.
 
+## Scenario set version 2 — the new equipment (issue #48)
+
+The 40 version-1 scenarios have no kettlebells, barbell, bands, pull-up bar, medicine ball,
+exercise ball, E-Z curl bar or foam roller, so the expanded catalog's largest additions were not
+exercised above. `evaluation/scenarios.v2.json` (version 2, 42 scenarios, same record shape) is a
+**second set**, not an edit of the frozen first one: every new item on its own for a beginner and
+an intermediate (16), six combinations up to "every supported item" (8), four tight budgets on the
+new gear, eight restriction cases that bite on the new entries, four history cases built from the
+new exercises and two hybrid failure injections. Expected outcomes were pre-labelled with the
+independent `eval_validator.feasibility` on the committed 511-exercise catalog (a test re-derives
+every label), each with a one-line note, so here "expected outcome matched" **is** a target. The
+freeze rule applies to this file as well: a later catalog change that flips a label means version 3,
+not an edit. `--v2` writes `baseline-v2/scenarios-v2/{rules,hybrid_mock}/` and
+`baseline-v2/scenarios-v2/comparison.json`; `--check` compares them like the rest.
+
+| | rules | hybrid (mock) |
+|---|---|---|
+| Plans returned / no_plans | 38 / 4 | 38 / 4 |
+| Feasible per independent ground truth | 38 | 38 |
+| Pre-labelled expected outcome matched | **42 / 42** | **42 / 42** |
+| Constraint violations (equipment · level · restrictions · volume · duration) | **0 · 0 · 0 · 0 · 0** | **0 · 0 · 0 · 0 · 0** |
+| Eligible exercises per scenario: mean / median / min | 54.7 / 28 / 1 | same |
+| Scenarios with all five movement families available | 18 / 42 | same |
+| Distinct patterns per plan (mean) / families covered (mean) | 4.34 / 3.53 | 2.71 / 2.21 |
+| Plans covering every available family | 26 / 38 | 0 / 38 |
+| Plans within the time budget / mean budget utilisation | 38 / 38 · 88.6 % | 38 / 38 · 87.7 % |
+| Variety: mean overlap between consecutive plans / identical consecutive plans | 0.175 / 2 | 0.947 / 36 |
+| Hybrid arm: AI used / fell back (injected failures fell back) | — | 34 / 8 (2 / 2) |
+| Generation time, median / p95 (ms, same laptop) | 0.25 / 0.72 | 0.27 / 0.90 |
+
+Reading the table:
+
+- **The new entries obey the rules.** No plan on any of the eight new items, alone or combined,
+  violates equipment, level, restriction, volume or duration per the independent validator, and
+  the catalog's 28 expert entries (mostly kettlebell and barbell lifts) are never prescribed.
+- **Every pre-label holds**, including the four refusals: 13 min is too short for an intermediate
+  on kettlebells (75 s rests; 819 s minimum), 12 min for a beginner on a pull-up bar (740 s), and
+  the two "only the new item is left" cases (E-Z bar → two curls; pull-up bar with `overhead`
+  excluded → Wind Sprints only) are refused as `too_few_feasible_exercises`. The 12-minute barbell
+  case that ground truth calls feasible only with three isolation picks **is planned** (two curls
+  and a calf raise, 720 s), so the v1 limitation seen in TB-07/TB-09 does not bite here.
+- **Restrictions bite where the catalog says they should.** `overhead` on a pull-up bar removes
+  every pull-up and chin-up (all eleven carry the tag), leaving `pull_vertical` empty; `bent_over`
+  on a barbell drops 25 rows, deadlifts and good mornings while squats, presses and curls stay;
+  `jump` on a medicine ball only touches the warm-up (the Scoop Throw), and the suggested warm-up
+  is the Chest Push instead.
+- **The new gear is used when it matters and ignored when it is warm-up only.** Kettlebell,
+  barbell, band and pull-up-bar locations get those exercises in most slots (EQ2-02, EQ2-04,
+  EQ2-05, EQ2-07); foam-roller and medicine-ball locations get bodyweight mains, as the catalog
+  has only mobility or conditioning entries for them (a roller entry is suggested as the warm-up
+  in the all-equipment case EQ2-22).
+- **History rotates away from the new exercises:** after three barbell sessions repeating the big
+  lifts, none of the five returns (HF2-02); a beginner on a pull-up bar necessarily repeats a
+  pull-up (HF2-03, as pre-labelled); never-imported and made-up ids in the history are ignored.
+- **Variety is better than on the v1 set** (overlap 0.175 vs 0.206, two identical repeats instead
+  of three) because these locations have more alternatives; the two repeats are the tight-budget
+  cases TB2-02 and TB2-04, where the cheapest fit has no alternative.
+- **The hybrid (mock) arm** stays rule-compliant: the reversed candidate order is validated and
+  the four tight-budget plans fall back to rules (`validation_failed`), the two refusals have no
+  candidates, and both injected failures fall back. Its completeness and variety are poor by
+  construction, as in the sections above, and say nothing about a real model.
+- Eligible-exercise coverage is lower on average than for the v1 set on the expanded catalog
+  (54.7 vs 86.1) because half of these locations are a single item: a medicine ball, exercise
+  ball, E-Z bar or foam roller adds one to three mains to the bodyweight set, which is a catalog
+  fact, not a planner one.
+
 ## Limitations
 
-- Same 40 scenarios as v1, none of which has kettlebells, a barbell, bands or a pull-up bar: the
-  expanded catalog's largest additions are not exercised by the suite. A v2 scenario set is the
-  natural follow-up (freeze rule: bump the version, never edit version 1).
+- The version-2 set covers each new item at both levels but only six combinations; no
+  paired human review has been run on it (its `paired_review` flags only mark eligibility).
 - Variety is measured with a synthetic history (the planner's own plans fed back); real users log
   partial sessions.
 - Single machine for timing; the hybrid arm's latency is the provider's, not measured here.

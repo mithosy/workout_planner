@@ -1,0 +1,20 @@
+{
+  "arm": "rules",
+  "started_at": "2026-11-21T14:56:34.324083+00:00",
+  "finished_at": "2026-11-21T14:56:34.401805+00:00",
+  "scenarios_version": 2,
+  "scenarios_file": "evaluation/scenarios.v2.json",
+  "catalog_file": "data/sample/exercises.json",
+  "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+  "catalog_count": 511,
+  "git_commit": "7143ee5",
+  "python": "3.12.14",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "ai": {
+    "provider": null,
+    "model": null,
+    "prompt_version": null,
+    "timeout_seconds": null,
+    "settings": null
+  }
+}

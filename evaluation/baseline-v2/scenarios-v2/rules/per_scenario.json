@@ -1,0 +1,6623 @@
+[
+  {
+    "id": "EQ2-01",
+    "category": "equipment",
+    "title": "kettlebells only, beginner",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the source grades nearly all kettlebell work intermediate: only Goblet Squat and Pirate Ships are beginner mains; bodyweight fills the rest"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Kettlebell_Pirate_Ships",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 12,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 12,
+      "eligible_share": 0.0235,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "shoulders": 1,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 53
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Kettlebell_Pirate_Ships"
+        ],
+        [
+          "Goblet_Squat",
+          "Pushups",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Kettlebell_Pirate_Ships"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Kettlebell_Pirate_Ships"
+        ],
+        [
+          "Goblet_Squat",
+          "Isometric_Wipers",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Kettlebell_Pirate_Ships"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 11,
+      "slots": 20,
+      "distinct_share": 0.55,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-02",
+    "category": "equipment",
+    "title": "kettlebells only, intermediate, 45 min",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "51 eligible: cleans, presses, windmills, rows, squats; expect kettlebell picks in most slots"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Alternating_Hang_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Kettlebell_Windmill",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 33.1,
+      "total_seconds": 1986
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 51,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 1,
+        "core": 8,
+        "hinge": 9,
+        "lunge": 2,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 13,
+        "shoulders": 2,
+        "squat": 5
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 5,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1986,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7356
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Clock_Push-Up",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Kettlebell_Windmill"
+        ],
+        [
+          "Lunge_Pass_Through",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Body-Up",
+          "Kettlebell_Sumo_High_Pull",
+          "Freehand_Jump_Squat"
+        ],
+        [
+          "Push-Ups_-_Close_Triceps_Position",
+          "Two-Arm_Kettlebell_Row",
+          "Double_Kettlebell_Alternating_Hang_Clean",
+          "Kettlebell_Pass_Between_The_Legs",
+          "Kettlebell_Thruster"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Body-Up",
+          "Kettlebell_Pirate_Ships",
+          "Bodyweight_Squat"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 19,
+      "slots": 20,
+      "distinct_share": 0.95,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-03",
+    "category": "equipment",
+    "title": "barbell only, beginner",
+    "input": {
+      "equipment": [
+        "barbell"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "36 eligible; barbell squat, rows, military press and curls are beginner-graded"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Barbell_Rear_Delt_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Stiff_Leg_Barbell_Good_Morning",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 36,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 36,
+      "eligible_share": 0.0705,
+      "by_pattern": {
+        "arms": 9,
+        "calves": 2,
+        "core": 4,
+        "hinge": 1,
+        "lunge": 3,
+        "pull_horizontal": 6,
+        "push_horizontal": 5,
+        "push_vertical": 2,
+        "shoulders": 2,
+        "squat": 2
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 53
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 5,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Barbell_Rear_Delt_Row",
+          "Stiff_Leg_Barbell_Good_Morning",
+          "Butt-Ups"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Standing_Military_Press",
+          "Close-Grip_Standing_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Standing_Barbell_Calf_Raise"
+        ],
+        [
+          "Barbell_Squat",
+          "Pushups",
+          "Bent_Over_One-Arm_Long_Bar_Row",
+          "Stiff_Leg_Barbell_Good_Morning",
+          "Spider_Crawl"
+        ],
+        [
+          "Barbell_Side_Split_Squat",
+          "Standing_Bradford_Press",
+          "Reverse_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Rocking_Standing_Calf_Raise"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 18,
+      "slots": 20,
+      "distinct_share": 0.9,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-04",
+    "category": "equipment",
+    "title": "barbell only, intermediate, 45 min",
+    "input": {
+      "equipment": [
+        "barbell"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "67 eligible; deadlift family and full squats open up"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Wide_Stance_Barbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Arm_Long_Bar_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Barbell_Ab_Rollout",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 33.1,
+      "total_seconds": 1986
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 67,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 67,
+      "eligible_share": 0.1311,
+      "by_pattern": {
+        "arms": 11,
+        "calves": 2,
+        "core": 5,
+        "hinge": 12,
+        "lunge": 5,
+        "pull_horizontal": 8,
+        "push_horizontal": 8,
+        "push_vertical": 4,
+        "shoulders": 3,
+        "squat": 9
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 5,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1986,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7356
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Clock_Push-Up",
+          "Bent_Over_Two-Arm_Long_Bar_Row",
+          "Good_Morning_off_Pins",
+          "Barbell_Ab_Rollout"
+        ],
+        [
+          "Elevated_Back_Lunge",
+          "Clean_and_Press",
+          "Drag_Curl",
+          "Upright_Barbell_Row",
+          "Standing_Barbell_Calf_Raise"
+        ],
+        [
+          "Jefferson_Squats",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Reverse_Grip_Bent-Over_Rows",
+          "Sumo_Deadlift",
+          "Butt-Ups"
+        ],
+        [
+          "Barbell_Lunge",
+          "Standing_Barbell_Press_Behind_Neck",
+          "Drag_Curl",
+          "Standing_Front_Barbell_Raise_Over_Head",
+          "Rocking_Standing_Calf_Raise"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 19,
+      "slots": 20,
+      "distinct_share": 0.95,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-05",
+    "category": "equipment",
+    "title": "bands only, beginner",
+    "input": {
+      "equipment": [
+        "bands"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "largest beginner gain of #44: 13 band mains across squat, hinge, pull, push and shoulders"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Squats_-_With_Bands",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Back_Flyes_-_With_Bands",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Hip_Extension_with_Bands",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 23,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 23,
+      "eligible_share": 0.045,
+      "by_pattern": {
+        "calves": 1,
+        "core": 3,
+        "hinge": 3,
+        "lunge": 1,
+        "pull_horizontal": 2,
+        "push_horizontal": 6,
+        "push_vertical": 1,
+        "shoulders": 4,
+        "squat": 2
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 5,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Squats_-_With_Bands",
+          "Push_Up_to_Side_Plank",
+          "Back_Flyes_-_With_Bands",
+          "Hip_Extension_with_Bands",
+          "Butt-Ups"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "External_Rotation_with_Band",
+          "Calf_Raises_-_With_Bands",
+          "Bodyweight_Squat"
+        ],
+        [
+          "Cross_Over_-_With_Bands",
+          "Back_Flyes_-_With_Bands",
+          "Band_Good_Morning",
+          "Spider_Crawl",
+          "Squats_-_With_Bands"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "Upright_Row_-_With_Bands",
+          "Calf_Raises_-_With_Bands",
+          "Bodyweight_Squat"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 14,
+      "slots": 20,
+      "distinct_share": 0.7,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-06",
+    "category": "equipment",
+    "title": "bands only, intermediate",
+    "input": {
+      "equipment": [
+        "bands"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the band set is almost all beginner-graded, so the intermediate gain is bodyweight variants"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Back_Flyes_-_With_Bands",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Hip_Extension_with_Bands",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 28,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 28,
+      "eligible_share": 0.0548,
+      "by_pattern": {
+        "arms": 1,
+        "calves": 1,
+        "core": 3,
+        "hinge": 3,
+        "lunge": 1,
+        "pull_horizontal": 2,
+        "push_horizontal": 9,
+        "push_vertical": 1,
+        "shoulders": 4,
+        "squat": 3
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 59
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1596,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.8867
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Back_Flyes_-_With_Bands",
+          "Hip_Extension_with_Bands"
+        ],
+        [
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "Body-Up"
+        ],
+        [
+          "Squats_-_With_Bands",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Back_Flyes_-_With_Bands",
+          "Band_Good_Morning"
+        ],
+        [
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "Body-Up"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 12,
+      "slots": 16,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-07",
+    "category": "equipment",
+    "title": "pull-up bar only, beginner",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "first appearance of pull_vertical: Chin-Up, Pullups, Scapular Pull-Up, V-Bar Pullup are beginner-graded"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pullups",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wind_Sprints",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 15,
+      "minimum_seconds": 740
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 15,
+      "eligible_share": 0.0294,
+      "by_pattern": {
+        "core": 4,
+        "lunge": 1,
+        "pull_vertical": 4,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 4,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Pullups",
+          "Wind_Sprints",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Chin-Up",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "V-Bar_Pullup",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Pullups",
+          "Wind_Sprints",
+          "Bodyweight_Walking_Lunge"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 12,
+      "slots": 20,
+      "distinct_share": 0.6,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-08",
+    "category": "equipment",
+    "title": "pull-up bar only, intermediate",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "8 pull_vertical options; the pull family is available for the first time without a bench"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Gironda_Sternum_Chins",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wind_Sprints",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 24,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 24,
+      "eligible_share": 0.047,
+      "by_pattern": {
+        "arms": 1,
+        "core": 4,
+        "lunge": 1,
+        "pull_vertical": 8,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 4,
+      "warm_up_options": 59
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Gironda_Sternum_Chins",
+          "Wind_Sprints"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position"
+        ],
+        [
+          "Side_To_Side_Chins",
+          "Butt-Ups",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 12,
+      "slots": 16,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-09",
+    "category": "equipment",
+    "title": "medicine ball only, beginner",
+    "input": {
+      "equipment": [
+        "medicine_ball"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the ball adds one core main (One-Arm Slam) and five conditioning warm-up throws; mains are mostly bodyweight"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Medicine_Ball_Slam",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 11,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 11,
+      "eligible_share": 0.0215,
+      "by_pattern": {
+        "core": 4,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 4,
+      "families_available": 3,
+      "warm_up_options": 57
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge",
+          "Pushups"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Wipers"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Push_Up_to_Side_Plank"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 10,
+      "slots": 20,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-10",
+    "category": "equipment",
+    "title": "medicine ball only, intermediate",
+    "input": {
+      "equipment": [
+        "medicine_ball"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "every medicine-ball entry is beginner-graded, so an intermediate gains nothing new over a beginner here"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Medicine_Ball_Slam",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 16,
+      "minimum_seconds": 843
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 16,
+      "eligible_share": 0.0313,
+      "by_pattern": {
+        "arms": 1,
+        "core": 4,
+        "lunge": 1,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 62
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Butt-Ups"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up",
+          "Spider_Crawl"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "One-Arm_Medicine_Ball_Slam"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 11,
+      "slots": 16,
+      "distinct_share": 0.6875,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-11",
+    "category": "equipment",
+    "title": "exercise ball only, beginner",
+    "input": {
+      "equipment": [
+        "exercise_ball"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the ball unlocks a hinge (Physioball Hip Bridge) and a core move (Exercise Ball Crunch) plus four mobility warm-ups"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Physioball_Hip_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 12,
+      "minimum_seconds": 752
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 12,
+      "eligible_share": 0.0235,
+      "by_pattern": {
+        "core": 4,
+        "hinge": 1,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 4,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Physioball_Hip_Bridge",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Physioball_Hip_Bridge",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Physioball_Hip_Bridge",
+          "Exercise_Ball_Crunch",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Physioball_Hip_Bridge",
+          "Plank",
+          "Bodyweight_Walking_Lunge"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.6,
+      "max_consecutive_overlap": 0.6,
+      "distinct_exercises": 11,
+      "slots": 20,
+      "distinct_share": 0.55,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-12",
+    "category": "equipment",
+    "title": "exercise ball only, intermediate",
+    "input": {
+      "equipment": [
+        "exercise_ball"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "adds Push-Ups With Feet On An Exercise Ball, Weighted Ball Hyperextension and Side Bend"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Weighted_Ball_Hyperextension",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 20,
+      "minimum_seconds": 837
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 20,
+      "eligible_share": 0.0391,
+      "by_pattern": {
+        "arms": 1,
+        "core": 5,
+        "hinge": 2,
+        "lunge": 1,
+        "push_horizontal": 9,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 4,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Weighted_Ball_Hyperextension",
+          "Butt-Ups"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position"
+        ],
+        [
+          "Physioball_Hip_Bridge",
+          "Spider_Crawl",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_With_Feet_On_An_Exercise_Ball"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 12,
+      "slots": 16,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-13",
+    "category": "equipment",
+    "title": "E-Z curl bar only, beginner",
+    "input": {
+      "equipment": [
+        "ez_curl_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the bar alone gives arms only (two curls); the plan's compound slots must come from bodyweight"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "EZ-Bar_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 12,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 12,
+      "eligible_share": 0.0235,
+      "by_pattern": {
+        "arms": 2,
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 53
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1674,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.93
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "EZ-Bar_Curl"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Close-Grip_EZ_Bar_Curl"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "EZ-Bar_Curl"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Close-Grip_EZ_Bar_Curl"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 11,
+      "slots": 20,
+      "distinct_share": 0.55,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-14",
+    "category": "equipment",
+    "title": "E-Z curl bar only, intermediate",
+    "input": {
+      "equipment": [
+        "ez_curl_bar"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "adds Lying Triceps Press and Bodyweight Flyes; still no E-Z-bar compound"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 19,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 19,
+      "eligible_share": 0.0372,
+      "by_pattern": {
+        "arms": 4,
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 9,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Lying_Triceps_Press",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Spider_Crawl"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up",
+          "Plank"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 12,
+      "slots": 16,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-15",
+    "category": "equipment",
+    "title": "foam roller only, beginner",
+    "input": {
+      "equipment": [
+        "foam_roller"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "every foam-roller entry is mobility (warm-up only): mains are exactly the bodyweight set; the warm-up may suggest Lower Back-SMR or Hamstring-SMR"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 10,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 10,
+      "eligible_share": 0.0196,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 4,
+      "families_available": 3,
+      "warm_up_options": 55
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Pushups"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Wipers"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Push_Up_to_Side_Plank"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 10,
+      "slots": 20,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-16",
+    "category": "equipment",
+    "title": "foam roller only, intermediate",
+    "input": {
+      "equipment": [
+        "foam_roller"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "eight more roller warm-ups for intermediates (all need a mat except two); mains unchanged"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 15,
+      "minimum_seconds": 843
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 15,
+      "eligible_share": 0.0294,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Spider_Crawl"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up",
+          "Plank"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 11,
+      "slots": 16,
+      "distinct_share": 0.6875,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-17",
+    "category": "equipment",
+    "title": "kettlebells + mat, beginner",
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the mat unlocks the two beginner kettlebell floor presses (floor-tagged)"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Jackknife_Sit-Up",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 37,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 37,
+      "eligible_share": 0.0724,
+      "by_pattern": {
+        "core": 22,
+        "hinge": 4,
+        "lunge": 1,
+        "push_horizontal": 7,
+        "shoulders": 1,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 4,
+      "warm_up_options": 76
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1674,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.93
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Superman",
+          "Jackknife_Sit-Up",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Kettlebell_Pirate_Ships",
+          "Goblet_Squat",
+          "Pushups",
+          "Glute_Kickback",
+          "Cross-Body_Crunch"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt_Lift_Bridge",
+          "Flutter_Kicks"
+        ],
+        [
+          "Kettlebell_Pirate_Ships",
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "Superman",
+          "Bottoms_Up"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 15,
+      "slots": 20,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-18",
+    "category": "equipment",
+    "title": "barbell + bench, intermediate, 45 min",
+    "input": {
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "114 eligible: the bench adds ten barbell bench-press variants and seated presses"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
+        "exercise_id": "Chair_Lower_Back_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Wide_Stance_Barbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Arm_Long_Bar_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Barbell_Ab_Rollout",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 33.1,
+      "total_seconds": 1986
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 114,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 114,
+      "eligible_share": 0.2231,
+      "by_pattern": {
+        "arms": 20,
+        "calves": 3,
+        "core": 12,
+        "hinge": 14,
+        "lunge": 7,
+        "pull_horizontal": 11,
+        "push_horizontal": 24,
+        "push_vertical": 9,
+        "shoulders": 5,
+        "squat": 9
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 70
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 5,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1986,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7356
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Clock_Push-Up",
+          "Bent_Over_Two-Arm_Long_Bar_Row",
+          "Good_Morning_off_Pins",
+          "Barbell_Ab_Rollout"
+        ],
+        [
+          "Elevated_Back_Lunge",
+          "Barbell_Shoulder_Press",
+          "Decline_Close-Grip_Bench_To_Skull_Crusher",
+          "Upright_Barbell_Row",
+          "Standing_Barbell_Calf_Raise"
+        ],
+        [
+          "Jefferson_Squats",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Reverse_Grip_Bent-Over_Rows",
+          "Sumo_Deadlift",
+          "Decline_Oblique_Crunch"
+        ],
+        [
+          "Barbell_Lunge",
+          "Clean_and_Press",
+          "Pin_Presses",
+          "Barbell_Incline_Shoulder_Raise",
+          "Rocking_Standing_Calf_Raise"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 20,
+      "slots": 20,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-19",
+    "category": "equipment",
+    "title": "bands + pull-up bar, beginner",
+    "input": {
+      "equipment": [
+        "bands",
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the only two-item requirement among the new entries: Band Assisted Pull-Up needs both"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Squats_-_With_Bands",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Back_Flyes_-_With_Bands",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pullups",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Hip_Extension_with_Bands",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.0,
+      "total_seconds": 1680
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 29,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 29,
+      "eligible_share": 0.0568,
+      "by_pattern": {
+        "calves": 1,
+        "core": 4,
+        "hinge": 3,
+        "lunge": 1,
+        "pull_horizontal": 2,
+        "pull_vertical": 5,
+        "push_horizontal": 6,
+        "push_vertical": 1,
+        "shoulders": 4,
+        "squat": 2
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 55
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1680,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9333
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Squats_-_With_Bands",
+          "Push_Up_to_Side_Plank",
+          "Back_Flyes_-_With_Bands",
+          "Pullups",
+          "Hip_Extension_with_Bands"
+        ],
+        [
+          "Wind_Sprints",
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "External_Rotation_with_Band",
+          "Calf_Raises_-_With_Bands"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Cross_Over_-_With_Bands",
+          "Back_Flyes_-_With_Bands",
+          "Chin-Up",
+          "Band_Good_Morning"
+        ],
+        [
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Shoulder_Press_-_With_Bands",
+          "Upright_Row_-_With_Bands",
+          "Calf_Raises_-_With_Bands"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 16,
+      "slots": 20,
+      "distinct_share": 0.8,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-20",
+    "category": "equipment",
+    "title": "E-Z curl bar + bench + mat, beginner",
+    "input": {
+      "equipment": [
+        "ez_curl_bar",
+        "bench",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "bench and mat unlock skullcrushers, close-grip press, decline extension and spider curl"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
+        "exercise_id": "Chair_Lower_Back_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Decline_Oblique_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 51,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 6,
+        "core": 28,
+        "hinge": 5,
+        "lunge": 2,
+        "push_horizontal": 8,
+        "push_vertical": 1,
+        "squat": 1
+      },
+      "patterns_available": 7,
+      "families_available": 4,
+      "warm_up_options": 86
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1674,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.93
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Superman",
+          "Decline_Oblique_Crunch",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bench_Dips",
+          "Close-Grip_EZ-Bar_Press",
+          "Bodyweight_Squat",
+          "Decline_Push-Up",
+          "Glute_Kickback"
+        ],
+        [
+          "Jackknife_Sit-Up",
+          "Step-up_with_Knee_Raise",
+          "Bodyweight_Squat",
+          "Pushups",
+          "Butt_Lift_Bridge"
+        ],
+        [
+          "Bench_Dips",
+          "Spider_Curl",
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Superman"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.2,
+      "max_consecutive_overlap": 0.2,
+      "distinct_exercises": 15,
+      "slots": 20,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-21",
+    "category": "equipment",
+    "title": "kettlebells + barbell, intermediate",
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "barbell"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "two weighted items without a bench: 103 eligible, the planner must choose across both"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 103,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 103,
+      "eligible_share": 0.2016,
+      "by_pattern": {
+        "arms": 11,
+        "calves": 2,
+        "core": 10,
+        "hinge": 21,
+        "lunge": 6,
+        "pull_horizontal": 11,
+        "push_horizontal": 8,
+        "push_vertical": 17,
+        "shoulders": 5,
+        "squat": 12
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1596,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.8867
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Clock_Push-Up",
+          "One-Arm_Kettlebell_Row",
+          "Good_Morning_off_Pins"
+        ],
+        [
+          "Kettlebell_Windmill",
+          "Elevated_Back_Lunge",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Drag_Curl"
+        ],
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Two-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean"
+        ],
+        [
+          "Barbell_Ab_Rollout",
+          "Barbell_Lunge",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Drag_Curl"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 15,
+      "slots": 16,
+      "distinct_share": 0.9375,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-22",
+    "category": "equipment",
+    "title": "every supported item, intermediate, 60 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "kettlebells",
+        "barbell",
+        "bands",
+        "pull_up_bar",
+        "medicine_ball",
+        "exercise_ball",
+        "ez_curl_bar",
+        "foam_roller"
+      ],
+      "minutes": 60,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the whole catalog minus expert entries is eligible (the largest candidate list the hybrid prompt can carry)"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Quadriceps-SMR plus light movement",
+        "exercise_id": "Quadriceps-SMR"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Floor_Press",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Gironda_Sternum_Chins",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 32.5,
+      "total_seconds": 1950
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 361,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 361,
+      "eligible_share": 0.7065,
+      "by_pattern": {
+        "arms": 81,
+        "calves": 7,
+        "core": 48,
+        "hinge": 41,
+        "lunge": 13,
+        "pull_horizontal": 30,
+        "pull_vertical": 9,
+        "push_horizontal": 49,
+        "push_vertical": 33,
+        "shoulders": 31,
+        "squat": 19
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 122
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1950,
+      "budget_seconds": 3600,
+      "within_budget": true,
+      "budget_utilisation": 0.5417
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Gironda_Sternum_Chins",
+          "Good_Morning_off_Pins"
+        ],
+        [
+          "Kettlebell_Windmill",
+          "Dumbbell_Step_Ups",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Decline_Close-Grip_Bench_To_Skull_Crusher",
+          "Kettlebell_Sumo_High_Pull"
+        ],
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Dumbbell_Floor_Press",
+          "Straight-Arm_Dumbbell_Pullover",
+          "Side_To_Side_Chins",
+          "Alternating_Hang_Clean"
+        ],
+        [
+          "Barbell_Rollout_from_Bench",
+          "Elevated_Back_Lunge",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Pin_Presses",
+          "Cuban_Press"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 20,
+      "slots": 20,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-23",
+    "category": "equipment",
+    "title": "every supported item, beginner, 20 min",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "kettlebells",
+        "barbell",
+        "bands",
+        "pull_up_bar",
+        "medicine_ball",
+        "exercise_ball",
+        "ez_curl_bar",
+        "foam_roller"
+      ],
+      "minutes": 20,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "every beginner main is eligible; a short budget caps the plan at 3-4 exercises"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Squats_-_With_Bands",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bench_Press_-_With_Bands",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 18.0,
+      "total_seconds": 1080
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 214,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 214,
+      "eligible_share": 0.4188,
+      "by_pattern": {
+        "arms": 59,
+        "calves": 5,
+        "core": 37,
+        "hinge": 14,
+        "lunge": 6,
+        "pull_horizontal": 18,
+        "pull_vertical": 5,
+        "push_horizontal": 29,
+        "push_vertical": 10,
+        "shoulders": 25,
+        "squat": 6
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 101
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 3,
+      "distinct_patterns": 3,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 0.6,
+      "warm_up_named": true,
+      "total_seconds": 1080,
+      "budget_seconds": 1200,
+      "within_budget": true,
+      "budget_utilisation": 0.9
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Squats_-_With_Bands",
+          "Bench_Press_-_With_Bands",
+          "Bent_Over_Two-Dumbbell_Row_With_Palms_In"
+        ],
+        [
+          "Pullups",
+          "Hip_Extension_with_Bands",
+          "Decline_Oblique_Crunch"
+        ],
+        [
+          "Plie_Dumbbell_Squat",
+          "Push_Up_to_Side_Plank",
+          "Barbell_Rear_Delt_Row"
+        ],
+        [
+          "Chin-Up",
+          "Physioball_Hip_Bridge",
+          "Jackknife_Sit-Up"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 12,
+      "slots": 12,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "EQ2-24",
+    "category": "equipment",
+    "title": "exercise ball + medicine ball + mat, beginner",
+    "input": {
+      "equipment": [
+        "exercise_ball",
+        "medicine_ball",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "a floor-work location: Ball Leg Curl, Pull-In, Weighted Crunches become eligible"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Physioball_Hip_Bridge",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Jackknife_Sit-Up",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 39,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 39,
+      "eligible_share": 0.0763,
+      "by_pattern": {
+        "core": 26,
+        "hinge": 6,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 4,
+      "warm_up_options": 85
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Physioball_Hip_Bridge",
+          "Jackknife_Sit-Up",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Superman",
+          "Cross-Body_Crunch",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Glute_Kickback",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Physioball_Hip_Bridge",
+          "Flutter_Kicks",
+          "Bodyweight_Walking_Lunge"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 13,
+      "slots": 20,
+      "distinct_share": 0.65,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "TB2-01",
+    "category": "time",
+    "title": "kettlebells only, intermediate, 13 min (819 s > 780 s)",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 13,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "time_budget_too_small",
+      "note": "intermediate rest is 75 s and the cheapest three mains cost 819 s with the warm-up: refusal is correct"
+    },
+    "requested_mode": "rules",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "time_budget_too_small",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "time_budget_too_small",
+      "n_feasible": 51,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 1,
+        "core": 8,
+        "hinge": 9,
+        "lunge": 2,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 13,
+        "shoulders": 2,
+        "squat": 5
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "TB2-02",
+    "category": "time",
+    "title": "kettlebells only, intermediate, 14 min (819 s <= 840 s)",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 14,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "tightest feasible budget; expect 3 exercises x 2 sets"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Alternating_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Body-Up",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Advanced_Kettlebell_Windmill",
+          "pattern": "core",
+          "sets": 2,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 13.7,
+      "total_seconds": 819
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 51,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 1,
+        "core": 8,
+        "hinge": 9,
+        "lunge": 2,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 13,
+        "shoulders": 2,
+        "squat": 5
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 3,
+      "distinct_patterns": 3,
+      "patterns_covered_share": 1.0,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 819,
+      "budget_seconds": 840,
+      "within_budget": true,
+      "budget_utilisation": 0.975
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Alternating_Kettlebell_Row",
+          "Body-Up",
+          "Advanced_Kettlebell_Windmill"
+        ],
+        [
+          "Alternating_Kettlebell_Row",
+          "Body-Up",
+          "Advanced_Kettlebell_Windmill"
+        ],
+        [
+          "Alternating_Kettlebell_Row",
+          "Body-Up",
+          "Advanced_Kettlebell_Windmill"
+        ],
+        [
+          "Alternating_Kettlebell_Row",
+          "Body-Up",
+          "Advanced_Kettlebell_Windmill"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 3,
+      "slots": 12,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "TB2-03",
+    "category": "time",
+    "title": "pull-up bar only, beginner, 12 min (740 s > 720 s)",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 12,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "time_budget_too_small",
+      "note": "the bar lowers the beginner minimum from 760 s to 740 s (Wind Sprints is a cheap isolation core move) but 12 min is still short"
+    },
+    "requested_mode": "rules",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "time_budget_too_small",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "time_budget_too_small",
+      "n_feasible": 15,
+      "minimum_seconds": 740
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 15,
+      "eligible_share": 0.0294,
+      "by_pattern": {
+        "core": 4,
+        "lunge": 1,
+        "pull_vertical": 4,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 4,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "TB2-04",
+    "category": "time",
+    "title": "barbell only, beginner, 12 min (720 s <= 720 s, isolation picks only)",
+    "input": {
+      "equipment": [
+        "barbell"
+      ],
+      "minutes": 12,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "ground truth: three isolation barbell moves x 2 sets fit exactly; the pattern-priority search may still refuse (same known limitation as TB-07/TB-09)"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Close-Grip_Standing_Barbell_Curl",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Barbell_Calf_Raise",
+          "pattern": "calves",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Reverse_Barbell_Curl",
+          "pattern": "arms",
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 12.0,
+      "total_seconds": 720
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 36,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 36,
+      "eligible_share": 0.0705,
+      "by_pattern": {
+        "arms": 9,
+        "calves": 2,
+        "core": 4,
+        "hinge": 1,
+        "lunge": 3,
+        "pull_horizontal": 6,
+        "push_horizontal": 5,
+        "push_vertical": 2,
+        "shoulders": 2,
+        "squat": 2
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 53
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 3,
+      "distinct_patterns": 2,
+      "patterns_covered_share": 0.6667,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 720,
+      "budget_seconds": 720,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Close-Grip_Standing_Barbell_Curl",
+          "Standing_Barbell_Calf_Raise",
+          "Reverse_Barbell_Curl"
+        ],
+        [
+          "Close-Grip_Standing_Barbell_Curl",
+          "Standing_Barbell_Calf_Raise",
+          "Reverse_Barbell_Curl"
+        ],
+        [
+          "Close-Grip_Standing_Barbell_Curl",
+          "Standing_Barbell_Calf_Raise",
+          "Reverse_Barbell_Curl"
+        ],
+        [
+          "Close-Grip_Standing_Barbell_Curl",
+          "Standing_Barbell_Calf_Raise",
+          "Reverse_Barbell_Curl"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 3,
+      "slots": 12,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "RE2-01",
+    "category": "restriction",
+    "title": "pull-up bar, intermediate, avoid overhead",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "overhead"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "every pull-up and chin-up carries overhead, so pull_vertical disappears entirely; only Wind Sprints remains of the bar entries"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Freehand_Jump_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wind_Sprints",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 16,
+      "minimum_seconds": 843
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 16,
+      "eligible_share": 0.0313,
+      "by_pattern": {
+        "arms": 1,
+        "core": 4,
+        "lunge": 1,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Freehand_Jump_Squat",
+          "Clock_Push-Up",
+          "Wind_Sprints",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Butt-Ups"
+        ],
+        [
+          "Bodyweight_Walking_Lunge",
+          "Freehand_Jump_Squat",
+          "Single-Arm_Push-Up",
+          "Spider_Crawl"
+        ],
+        [
+          "Body-Up",
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Wind_Sprints"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 11,
+      "slots": 16,
+      "distinct_share": 0.6875,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-02",
+    "category": "restriction",
+    "title": "pull-up bar, beginner, avoid overhead, all bodyweight mains excluded -> 1 left",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Bodyweight_Squat",
+        "Bodyweight_Walking_Lunge",
+        "Butt-Ups",
+        "Isometric_Wipers",
+        "Plank",
+        "Push-Up_Wide",
+        "Push_Up_to_Side_Plank",
+        "Pushups",
+        "Pushups_Close_and_Wide_Hand_Positions",
+        "Spider_Crawl"
+      ],
+      "excluded_tags": [
+        "overhead"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "too_few_feasible_exercises",
+      "note": "adversarial: with overhead out the bar contributes only Wind Sprints; fewer than 3 mains remain"
+    },
+    "requested_mode": "rules",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "too_few_feasible_exercises",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "too_few_feasible_exercises",
+      "n_feasible": 1,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 1,
+      "eligible_share": 0.002,
+      "by_pattern": {
+        "core": 1
+      },
+      "patterns_available": 1,
+      "families_available": 1,
+      "warm_up_options": 49
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "RE2-03",
+    "category": "restriction",
+    "title": "barbell, intermediate, avoid bent over",
+    "input": {
+      "equipment": [
+        "barbell"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "bent_over"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "rows, deadlifts and good mornings drop (25 barbell entries carry bent_over); squats, presses and curls remain"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Wide_Stance_Barbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Long_Bar_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Barbell_Ab_Rollout",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 49,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 49,
+      "eligible_share": 0.0959,
+      "by_pattern": {
+        "arms": 11,
+        "calves": 2,
+        "core": 5,
+        "lunge": 5,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 3,
+        "shoulders": 3,
+        "squat": 9
+      },
+      "patterns_available": 9,
+      "families_available": 4,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Clock_Push-Up",
+          "One-Arm_Long_Bar_Row",
+          "Barbell_Ab_Rollout"
+        ],
+        [
+          "Elevated_Back_Lunge",
+          "Standing_Barbell_Press_Behind_Neck",
+          "Drag_Curl",
+          "Upright_Barbell_Row"
+        ],
+        [
+          "Jefferson_Squats",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Barbell_Shrug_Behind_The_Back",
+          "Butt-Ups"
+        ],
+        [
+          "Barbell_Lunge",
+          "Standing_Military_Press",
+          "Drag_Curl",
+          "Standing_Front_Barbell_Raise_Over_Head"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 15,
+      "slots": 16,
+      "distinct_share": 0.9375,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-04",
+    "category": "restriction",
+    "title": "kettlebells, intermediate, avoid overhead + bent over",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "overhead",
+        "bent_over"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "cleans, presses, snatches, windmills and rows all drop; squats, floor presses and Figure 8 remain"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Kettlebell_Pass_Between_The_Legs",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Lunge_Pass_Through",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 27.2,
+      "total_seconds": 1632
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 21,
+      "minimum_seconds": 843
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 21,
+      "eligible_share": 0.0411,
+      "by_pattern": {
+        "arms": 1,
+        "core": 5,
+        "lunge": 2,
+        "push_horizontal": 8,
+        "shoulders": 1,
+        "squat": 4
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1632,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9067
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Clock_Push-Up",
+          "Kettlebell_Pass_Between_The_Legs",
+          "Lunge_Pass_Through"
+        ],
+        [
+          "Body-Up",
+          "Kettlebell_Pirate_Ships",
+          "Freehand_Jump_Squat",
+          "Push-Ups_-_Close_Triceps_Position"
+        ],
+        [
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Bodyweight_Squat",
+          "Single-Arm_Push-Up"
+        ],
+        [
+          "Body-Up",
+          "Kettlebell_Pirate_Ships",
+          "Goblet_Squat",
+          "Push_Up_to_Side_Plank"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 14,
+      "slots": 16,
+      "distinct_share": 0.875,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-05",
+    "category": "restriction",
+    "title": "medicine ball, beginner, avoid jump (affects the warm-up only)",
+    "input": {
+      "equipment": [
+        "medicine_ball"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "jump"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the only jump-tagged medicine-ball entry is the Scoop Throw, a conditioning warm-up: it must not be suggested; mains are untouched"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Medicine_Ball_Slam",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 11,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 11,
+      "eligible_share": 0.0215,
+      "by_pattern": {
+        "core": 4,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 4,
+      "families_available": 3,
+      "warm_up_options": 44
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge",
+          "Pushups"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Wipers"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Push_Up_to_Side_Plank"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "One-Arm_Medicine_Ball_Slam",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 10,
+      "slots": 20,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-06",
+    "category": "restriction",
+    "title": "medicine ball + mat, beginner, avoid overhead + floor",
+    "input": {
+      "equipment": [
+        "medicine_ball",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "overhead",
+        "floor"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "both medicine-ball mains drop (Slam is overhead, Weighted Crunches is floor) and so do Plank and Butt-Ups; a plan is still feasible from the remaining bodyweight moves"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chest Push from 3 point stance plus light movement",
+        "exercise_id": "Chest_Push_from_3_point_stance"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 10,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 10,
+      "eligible_share": 0.0196,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 4,
+      "families_available": 3,
+      "warm_up_options": 51
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Pushups"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Wipers"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Push_Up_to_Side_Plank"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 10,
+      "slots": 20,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-07",
+    "category": "restriction",
+    "title": "foam roller + mat, beginner, avoid floor + single leg",
+    "input": {
+      "equipment": [
+        "foam_roller",
+        "mat"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "floor",
+        "single_leg"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "every roller entry but Lower Back-SMR is floor- or single-leg-tagged; bites on the warm-up only"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Butt-Ups",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pushups",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push-Up_Wide",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 9,
+      "minimum_seconds": 760
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 9,
+      "eligible_share": 0.0176,
+      "by_pattern": {
+        "core": 3,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 3,
+      "families_available": 3,
+      "warm_up_options": 40
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 3,
+      "patterns_covered_share": 0.6,
+      "families_covered": 3,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Pushups",
+          "Push-Up_Wide"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Spider_Crawl",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Plank"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Butt-Ups",
+          "Pushups",
+          "Push-Up_Wide"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Spider_Crawl",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Push_Up_to_Side_Plank"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.2667,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 9,
+      "slots": 20,
+      "distinct_share": 0.45,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "RE2-08",
+    "category": "restriction",
+    "title": "E-Z curl bar, beginner, all bodyweight mains excluded -> only 2 curls left",
+    "input": {
+      "equipment": [
+        "ez_curl_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [
+        "Bodyweight_Squat",
+        "Bodyweight_Walking_Lunge",
+        "Butt-Ups",
+        "Isometric_Wipers",
+        "Plank",
+        "Push-Up_Wide",
+        "Push_Up_to_Side_Plank",
+        "Pushups",
+        "Pushups_Close_and_Wide_Hand_Positions",
+        "Spider_Crawl"
+      ],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "too_few_feasible_exercises",
+      "note": "adversarial: the bar alone offers two arm curls, fewer than the 3 mains a plan needs"
+    },
+    "requested_mode": "rules",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "too_few_feasible_exercises",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "too_few_feasible_exercises",
+      "n_feasible": 2,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 2,
+      "eligible_share": 0.0039,
+      "by_pattern": {
+        "arms": 2
+      },
+      "patterns_available": 1,
+      "families_available": 0,
+      "warm_up_options": 53
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "HF2-01",
+    "category": "history",
+    "title": "kettlebells, intermediate, 45 min, one recent kettlebell session",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Goblet_Squat",
+          "One-Arm_Kettlebell_Row",
+          "Kettlebell_Hang_Clean",
+          "Alternating_Kettlebell_Press",
+          "Kettlebell_Windmill"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "history awareness on the new entries: expect different kettlebell exercises where alternatives exist (13 presses, 9 hinges)"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Lunge_Pass_Through",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Body-Up",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Kettlebell_Sumo_High_Pull",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 31.9,
+      "total_seconds": 1914
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 51,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 1,
+        "core": 8,
+        "hinge": 9,
+        "lunge": 2,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 13,
+        "shoulders": 2,
+        "squat": 5
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 1914,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7089
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Clock_Push-Up",
+          "Lunge_Pass_Through",
+          "Body-Up",
+          "Kettlebell_Sumo_High_Pull",
+          "Front_Squats_With_Two_Kettlebells"
+        ],
+        [
+          "Two-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Kettlebell_Pass_Between_The_Legs",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Freehand_Jump_Squat"
+        ],
+        [
+          "Push-Ups_-_Close_Triceps_Position",
+          "Bodyweight_Walking_Lunge",
+          "Body-Up",
+          "Kettlebell_Pirate_Ships",
+          "Kettlebell_Thruster"
+        ],
+        [
+          "One-Arm_Kettlebell_Row",
+          "Double_Kettlebell_Alternating_Hang_Clean",
+          "Kettlebell_Windmill",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Bodyweight_Squat"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 19,
+      "slots": 20,
+      "distinct_share": 0.95,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HF2-02",
+    "category": "history",
+    "title": "barbell + bench, intermediate, 45 min, three recent sessions repeating the big lifts",
+    "input": {
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Barbell_Squat",
+          "Barbell_Bench_Press_-_Medium_Grip",
+          "Bent_Over_Barbell_Row",
+          "Barbell_Deadlift",
+          "Standing_Military_Press"
+        ],
+        [
+          "Barbell_Full_Squat",
+          "Close-Grip_Barbell_Bench_Press",
+          "Bent_Over_Barbell_Row",
+          "Romanian_Deadlift",
+          "Standing_Military_Press"
+        ],
+        [
+          "Barbell_Squat",
+          "Barbell_Bench_Press_-_Medium_Grip",
+          "Bent_Over_Barbell_Row",
+          "Barbell_Deadlift",
+          "Standing_Military_Press"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "Bent Over Barbell Row and Standing Military Press appear in all three sessions; the plan should rotate away from them"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
+        "exercise_id": "Chair_Lower_Back_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Barbell_Ab_Rollout",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Elevated_Back_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Decline_Close-Grip_Bench_To_Skull_Crusher",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Upright_Barbell_Row",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Standing_Barbell_Calf_Raise",
+          "pattern": "calves",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 32.5,
+      "total_seconds": 1950
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 114,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 114,
+      "eligible_share": 0.2231,
+      "by_pattern": {
+        "arms": 20,
+        "calves": 3,
+        "core": 12,
+        "hinge": 14,
+        "lunge": 7,
+        "pull_horizontal": 11,
+        "push_horizontal": 24,
+        "push_vertical": 9,
+        "shoulders": 5,
+        "squat": 9
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 70
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 1950,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7222
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Barbell_Ab_Rollout",
+          "Elevated_Back_Lunge",
+          "Decline_Close-Grip_Bench_To_Skull_Crusher",
+          "Upright_Barbell_Row",
+          "Standing_Barbell_Calf_Raise"
+        ],
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Clock_Push-Up",
+          "Bent_Over_Two-Arm_Long_Bar_Row",
+          "Good_Morning_off_Pins",
+          "Barbell_Shoulder_Press"
+        ],
+        [
+          "Decline_Oblique_Crunch",
+          "Barbell_Lunge",
+          "Pin_Presses",
+          "Barbell_Incline_Shoulder_Raise",
+          "Rocking_Standing_Calf_Raise"
+        ],
+        [
+          "Jefferson_Squats",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Reverse_Grip_Bent-Over_Rows",
+          "Sumo_Deadlift",
+          "Clean_and_Press"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 20,
+      "slots": 20,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HF2-03",
+    "category": "history",
+    "title": "pull-up bar, beginner, after a session of all four beginner pull-ups",
+    "input": {
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Chin-Up",
+          "Pullups",
+          "Scapular_Pull-Up",
+          "V-Bar_Pullup",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "repetition inside pull_vertical is unavoidable for a beginner; the plan must still be returned and explained"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "pattern": "lunge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Pullups",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wind_Sprints",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 28.4,
+      "total_seconds": 1704
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 15,
+      "minimum_seconds": 740
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 15,
+      "eligible_share": 0.0294,
+      "by_pattern": {
+        "core": 4,
+        "lunge": 1,
+        "pull_vertical": 4,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 4,
+      "warm_up_options": 54
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 1.0,
+      "warm_up_named": true,
+      "total_seconds": 1704,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.9467
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bodyweight_Squat",
+          "Push_Up_to_Side_Plank",
+          "Bodyweight_Walking_Lunge",
+          "Pullups",
+          "Wind_Sprints"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
+          "Chin-Up",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Pullups",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "V-Bar_Pullup",
+          "Wind_Sprints",
+          "Bodyweight_Walking_Lunge"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.4,
+      "max_consecutive_overlap": 0.4,
+      "distinct_exercises": 12,
+      "slots": 20,
+      "distinct_share": 0.6,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HF2-04",
+    "category": "history",
+    "title": "every supported item, intermediate, history with unknown ids (adversarial) is ignored",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "kettlebells",
+        "barbell",
+        "bands",
+        "pull_up_bar",
+        "medicine_ball",
+        "exercise_ball",
+        "ez_curl_bar",
+        "foam_roller"
+      ],
+      "minutes": 45,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Goblet_Squat",
+          "Not_An_Exercise",
+          "Kettlebell_Halo",
+          "Barbell_Squat"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "Kettlebell Halo was never imported (no photos) and Not_An_Exercise is made up; both must be ignored, the known ids still count as history"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Quadriceps-SMR plus light movement",
+        "exercise_id": "Quadriceps-SMR"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Floor_Press",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Gironda_Sternum_Chins",
+          "pattern": "pull_vertical",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Kettlebell_Windmill",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 33.1,
+      "total_seconds": 1986
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 361,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 361,
+      "eligible_share": 0.7065,
+      "by_pattern": {
+        "arms": 81,
+        "calves": 7,
+        "core": 48,
+        "hinge": 41,
+        "lunge": 13,
+        "pull_horizontal": 30,
+        "pull_vertical": 9,
+        "push_horizontal": 49,
+        "push_vertical": 33,
+        "shoulders": 31,
+        "squat": 19
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 122
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1986,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.7356
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Gironda_Sternum_Chins",
+          "Good_Morning_off_Pins",
+          "Kettlebell_Windmill"
+        ],
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Dumbbell_Step_Ups",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Decline_Close-Grip_Bench_To_Skull_Crusher",
+          "Kettlebell_Sumo_High_Pull"
+        ],
+        [
+          "Dumbbell_Floor_Press",
+          "Straight-Arm_Dumbbell_Pullover",
+          "Side_To_Side_Chins",
+          "Alternating_Hang_Clean",
+          "Barbell_Rollout_from_Bench"
+        ],
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Elevated_Back_Lunge",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Pin_Presses",
+          "Cuban_Press"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 20,
+      "slots": 20,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HF2-05",
+    "category": "failure",
+    "title": "hybrid: barbell + bench, intermediate, AI returns unknown/expert ids -> fallback",
+    "input": {
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "invalid_ids",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the injected answer names Pushups (feasible), Handstand Push-Ups (expert) and a made-up id; the validated fallback must return a compliant plan"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
+        "exercise_id": "Chair_Lower_Back_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Wide_Stance_Barbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Arm_Long_Bar_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Good_Morning_off_Pins",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 114,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 114,
+      "eligible_share": 0.2231,
+      "by_pattern": {
+        "arms": 20,
+        "calves": 3,
+        "core": 12,
+        "hinge": 14,
+        "lunge": 7,
+        "pull_horizontal": 11,
+        "push_horizontal": 24,
+        "push_vertical": 9,
+        "shoulders": 5,
+        "squat": 9
+      },
+      "patterns_available": 10,
+      "families_available": 5,
+      "warm_up_options": 70
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1596,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.8867
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Wide_Stance_Barbell_Squat",
+          "Clock_Push-Up",
+          "Bent_Over_Two-Arm_Long_Bar_Row",
+          "Good_Morning_off_Pins"
+        ],
+        [
+          "Barbell_Ab_Rollout",
+          "Elevated_Back_Lunge",
+          "Barbell_Shoulder_Press",
+          "Decline_Close-Grip_Bench_To_Skull_Crusher"
+        ],
+        [
+          "Jefferson_Squats",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Reverse_Grip_Bent-Over_Rows",
+          "Sumo_Deadlift"
+        ],
+        [
+          "Decline_Oblique_Crunch",
+          "Barbell_Lunge",
+          "Clean_and_Press",
+          "Pin_Presses"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 16,
+      "slots": 16,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HF2-06",
+    "category": "failure",
+    "title": "hybrid: kettlebells, intermediate, malformed AI response -> validated rules fallback",
+    "input": {
+      "equipment": [
+        "kettlebells"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "malformed_output",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "same fallback path as HF-06 on a location the v1 suite never had"
+    },
+    "requested_mode": "rules",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Star Jump plus light movement",
+        "exercise_id": "Star_Jump"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "pattern": "push_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "pattern": "pull_horizontal",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Alternating_Hang_Clean",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.6,
+      "total_seconds": 1596
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 51,
+      "minimum_seconds": 819
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 511,
+      "eligible": 51,
+      "eligible_share": 0.0998,
+      "by_pattern": {
+        "arms": 1,
+        "core": 8,
+        "hinge": 9,
+        "lunge": 2,
+        "pull_horizontal": 3,
+        "push_horizontal": 8,
+        "push_vertical": 13,
+        "shoulders": 2,
+        "squat": 5
+      },
+      "patterns_available": 9,
+      "families_available": 5,
+      "warm_up_options": 58
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 4,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 1.0,
+      "families_covered": 4,
+      "families_covered_of_available": 0.8,
+      "warm_up_named": true,
+      "total_seconds": 1596,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 0.8867
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Clock_Push-Up",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean"
+        ],
+        [
+          "Kettlebell_Windmill",
+          "Lunge_Pass_Through",
+          "Two-Arm_Kettlebell_Military_Press",
+          "Body-Up"
+        ],
+        [
+          "Freehand_Jump_Squat",
+          "Push-Ups_-_Close_Triceps_Position",
+          "Two-Arm_Kettlebell_Row",
+          "Double_Kettlebell_Alternating_Hang_Clean"
+        ],
+        [
+          "Kettlebell_Pass_Between_The_Legs",
+          "Bodyweight_Walking_Lunge",
+          "One-Arm_Kettlebell_Military_Press_To_The_Side",
+          "Body-Up"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 15,
+      "slots": 16,
+      "distinct_share": 0.9375,
+      "identical_consecutive_plans": 0
+    }
+  }
+]
