@@ -55,8 +55,34 @@ SOURCE_EQUIPMENT: dict[str | None, Equipment | None | str] = {
     "e-z curl bar": Equipment.ez_curl_bar,
     "foam roll": Equipment.foam_roller,
     "other": "other",
+    # #50: a cable or machine entry is importable only when a *reviewed* annotation names exactly
+    # one of the specific machines below and the source text names that machine too; the rules
+    # never propose one (UNSUPPORTED_SOURCE keeps flagging these entries for auto proposals)
+    "cable": "station",
+    "machine": "station",
 }
 UNSUPPORTED_SOURCE = {"cable", "machine"}
+
+# #50: the specific machines of the model and the words a source entry must use to require one.
+# Reviewed by hand against the source text (docs/equipment-recognition.md §3); the importer
+# refuses a machine requirement the title or instructions do not name.
+MACHINE_ITEMS: dict[Equipment, str] = {
+    Equipment.lat_pulldown_machine: r"pull-?down machine|lat pull-?down|pulldown",
+    Equipment.seated_row_machine: (
+        r"low pulley row machine|seated cable row|sit down on the machine"
+    ),
+    Equipment.leg_press_machine: r"leg press",
+    Equipment.leg_extension_machine: r"leg extension",
+    Equipment.leg_curl_machine: r"lie face down on the leg curl machine|lying leg curl",
+    Equipment.seated_leg_curl_machine: r"seated leg curl|sit on the machine with your back",
+    Equipment.chest_press_machine: r"chest press machine|leverage chest press",
+    Equipment.chest_fly_machine: r"butterfly|pec deck|chest fly machine",
+    Equipment.shoulder_press_machine: r"shoulder press machine|leverage shoulder press",
+    Equipment.arm_curl_machine: r"preacher curl machine|machine bicep curl|machine preacher",
+    Equipment.seated_dip_machine: r"dip machine",
+    Equipment.dip_station: r"dip bars?|parallel bars?|dip station|above the bars|\bdips?\b",
+    Equipment.smith_machine: r"smith",
+}
 
 # implements named in the text that map onto the model (checked for "other"/null sources and,
 # for the support items, for every source)
@@ -704,7 +730,11 @@ def stats(source: list[dict], annotations: dict) -> dict:
     reviewed = {k: v for k, v in annotations["entries"].items() if v["status"] == "reviewed"}
     agree = Counter()
     diffs: list[dict] = []
+    machines = {m.value for m in MACHINE_ITEMS}
     for sid, rev in reviewed.items():
+        if set(rev["equipment"]) & machines:
+            agree["machine_reviewed"] += 1  # #50: the rules never propose a machine
+            continue
         prop = propose(by_id[sid], True)
         same_e = prop["equipment"] == rev["equipment"]
         same_p = prop["pattern"] == rev["pattern"]
@@ -716,7 +746,8 @@ def stats(source: list[dict], annotations: dict) -> dict:
         agree["would_flag"] += prop["status"] == "flagged"
         if not (same_e and same_p and same_t):
             diffs.append({"id": sid, "reviewed": rev, "proposed": prop})
-    return {"reviewed": len(reviewed), "agree": dict(agree), "diffs": diffs}
+    scored = len(reviewed) - agree["machine_reviewed"]
+    return {"reviewed": scored, "agree": dict(agree), "diffs": diffs}
 
 
 def main(argv: list[str] | None = None) -> int:

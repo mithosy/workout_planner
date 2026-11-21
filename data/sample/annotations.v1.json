@@ -14,7 +14,20 @@
   "medicine_ball",
   "exercise_ball",
   "ez_curl_bar",
-  "foam_roller"
+  "foam_roller",
+  "lat_pulldown_machine",
+  "seated_row_machine",
+  "leg_press_machine",
+  "leg_extension_machine",
+  "leg_curl_machine",
+  "seated_leg_curl_machine",
+  "chest_press_machine",
+  "chest_fly_machine",
+  "shoulder_press_machine",
+  "arm_curl_machine",
+  "seated_dip_machine",
+  "dip_station",
+  "smith_machine"
  ],
  "pattern_enum": [
   "squat",
@@ -43,8 +56,8 @@
  ],
  "counts": {
   "auto": 416,
-  "flagged": 365,
-  "reviewed": 95
+  "flagged": 324,
+  "reviewed": 136
  },
  "entries": {
   "3_4_Sit-Up": {
@@ -1255,14 +1268,13 @@
    "status": "reviewed"
   },
   "Butterfly": {
-   "equipment": [],
+   "equipment": [
+    "chest_fly_machine"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Cable_Chest_Press": {
    "equipment": [],
@@ -1548,15 +1560,13 @@
    ]
   },
   "Calf_Press_On_The_Leg_Press_Machine": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "leg_press_machine"
+   ],
+   "pattern": "calves",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model",
-    "several patterns match: calves, squat"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Calf_Raise_On_A_Dumbbell": {
    "equipment": [
@@ -2001,16 +2011,15 @@
    "status": "auto"
   },
   "Close-Grip_Front_Lat_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Close-Grip_Push-Up_off_of_a_Dumbbell": {
    "equipment": [],
@@ -2323,14 +2332,14 @@
    "status": "auto"
   },
   "Decline_Smith_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "muscle:chest→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Deficit_Deadlift": {
    "equipment": [
@@ -2355,34 +2364,31 @@
    "status": "auto"
   },
   "Dip_Machine": {
-   "equipment": [],
+   "equipment": [
+    "seated_dip_machine"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Dips_-_Chest_Version": {
-   "equipment": [],
+   "equipment": [
+    "dip_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Dips_-_Triceps_Version": {
-   "equipment": [],
+   "equipment": [
+    "dip_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Donkey_Calf_Raises": {
    "equipment": [],
@@ -4638,15 +4644,13 @@
    "status": "auto"
   },
   "Leg_Extensions": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "leg_extension_machine"
+   ],
+   "pattern": "squat",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Leg_Lift": {
    "equipment": [
@@ -4660,14 +4664,13 @@
    "status": "auto"
   },
   "Leg_Press": {
-   "equipment": [],
+   "equipment": [
+    "leg_press_machine"
+   ],
    "pattern": "squat",
    "tags": [],
-   "source": "name→squat",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Leg_Pull-In": {
    "equipment": [
@@ -4681,14 +4684,13 @@
    "status": "auto"
   },
   "Leverage_Chest_Press": {
-   "equipment": [],
+   "equipment": [
+    "chest_press_machine"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Leverage_Deadlift": {
    "equipment": [],
@@ -4743,16 +4745,15 @@
    ]
   },
   "Leverage_Shoulder_Press": {
-   "equipment": [],
+   "equipment": [
+    "shoulder_press_machine"
+   ],
    "pattern": "push_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→push_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Leverage_Shrug": {
    "equipment": [],
@@ -5069,14 +5070,13 @@
    "status": "auto"
   },
   "Lying_Leg_Curls": {
-   "equipment": [],
+   "equipment": [
+    "leg_curl_machine"
+   ],
    "pattern": "hinge",
    "tags": [],
-   "source": "name→hinge",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Lying_Machine_Squat": {
    "equipment": [],
@@ -5152,46 +5152,42 @@
    "status": "auto"
   },
   "Machine_Bench_Press": {
-   "equipment": [],
+   "equipment": [
+    "chest_press_machine"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Machine_Bicep_Curl": {
-   "equipment": [],
+   "equipment": [
+    "arm_curl_machine"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Machine_Preacher_Curls": {
-   "equipment": [],
+   "equipment": [
+    "arm_curl_machine"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Machine_Shoulder_Military_Press": {
-   "equipment": [],
+   "equipment": [
+    "shoulder_press_machine"
+   ],
    "pattern": "push_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→push_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Machine_Triceps_Extension": {
    "equipment": [],
@@ -5336,14 +5332,13 @@
    ]
   },
   "Narrow_Stance_Leg_Press": {
-   "equipment": [],
+   "equipment": [
+    "leg_press_machine"
+   ],
    "pattern": "squat",
    "tags": [],
-   "source": "name→squat",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Narrow_Stance_Squats": {
    "equipment": [
@@ -5768,16 +5763,15 @@
    ]
   },
   "One_Arm_Lat_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "One_Arm_Pronated_Dumbbell_Triceps_Extension": {
    "equipment": [
@@ -6026,14 +6020,13 @@
    "status": "auto"
   },
   "Parallel_Bar_Dip": {
-   "equipment": [],
+   "equipment": [
+    "dip_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Pelvic_Tilt_Into_Bridge": {
    "equipment": [
@@ -7095,14 +7088,13 @@
    ]
   },
   "Seated_Cable_Rows": {
-   "equipment": [],
+   "equipment": [
+    "seated_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Seated_Cable_Shoulder_Press": {
    "equipment": [],
@@ -7303,14 +7295,13 @@
    ]
   },
   "Seated_Leg_Curl": {
-   "equipment": [],
+   "equipment": [
+    "seated_leg_curl_machine"
+   ],
    "pattern": "hinge",
    "tags": [],
-   "source": "name→hinge",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Seated_Leg_Tucks": {
    "equipment": [
@@ -7344,14 +7335,13 @@
    "status": "auto"
   },
   "Seated_One-arm_Cable_Pulley_Rows": {
-   "equipment": [],
+   "equipment": [
+    "seated_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Seated_Overhead_Stretch": {
    "equipment": [
@@ -7692,17 +7682,15 @@
    ]
   },
   "Single-Leg_Leg_Extension": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "leg_extension_machine"
+   ],
+   "pattern": "squat",
    "tags": [
     "single_leg"
    ],
-   "source": "single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Single-Leg_Stride_Jump": {
    "equipment": [],
@@ -7880,48 +7868,43 @@
   },
   "Smith_Incline_Shoulder_Raise": {
    "equipment": [
-    "barbell",
+    "smith_machine",
     "bench"
    ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "source:barbell; bench_rule; name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Smith"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Behind_the_Back_Shrug": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Bench_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Bent_Over_Row": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [
     "bent_over"
    ],
-   "source": "name→pull_horizontal; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Calf_Raise": {
    "equipment": [],
@@ -7934,24 +7917,24 @@
    ]
   },
   "Smith_Machine_Close-Grip_Bench_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Decline_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Hang_Power_Clean": {
    "equipment": [],
@@ -7967,26 +7950,26 @@
    ]
   },
   "Smith_Machine_Hip_Raise": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "core",
    "tags": [
     "spinal_flexion"
    ],
-   "source": "name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Incline_Bench_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Leg_Press": {
    "equipment": [],
@@ -7999,38 +7982,36 @@
    ]
   },
   "Smith_Machine_One-Arm_Upright_Row": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Overhead_Shoulder_Press": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "push_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→push_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Pistol_Squat": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "lunge",
    "tags": [
     "single_leg"
    ],
-   "source": "name→lunge; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Reverse_Calf_Raises": {
    "equipment": [],
@@ -8043,48 +8024,45 @@
    ]
   },
   "Smith_Machine_Squat": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "squat",
    "tags": [],
-   "source": "name→squat",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Stiff-Legged_Deadlift": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Machine_Upright_Row": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Smith_Single-Leg_Split_Squat": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "bench"
+   ],
    "pattern": "lunge",
    "tags": [
     "single_leg"
    ],
-   "source": "name→lunge; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Snatch": {
    "equipment": [
@@ -9406,16 +9384,15 @@
    "status": "reviewed"
   },
   "Underhand_Cable_Pulldowns": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Upper_Back-Leg_Grab": {
    "equipment": [],
@@ -9469,16 +9446,15 @@
    "status": "auto"
   },
   "V-Bar_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "V-Bar_Pullup": {
    "equipment": [
@@ -9654,16 +9630,15 @@
    "status": "auto"
   },
   "Wide-Grip_Lat_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed",
+   "status": "reviewed"
   },
   "Wide-Grip_Pulldown_Behind_The_Neck": {
    "equipment": [],

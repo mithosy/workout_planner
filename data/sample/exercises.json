@@ -7,7 +7,7 @@
     "license": "Unlicense (public domain) — metadata and the two photos per exercise, imported at the pinned commit; the photos' original authorship is not documented upstream",
     "imported_at": "2026-11-21",
     "selection_file": "data/sample/annotations.v1.json",
-    "count": 511
+    "count": 552
   },
   "exercises": [
     {
@@ -2321,6 +2321,56 @@
       "source_id": "Butt_Lift_Bridge"
     },
     {
+      "id": "Butterfly",
+      "name": "Butterfly",
+      "level": "beginner",
+      "equipment": [
+        "chest_fly_machine"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Sit on the machine with your back flat on the pad.",
+        "Take hold of the handles. Tip: Your upper arms should be positioned parallel to the floor; adjust the machine accordingly. This will be your starting position.",
+        "Push the handles together slowly as you squeeze your chest in the middle. Breathe out during this part of the motion and hold the contraction for a second.",
+        "Return back to the starting position slowly as you inhale until your chest muscles are fully stretched.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Butterfly"
+    },
+    {
+      "id": "Calf_Press_On_The_Leg_Press_Machine",
+      "name": "Calf Press On The Leg Press Machine",
+      "level": "beginner",
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "pattern": "calves",
+      "tags": [],
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance.",
+        "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you without locking your knees. (Note: In some leg press units you can leave the safety bars on for increased safety. If your leg press unit allows for this, then this is the preferred method of performing the exercise.) Your torso and the legs should make perfect 90-degree angle. Now carefully place your toes and balls of your feet on the lower portion of the platform with the heels extending off. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+        "Press on the platform by raising your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+        "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Calf_Press_On_The_Leg_Press_Machine"
+    },
+    {
       "id": "Calf_Raise_On_A_Dumbbell",
       "name": "Calf Raise On A Dumbbell",
       "level": "intermediate",
@@ -2986,6 +3036,38 @@
       "source_id": "Close-Grip_EZ_Bar_Curl"
     },
     {
+      "id": "Close-Grip_Front_Lat_Pulldown",
+      "name": "Close-Grip Front Lat Pulldown",
+      "level": "beginner",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "pattern": "pull_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+        "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
+        "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+        "6. Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source_id": "Close-Grip_Front_Lat_Pulldown"
+    },
+    {
       "id": "Close-Grip_Standing_Barbell_Curl",
       "name": "Close-Grip Standing Barbell Curl",
       "level": "beginner",
@@ -3642,6 +3724,35 @@
       "source_id": "Decline_Reverse_Crunch"
     },
     {
+      "id": "Decline_Smith_Press",
+      "name": "Decline Smith Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Place a decline bench underneath the Smith machine. Now place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Using a pronated grip that is wider than shoulder width, unlock the bar from the rack and hold it straight over you with your arms extended. This will be your starting position.",
+        "As you inhale, lower the bar under control by allowing the elbows to flex, lightly contacting the torso.",
+        "After a brief pause, bring the bar back to the starting position by extending the elbows, exhaling as you do so.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When the set is complete, lock the bar back in the rack."
+      ],
+      "source_id": "Decline_Smith_Press"
+    },
+    {
       "id": "Deficit_Deadlift",
       "name": "Deficit Deadlift",
       "level": "intermediate",
@@ -3704,6 +3815,88 @@
         "Rebound by driving upward and outward as intensely as possible, using the arms and full extension of the body to jump onto the higher box. Again, allow the legs to absorb the impact."
       ],
       "source_id": "Depth_Jump_Leap"
+    },
+    {
+      "id": "Dip_Machine",
+      "name": "Dip Machine",
+      "level": "beginner",
+      "equipment": [
+        "seated_dip_machine"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Sit securely in a dip machine, select the weight and firmly grasp the handles.",
+        "Now keep your elbows in at your sides in order to place emphasis on the triceps. The elbows should be bent at a 90 degree angle.",
+        "As you contract the triceps, extend your arms downwards as you exhale. Tip: At the bottom of the movement, focus on keeping a little bend in your arms to keep tension on the triceps muscle.",
+        "Now slowly let your arms come back up to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Dip_Machine"
+    },
+    {
+      "id": "Dips_-_Chest_Version",
+      "name": "Dips - Chest Version",
+      "level": "intermediate",
+      "equipment": [
+        "dip_station"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.",
+        "While breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.",
+        "Once you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.",
+        "Repeat the movement for the prescribed amount of repetitions."
+      ],
+      "source_id": "Dips_-_Chest_Version"
+    },
+    {
+      "id": "Dips_-_Triceps_Version",
+      "name": "Dips - Triceps Version",
+      "level": "beginner",
+      "equipment": [
+        "dip_station"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
+        "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
+        "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position.",
+        "Repeat the movement for the prescribed amount of repetitions."
+      ],
+      "source_id": "Dips_-_Triceps_Version"
     },
     {
       "id": "Double_Kettlebell_Alternating_Hang_Clean",
@@ -7413,6 +7606,30 @@
       "source_id": "Leg-Up_Hamstring_Stretch"
     },
     {
+      "id": "Leg_Extensions",
+      "name": "Leg Extensions",
+      "level": "beginner",
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.",
+        "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
+        "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.",
+        "Repeat for the recommended amount of times."
+      ],
+      "source_id": "Leg_Extensions"
+    },
+    {
       "id": "Leg_Lift",
       "name": "Leg Lift",
       "level": "beginner",
@@ -7442,6 +7659,35 @@
       "source_id": "Leg_Lift"
     },
     {
+      "id": "Leg_Press",
+      "name": "Leg Press",
+      "level": "beginner",
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
+        "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
+        "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
+        "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+      ],
+      "source_id": "Leg_Press"
+    },
+    {
       "id": "Leg_Pull-In",
       "name": "Leg Pull-In",
       "level": "beginner",
@@ -7466,6 +7712,60 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Leg_Pull-In"
+    },
+    {
+      "id": "Leverage_Chest_Press",
+      "name": "Leverage Chest Press",
+      "level": "beginner",
+      "equipment": [
+        "chest_press_machine"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Load an appropriate weight onto the pins and adjust the seat for your height. The handles should be near the bottom or middle of the pectorals at the beginning of the motion.",
+        "Your chest and head should be up and your shoulder blades retracted. This will be your starting position.",
+        "Press the handles forward by extending through the elbow.",
+        "After a brief pause at the top, return the weight just above the start position, keeping tension on the muscles by not returning the weight to the stops until the set is complete."
+      ],
+      "source_id": "Leverage_Chest_Press"
+    },
+    {
+      "id": "Leverage_Shoulder_Press",
+      "name": "Leverage Shoulder Press",
+      "level": "beginner",
+      "equipment": [
+        "shoulder_press_machine"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Load an appropriate weight onto the pins and adjust the seat for your height. The handles should be near the top of the shoulders at the beginning of the motion. Your chest and head should be up and handles held with a pronated grip. This will be your starting position.",
+        "Press the handles upward by extending through the elbow.",
+        "After a brief pause at the top, return the weight to just above the start position, keeping tension on the muscles by not returning the weight to the stops until the set is complete."
+      ],
+      "source_id": "Leverage_Shoulder_Press"
     },
     {
       "id": "Linear_3-Part_Start_Technique",
@@ -7761,6 +8061,30 @@
       "source_id": "Lying_High_Bench_Barbell_Curl"
     },
     {
+      "id": "Lying_Leg_Curls",
+      "name": "Lying Leg Curls",
+      "level": "beginner",
+      "equipment": [
+        "leg_curl_machine"
+      ],
+      "pattern": "hinge",
+      "tags": [],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Adjust the machine lever to fit your height and lie face down on the leg curl machine with the pad of the lever on the back of your legs (just a few inches under the calves). Tip: Preferably use a leg curl machine that is angled as opposed to flat since an angled position is more favorable for hamstrings recruitment.",
+        "Keeping the torso flat on the bench, ensure your legs are fully stretched and grab the side handles of the machine. Position your toes straight (or you can also use any of the other two stances described on the foot positioning section). This will be your starting position.",
+        "As you exhale, curl your legs up as far as possible without lifting the upper legs from the pad. Once you hit the fully contracted position, hold it for a second.",
+        "As you inhale, bring the legs back to the initial position. Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Lying_Leg_Curls"
+    },
+    {
       "id": "Lying_One-Arm_Lateral_Raise",
       "name": "Lying One-Arm Lateral Raise",
       "level": "intermediate",
@@ -7862,6 +8186,114 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Lying_Triceps_Press"
+    },
+    {
+      "id": "Machine_Bench_Press",
+      "name": "Machine Bench Press",
+      "level": "beginner",
+      "equipment": [
+        "chest_press_machine"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Sit down on the Chest Press Machine and select the weight.",
+        "Step on the lever provided by the machine since it will help you to bring the handles forward so that you can grab the handles and fully extend the arms.",
+        "Grab the handles with a palms-down grip and lift your elbows so that your upper arms are parallel to the floor to the sides of your torso. Tip: Your forearms will be pointing forward since you are grabbing the handles. Once you bring the handles forward and extend the arms you will be at the starting position.",
+        "Now bring the handles back towards you as you breathe in.",
+        "Push the handles away from you as you flex your pecs and you breathe out. Hold the contraction for a second before going back to the starting position.",
+        "Repeat for the recommended amount of reps.",
+        "When finished step on the lever again and slowly get the handles back to their original place."
+      ],
+      "source_id": "Machine_Bench_Press"
+    },
+    {
+      "id": "Machine_Bicep_Curl",
+      "name": "Machine Bicep Curl",
+      "level": "beginner",
+      "equipment": [
+        "arm_curl_machine"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Adjust the seat to the appropriate height and make your weight selection. Place your upper arms against the pads and grasp the handles. This will be your starting position.",
+        "Perform the movement by flexing the elbow, pulling your lower arm towards your upper arm.",
+        "Pause at the top of the movement, and then slowly return the weight to the starting position.",
+        "Avoid returning the weight all the way to the stops until the set is complete to keep tension on the muscles being worked."
+      ],
+      "source_id": "Machine_Bicep_Curl"
+    },
+    {
+      "id": "Machine_Preacher_Curls",
+      "name": "Machine Preacher Curls",
+      "level": "beginner",
+      "equipment": [
+        "arm_curl_machine"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Sit down on the Preacher Curl Machine and select the weight.",
+        "Place the back of your upper arms (your triceps) on the preacher pad provided and grab the handles using an underhand grip (palms facing up). Tip: Make sure that when you place the arms on the pad you keep the elbows in. This will be your starting position.",
+        "Now lift the handles as you exhale and you contract the biceps. At the top of the position make sure that you hold the contraction for a second. Tip: Only the forearms should move. The upper arms should remain stationary and on the pad at all times.",
+        "Lower the handles slowly back to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Machine_Preacher_Curls"
+    },
+    {
+      "id": "Machine_Shoulder_Military_Press",
+      "name": "Machine Shoulder (Military) Press",
+      "level": "beginner",
+      "equipment": [
+        "shoulder_press_machine"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Sit down on the Shoulder Press Machine and select the weight.",
+        "Grab the handles to your sides as you keep the elbows bent and in line with your torso. This will be your starting position.",
+        "Now lift the handles as you exhale and you extend the arms fully. At the top of the position make sure that you hold the contraction for a second.",
+        "Lower the handles slowly back to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Machine_Shoulder_Military_Press"
     },
     {
       "id": "Medicine_Ball_Scoop_Throw",
@@ -8046,6 +8478,35 @@
         "Ensure that as you run, you block with the arms, punching through in a rapid 1-2 motion."
       ],
       "source_id": "Moving_Claw_Series"
+    },
+    {
+      "id": "Narrow_Stance_Leg_Press",
+      "name": "Narrow Stance Leg Press",
+      "level": "intermediate",
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a less-than-shoulder-width narrow stance with the toes slightly pointed out. Your feet should be around 3 inches or less apart. Tip: Keep your head up at all times and also maintain the back on the pad at all times.",
+        "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
+        "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
+        "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+      ],
+      "source_id": "Narrow_Stance_Leg_Press"
     },
     {
       "id": "Narrow_Stance_Squats",
@@ -8887,6 +9348,35 @@
       "source_id": "One_Arm_Dumbbell_Preacher_Curl"
     },
     {
+      "id": "One_Arm_Lat_Pulldown",
+      "name": "One Arm Lat Pulldown",
+      "level": "beginner",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "pattern": "pull_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Select an appropriate weight and adjust the knee pad to help keep you down. Grasp the handle with a pronated grip. This will be your starting position.",
+        "Pull the handle down, squeezing your elbow to your side as you flex the elbow.",
+        "Pause at the bottom of the motion, and then slowly return the handle to the starting position.",
+        "For multiple repetitions, avoid completely returning the weight to keep tension on the muscles being worked."
+      ],
+      "source_id": "One_Arm_Lat_Pulldown"
+    },
+    {
       "id": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
       "name": "One Arm Pronated Dumbbell Triceps Extension",
       "level": "beginner",
@@ -9268,6 +9758,33 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench"
+    },
+    {
+      "id": "Parallel_Bar_Dip",
+      "name": "Parallel Bar Dip",
+      "level": "beginner",
+      "equipment": [
+        "dip_station"
+      ],
+      "pattern": "arms",
+      "tags": [],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Stand between a set of parallel bars. Place a hand on each bar, and then take a small jump to help you get into the starting position with your arms locked out.",
+        "Begin by flexing the elbow, lowering your body until your arms break 90 degrees. Avoid swinging, and maintain good posture throughout the descent.",
+        "Reverse the motion by extending the elbow, pushing yourself back up into the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "source_id": "Parallel_Bar_Dip"
     },
     {
       "id": "Pelvic_Tilt_Into_Bridge",
@@ -10818,6 +11335,35 @@
       "source_id": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension"
     },
     {
+      "id": "Seated_Cable_Rows",
+      "name": "Seated Cable Rows",
+      "level": "beginner",
+      "equipment": [
+        "seated_row_machine"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+        "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+        "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+        "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Seated_Cable_Rows"
+    },
+    {
       "id": "Seated_Close-Grip_Concentration_Barbell_Curl",
       "name": "Seated Close-Grip Concentration Barbell Curl",
       "level": "intermediate",
@@ -11063,6 +11609,31 @@
       "source_id": "Seated_Good_Mornings"
     },
     {
+      "id": "Seated_Leg_Curl",
+      "name": "Seated Leg Curl",
+      "level": "beginner",
+      "equipment": [
+        "seated_leg_curl_machine"
+      ],
+      "pattern": "hinge",
+      "tags": [],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
+        "Place the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.",
+        "As you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.",
+        "Slowly return to the starting position as you breathe in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Seated_Leg_Curl"
+    },
+    {
       "id": "Seated_Leg_Tucks",
       "name": "Seated Leg Tucks",
       "level": "beginner",
@@ -11141,6 +11712,36 @@
         "Perform for the recommended amount of repetitions, switch arms and repeat the movement."
       ],
       "source_id": "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl"
+    },
+    {
+      "id": "Seated_One-arm_Cable_Pulley_Rows",
+      "name": "Seated One-arm Cable Pulley Rows",
+      "level": "intermediate",
+      "equipment": [
+        "seated_row_machine"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+        "Lean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.",
+        "With your arm extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lat as you hold the bar in front of you. The right arm can be kept by the waist. This is the starting position of the exercise.",
+        "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it as you rotate the wrist, so that by the time your hand is by your abdominals it is in a neutral position (palms facing the torso). Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard.",
+        "Hold that contraction for a second and slowly go back to the original position while breathing in. Tip: Remember to rotate the wrist as you go back to the starting position so that the palms are facing down again.",
+        "Repeat for the recommended amount of repetitions and then perform the same movement with the right hand."
+      ],
+      "source_id": "Seated_One-arm_Cable_Pulley_Rows"
     },
     {
       "id": "Seated_Overhead_Stretch",
@@ -11630,6 +12231,32 @@
       "source_id": "Single-Arm_Push-Up"
     },
     {
+      "id": "Single-Leg_Leg_Extension",
+      "name": "Single-Leg Leg Extension",
+      "level": "beginner",
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "pattern": "squat",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "Seat yourself in the machine and adjust it so that you are positioned properly. The pad should be against the lower part of the shin but not in contact with the ankle. Adjust the seat so that the pivot point is in line with your knee. Select a weight appropriate for your abilities.",
+        "Maintaining good posture, fully extend one leg, pausing at the top of the motion.",
+        "Return to the starting position without letting the weight stop, keeping tension on the muscle.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "source_id": "Single-Leg_Leg_Extension"
+    },
+    {
       "id": "Single_Dumbbell_Raise",
       "name": "Single Dumbbell Raise",
       "level": "beginner",
@@ -11736,6 +12363,450 @@
         "Continue until you have squatted a portion of the way down, but are above parallel, and quickly reverse the motion until you return to the starting position. Repeat for 5-10 repetitions."
       ],
       "source_id": "Sit_Squats"
+    },
+    {
+      "id": "Smith_Incline_Shoulder_Raise",
+      "name": "Smith Incline Shoulder Raise",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "chest"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "push",
+      "instructions": [
+        "Place an incline bench underneath the smith machine. Place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Once the weight you need is selected, lie down on the incline bench and make sure your shoulders are aligned right under the barbell.",
+        "Using a shoulder width pronated (palms forward) grip, lift the bar from the rack and hold it straight over you with a slight bend at the elbows. This will be your starting position.",
+        "As you breathe out, lift the bar up until your arms are fully extended. Note: The contraction should be felt around the shoulders.",
+        "After a second pause, bring the bar back down to the starting position as you breathe in.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source_id": "Smith_Incline_Shoulder_Raise"
+    },
+    {
+      "id": "Smith_Machine_Behind_the_Back_Shrug",
+      "name": "Smith Machine Behind the Back Shrug",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "traps"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "With the bar at thigh level, load an appropriate weight.",
+        "Stand with the bar behind you, taking a shoulder-width, pronated grip on the bar and unhook the weight. You should be standing up straight with your head and chest up and your arms extended. This will be your starting position.",
+        "Initiate the movement by shrugging your shoulders straight up. Do not flex the arms or wrist during the movement.",
+        "After a brief pause return the weight to the starting position.",
+        "Repeat for the desired number of repetitions before engaging the hooks to rack the weight."
+      ],
+      "source_id": "Smith_Machine_Behind_the_Back_Shrug"
+    },
+    {
+      "id": "Smith_Machine_Bench_Press",
+      "name": "Smith Machine Bench Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Place a flat bench underneath the smith machine. Now place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Once the weight you need is selected, lie down on the flat bench. Using a pronated grip that is wider than shoulder width, unlock the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "As you breathe in, come down slowly until you feel the bar on your middle chest.",
+        "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, lock the bar back in the rack."
+      ],
+      "source_id": "Smith_Machine_Bench_Press"
+    },
+    {
+      "id": "Smith_Machine_Bent_Over_Row",
+      "name": "Smith Machine Bent Over Row",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "pull_horizontal",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Set the barbell attached to the smith machine to a height that is about 2 inches below your knees.",
+        "Bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up.",
+        "Now grasp the barbell using an overhand (pronated) grip and unlock it from the smith machine rack. Then let it hang directly in front of you as your arms hang extended perpendicular to the floor and your torso. This is your starting position.",
+        "While keeping the torso stationary, lift the barbell as you breathe out, keeping the elbows close to the body and not doing any force with the forearm other than holding the weights. On the top contracted position, squeeze the back muscles and hold for a second.",
+        "Slowly lower the weight again to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Smith_Machine_Bent_Over_Row"
+    },
+    {
+      "id": "Smith_Machine_Close-Grip_Bench_Press",
+      "name": "Smith Machine Close-Grip Bench Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Place a flat bench underneath the smith machine. Place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Once the weight you need is selected, lie down on the flat bench. Using a close and pronated grip (palms facing forward) that is around shoulder width, unlock the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "As you breathe in, come down slowly until you feel the bar on your middle chest. Tip: Make sure that as opposed to a regular bench press, you keep the elbows close to the torso at all times in order to maximize triceps involvement.",
+        "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your triceps muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, lock the bar back in the rack."
+      ],
+      "source_id": "Smith_Machine_Close-Grip_Bench_Press"
+    },
+    {
+      "id": "Smith_Machine_Decline_Press",
+      "name": "Smith Machine Decline Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": null,
+      "instructions": [
+        "Position a decline bench in the rack so that the bar will be above your chest. Load an appropriate weight and take your place on the bench.",
+        "Rotate the bar to unhook it from the rack and fully extend your arms. Your back should be slightly arched and your shoulder blades retracted. This will be your starting position.",
+        "Begin the movement by flexing your arms, lowering the bar to your chest.",
+        "Pause briefly, and then extend your arms to push the weight back to the starting position.",
+        "After completing the desired number of repetitions, rotate the bar to rack the weight."
+      ],
+      "source_id": "Smith_Machine_Decline_Press"
+    },
+    {
+      "id": "Smith_Machine_Hip_Raise",
+      "name": "Smith Machine Hip Raise",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "core",
+      "tags": [
+        "spinal_flexion"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [],
+      "category": "strength",
+      "mechanic": "isolation",
+      "force": "pull",
+      "instructions": [
+        "Position a bench in the rack and load the bar to an appropriate weight. Lie down on the bench, placing the bottom of your feet against the bar. Unlock the bar and extend your legs. You may need to use your hands to assist you. For added stability grasp the sides of the Smith Machine. This will be your starting position.",
+        "Initiate the movement by rotating your pelvis, flexing your spine to raise your hips off of the bench. Maintain a slight bend in the knees throughout the motion.",
+        "After a brief pause, return the hips to the bench.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "source_id": "Smith_Machine_Hip_Raise"
+    },
+    {
+      "id": "Smith_Machine_Incline_Bench_Press",
+      "name": "Smith Machine Incline Bench Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_horizontal",
+      "tags": [],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Place an incline bench underneath the smith machine. Place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Once the weight you need is selected, lie down on the incline bench and make sure your upper chest is aligned with the barbell. Using a pronated grip (palms facing forward) that is wider than shoulder width, unlock the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "As you breathe in, come down slowly until you feel the bar on your upper chest.",
+        "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source_id": "Smith_Machine_Incline_Bench_Press"
+    },
+    {
+      "id": "Smith_Machine_One-Arm_Upright_Row",
+      "name": "Smith Machine One-Arm Upright Row",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "traps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "With the bar at thigh level, load an appropriate weight.",
+        "Take a wide grip on the bar and unhook the weight, removing your off hand from the bar. Your arm should be extended as you stand up straight with your head and chest up. This will be your starting position.",
+        "Begin the movement by flexing the elbow, raising the upper arm with the elbow pointed out. Continue until your upper arm is parallel to the floor.",
+        "After a brief pause, return the weight to the starting position.",
+        "Repeat for the desired number of repetitions before engaging the hooks to rack the weight."
+      ],
+      "source_id": "Smith_Machine_One-Arm_Upright_Row"
+    },
+    {
+      "id": "Smith_Machine_Overhead_Shoulder_Press",
+      "name": "Smith Machine Overhead Shoulder Press",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "push_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To begin, place a flat bench (or preferably one with back support) underneath a smith machine. Position the barbell at a height so that when seated on the flat bench, the arms must be almost fully extended to reach the barbell.",
+        "Once you have the correct height, sit slightly in behind the barbell so that there is an imaginary straight line from the tip of your nose to the barbell. Your feet should be stationary. Grab the barbell with the palms facing forward, unlock it and lift it up so that your arms are fully extended. This is the starting position.",
+        "Slowly begin to lower the barbell until it is level with your chin while inhaling.",
+        "Then lift the barbell back to the starting position using your shoulders while exhaling.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Smith_Machine_Overhead_Shoulder_Press"
+    },
+    {
+      "id": "Smith_Machine_Pistol_Squat",
+      "name": "Smith Machine Pistol Squat",
+      "level": "intermediate",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "lunge",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To begin, first set the bar to a position that best matches your height. Step under it and position the bar across the back of your shoulders.",
+        "Take the bar with your hands facing forward, unlock it and lift it off the rack by extending your legs. 3",
+        "Move one foot forward about 12 inches in front of the bar. Extend the other leg out in front of you, holding it off the ground. Look forward at all times and maintain a neutral or slightly arched spine. This will be your starting position.",
+        "Maintaining good posture, lower yourself by flexing the knee and hip, going down as far as flexibility allows.",
+        "Pause briefly at the bottom and then return to the starting position by driving through the heel of your foot, extending the knee and hip."
+      ],
+      "source_id": "Smith_Machine_Pistol_Squat"
+    },
+    {
+      "id": "Smith_Machine_Squat",
+      "name": "Smith Machine Squat",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "squat",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To begin, first set the bar on the height that best matches your height. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+        "Hold on to the bar using both arms at each side (palms facing forward), unlock it and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+        "Position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+        "Begin to slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Smith_Machine_Squat"
+    },
+    {
+      "id": "Smith_Machine_Stiff-Legged_Deadlift",
+      "name": "Smith Machine Stiff-Legged Deadlift",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "hinge",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower back"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "To begin, set the bar on the smith machine to a height that is around the middle of your thighs. Once the correct height is chosen and the bar is loaded, grasp the bar using a pronated (palms forward) grip that is shoulder width apart. You may need some wrist wraps if using a significant amount of weight.",
+        "Lift the bar up by fully extending your arms while keeping your back straight. Stand with your torso straight and your legs spaced using a shoulder width or narrower stance. The knees should be slightly bent. This is your starting position.",
+        "Keeping the knees stationary, lower the barbell to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement",
+        "Start bringing your torso up straight again as soon as you feel the hamstrings stretch by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Smith_Machine_Stiff-Legged_Deadlift"
+    },
+    {
+      "id": "Smith_Machine_Upright_Row",
+      "name": "Smith Machine Upright Row",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine"
+      ],
+      "pattern": "shoulders",
+      "tags": [],
+      "primary_muscles": [
+        "traps"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "To begin, set the bar on the smith machine to a height that is around the middle of your thighs. Once the correct height is chosen and the bar is loaded, grasp the bar using a pronated (palms forward) grip that is shoulder width apart. You may need some wrist wraps if using a significant amount of weight.",
+        "Lift the barbell up and fully extend your arms with your back straight. There should be a slight bend at the elbows. This is the starting position.",
+        "Use your side shoulders to lift the bar as you exhale. The bar should be close to the body as you move it up. Continue to lift it until it nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the bar, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source_id": "Smith_Machine_Upright_Row"
+    },
+    {
+      "id": "Smith_Single-Leg_Split_Squat",
+      "name": "Smith Single-Leg Split Squat",
+      "level": "beginner",
+      "equipment": [
+        "smith_machine",
+        "bench"
+      ],
+      "pattern": "lunge",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "To begin, place a flat bench 2-3 feet behind the smith machine. Then, set the bar on the height that best matches your height. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+        "Hold on to the bar using both arms at each side (palms facing forward), unlock it and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+        "Position your legs by placing one foot slightly forward under the bar and extending your other leg back and place the top of your foot on the bench. This will be your starting position",
+        "Begin to slowly lower the bar by bending the knee as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calf becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knee should make an imaginary straight line with the toes that is perpendicular to the front. If your knee is past that imaginary line (if it is past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot mainly as you straighten your leg again and go back to the starting position.",
+        "Repeat for the recommended amount of repetitions.",
+        "Switch legs and repeat the movement."
+      ],
+      "source_id": "Smith_Single-Leg_Split_Squat"
     },
     {
       "id": "Snatch_Pull",
@@ -13618,6 +14689,38 @@
       "source_id": "Two-Arm_Kettlebell_Row"
     },
     {
+      "id": "Underhand_Cable_Pulldowns",
+      "name": "Underhand Cable Pulldowns",
+      "level": "beginner",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "pattern": "pull_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Sit down on a pull-down machine with a wide bar attached to the top pulley. Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+        "Grab the pull-down bar with the palms facing your torso (a supinated grip). Make sure that the hands are placed closer than the shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "As you breathe out, pull the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the fully contracted position and keep the elbows close to your body. The upper torso should remain stationary as your bring the bar to you and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, while breathing in, slowly bring the bar back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source_id": "Underhand_Cable_Pulldowns"
+    },
+    {
       "id": "Upper_Back-Leg_Grab",
       "name": "Upper Back-Leg Grab",
       "level": "beginner",
@@ -13737,6 +14840,38 @@
         "Slowly push your hands up and back, keeping your back straight."
       ],
       "source_id": "Upward_Stretch"
+    },
+    {
+      "id": "V-Bar_Pulldown",
+      "name": "V-Bar Pulldown",
+      "level": "intermediate",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "pattern": "pull_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Sit down on a pull-down machine with a V-Bar attached to the top pulley.",
+        "Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+        "Grab the V-bar with the palms facing each other (a neutral grip). Stick your chest out and lean yourself back slightly (around 30-degrees) in order to better engage the lats. This will be your starting position.",
+        "Using your lats, pull the bar down as you squeeze your shoulder blades. Continue until your chest nearly touches the V-bar. Exhale as you execute this motion. Tip: Keep the torso stationary throughout the movement.",
+        "After a second hold on the contracted position, slowly bring the bar back to the starting position as you breathe in.",
+        "Repeat for the prescribed number of repetitions."
+      ],
+      "source_id": "V-Bar_Pulldown"
     },
     {
       "id": "V-Bar_Pullup",
@@ -14031,6 +15166,38 @@
         "When finished with your set, slowly lower the barbell back down until it is level with your head and release it."
       ],
       "source_id": "Wide-Grip_Decline_Barbell_Pullover"
+    },
+    {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "name": "Wide-Grip Lat Pulldown",
+      "level": "beginner",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "pattern": "pull_vertical",
+      "tags": [
+        "overhead"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back",
+        "shoulders"
+      ],
+      "category": "strength",
+      "mechanic": "compound",
+      "force": "pull",
+      "instructions": [
+        "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+        "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+        "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source_id": "Wide-Grip_Lat_Pulldown"
     },
     {
       "id": "Wide-Grip_Rear_Pull-Up",

@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "$comment": "Explicit map from the labels of the Roboflow Universe model to the catalog's canonical equipment identifiers (#50). Every label the model can output is listed; a label that is not listed is reported as unknown and never guessed. kind: equipment = the label means these items are present (a chin/dip station yields two); ambiguous = the label covers several catalog items and the user must choose; unsupported = recognised, but no catalog exercise uses it, so it unlocks nothing. Suggestions are always confirmed by the user; the planner only ever sees the saved location.",
+  "model": {
+    "provider": "roboflow",
+    "model_id": "gym-equipment-ersfc-ae34r/1",
+    "project_url": "https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r",
+    "task": "object-detection",
+    "architecture": "rfdetr-large",
+    "license": "CC BY 4.0",
+    "author": "Trainers Workspace (Roboflow Universe)",
+    "classes_recorded_on": "2026-11-21",
+    "classes": [
+      "arm curl machine",
+      "chest fly machine",
+      "Chest Press machine",
+      "chinning dipping",
+      "Lat Pull Down",
+      "lateral raises machine",
+      "leg extension",
+      "leg press",
+      "reg curl machine",
+      "Seated Cable Rows",
+      "seated dip machine",
+      "shoulder press machine",
+      "smith machine"
+    ]
+  },
+  "labels": {
+    "arm curl machine": {
+      "kind": "equipment",
+      "equipment": ["arm_curl_machine"],
+      "note": "Biceps curl machine, including the preacher type."
+    },
+    "chest fly machine": {
+      "kind": "equipment",
+      "equipment": ["chest_fly_machine"],
+      "note": "Pec deck. The reverse-fly use of the same machine is not imported (not every pec deck converts)."
+    },
+    "Chest Press machine": {
+      "kind": "equipment",
+      "equipment": ["chest_press_machine"],
+      "note": "Seated flat chest press (lever or weight stack). Incline and decline press machines are separate units and are not imported."
+    },
+    "chinning dipping": {
+      "kind": "equipment",
+      "equipment": ["dip_station", "pull_up_bar"],
+      "note": "A chin/dip tower or an assisted chin/dip machine: it gives both a bar to hang from and parallel dip bars."
+    },
+    "Lat Pull Down": {
+      "kind": "equipment",
+      "equipment": ["lat_pulldown_machine"],
+      "note": "Seated pulldown station with a knee pad and a high pulley. Unlocks the pulldown exercises only, not the generic cable exercises of the source dataset."
+    },
+    "lateral raises machine": {
+      "kind": "unsupported",
+      "reason": "The exercise dataset (free-exercise-db) has no lateral-raise-machine exercise, so the item would unlock nothing."
+    },
+    "leg extension": {
+      "kind": "equipment",
+      "equipment": ["leg_extension_machine"]
+    },
+    "leg press": {
+      "kind": "equipment",
+      "equipment": ["leg_press_machine"],
+      "note": "Also covers the calf press performed on the leg press platform."
+    },
+    "reg curl machine": {
+      "kind": "ambiguous",
+      "candidates": ["leg_curl_machine", "seated_leg_curl_machine"],
+      "question": "Is it a lying (face-down) leg curl or a seated leg curl machine?",
+      "note": "The model's label for leg curl machines (sic); it does not separate the lying and the seated unit, which take different exercises."
+    },
+    "Seated Cable Rows": {
+      "kind": "equipment",
+      "equipment": ["seated_row_machine"],
+      "note": "Low-pulley seated row with a foot platform. Unlocks the seated row exercises only."
+    },
+    "seated dip machine": {
+      "kind": "equipment",
+      "equipment": ["seated_dip_machine"]
+    },
+    "shoulder press machine": {
+      "kind": "equipment",
+      "equipment": ["shoulder_press_machine"]
+    },
+    "smith machine": {
+      "kind": "equipment",
+      "equipment": ["smith_machine"],
+      "note": "A bar on rails. It is not a free barbell: barbell exercises stay locked unless a barbell is added by hand."
+    }
+  }
+}

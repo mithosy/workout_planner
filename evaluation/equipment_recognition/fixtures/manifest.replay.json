@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "$comment": "Labels for the SYNTHETIC replay fixture (replay.json). The photos do not exist; the sha256 values are placeholders that match replay.json so the integrity check passes. Designed cases: duplicate detection (lat pulldown), ambiguous label (leg curl), two-item label (chin/dip tower), unsupported label (lateral raise machine), pure negative with no predictions (treadmills), false positive (smith machine predicted on a chest press photo; the chest press itself is predicted below the 0.4 threshold), and one image whose run recorded a provider timeout.",
+  "images": [
+    {
+      "file": "photos/replay/lat_pulldown_front.jpg",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "group": "replay-lat-pulldown-a",
+      "split": "tune",
+      "equipment": ["lat_pulldown_machine"],
+      "unsupported_present": ["cable crossover station (background)"],
+      "notes": "Front view; a cable crossover station is visible behind it."
+    },
+    {
+      "file": "photos/replay/leg_curl_lying_side.jpg",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "group": "replay-leg-curl-lying",
+      "split": "eval",
+      "equipment": ["leg_curl_machine"],
+      "unsupported_present": [],
+      "notes": "Lying (face-down) leg curl; the model's label is ambiguous between lying and seated."
+    },
+    {
+      "file": "photos/replay/chin_dip_tower.jpg",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "group": "replay-chin-dip-tower",
+      "split": "eval",
+      "equipment": ["dip_station", "pull_up_bar"],
+      "unsupported_present": [],
+      "notes": "Free-standing chin/dip tower: one label, two equipment items."
+    },
+    {
+      "file": "photos/replay/lateral_raise_machine.jpg",
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "group": "replay-lateral-raise",
+      "split": "tune",
+      "equipment": [],
+      "unsupported_present": ["lateral raise machine"],
+      "notes": "Recognised by the model but unsupported by the catalog: must yield no suggestion."
+    },
+    {
+      "file": "photos/replay/treadmill_row.jpg",
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "group": "replay-treadmills",
+      "split": "eval",
+      "equipment": [],
+      "unsupported_present": ["treadmill", "treadmill", "treadmill"],
+      "notes": "Pure negative: cardio row, nothing the model or the catalog knows."
+    },
+    {
+      "file": "photos/replay/chest_press_corner.jpg",
+      "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "group": "replay-chest-press",
+      "split": "tune",
+      "equipment": ["chest_press_machine"],
+      "unsupported_present": [],
+      "notes": "Only a chest press is in the frame; the synthetic run predicts a smith machine (FP) and the chest press below threshold (FN at 0.4)."
+    },
+    {
+      "file": "photos/replay/leg_press_dark.jpg",
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "group": "replay-leg-press",
+      "split": "eval",
+      "equipment": ["leg_press_machine"],
+      "unsupported_present": [],
+      "notes": "The synthetic run recorded a provider timeout for this image: not evaluated."
+    }
+  ]
+}

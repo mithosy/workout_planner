@@ -10,6 +10,7 @@ import {
   createLocation,
   deleteLocation,
   getCatalog,
+  getRecognitionInfo,
   listHistory,
   listLocations,
   SELECTABLE_EQUIPMENT,
@@ -19,6 +20,7 @@ import {
   type HistoryItem,
   type Location,
   type LocationInput,
+  type RecognitionInfo,
   type UserLevel,
 } from "@/lib/api";
 import { plural, recommendLocation, sameDay } from "@/lib/dashboard";
@@ -44,6 +46,19 @@ const ADD_WORDS: Partial<Record<Equipment, string>> = {
   exercise_ball: "An exercise ball",
   ez_curl_bar: "An E-Z curl bar",
   foam_roller: "A foam roller",
+  lat_pulldown_machine: "A lat pulldown machine",
+  seated_row_machine: "A seated row machine",
+  leg_press_machine: "A leg press",
+  leg_extension_machine: "A leg extension machine",
+  leg_curl_machine: "A lying leg curl machine",
+  seated_leg_curl_machine: "A seated leg curl machine",
+  chest_press_machine: "A chest press machine",
+  chest_fly_machine: "A chest fly machine",
+  shoulder_press_machine: "A shoulder press machine",
+  arm_curl_machine: "An arm curl machine",
+  seated_dip_machine: "A seated dip machine",
+  dip_station: "A dip station",
+  smith_machine: "A Smith machine",
 };
 
 type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
@@ -75,6 +90,7 @@ export function LocationsManager() {
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
   const [history, setHistory] = useState<HistoryItem[] | null>(null);
+  const [recognition, setRecognition] = useState<RecognitionInfo | null>(null);
   const [now, setNow] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet>({ mode: "add" });
@@ -89,11 +105,14 @@ export function LocationsManager() {
       listLocations(),
       getCatalog(),
       allowed ? listHistory(HISTORY_MAX, window) : Promise.resolve(null),
+      // photo recognition is optional: a failure here only hides the photo button (#50)
+      getRecognitionInfo().catch(() => null),
     ])
-      .then(([locs, cat, hist]) => {
+      .then(([locs, cat, hist, rec]) => {
         setLocations(locs);
         setCatalog(cat.exercises);
         setHistory(hist);
+        setRecognition(rec);
         setNow(new Date());
       })
       .catch((err) => setError(describe(err)));
@@ -232,8 +251,9 @@ export function LocationsManager() {
       )}
       <p className="muted loc-note">
         The catalog knows dumbbells, bench, mat, kettlebells, barbell, resistance bands, a pull-up
-        bar, medicine and exercise balls, an E-Z curl bar and a foam roller. Cable stations and
-        machines are not imported; anything else counts as bodyweight.
+        bar, medicine and exercise balls, an E-Z curl bar, a foam roller and thirteen specific gym
+        machines (which a photo can identify). Cable crossover stations and other machines are not
+        imported; anything else counts as bodyweight.
       </p>
 
       <LocationSheet
@@ -245,6 +265,7 @@ export function LocationsManager() {
         catalog={catalog}
         level={level}
         canWrite={canWrite}
+        recognition={recognition}
         onClose={() => setSheetOpen(false)}
         onSave={save}
         onDelete={remove}

@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -44,6 +44,40 @@ class Settings(BaseSettings):
         default="claude-opus-5-5", description="Recorded in every hybrid response."
     )
     ai_timeout_seconds: float = Field(default=15.0, ge=1.0, le=60.0)
+
+    # --- optional photo-based equipment recognition (#50): Roboflow hosted inference. The key
+    # never leaves the backend; without it the endpoint answers 503 and the sheet stays manual.
+    # Both spellings are accepted so the provider's own variable name works too.
+    roboflow_api_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("AWP_ROBOFLOW_API_KEY", "ROBOFLOW_API_KEY"),
+        description="Never committed, logged or returned.",
+    )
+    roboflow_model_id: str = Field(
+        default="gym-equipment-ersfc-ae34r/1",
+        validation_alias=AliasChoices("AWP_ROBOFLOW_MODEL_ID", "ROBOFLOW_MODEL_ID"),
+        description="Roboflow Universe model (project/version); recorded in every response.",
+    )
+    roboflow_api_url: str = Field(
+        default="https://serverless.roboflow.com",
+        description="Hosted inference endpoint; one POST per photo.",
+    )
+    roboflow_timeout_seconds: float = Field(default=20.0, ge=1.0, le=60.0)
+    recognition_confidence: float = Field(
+        default=0.4,
+        ge=0.05,
+        le=0.95,
+        description=(
+            "Detections below this confidence are not shown. PROVISIONAL: the provider default; "
+            "tune it with evaluation/equipment_recognition once labelled photos exist."
+        ),
+    )
+    recognition_max_upload_mb: int = Field(default=10, ge=1, le=20)
+    recognition_rate_limit_per_minute: int = Field(default=20, ge=1, le=600)
+
+    @property
+    def recognition_configured(self) -> bool:
+        return bool(self.roboflow_api_key)
 
     @property
     def is_production(self) -> bool:

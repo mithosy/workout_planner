@@ -136,6 +136,17 @@ Each exercise carries its **complete** requirement list; the rules that fill it:
 Still not modelled, by decision: cable station and machine (the Locations sheet lists them as
 "Not imported yet"), dip station, plyo box, suspension trainer and the strongman implements.
 
+**Update (#50, 21 Nov 2026).** Photo recognition sees thirteen *specific* machines, so the model
+gained one identifier per machine (`lat_pulldown_machine`, `seated_row_machine`,
+`leg_press_machine`, `leg_extension_machine`, `leg_curl_machine`, `seated_leg_curl_machine`,
+`chest_press_machine`, `chest_fly_machine`, `shoulder_press_machine`, `arm_curl_machine`,
+`seated_dip_machine`, `dip_station`, `smith_machine`) and **41 hand-reviewed** `cable`/`machine`/
+`other` entries performed on exactly one of them (status `reviewed`; the rules never propose a
+machine, and the importer accepts a cable/machine entry only when it is reviewed, requires exactly
+one machine and the source text names it). Catalog 511 → 552; flagged 365 → 324; the generic
+buckets stay out. The list and the reasons for the entries left out are in
+[equipment-recognition.md](equipment-recognition.md) §3.
+
 ## 5. The annotation layer (`data/sample/annotations.v1.json`, version 1)
 
 One entry per source exercise (876), each with `equipment`, `pattern`, `tags`, a `source`

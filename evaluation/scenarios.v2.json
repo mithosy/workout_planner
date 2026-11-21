@@ -5,7 +5,8 @@
   "catalog": {
     "file": "data/sample/exercises.json",
     "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
-    "count": 511
+    "count": 552,
+    "count_note": "511 when the labels were computed (#48); 552 since #50 imported 41 machine exercises. No scenario lists a machine, so every label is unchanged (test_scenarios_v2_file_covers_the_new_equipment_and_is_labelled_by_the_validator recomputes them)."
   },
   "mix": {
     "equipment": 24,
