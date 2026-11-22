@@ -5,7 +5,8 @@
   "catalog": {
     "file": "data/sample/exercises.json",
     "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
-    "count": 747
+    "count": 761,
+    "count_note": "747 when the labels were computed (#53); 761 since #54 imported the 14 cardio entries. No scenario lists cardio equipment and cardio exercises are never strength mains, so every label is unchanged (test_scenarios_v3_file_relabels_v2_and_covers_the_53_gear recomputes them)."
   },
   "mix": {
     "equipment": 35,

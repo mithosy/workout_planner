@@ -1,0 +1,45 @@
+{
+  "scenarios": 27,
+  "plans_returned": 23,
+  "no_plans": 4,
+  "feasible_per_ground_truth": 23,
+  "constraint_violations": {
+    "total": 0,
+    "by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "plans_with_violations": 0
+  },
+  "coverage": {
+    "catalog_size": 761,
+    "mean_eligible": 37.1852,
+    "median_eligible": 12,
+    "min_eligible": 12,
+    "mean_eligible_share": 0.0489,
+    "mean_patterns_available": 6.5926,
+    "scenarios_with_all_five_families": 6,
+    "scenarios_with_a_warm_up_option": 27
+  },
+  "completeness": {
+    "mean_distinct_patterns": 1.5217,
+    "mean_patterns_covered_share": 0.929,
+    "mean_families_covered": 0.3913,
+    "plans_covering_all_available_families": 0,
+    "plans_with_named_warm_up": 23,
+    "plans_within_budget": 23,
+    "mean_budget_utilisation": 0.9241
+  },
+  "variety": {
+    "scenarios_measured": 23,
+    "sessions_per_scenario": 4,
+    "mean_consecutive_overlap": 0.558,
+    "scenarios_with_identical_consecutive_plans": 12,
+    "mean_distinct_share": 0.404,
+    "mean_distinct_exercises": 2.5217
+  }
+}

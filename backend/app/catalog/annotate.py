@@ -110,6 +110,12 @@ MACHINE_ITEMS: dict[Equipment, str] = {
     Equipment.leverage_shrug_machine: r"leverage (shrug|deadlift)",
     Equipment.glute_ham_developer: r"glute.ham",
     Equipment.back_extension_bench: r"hyperextension bench|back extension bench|roman chair",
+    # #54: cardio machines
+    Equipment.stationary_bike: r"\bbike\b|bicycling stationary|recumbent",
+    Equipment.treadmill: r"treadmill",
+    Equipment.elliptical: r"elliptical",
+    Equipment.rowing_machine: r"\brower\b|rowing",
+    Equipment.stair_climber: r"stairmaster|step ?mill|stair",
 }
 
 # #53: implements the model knows but the rules never propose — every exercise that needs one is
@@ -142,6 +148,10 @@ REVIEWED_ONLY_ITEMS: dict[Equipment, str] = {
     Equipment.sledgehammer: r"sledge ?hammer",
     Equipment.yoke: r"\byoke\b",
     Equipment.rickshaw_frame: r"rickshaw|\bframe\b",
+    # #54: cardio kit; `outdoors` is a place, not a thing the text names (see SUPPORT_ITEMS)
+    Equipment.jump_rope: r"rope jumping|jump(ing)? rope|\bthe rope\b",
+    Equipment.bicycle: r"\bbicycl|\bbike\b",
+    Equipment.skates: r"\bskat",
 }
 
 # implements named in the text that map onto the model (checked for "other"/null sources and,
@@ -187,9 +197,6 @@ UNSUPPORTED_ITEMS: list[tuple[str, str]] = [
     ("cable or pulley", r"\bcables?\b|\bpulleys?\b"),
     ("machine", r"\bmachine\b|smith"),
     ("landmine", r"landmine"),
-    ("bicycle", r"\bbicycle\b|\bbike\b"),
-    ("skates", r"\bskates?\b|skating"),
-    ("treadmill or outdoors", r"treadmill|\btrail\b"),
     ("muscle roller stick", r"muscle roller|rolling pin|foot roller|pvc pipe"),
     ("stick or bodybar", r"bodybar|broomstick"),
 ]
@@ -537,13 +544,18 @@ def propose_equipment(ex: dict) -> tuple[list[Equipment], list[str], list[str]]:
 
 
 SUPPORT_ITEMS = (Equipment.bench, Equipment.mat)
+# #54: `outdoors` is where an exercise happens, not an implement its text names; like bench and
+# mat it is never checked against the words of the source
+PLACE_ITEMS = (Equipment.outdoors,)
 
 
 def order_equipment(items: set[Equipment] | list[Equipment]) -> list[Equipment]:
     """Implements first (enum order), then the support items bench and mat — the convention of
     the reviewed entries ("dumbbells, bench"; "kettlebells, mat")."""
     order = list(Equipment)
-    return sorted(set(items), key=lambda e: (e in SUPPORT_ITEMS, order.index(e)))
+    return sorted(
+        set(items), key=lambda e: (e in SUPPORT_ITEMS or e in PLACE_ITEMS, order.index(e))
+    )
 
 
 def needs_bench(ex: dict) -> bool:
@@ -612,8 +624,10 @@ def propose_pattern(ex: dict) -> tuple[Pattern | None, list[str], list[str]]:
         return Pattern.mobility, ["category:stretching→mobility"], []
     if primary & NECK_MUSCLES:
         return Pattern.neck, ["muscle:neck→neck"], []
-    if cat in ("plyometrics", "cardio"):
-        return Pattern.conditioning, [f"category:{cat}→conditioning"], []
+    if cat == "plyometrics":
+        return Pattern.conditioning, ["category:plyometrics→conditioning"], []
+    if cat == "cardio":  # #54: a duration-based modality; imported only through a reviewed entry
+        return Pattern.cardio, ["category:cardio→cardio"], []
     hits: list[Pattern] = []
     for pattern, regex, gate, veto in PATTERN_RULES:
         if not re.search(regex, name, re.I):
@@ -728,8 +742,8 @@ def propose(ex: dict, has_photos: bool) -> dict:
         flags.append("fewer than two photos at the pinned commit")
     if ex.get("category") == "olympic weightlifting":
         flags.append("olympic weightlifting: technical lift, out of planner scope")
-    if ex.get("category") == "cardio":
-        flags.append("cardio modality, not a strength-session exercise")
+    if ex.get("category") == "cardio":  # #54: reviewed-only, like the implements and machines
+        flags.append("cardio modality: imported only through a reviewed annotation")
     equipment, eq_rules, eq_flags = propose_equipment(ex)
     pattern, pat_rules, pat_flags = propose_pattern(ex)
     tags, tag_rules = propose_tags(ex, pattern, equipment)

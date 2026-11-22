@@ -50,6 +50,13 @@ PATTERN_PRIORITY = [
     Pattern.neck,  # #53: an accessory block, always placed last and capped per session
 ]
 WARM_UP_PATTERNS = {Pattern.mobility, Pattern.conditioning}
+# #54: cardio is prescribed as a duration, never as sets and reps (docs/planner-rules.md §13)
+CARDIO_PATTERNS = {Pattern.cardio}
+CARDIO_SESSION_MIN_MINUTES = 5  # a cardio session shorter than this is refused
+CARDIO_SESSION_MAX_MINUTES = 60  # one steady-state block is never longer than this
+CARDIO_BLOCK_MIN_MINUTES = 5  # a cardio finisher after strength: at least this long …
+CARDIO_BLOCK_MAX_MINUTES = 10  # … and at most this long
+CARDIO_BLOCK_MIN_BUDGET = 30  # a finisher is only added to a session of at least this many minutes
 # #53: patterns that close the session (chosen last, after every other pattern, and listed last)
 ACCESSORY_PATTERNS = {Pattern.neck}
 NECK_MAX_PER_PLAN = 1  # at most one neck exercise in a session

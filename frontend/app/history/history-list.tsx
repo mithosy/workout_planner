@@ -164,6 +164,7 @@ export function HistoryList() {
                           <span className="history-meta">
                             <span>{plural(s.exercise_count, "exercise")} </span>
                             <span>{plural(s.sets_logged, "set")} </span>
+                            {(s.cardio_minutes ?? 0) > 0 && <span>{s.cardio_minutes} min cardio </span>}
                             <span>{capitalize(s.level)}</span>
                           </span>
                           <span className="muted history-exercises">

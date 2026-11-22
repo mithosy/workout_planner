@@ -31,6 +31,7 @@ from pydantic import ValidationError
 from app.catalog.annotate import (
     ANNOTATIONS_FILE,
     MACHINE_ITEMS,
+    PLACE_ITEMS,
     REVIEWED_ONLY_ITEMS,
     SOURCE_EQUIPMENT,
     TEXT_ITEMS,
@@ -141,6 +142,12 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
         for extra in required:
             item = Equipment(extra)
             if item in (Equipment.bench, Equipment.mat) or item == implied:
+                continue
+            if item in PLACE_ITEMS:  # #54: a place, not a thing the text names; reviewed-only
+                if entry.get("status") != "reviewed":
+                    problems.append(
+                        f"{sid}: {extra} is imported only through a reviewed annotation"
+                    )
                 continue
             if item in REVIEWED_ONLY_ITEMS and entry.get("status") != "reviewed":
                 problems.append(f"{sid}: {extra} is imported only through a reviewed annotation")

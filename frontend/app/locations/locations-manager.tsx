@@ -102,6 +102,15 @@ const ADD_WORDS: Partial<Record<Equipment, string>> = {
   leverage_shrug_machine: "A leverage shrug machine",
   glute_ham_developer: "A glute-ham developer",
   back_extension_bench: "A back extension bench",
+  stationary_bike: "A stationary bike",
+  treadmill: "A treadmill",
+  elliptical: "An elliptical trainer",
+  rowing_machine: "A rowing machine",
+  stair_climber: "A stair climber",
+  jump_rope: "A jump rope",
+  bicycle: "A bicycle",
+  skates: "Skates",
+  outdoors: "Room outdoors",
 };
 
 type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
@@ -297,7 +306,8 @@ export function LocationsManager() {
         bands, pull-up bar, balls, E-Z bar, foam roller, weight plates, chains, a trap bar and the
         like), conditioning and strongman kit (sled, ropes, rings, plyo box, cones, the event
         implements), cable stations and thirty specific machines (thirteen of which a photo can
-        identify). Cardio machines come with the next build; anything else counts as bodyweight.
+        identify), and cardio: a stationary bike, treadmill, elliptical, rower, stair climber, jump
+        rope, a bicycle or skates with room outdoors. Anything else counts as bodyweight.
       </p>
 
       <LocationSheet

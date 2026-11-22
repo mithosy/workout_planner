@@ -13,7 +13,7 @@
 
 ## What was imported
 
-`data/sample/exercises.json` holds **747 exercises** (511 after #46, 552 after #50): every source exercise that the annotation
+`data/sample/exercises.json` holds **761 exercises** (511 after #46, 552 after #50, 747 after #53): every source exercise that the annotation
 layer (`data/sample/annotations.v1.json`, see below) marks `reviewed` (95: the 57 hand-picked for
 #2 and the 38 kettlebell, barbell and band entries of #44) or `auto` (416, proposed by the rules
 of `backend/app/catalog/annotate.py`). The brief's 30–60 figure was a suggestion and #44 raised
@@ -24,10 +24,10 @@ quality of the rules — is `docs/catalog-audit.md`.
 
 Selection criteria (the audit's §3): data complete (instructions and both photos at the pinned
 commit); every required item can be stated in the equipment model; no partner; category
-`strength`, `powerlifting`, `plyometrics`, `stretching` or, since #53, `strongman` (olympic
-weightlifting and cardio are out; cardio is P1-36); and an unambiguous pattern and tag annotation —
-or a hand-reviewed one (#50, #53). 129 source entries stay `flagged` with their reasons (the audit's
-§5 and §9); there is no open review queue.
+`strength`, `powerlifting`, `plyometrics`, `stretching`, since #53 `strongman` and since #54
+`cardio` (olympic weightlifting is out); and an unambiguous pattern and tag annotation — or a
+hand-reviewed one (#50, #53, #54). 115 source entries stay `flagged` with their reasons (the
+audit's §5 and §9); there is no open review queue.
 
 | Level | Count |
 |---|---|

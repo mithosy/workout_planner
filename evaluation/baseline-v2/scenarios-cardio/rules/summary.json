@@ -1,0 +1,38 @@
+{
+  "mode": "rules",
+  "arm": "rules",
+  "scenarios": 27,
+  "hard_rule_compliance": {
+    "passed": 23,
+    "returned_plans": 23,
+    "violations": {},
+    "app_validator_disagreements": []
+  },
+  "generator_reliability": {
+    "defined_outcomes": 27,
+    "total": 27,
+    "unhandled_errors": [],
+    "outcome_counts": {
+      "no_plan": 4,
+      "plan": 23
+    }
+  },
+  "feasible_case_coverage": {
+    "covered": 23,
+    "feasible": 23,
+    "incorrect_no_plans": [],
+    "label_disagreements": []
+  },
+  "no_plan_appropriateness": {
+    "appropriate": 4,
+    "no_plans": 4,
+    "reasons": {
+      "no_cardio_option": 4
+    }
+  },
+  "expected_outcome_match": {
+    "matched": 27,
+    "total": 27,
+    "mismatches": []
+  }
+}

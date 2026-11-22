@@ -58,6 +58,8 @@ def generate_workout(
         recent_sessions=recent,
         seed=body.seed,
         load_hints=hints,
+        goal=body.goal,  # #54
+        cardio_block=body.cardio_block,
     )
     reranker = reranker_from_settings(settings) if body.mode == "hybrid" else None
     response = generate(catalog, inp, requested_mode=body.mode, reranker=reranker)

@@ -80,6 +80,16 @@ export const EQUIPMENT = [
   "leverage_shrug_machine",
   "glute_ham_developer",
   "back_extension_bench",
+  // #54: cardio machines, kit and the outdoors flag
+  "stationary_bike",
+  "treadmill",
+  "elliptical",
+  "rowing_machine",
+  "stair_climber",
+  "jump_rope",
+  "bicycle",
+  "skates",
+  "outdoors",
 ] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 /** Items the user can toggle; bodyweight is always available and never stored. */
@@ -87,8 +97,12 @@ export const SELECTABLE_EQUIPMENT = EQUIPMENT.filter((e) => e !== "bodyweight");
 /** The machine group (#50, #53): shown under their own heading in the location sheet. */
 export const MACHINE_EQUIPMENT: readonly Equipment[] = [
   ...EQUIPMENT.slice(EQUIPMENT.indexOf("lat_pulldown_machine"), EQUIPMENT.indexOf("weight_plate")),
-  ...EQUIPMENT.slice(EQUIPMENT.indexOf("cable_station")),
+  ...EQUIPMENT.slice(EQUIPMENT.indexOf("cable_station"), EQUIPMENT.indexOf("stationary_bike")),
 ];
+/** Cardio (#54): the machines, kit and the outdoors flag that unlock the duration-based entries. */
+export const CARDIO_EQUIPMENT: readonly Equipment[] = EQUIPMENT.slice(
+  EQUIPMENT.indexOf("stationary_bike"),
+);
 /** Conditioning and strongman kit (#53): sleds, ropes, boxes, cones and the event implements. */
 export const CONDITIONING_EQUIPMENT: readonly Equipment[] = [
   "suspension_trainer",
@@ -279,10 +293,15 @@ export const RESTRICTION_TAGS = [
 ] as const;
 export type RestrictionTag = (typeof RESTRICTION_TAGS)[number];
 
+export type Goal = "general_strength" | "cardio";
 export type GenerateRequest = {
   location_id: number;
   minutes: number;
   level: UserLevel;
+  /** #54: a cardio session is one steady-state block after the warm-up. */
+  goal?: Goal;
+  /** #54: strength sessions may end with a 5–10 min cardio finisher when time allows. */
+  cardio_block?: boolean;
   excluded_exercise_ids?: string[];
   excluded_tags?: RestrictionTag[];
   recent_sessions?: { exercise_ids: string[] }[];
@@ -308,6 +327,8 @@ export type PlannedExercise = {
   sets: number;
   reps: number | null;
   hold_seconds: number | null;
+  /** #54: cardio is prescribed as a duration; exactly one of reps / hold / duration is set. */
+  duration_seconds?: number | null;
   rest_seconds: number;
   estimated_seconds: number;
   reason: string;
@@ -318,6 +339,8 @@ export type PlannedExercise = {
 export type Plan = {
   level: string;
   minutes_budget: number;
+  /** #54: a cardio session is one duration block; a strength plan may end with a cardio block. */
+  kind?: "strength" | "cardio";
   warm_up: { minutes: number; suggestion: string; exercise_id: string | null };
   exercises: PlannedExercise[];
   time: {
@@ -367,6 +390,8 @@ export type SetLog = {
   set_number: number;
   reps: number | null;
   hold_seconds: number | null;
+  /** #54: the minutes actually done on a cardio block, in seconds. */
+  duration_seconds?: number | null;
   weight_kg: number | null;
   effort: number | null;
   /** Measured by the exercise player; null for sets logged without a timer. */
@@ -379,11 +404,12 @@ export type SessionExercise = {
   exercise_id: string;
   name: string;
   position: number;
-  /** The session's warm-up is one timed block; everything else is a main exercise (#42). */
-  role: "main" | "warm_up";
+  /** The warm-up is one timed block (#42); a cardio block is timed and logged in minutes (#54). */
+  role: "main" | "warm_up" | "cardio";
   sets: number;
   reps: number | null;
   hold_seconds: number | null;
+  duration_seconds?: number | null;
   reason: string;
   note: string | null;
   /** Planned rest between sets, from the level's rule. */
@@ -416,15 +442,17 @@ export type SessionStart = {
     sets: number;
     reps: number | null;
     hold_seconds: number | null;
+    duration_seconds?: number | null;
     reason: string;
     load?: LoadSuggestion | null;
-    role?: "main" | "warm_up";
+    role?: "main" | "warm_up" | "cardio";
   }[];
 };
 export type SetInput = {
   set_number: number;
   reps?: number | null;
   hold_seconds?: number | null;
+  duration_seconds?: number | null;
   weight_kg?: number | null;
   effort?: number | null;
   active_seconds?: number | null;
@@ -439,6 +467,8 @@ export type HistoryItem = {
   completed_at: string;
   exercise_count: number;
   sets_logged: number;
+  /** #54: minutes logged on cardio blocks. */
+  cardio_minutes?: number;
   exercises: { exercise_id: string; name: string; sets_logged: number }[];
 };
 
@@ -477,9 +507,11 @@ export function sessionFromPlan(
         sets: e.sets,
         reps: e.reps,
         hold_seconds: e.hold_seconds,
+        duration_seconds: e.duration_seconds ?? null,
         reason: e.reason,
         load: e.load,
-        role: "main" as const,
+        // a cardio block (#54) is timed and logged in minutes; everything else is a main exercise
+        role: e.duration_seconds ? ("cardio" as const) : ("main" as const),
       })),
     ],
   };
@@ -524,6 +556,9 @@ export type Stats = {
   sets_logged: number;
   total_volume_kg: number;
   total_minutes: number;
+  /** #54: minutes logged on cardio blocks, and sessions with one. */
+  cardio_minutes?: number;
+  cardio_sessions?: number;
   sessions_last_7_days: number;
   sessions_last_30_days: number;
   average_effort: number | null;

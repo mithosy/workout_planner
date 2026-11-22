@@ -62,6 +62,7 @@ from app.planner.models import GenerateRequest, PlannerInput  # noqa: E402
 SCENARIOS_FILE = EVAL_DIR / "scenarios.json"
 SCENARIOS_V2_FILE = EVAL_DIR / "scenarios.v2.json"  # version 2 (#48): the equipment of #44 and #46
 SCENARIOS_V3_FILE = EVAL_DIR / "scenarios.v3.json"  # version 3 (#53): v2 relabelled + the new gear
+SCENARIOS_CARDIO_FILE = EVAL_DIR / "scenarios.cardio.v1.json"  # #54: cardio locations and goals
 RESULTS_DIR = EVAL_DIR / "results"
 REVIEW_SEED = 42
 V1_CATALOG = EVAL_DIR / "fixtures" / "catalog-v1.json"  # the 57 exercises the v1 results used
@@ -71,11 +72,13 @@ BASELINE_V2_DIR = EVAL_DIR / "baseline-v2"
 V2_CATALOGS = {"catalog-v1": V1_CATALOG, "catalog-expanded": LIVE_CATALOG}
 SCENARIOS_V2_LABEL = "scenarios-v2"  # baseline-v2/<label>/<arm>/: the version-2 set, frozen catalog
 SCENARIOS_V3_LABEL = "scenarios-v3"  # baseline-v2/<label>/<arm>/: the version-3 set, live catalog
+SCENARIOS_CARDIO_LABEL = "scenarios-cardio"  # baseline-v2/<label>/<arm>/: the cardio set (#54)
 # scenario sets: label -> (file, catalog). A set is pinned to the catalog its labels were computed
 # on; a catalog change that flips a label means a new version, never an edit (docs/evaluation.md).
 SCENARIO_SETS = {
     SCENARIOS_V2_LABEL: (SCENARIOS_V2_FILE, V2_CATALOG),
     SCENARIOS_V3_LABEL: (SCENARIOS_V3_FILE, LIVE_CATALOG),
+    SCENARIOS_CARDIO_LABEL: (SCENARIOS_CARDIO_FILE, LIVE_CATALOG),
 }
 ANNOTATION_REVIEW = EVAL_DIR / "annotation_review_sample.json"
 COMPARED_FILES = ("per_scenario.json", "summary.json", "per_scenario.csv")
@@ -165,6 +168,8 @@ def run_scenario(
                 recent_sessions=[{"exercise_ids": s} for s in inp["recent_sessions"]],
                 mode=mode,
                 seed=inp["seed"],
+                goal=inp.get("goal", "general_strength"),  # #54
+                cardio_block=inp.get("cardio_block", True),
             )
         except ValidationError as exc:
             rec["outcome"] = "rejected_input"
@@ -178,6 +183,8 @@ def run_scenario(
             excluded_tags=set(inp["excluded_tags"]),
             recent_sessions=[list(s) for s in inp["recent_sessions"]],
             seed=inp["seed"],
+            goal=inp.get("goal", "general_strength"),  # #54
+            cardio_block=inp.get("cardio_block", True),
         )
         if mode == "hybrid":
             provider, reason = _provider_for(scenario, live, settings)
@@ -204,6 +211,8 @@ def run_scenario(
             "warm_up": plan["warm_up"],
             "exercises": [
                 {k: e[k] for k in ("exercise_id", "pattern", "sets", "reps", "hold_seconds")}
+                # #54: the key appears only on a cardio block, so earlier records are unchanged
+                | ({"duration_seconds": e["duration_seconds"]} if e.get("duration_seconds") else {})
                 for e in plan["exercises"]
             ],
             "estimated_minutes": plan["estimated_minutes"],
@@ -538,6 +547,16 @@ SET_NOTES = {
         "outcomes were pre-labelled with eval_validator.feasibility on that catalog, so "
         "'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and "
         "is machine-dependent."
+    ),
+    SCENARIOS_CARDIO_LABEL: (
+        "Cardio scenario set (#54): locations with cardio equipment (stationary bike, treadmill, "
+        "elliptical, rower, stair climber, jump rope, bicycle, skates, outdoors) asked for a "
+        "cardio session (goal: cardio) or a strength session with a cardio finisher, with "
+        "restriction, time, history and hybrid-failure cases, run on the live catalog. Expected "
+        "outcomes were pre-labelled with eval_validator.feasibility on that catalog, so "
+        "'expected_outcome_match' is a target here. Strength-oriented completeness measures "
+        "(families, patterns) are reported but do not apply to a one-block cardio plan. "
+        "Generation time is in <arm>/timing.json and is machine-dependent."
     ),
 }
 

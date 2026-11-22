@@ -76,18 +76,25 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   leverage_shrug_machine: "Leverage shrug / deadlift machine",
   glute_ham_developer: "Glute-ham developer",
   back_extension_bench: "Back extension bench (hyperextension)",
+  stationary_bike: "Stationary bike (upright or recumbent)",
+  treadmill: "Treadmill",
+  elliptical: "Elliptical trainer",
+  rowing_machine: "Rowing machine",
+  stair_climber: "Stair climber (stepper or stepmill)",
+  jump_rope: "Jump rope",
+  bicycle: "Bicycle (to ride outside)",
+  skates: "Skates",
+  outdoors: "Outdoors (room to run, ride or skate)",
 };
 
 /**
  * Equipment the source dataset names that the catalog import does not map, by decision
  * (backend/app/catalog/annotate.py; docs/catalog-audit.md §5 lists the entries and why). #53
- * made the cable stations and most machines real items; what is left is rare or a one-off setup.
+ * made the cable stations and most machines real items and #54 the cardio machines; what is
+ * left is rare or a one-off setup.
  * Shown greyed in the location sheet so the search covers them; picking one changes nothing.
  */
-export const PENDING_EQUIPMENT = [
-  "Other machines (donkey calf, reverse hyper, lying squat)",
-  "Cardio machines (bike, treadmill, rower)",
-] as const;
+export const PENDING_EQUIPMENT = ["Other machines (donkey calf, reverse hyper, lying squat)"] as const;
 
 /** Keeps `base` as it is and appends what is new in `items`; bodyweight is never stored. */
 export function mergeEquipment(base: Equipment[], items: Equipment[]): Equipment[] {

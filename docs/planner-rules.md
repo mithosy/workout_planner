@@ -19,7 +19,8 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 | excluded tags | user | `overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over` |
 | recent sessions | up to 3 most recent completed sessions, newest first | explicit `recent_sessions` in the request (evaluation, tests) win; otherwise, for a signed-in caller (or when the gate is off) the server loads them from the database (#5): the exercises with at least one logged set in each of the last 3 completed sessions. Anonymous callers get no history (`history_sessions_used = 0`); `use_history: false` makes the call stateless |
 | seed | default 0 | only breaks ties; never changes validity |
-| goal | `general_strength` (only option) | drives the pattern priority list |
+| goal | `general_strength` (default) or `cardio` (#54) | strength drives the pattern priority list; cardio is one steady-state block after the warm-up (§13) |
+| cardio_block | default `true` (#54) | strength sessions only: allow a 5–10 min cardio finisher when the location has cardio kit, the budget is 30 min or more and time is left (§13) |
 
 ## 1. Filter (hard constraints)
 
@@ -209,6 +210,42 @@ isometrics, reps for the loaded ones), with three extra rules, all project choic
 The independent evaluation validator mirrors the cap and the placement, and its "cheapest
 rule-compliant workout" counts at most one neck isometric among the three cheapest exercises.
 
+## 13. Cardio: a duration, never sets and reps (#54)
+
+The catalog has 14 `cardio` entries since #54 (stationary bike, treadmill walk/jog/run, elliptical,
+rower, stair climber and stepmill, jump rope, prowler sprint, and cycling, skating and trail
+running/walking outdoors). None is bodyweight-only: each needs its machine or kit, and cycling,
+skating and trail work need the `outdoors` item as well. They are never strength mains: the
+filter keeps them in a pool of their own (`filter_summary.cardio_options`) and they obey the same
+equipment, level and restriction-tag rules as everything else (running and jogging carry `jump`
+as the impact tag, so "no jumping" leaves the treadmill walk; the rower carries `bent_over`;
+skating `single_leg`).
+
+**A cardio session** (`goal: "cardio"`) is the 3 min warm-up, one cardio exercise for the time
+that is left minus one 60 s transition, capped at **60 min** and never shorter than **5 min**,
+then nothing else. It is prescribed as `duration_seconds` with `sets: 1` and no reps, hold or
+rest; the player runs a minutes timer and the user logs the minutes actually done. The option is
+chosen like a strength exercise (level match, recently done ones score lower, seeded tie-break)
+without the compound bonus. With no feasible cardio option the answer is `no_plan` with
+`no_cardio_option` — never a strength plan in disguise. The 10 min request floor already covers
+the cardio minimum (3 + 5 + 1 = 9), so a cardio session is never refused for time through the
+API. Hybrid mode has nothing to rank in a one-block plan, so a cardio session is always rules-only
+and the provider is not called.
+
+**A cardio finisher** is appended to a strength plan when `cardio_block` is on, the location has
+a feasible cardio option, the budget is **30 min or more** and, after the strength selection, at
+least 5 min + one transition are left: the block is the spare time rounded down to whole minutes,
+between **5 and 10 min**, always the last exercise (after a neck exercise, if any). It is added
+only if the whole plan still passes the validator; it never displaces a strength exercise, and a
+plan without it is exactly the plan the planner made before #54.
+
+The validator (§7) checks all of it: a cardio exercise has a duration and nothing else, one set,
+within the session or block bounds; a strength exercise never has a duration; a cardio session is
+exactly one cardio block; a strength session has 3–5 strength exercises and at most one cardio
+block, last; the recomputed time counts the duration as work. The independent evaluation
+validator mirrors these rules and its feasibility ground truth for `goal: cardio` is "a cardio
+option exists and the budget covers warm-up + 5 min + transition".
+
 ## 10. Where each rule comes from
 
 The instructor asked how workout quality and safety are checked. The honest answer has two
@@ -231,6 +268,7 @@ medical advice.
 | Volume caps: 3–5 exercises, at most 18 sets in total | None specific | Project choice to keep sessions modest |
 | Holds: 30 s or 45 s; validator allows 15–60 s | No source checked | Project choice |
 | Time model: 4 s per compound repetition, 3 s per isolation repetition, 60 s per transition | None | Project estimate, not measured on real workouts |
+| Cardio: one steady block of 5–60 min as a session, 5–10 min as a finisher after strength (§13) | WHO 2020: 150–300 min of moderate aerobic activity a week [W] | Durations are project bounds that fit the app's time budgets; the weekly total is the user's to track (Progress shows cardio minutes) |
 
 References (the ACSM figures above were taken from secondary summaries; check the primary papers
 before citing them in the report):

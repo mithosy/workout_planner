@@ -41,6 +41,8 @@ PLANNED_HOLD_SECONDS = (5, 300)
 SET_NUMBER = (1, 10)
 LOGGED_REPS = (1, 100)
 LOGGED_HOLD_SECONDS = (1, 600)
+PLANNED_DURATION_SECONDS = (60, 3600)  # #54: a cardio block, 1–60 min
+LOGGED_DURATION_SECONDS = (60, 7200)
 WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight sets
 EFFORT = (1, 10)
 SET_SECONDS = (0, 3600)  # measured active or rest time of one set
@@ -59,14 +61,24 @@ class ExerciseIn(BaseModel):
     hold_seconds: int | None = Field(
         default=None, ge=PLANNED_HOLD_SECONDS[0], le=PLANNED_HOLD_SECONDS[1]
     )
+    # #54: a cardio block is one timed set of `duration_seconds`
+    duration_seconds: int | None = Field(
+        default=None, ge=PLANNED_DURATION_SECONDS[0], le=PLANNED_DURATION_SECONDS[1]
+    )
     reason: str = Field(default="", max_length=500)
     load: LoadSuggestion | None = None  # what the plan showed; kept with the session (#39)
-    role: Literal["main", "warm_up"] = "main"  # the warm-up is one timed block (#42)
+    # the warm-up is one timed block (#42); a cardio block is a timed block logged in minutes (#54)
+    role: Literal["main", "warm_up", "cardio"] = "main"
 
     @model_validator(mode="after")
     def _one_unit(self) -> "ExerciseIn":
-        if (self.reps is None) == (self.hold_seconds is None):
-            raise ValueError("give exactly one of reps or hold_seconds")
+        units = [self.reps, self.hold_seconds, self.duration_seconds]
+        if sum(u is not None for u in units) != 1:
+            raise ValueError("give exactly one of reps, hold_seconds or duration_seconds")
+        if (self.role == "cardio") != (self.duration_seconds is not None):
+            raise ValueError("a cardio block has a duration, and only a cardio block does")
+        if self.duration_seconds is not None and self.sets != 1:
+            raise ValueError("a cardio block is one set")
         return self
 
 
@@ -97,6 +109,9 @@ class SetIn(BaseModel):
     hold_seconds: int | None = Field(
         default=None, ge=LOGGED_HOLD_SECONDS[0], le=LOGGED_HOLD_SECONDS[1]
     )
+    duration_seconds: int | None = Field(  # #54: the minutes actually done, in seconds
+        default=None, ge=LOGGED_DURATION_SECONDS[0], le=LOGGED_DURATION_SECONDS[1]
+    )
     weight_kg: float | None = Field(
         default=None, gt=WEIGHT_KG[0], le=WEIGHT_KG[1], allow_inf_nan=False
     )
@@ -106,8 +121,9 @@ class SetIn(BaseModel):
 
     @model_validator(mode="after")
     def _one_unit(self) -> "SetIn":
-        if (self.reps is None) == (self.hold_seconds is None):
-            raise ValueError("give exactly one of reps or hold_seconds")
+        units = [self.reps, self.hold_seconds, self.duration_seconds]
+        if sum(u is not None for u in units) != 1:
+            raise ValueError("give exactly one of reps, hold_seconds or duration_seconds")
         return self
 
 
@@ -134,6 +150,7 @@ class SetOut(BaseModel):
     set_number: int
     reps: int | None
     hold_seconds: int | None
+    duration_seconds: int | None = None  # #54
     weight_kg: float | None
     effort: int | None
     active_seconds: int | None
@@ -151,10 +168,11 @@ class SessionExerciseOut(BaseModel):
     exercise_id: str
     name: str
     position: int
-    role: Literal["main", "warm_up"]
+    role: Literal["main", "warm_up", "cardio"]
     sets: int
     reps: int | None
     hold_seconds: int | None
+    duration_seconds: int | None = None  # #54
     reason: str
     note: str | None
     rest_seconds: int  # planned rest between sets, from the level's rule
@@ -194,6 +212,7 @@ class HistoryItem(BaseModel):
     completed_at: datetime
     exercise_count: int
     sets_logged: int
+    cardio_minutes: int = 0  # #54: minutes logged on cardio blocks
     exercises: list[HistoryExercise]
 
 
@@ -230,10 +249,11 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 exercise_id=se.exercise_id,
                 name=se.exercise.name,
                 position=se.position,
-                role="warm_up" if se.role == "warm_up" else "main",
+                role=se.role if se.role in ("warm_up", "cardio") else "main",
                 sets=se.planned_sets,
                 reps=se.planned_reps,
                 hold_seconds=se.planned_hold_seconds,
+                duration_seconds=se.planned_duration_seconds,
                 reason=se.reason,
                 note=se.note,
                 rest_seconds=rules.REST_SECONDS[Level(row.level)],
@@ -245,6 +265,7 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                         set_number=s.set_number,
                         reps=s.reps,
                         hold_seconds=s.hold_seconds,
+                        duration_seconds=s.duration_seconds,
                         weight_kg=s.weight_kg,
                         effort=s.effort,
                         active_seconds=s.active_seconds,
@@ -375,6 +396,7 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
                 planned_sets=e.sets,
                 planned_reps=e.reps,
                 planned_hold_seconds=e.hold_seconds,
+                planned_duration_seconds=e.duration_seconds,
                 reason=e.reason,
                 role=e.role,
                 suggested_weight_kg=e.load.weight_kg if e.load else None,
@@ -420,6 +442,7 @@ def list_history(
             )
             for se in s.exercises
         ]
+        cardio_seconds = sum(log.duration_seconds or 0 for se in s.exercises for log in se.set_logs)
         items.append(
             HistoryItem(
                 id=s.id,
@@ -430,6 +453,7 @@ def list_history(
                 completed_at=_utc(s.completed_at),
                 exercise_count=len(exercises),
                 sets_logged=sum(e.sets_logged for e in exercises),
+                cardio_minutes=round(cardio_seconds / 60),
                 exercises=exercises,
             )
         )
@@ -459,8 +483,14 @@ def log_set(
     se = next((x for x in row.exercises if x.id == session_exercise_id), None)
     if se is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise is not part of this session")
-    if (se.planned_reps is None) != (body.reps is None):
-        unit = "hold_seconds" if se.planned_reps is None else "reps"
+    unit = (
+        "duration_seconds"
+        if se.planned_duration_seconds is not None
+        else "hold_seconds"
+        if se.planned_hold_seconds is not None
+        else "reps"
+    )
+    if getattr(body, unit) is None:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT, f"This exercise is logged in {unit}"
         )
@@ -469,6 +499,7 @@ def log_set(
         log = SetLog(session_exercise_id=se.id, set_number=body.set_number)
         db.add(log)
     log.reps, log.hold_seconds = body.reps, body.hold_seconds
+    log.duration_seconds = body.duration_seconds
     log.weight_kg, log.effort = body.weight_kg, body.effort
     log.active_seconds, log.rest_seconds = body.active_seconds, body.rest_seconds
     log.logged_at = datetime.now(UTC)
@@ -479,6 +510,7 @@ def log_set(
         set_number=log.set_number,
         reps=log.reps,
         hold_seconds=log.hold_seconds,
+        duration_seconds=log.duration_seconds,
         weight_kg=log.weight_kg,
         effort=log.effort,
         active_seconds=log.active_seconds,
