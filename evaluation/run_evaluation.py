@@ -21,8 +21,10 @@ measured on (`fixtures/catalog-v1.json`), so a catalog change can never silently
 runs the same 40 scenarios on that catalog and on the committed expanded catalog with the extra
 measurements of `metrics_v2.py` (violations by rule, eligible-exercise coverage, plan completeness,
 variety across repeated sessions) into `baseline-v2/<catalog>/<arm>/`, plus `comparison.json`;
-generation time goes to `timing.json`, which `--check` does not compare. `--check` verifies both
-baselines byte-for-byte.
+generation time goes to `timing.json`, which `--check` does not compare. `--v2` also runs the
+second scenario set (`scenarios.v2.json`, version 2, issue #48: the equipment imported in #44 and
+#46) on the live catalog into `baseline-v2/scenarios-v2/<arm>/` with its own `comparison.json`.
+`--check` verifies all of it byte-for-byte.
 """
 
 from __future__ import annotations
@@ -56,12 +58,14 @@ from app.planner.engine import generate  # noqa: E402
 from app.planner.models import GenerateRequest, PlannerInput  # noqa: E402
 
 SCENARIOS_FILE = EVAL_DIR / "scenarios.json"
+SCENARIOS_V2_FILE = EVAL_DIR / "scenarios.v2.json"  # version 2 (#48): the equipment of #44 and #46
 RESULTS_DIR = EVAL_DIR / "results"
 REVIEW_SEED = 42
 V1_CATALOG = EVAL_DIR / "fixtures" / "catalog-v1.json"  # the 57 exercises the v1 results used
 LIVE_CATALOG = ROOT / "data" / "sample" / "exercises.json"
 BASELINE_V2_DIR = EVAL_DIR / "baseline-v2"
 V2_CATALOGS = {"catalog-v1": V1_CATALOG, "catalog-expanded": LIVE_CATALOG}
+SCENARIOS_V2_LABEL = "scenarios-v2"  # baseline-v2/<label>/<arm>/: the version-2 set, live catalog
 ANNOTATION_REVIEW = EVAL_DIR / "annotation_review_sample.json"
 COMPARED_FILES = ("per_scenario.json", "summary.json", "per_scenario.csv")
 V2_COMPARED_FILES = COMPARED_FILES + ("metrics.json",)
@@ -77,8 +81,8 @@ INJECTED = {
 }
 
 
-def load_scenarios() -> dict:
-    return json.loads(SCENARIOS_FILE.read_text())
+def load_scenarios(path: Path = SCENARIOS_FILE) -> dict:
+    return json.loads(path.read_text())
 
 
 def _provider_for(scenario: dict, live: bool, settings) -> tuple[object | None, str]:
@@ -351,11 +355,12 @@ def run(
     live: bool = False,
     catalog_path: Path = V1_CATALOG,
     extended: bool = False,
+    scenarios_path: Path = SCENARIOS_FILE,
 ) -> tuple[list[dict], dict]:
     from app.config import get_settings
 
     settings = get_settings()
-    doc = load_scenarios()
+    doc = load_scenarios(scenarios_path)
     catalog = load_catalog(catalog_path)
     eval_catalog = ev.load_catalog(catalog_path)
     arm = "rules" if mode == "rules" else ("hybrid_live" if live else "hybrid_mock")
@@ -371,6 +376,7 @@ def run(
         "started_at": started.isoformat(),
         "finished_at": datetime.now(UTC).isoformat(),
         "scenarios_version": doc["version"],
+        "scenarios_file": str(scenarios_path.relative_to(ROOT)),
         "catalog_file": str(catalog_path.relative_to(ROOT)),
         "catalog_source_commit": catalog.provenance.commit,
         "catalog_count": catalog.provenance.count,
@@ -426,7 +432,8 @@ def check(out_root: Path, v2_root: Path = BASELINE_V2_DIR) -> int:
     """Rerun the deterministic arms into a temp dir and compare with the committed files.
 
     v1 (`results/`) is checked against the frozen 57-exercise catalog; baseline-v2 is checked when
-    it exists (every file except run_meta.json and timing.json).
+    it exists (every file except run_meta.json and timing.json), including the version-2 scenario
+    set under `scenarios-v2/` once it has been committed.
     """
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -446,6 +453,20 @@ def check(out_root: Path, v2_root: Path = BASELINE_V2_DIR) -> int:
                         f"baseline-v2/{label}/{arm}",
                     )
             failures += _diff_dir(Path(tmp), v2_root, ("comparison.json",), "baseline-v2")
+            if (v2_root / SCENARIOS_V2_LABEL).exists():
+                for arm in ("rules", "hybrid_mock"):
+                    failures += _diff_dir(
+                        Path(tmp) / SCENARIOS_V2_LABEL / arm,
+                        v2_root / SCENARIOS_V2_LABEL / arm,
+                        V2_COMPARED_FILES,
+                        f"baseline-v2/{SCENARIOS_V2_LABEL}/{arm}",
+                    )
+                failures += _diff_dir(
+                    Path(tmp) / SCENARIOS_V2_LABEL,
+                    v2_root / SCENARIOS_V2_LABEL,
+                    ("comparison.json",),
+                    f"baseline-v2/{SCENARIOS_V2_LABEL}",
+                )
     print("check: OK (byte-identical)" if not failures else f"check: {failures} file(s) differ")
     return 1 if failures else 0
 
@@ -468,35 +489,10 @@ def run_v2(root: Path) -> dict:
         comparison["catalogs"][label] = {"file": str(path.relative_to(ROOT)), "arms": {}}
         for mode in ("rules", "hybrid"):
             arm = "rules" if mode == "rules" else "hybrid_mock"
-            records, summary = run(mode, root / label, catalog_path=path, extended=True)
+            _, summary = run(mode, root / label, catalog_path=path, extended=True)
             metrics = json.loads((root / label / arm / "metrics.json").read_text())
             comparison["catalogs"][label]["catalog_size"] = metrics["coverage"]["catalog_size"]
-            comparison["catalogs"][label]["arms"][arm] = {
-                "plans": metrics["plans_returned"],
-                "no_plans": metrics["no_plans"],
-                "feasible_per_ground_truth": metrics["feasible_per_ground_truth"],
-                "expected_outcome_match": summary["expected_outcome_match"]["matched"],
-                "violations_total": metrics["constraint_violations"]["total"],
-                "violations_by_rule": metrics["constraint_violations"]["by_rule"],
-                "mean_eligible": metrics["coverage"]["mean_eligible"],
-                "min_eligible": metrics["coverage"]["min_eligible"],
-                "mean_eligible_share": metrics["coverage"]["mean_eligible_share"],
-                "scenarios_with_all_five_families": metrics["coverage"][
-                    "scenarios_with_all_five_families"
-                ],
-                "mean_distinct_patterns": metrics["completeness"]["mean_distinct_patterns"],
-                "mean_families_covered": metrics["completeness"]["mean_families_covered"],
-                "plans_covering_all_available_families": metrics["completeness"][
-                    "plans_covering_all_available_families"
-                ],
-                "plans_within_budget": metrics["completeness"]["plans_within_budget"],
-                "mean_budget_utilisation": metrics["completeness"]["mean_budget_utilisation"],
-                "variety_mean_consecutive_overlap": metrics["variety"]["mean_consecutive_overlap"],
-                "variety_identical_consecutive": metrics["variety"][
-                    "scenarios_with_identical_consecutive_plans"
-                ],
-                "variety_mean_distinct_share": metrics["variety"]["mean_distinct_share"],
-            }
+            comparison["catalogs"][label]["arms"][arm] = _arm_summary(metrics, summary)
     if ANNOTATION_REVIEW.exists():
         review = json.loads(ANNOTATION_REVIEW.read_text())
         comparison["annotation_review_sample"] = {
@@ -504,7 +500,72 @@ def run_v2(root: Path) -> dict:
             **review["summary"],
         }
     (root / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
+    run_scenarios_v2(root / SCENARIOS_V2_LABEL)
     return comparison
+
+
+def run_scenarios_v2(root: Path) -> dict:
+    """The version-2 scenario set (#48) on the live catalog, both deterministic arms."""
+    doc = load_scenarios(SCENARIOS_V2_FILE)
+    comparison: dict = {
+        "version": 2,
+        "scenarios_file": str(SCENARIOS_V2_FILE.relative_to(ROOT)),
+        "scenarios_version": doc["version"],
+        "scenarios": len(doc["scenarios"]),
+        "catalog": {"file": str(LIVE_CATALOG.relative_to(ROOT))},
+        "note": (
+            "Second scenario set: locations with the equipment imported in #44 and #46 "
+            "(kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl "
+            "bar, foam roller), run on the committed expanded catalog only. Expected outcomes "
+            "were pre-labelled with "
+            "eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target "
+            "here. Generation time is in <arm>/timing.json and is machine-dependent."
+        ),
+        "arms": {},
+    }
+    for mode in ("rules", "hybrid"):
+        arm = "rules" if mode == "rules" else "hybrid_mock"
+        _, summary = run(
+            mode, root, catalog_path=LIVE_CATALOG, extended=True, scenarios_path=SCENARIOS_V2_FILE
+        )
+        metrics = json.loads((root / arm / "metrics.json").read_text())
+        comparison["catalog"]["size"] = metrics["coverage"]["catalog_size"]
+        comparison["arms"][arm] = {
+            **_arm_summary(metrics, summary),
+            "expected_outcome_mismatches": summary["expected_outcome_match"]["mismatches"],
+            "label_disagreements": summary["feasible_case_coverage"]["label_disagreements"],
+            "incorrect_no_plans": summary["feasible_case_coverage"]["incorrect_no_plans"],
+        }
+    (root / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
+    return comparison
+
+
+def _arm_summary(metrics: dict, summary: dict) -> dict:
+    """The comparison.json row for one arm (same keys for every catalog and scenario set)."""
+    return {
+        "plans": metrics["plans_returned"],
+        "no_plans": metrics["no_plans"],
+        "feasible_per_ground_truth": metrics["feasible_per_ground_truth"],
+        "expected_outcome_match": summary["expected_outcome_match"]["matched"],
+        "violations_total": metrics["constraint_violations"]["total"],
+        "violations_by_rule": metrics["constraint_violations"]["by_rule"],
+        "mean_eligible": metrics["coverage"]["mean_eligible"],
+        "min_eligible": metrics["coverage"]["min_eligible"],
+        "mean_eligible_share": metrics["coverage"]["mean_eligible_share"],
+        "scenarios_with_all_five_families": metrics["coverage"]["scenarios_with_all_five_families"],
+        "mean_distinct_patterns": metrics["completeness"]["mean_distinct_patterns"],
+        "mean_families_covered": metrics["completeness"]["mean_families_covered"],
+        "plans_covering_all_available_families": metrics["completeness"][
+            "plans_covering_all_available_families"
+        ],
+        "plans_within_budget": metrics["completeness"]["plans_within_budget"],
+        "mean_budget_utilisation": metrics["completeness"]["mean_budget_utilisation"],
+        "variety_mean_consecutive_overlap": metrics["variety"]["mean_consecutive_overlap"],
+        "variety_identical_consecutive": metrics["variety"][
+            "scenarios_with_identical_consecutive_plans"
+        ],
+        "variety_mean_distinct_share": metrics["variety"]["mean_distinct_share"],
+    }
 
 
 def review_sheet(out_root: Path, hybrid_arm: str) -> None:
@@ -652,7 +713,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--v2",
         action="store_true",
-        help="run baseline-v2 (both catalogs, extended metrics) into --out",
+        help="run baseline-v2 (both catalogs and the version-2 scenario set, extended metrics) "
+        "into --out",
     )
     ap.add_argument("--review-sheet", action="store_true")
     ap.add_argument("--hybrid-arm", default="hybrid_mock", choices=["hybrid_mock", "hybrid_live"])
@@ -664,6 +726,11 @@ def main(argv: list[str] | None = None) -> int:
         out = args.out if args.out != RESULTS_DIR else BASELINE_V2_DIR
         comparison = run_v2(out)
         print(json.dumps(comparison, indent=2))
+        print(
+            json.dumps(
+                json.loads((out / SCENARIOS_V2_LABEL / "comparison.json").read_text()), indent=2
+            )
+        )
         return 0
     if args.review_sheet:
         review_sheet(args.out, args.hybrid_arm)
