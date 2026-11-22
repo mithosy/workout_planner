@@ -1,0 +1,347 @@
+<div id="workout-concept" class="viz-dotted-background">
+  <div class="concept-caption">INTERACTIVE CONCEPT · SAMPLE HISTORY &amp; SUGGESTIONS</div>
+  <div class="workout-phone" aria-label="Workout Plan Anywhere mobile concept">
+    <div id="workout-screen"></div>
+  </div>
+  <div class="concept-footer">Illustrative recommendations. Exercise media is a placeholder.</div>
+</div>
+<style>
+#workout-concept{--wp-bg:light-dark(#f5f6f2,#151b18);--wp-panel:light-dark(#ffffff,#202923);--wp-ink:light-dark(#172d24,#ecf5ee);--wp-muted:light-dark(#607167,#b0c0b5);--wp-line:light-dark(#dde4dc,#37463c);--wp-green:light-dark(#205b40,#bde9bb);--wp-on:light-dark(#fff,#163723);--wp-soft:light-dark(#e4eddf,#2a3d2f);--wp-dark:light-dark(#193a2a,#284b35);--wp-light:#edf6eb;--wp-orange:light-dark(#9a5025,#f4bf8b);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:var(--wp-ink);padding:20px 0;}
+#workout-concept *{box-sizing:border-box}
+#workout-concept .concept-caption,#workout-concept .concept-footer{font-size:11px;line-height:1.5;color:var(--wp-muted);text-align:center;padding:0 16px;letter-spacing:1.1px;margin:0 0 14px}
+#workout-concept .concept-footer{margin:14px 0 0;letter-spacing:0;font-size:12px}
+#workout-concept .workout-phone{width:100%;max-width:420px;margin:auto;background:var(--wp-bg);border:1px solid var(--wp-line);border-radius:28px;overflow:hidden;box-shadow:0 16px 45px #0000000a;}
+#workout-concept .wp-content{padding:24px;display:flex;flex-direction:column;gap:22px;min-height:620px}
+#workout-concept .wp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px}
+#workout-concept .wp-brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;letter-spacing:-.2px}
+#workout-concept .wp-date,#workout-concept .wp-overline{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--wp-muted);font-weight:600}
+#workout-concept .wp-overline{display:block;margin-bottom:7px}
+#workout-concept h1,#workout-concept h2,#workout-concept h3,#workout-concept p{margin:0}
+#workout-concept h1{font-size:34px;line-height:1.13;font-weight:650;letter-spacing:-1.5px}
+#workout-concept h2{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.55px}
+#workout-concept h3{font-size:15px;line-height:1.4;font-weight:650}
+#workout-concept p{font-size:13px;line-height:1.55}
+#workout-concept .wp-muted{color:var(--wp-muted)}
+#workout-concept .wp-subtitle{margin-top:8px;color:var(--wp-muted)}
+#workout-concept button,#workout-concept select,#workout-concept input{font:inherit;color:inherit}
+#workout-concept button{cursor:pointer;touch-action:manipulation}
+#workout-concept button:focus-visible,#workout-concept select:focus-visible,#workout-concept input:focus-visible{outline:3px solid var(--wp-green);outline-offset:3px}
+#workout-concept .wp-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:15px;background:var(--wp-green);color:var(--wp-on);font-size:15px;font-weight:600;padding:15px}
+#workout-concept .wp-primary:disabled{opacity:.55;cursor:default}
+#workout-concept .wp-quiet{border:0;background:none;display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;padding:6px 0;font-size:12px;color:var(--wp-muted)}
+#workout-concept .wp-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:var(--wp-soft);color:var(--wp-green)}
+#workout-concept .wp-panel{padding:18px;background:var(--wp-panel);border-radius:18px;border:1px solid var(--wp-line)}
+#workout-concept .wp-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#workout-concept .wp-flex{display:flex;align-items:center;gap:12px}
+#workout-concept .wp-streak{padding:13px 16px;border-radius:16px;background:var(--wp-soft)}
+#workout-concept .wp-streak strong{font-size:16px;font-weight:650;letter-spacing:-.3px}
+#workout-concept .wp-streak small{display:block;font-size:11px;color:var(--wp-muted);margin-top:2px}
+#workout-concept .wp-streak .wp-flame{color:var(--wp-orange)}
+#workout-concept .wp-days{display:flex;gap:4px}
+#workout-concept .wp-day{width:24px;height:28px;display:grid;place-items:center;font-size:10px;border-radius:8px;color:var(--wp-muted)}
+#workout-concept .wp-day.done{background:var(--wp-green);color:var(--wp-on)}
+#workout-concept .wp-day.today{outline:1px solid var(--wp-green);outline-offset:-1px}
+#workout-concept .wp-segment{display:flex;gap:3px;padding:3px;background:var(--wp-bg);border-radius:10px}
+#workout-concept .wp-segment button{background:none;border:0;padding:7px 10px;border-radius:7px;min-height:34px;font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-segment button[aria-pressed=true]{background:var(--wp-panel);color:var(--wp-ink);box-shadow:0 1px 4px #0000000b}
+#workout-concept .wp-metric{margin-top:8px;font-size:37px;letter-spacing:-1.3px;font-weight:650;line-height:1.2}
+#workout-concept .wp-metric span{font-size:15px;font-weight:400;letter-spacing:0;color:var(--wp-muted)}
+#workout-concept .wp-chart{display:flex;align-items:flex-end;gap:10px;height:74px;margin-top:14px}
+#workout-concept .wp-bar-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:10px;color:var(--wp-muted)}
+#workout-concept .wp-bar{width:100%;max-width:27px;background:var(--wp-green);border-radius:5px;min-height:3px;opacity:.85}
+#workout-concept .wp-bar.future{background:var(--wp-line);opacity:1}
+#workout-concept .wp-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#workout-concept .wp-last{display:flex;gap:10px;padding:12px 0 0}
+#workout-concept .wp-rec{background:var(--wp-dark);color:var(--wp-light);padding:18px;border-radius:18px}
+#workout-concept .wp-rec .wp-overline,#workout-concept .wp-rec p{color:#d0dfd2}
+#workout-concept .wp-rec h3{font-size:19px;letter-spacing:-.4px;margin-bottom:4px}
+#workout-concept .wp-goal{display:flex;align-items:center;gap:5px;color:var(--wp-muted);font-size:11px;margin-top:11px}
+#workout-concept .wp-goal select{border:0;background:var(--wp-bg);font-size:11px;padding:7px 3px;border-radius:7px;max-width:100%}
+#workout-concept .wp-bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#workout-concept .wp-nav{display:flex;align-items:center;justify-content:space-around;padding:12px;border-top:1px solid var(--wp-line);background:var(--wp-panel)}
+#workout-concept .wp-nav button{display:flex;align-items:center;gap:7px;border:0;background:none;font-size:11px;min-height:36px;padding:4px 10px;color:var(--wp-muted)}
+#workout-concept .wp-nav button.active{color:var(--wp-green);font-weight:650}
+#workout-concept .wp-location{display:flex;align-items:center;gap:13px;text-align:left;padding:18px;background:var(--wp-panel);border:1px solid var(--wp-line);border-radius:18px;width:100%;min-height:92px}
+#workout-concept .wp-location.recommended{border:2px solid var(--wp-green);padding:17px}
+#workout-concept .wp-location strong{display:block;font-size:16px;font-weight:650}
+#workout-concept .wp-location small{display:block;font-size:11px;color:var(--wp-muted);margin-top:5px;line-height:1.4}
+#workout-concept .wp-location .wp-badge{display:inline-block;color:var(--wp-green);font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px;font-weight:650}
+#workout-concept .wp-stack{display:flex;flex-direction:column;gap:12px}
+#workout-concept .wp-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#workout-concept .wp-chip{border:1px solid var(--wp-line);background:var(--wp-panel);padding:10px 12px;min-height:40px;border-radius:11px;font-size:12px}
+#workout-concept .wp-chip[aria-pressed=true]{background:var(--wp-green);color:var(--wp-on);border-color:var(--wp-green)}
+#workout-concept .wp-chip svg{flex-shrink:0}
+#workout-concept .wp-chip-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px}
+#workout-concept .wp-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+#workout-concept .wp-compare span{display:block;font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-compare strong{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:-.2px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#workout-concept .wp-compare small{font-weight:400;color:var(--wp-muted)}
+#workout-concept .wp-danger{color:var(--wp-orange)}
+#workout-concept .wp-confirm{padding:13px 15px;border-radius:13px;background:var(--wp-soft);font-size:12px;line-height:1.55}
+#workout-concept .wp-confirm .wp-chips{margin-top:10px}
+#workout-concept .wp-end-early{text-align:center;font-size:11px}
+#workout-concept .wp-label{font-size:12px;font-weight:600}
+#workout-concept .wp-plan-list{list-style:none;padding:0;margin:0}
+#workout-concept .wp-exercise-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--wp-line)}
+#workout-concept .wp-exercise-row:last-child{border-bottom:0}
+#workout-concept .wp-order{font-size:12px;color:var(--wp-muted);min-width:22px;font-variant-numeric:tabular-nums}
+#workout-concept .wp-exercise-row strong{font-size:13px;font-weight:600;display:block}
+#workout-concept .wp-exercise-row small{font-size:11px;color:var(--wp-muted);display:block;margin-top:3px}
+#workout-concept .wp-exercise-row .wp-check{color:var(--wp-green);margin-left:auto}
+#workout-concept .wp-summary{display:flex;align-items:center;gap:15px;font-size:12px;color:var(--wp-muted);margin-top:11px}
+#workout-concept .wp-note{padding:13px 15px;border-radius:13px;background:var(--wp-soft);font-size:12px;line-height:1.55;color:var(--wp-ink)}
+#workout-concept .wp-progress{height:5px;background:var(--wp-line);border-radius:4px;overflow:hidden}
+#workout-concept .wp-progress>span{display:block;height:100%;background:var(--wp-green);transition:width .2s}
+#workout-concept .wp-media{position:relative;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--wp-soft);border-radius:20px;gap:13px;overflow:hidden;color:var(--wp-green)}
+#workout-concept .wp-media .wp-play{width:72px;height:72px;border-radius:50%;background:var(--wp-panel);display:grid;place-items:center}
+#workout-concept .wp-media .wp-play svg{width:28px;height:28px}
+#workout-concept .wp-media p{font-size:13px;font-weight:600;text-align:center;padding:0 24px}
+#workout-concept .wp-media small{font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-media-tag{position:absolute;top:15px;left:15px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+#workout-concept .wp-prescription{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+#workout-concept .wp-prescription>div{padding:6px 0}
+#workout-concept .wp-prescription>div+div{border-left:1px solid var(--wp-line)}
+#workout-concept .wp-prescription strong{display:block;font-size:27px;letter-spacing:-.8px;font-weight:600}
+#workout-concept .wp-prescription small{display:block;color:var(--wp-muted);font-size:11px;margin-top:4px}
+#workout-concept .wp-feedback{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#workout-concept .wp-feedback button{flex:1}
+#workout-concept .wp-success{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--wp-soft);color:var(--wp-green);margin-bottom:16px}
+#workout-concept .wp-success svg{width:29px;height:29px}
+#workout-concept .wp-edit{display:flex;gap:12px;margin-top:12px}
+#workout-concept .wp-edit label{flex:1;min-width:0;font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-edit input{display:block;width:100%;background:var(--wp-panel);border:1px solid var(--wp-line);padding:10px;border-radius:8px;margin-top:5px;min-height:44px}
+#workout-concept .wp-link{text-decoration:none;color:var(--wp-green);font-size:12px;font-weight:600}
+#workout-concept .wp-timer{font-variant-numeric:tabular-nums;font-size:12px;color:var(--wp-muted)}
+#workout-concept .wp-live-clock{text-align:center;font-size:46px;font-weight:600;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.15}
+#workout-concept .wp-player-label{text-align:center;color:var(--wp-muted);font-size:12px;margin-bottom:6px}
+#workout-concept .wp-player-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#workout-concept .wp-player-controls .wp-primary{grid-column:1 / -1}
+#workout-concept .wp-player-controls .wp-chip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+#workout-concept .wp-player-controls button:disabled{opacity:.4;cursor:default}
+#workout-concept .wp-player-controls .wp-finish{grid-column:1 / -1}
+#workout-concept .wp-set-times{margin:12px 0 0;padding:0;list-style:none;font-size:12px}
+#workout-concept .wp-set-times li{padding:7px 0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--wp-line);font-variant-numeric:tabular-nums}
+#workout-concept .wp-playing .wp-content{gap:14px;padding:20px}
+#workout-concept .wp-playing h1{font-size:30px}
+#workout-concept .wp-playing .wp-media{height:230px}
+#workout-concept .wp-playing .wp-primary{min-height:48px;padding:12px}
+#workout-concept .wp-playing .wp-live-clock{font-size:38px}
+@media(max-width:380px){#workout-concept .wp-content{padding:20px 16px;gap:19px}#workout-concept h1{font-size:30px}#workout-concept .wp-days{gap:2px}#workout-concept .wp-day{width:21px}#workout-concept .wp-streak{padding:12px}#workout-concept .wp-media{height:230px}}
+@media(prefers-reduced-motion:reduce){#workout-concept *{transition:none!important}}
+#workout-concept .wp-day-button{padding:0;border:0;background:none;min-height:74px;font:inherit;font-size:11px;border-radius:5px}
+#workout-concept .wp-day-button[aria-pressed=true]{background:var(--wp-soft)}
+#workout-concept .wp-day-detail{margin-top:10px;min-height:32px;font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-progress-tabs{display:flex;gap:6px}
+#workout-concept .wp-progress-tabs button{flex:1;padding:10px 6px}
+#workout-concept .wp-filter{display:flex;align-items:center;gap:8px;color:var(--wp-muted);font-size:12px}
+#workout-concept .wp-filter select{border:1px solid var(--wp-line);background:var(--wp-panel);padding:9px;border-radius:8px;min-height:40px}
+#workout-concept .wp-rec h2{margin-bottom:8px}
+#workout-concept .wp-milestone-track{height:5px;margin:15px 0 9px;background:#ffffff25;border-radius:4px;overflow:hidden}
+#workout-concept .wp-milestone-track span{height:100%;display:block;background:#bedbb8}
+#workout-concept .wp-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+#workout-concept .wp-stat-grid span{display:block;font-size:12px;color:var(--wp-muted)}
+#workout-concept .wp-stat-grid strong{display:block;margin-top:5px;font-size:28px;font-weight:600;letter-spacing:-1px}
+#workout-concept .wp-stat-grid small{font-size:12px;font-weight:400;letter-spacing:0}
+#workout-concept .wp-week-bars{display:flex;gap:18px;margin:18px 0 10px}
+#workout-concept .wp-week-bars>div{flex:1;text-align:center;font-size:12px}
+#workout-concept .wp-week-track{display:flex;height:90px;align-items:flex-end;justify-content:center;margin:6px 0}
+#workout-concept .wp-week-track span{display:block;width:100%;max-width:44px;background:var(--wp-green);border-radius:7px 7px 3px 3px}
+#workout-concept .wp-week-bars small{font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-ex-link{border:0;background:none;padding:0;min-height:32px;display:inline-flex;align-items:center;gap:5px;text-align:left;color:inherit;font:inherit;max-width:100%;text-decoration:underline;text-decoration-color:var(--wp-line);text-underline-offset:4px}
+#workout-concept .wp-ex-link svg{flex-shrink:0;width:13px;height:13px;color:var(--wp-muted)}
+#workout-concept .wp-workout-card{display:flex;flex-direction:column;gap:8px;padding:16px;text-align:left;background:var(--wp-panel);border:1px solid var(--wp-line);border-radius:15px;width:100%;font-size:12px}
+#workout-concept .wp-workout-card>strong{font-size:15px;font-weight:600}
+#workout-concept .wp-workout-card .wp-overline{margin:0;font-size:10px}
+#workout-concept .wp-workout-card svg{flex-shrink:0}
+#workout-concept .wp-distribution{display:grid;grid-template-columns:minmax(60px,1fr) 2fr 25px;gap:12px;align-items:center;font-size:12px;margin-top:15px}
+#workout-concept .wp-distribution-track{height:6px;background:var(--wp-line);border-radius:3px;overflow:hidden}
+#workout-concept .wp-distribution-track span{display:block;height:100%;background:var(--wp-green)}
+#workout-concept .wp-first-latest{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#workout-concept .wp-first-latest>div{padding:15px;border-radius:15px;background:var(--wp-panel);border:1px solid var(--wp-line)}
+#workout-concept .wp-first-latest span{display:block;font-size:12px;color:var(--wp-muted)}
+#workout-concept .wp-first-latest strong{display:block;font-size:28px;margin:8px 0;letter-spacing:-1px}
+#workout-concept .wp-first-latest small{font-size:12px;letter-spacing:0;font-weight:400}
+#workout-concept .wp-first-latest p{font-size:11px;color:var(--wp-muted)}
+#workout-concept .wp-trend-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-top:18px}
+#workout-concept .wp-trend-bars button{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:3px;min-width:0;border-radius:8px}
+#workout-concept .wp-trend-bars button:hover{background:var(--wp-soft)}
+#workout-concept .wp-trend-bars strong{font-size:12px;font-weight:500}
+#workout-concept .wp-trend-bars small{font-size:10px;color:var(--wp-muted);margin-top:6px}
+#workout-concept .wp-trend-track{height:80px;display:flex;align-items:flex-end;width:100%;justify-content:center;margin-top:6px}
+#workout-concept .wp-trend-track span{width:100%;max-width:26px;background:var(--wp-green);border-radius:5px}
+#workout-concept .wp-set-detail{margin-top:12px;font-size:12px}
+#workout-concept .wp-set-detail summary{cursor:pointer;color:var(--wp-green);padding:8px 0}
+#workout-concept .wp-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+#workout-concept .wp-table th,#workout-concept .wp-table td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--wp-line);font-weight:400}
+#workout-concept .wp-table th{color:var(--wp-muted)}
+#workout-concept .wp-field{display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:500}
+#workout-concept .wp-field input{border:1px solid var(--wp-line);border-radius:10px;padding:12px;background:var(--wp-panel);font-size:16px;width:100%}
+#workout-concept .wp-equipment-field{border:0;padding:0;margin:12px 0 0;min-width:0}
+#workout-concept .wp-equipment-field legend{font-size:14px;font-weight:600;margin-bottom:6px}
+#workout-concept .wp-equipment-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#workout-concept .wp-equipment-grid label{display:flex;align-items:center;gap:8px;padding:12px 10px;min-height:48px;border-radius:10px;background:var(--wp-panel);border:1px solid var(--wp-line);font-size:12px}
+#workout-concept .wp-equipment-grid label:has(input:checked){background:var(--wp-soft);border-color:var(--wp-green)}
+#workout-concept .wp-equipment-grid input{accent-color:var(--wp-green);flex-shrink:0}
+#workout-concept #wp-location-error{color:var(--wp-orange);font-size:12px}
+
+#workout-concept .wp-session-card{background:var(--wp-panel);border:1px solid var(--wp-line);border-radius:15px;overflow:hidden}
+#workout-concept .wp-session-card>summary{display:block;list-style:none;padding:16px;cursor:pointer;border-radius:15px;font-size:12px}
+#workout-concept .wp-session-card>summary::-webkit-details-marker{display:none}
+#workout-concept .wp-session-card>summary::marker{content:""}
+#workout-concept .wp-session-card>summary:focus-visible{outline:3px solid var(--wp-green);outline-offset:-3px}
+#workout-concept .wp-session-card>summary strong{font-weight:600;font-size:13px}
+#workout-concept .wp-session-description{display:block;margin-top:8px;color:var(--wp-muted);line-height:1.5}
+#workout-concept .wp-session-cue{display:block;margin-top:9px;color:var(--wp-green);font-size:11px}
+#workout-concept .wp-session-chevron{display:flex;color:var(--wp-muted);flex-shrink:0}
+#workout-concept .wp-session-card[open] .wp-session-chevron{transform:rotate(180deg)}
+#workout-concept .wp-session-card:not([open]) .wp-when-open,#workout-concept .wp-session-card[open] .wp-when-closed{display:none}
+#workout-concept .wp-session-body{margin:0 16px;padding:16px 0;border-top:1px solid var(--wp-line)}
+#workout-concept .wp-session-body .wp-overline{font-size:10px;line-height:1.6}
+#workout-concept .wp-timing-note{margin-top:12px;font-size:11px}
+#workout-concept .wp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('workout-concept');
+ const screen=root.querySelector('#workout-screen');
+ const defaults={schema:2,revision:0,expandedExerciseSessions:{},day:null,progressTab:'overview',range:'all',savedWorkouts:[],placeConfigs:null,trail:[],exerciseName:null,workoutId:null,editLocation:null,confirmRemove:false,screen:'home',period:'week',goal:'fitness',location:'Home',focus:'Suggested',minutes:30,shuffle:0,index:0,results:[],feedback:'About right',edited:false,started:0,finished:0,setIndex:0,setLogs:[],clockMode:'ready',runningAt:0};
+ let s={...defaults};
+ const goals={strength:'Build strength',fitness:'General fitness',cardio:'Cardio fitness'};
+ const places={Home:{icon:'house',equipment:'Dumbbells · mat',detail:'Your familiar setup, ready when you are'},Gym:{icon:'dumbbell',equipment:'Weights · benches · cardio equipment',detail:'More equipment and room to vary your session'},Park:{icon:'trees',equipment:'Walking route · open space',detail:'An outdoor option for your next session'}};
+ const ex=(name,sets,reps,weight,history,kind='strength')=>({name,sets,reps,weight,history,kind});
+ const catalogs={
+  Home:{
+   Suggested:[ex('Goblet squat',3,10,12,'Last time: 12 kg · 3 × 10 · about right'),ex('Dumbbell Romanian deadlift',3,10,10,'Last time: 10 kg each · 3 × 10'),ex('Reverse lunge',2,8,0,'Last time: bodyweight · 2 × 8 per side'),ex('Dead bug',2,10,0,'Last time: 2 × 10 · about right')],
+   Legs:[ex('Goblet squat',3,10,12,'Last time: 12 kg · 3 × 10 · about right'),ex('Reverse lunge',3,8,0,'Last time: bodyweight · 2 × 8 per side'),ex('Dumbbell Romanian deadlift',3,10,10,'Last time: 10 kg each · 3 × 10'),ex('Standing calf raise',2,12,0,'No matching history yet')],
+   Cardio:[ex('March in place',1,5,0,'Suggested effort: easy to moderate','cardio'),ex('Low-impact step jacks',1,5,0,'No matching history yet','cardio'),ex('Side steps',1,5,0,'Suggested effort: easy to moderate','cardio'),ex('Easy march',1,3,0,'Finish at an easy pace','cardio')],
+   'Upper body':[ex('Dumbbell floor press',3,10,8,'Last time: 8 kg each · 3 × 10'),ex('One-arm dumbbell row',3,10,10,'Last time: 10 kg · 3 × 10 per side'),ex('Dumbbell curl',2,10,6,'Last time: 6 kg each · 2 × 10'),ex('Dead bug',2,10,0,'Last time: 2 × 10 · about right')]
+  },
+  Gym:{Suggested:[ex('Goblet squat',3,10,12,'Last time: 12 kg · 3 × 10 · about right'),ex('Dumbbell Romanian deadlift',3,10,10,'Last time: 10 kg each · 3 × 10'),ex('Reverse lunge',2,8,0,'Last time: bodyweight · 2 × 8 per side'),ex('Standing calf raise',2,12,0,'No matching history yet')],Legs:null,Cardio:[ex('Treadmill walk',1,5,0,'Last time: 5 minutes · comfortable','cardio'),ex('Stationary bike',1,8,0,'Last time: 8 minutes · moderate effort','cardio'),ex('Elliptical',1,5,0,'No matching history yet','cardio'),ex('Easy treadmill walk',1,3,0,'Finish at an easy pace','cardio')],'Upper body':[ex('Dumbbell bench press',3,10,8,'Last time: 8 kg each · 3 × 10'),ex('One-arm dumbbell row',3,10,10,'Last time: 10 kg · 3 × 10 per side'),ex('Seated dumbbell press',2,10,6,'Last time: 6 kg each · 2 × 10'),ex('Dumbbell curl',2,10,6,'Last time: 6 kg each · 2 × 10')]},
+  Park:{Suggested:[ex('Bodyweight squat',3,10,0,'Last time: 3 × 10 · about right'),ex('Reverse lunge',2,8,0,'Last time: 2 × 8 per side'),ex('Standing calf raise',2,12,0,'No matching history yet'),ex('Brisk walk',1,5,0,'Suggested effort: comfortable pace','cardio')],Legs:null,Cardio:[ex('Easy walk',1,5,0,'Begin at a comfortable pace','cardio'),ex('Brisk walk',1,10,0,'Last time: 10 minutes · moderate effort','cardio'),ex('Easy walk',1,5,0,'Finish at an easy pace','cardio')],'Upper body':[ex('Wall push-up',3,10,0,'No matching history yet'),ex('Standing arm circles',2,12,0,'No matching history yet'),ex('Standing overhead reach',2,10,0,'No matching history yet')]}
+ };
+ catalogs.Gym.Legs=catalogs.Gym.Suggested;catalogs.Park.Legs=catalogs.Park.Suggested.slice(0,3);
+ const icon=n=>`<i data-lucide="${n}" aria-hidden="true"></i>`;
+ function recommendation(){return nextLocation();}
+ function plan(){return equipmentPlan();}
+ function desc(e){return e.kind==='cardio'?`${e.reps} min · steady effort`:`${e.sets} ${e.sets===1?'set':'sets'} × ${e.reps} reps${e.weight?` · ${e.weight} kg`:''}`;}
+ function effortText(e){return e.effort!=null?`effort ${e.effort}/10`:e.feedback?`felt ${e.feedback.toLowerCase()}`:'effort not logged';}
+ function effortShort(e){return e.effort!=null?`${e.effort}/10`:e.feedback?e.feedback.toLowerCase():'—';}
+ const shell=(content,nav=false)=>`<div class="wp-content">${content}</div>${nav?`<nav class="wp-nav" aria-label="Main"><button data-action="home" class="${s.screen==='home'?'active':''}">${icon('house')}Today</button><button data-action="history" class="${s.screen==='history'?'active':''}">${icon('chart-no-axes-combined')}Progress</button><button data-action="manageLocations" class="${s.screen==='manageLocations'?'active':''}">${icon('map-pin')}Locations</button></nav>`:''}`;
+ const back=(action,label)=>`<div class="wp-top"><button class="wp-quiet" data-action="${action}">${icon('arrow-left')}${label}</button><span class="wp-brand">${icon('activity')}Anywhere</span></div>`;
+ function home(){const [place,why]=recommendation();const added=dayValues()[2].active;const total=dayValues().reduce((n,d)=>n+d.active,0);return shell(`
+ <div class="wp-top"><span class="wp-brand">${icon('activity')}Anywhere</span><span class="wp-date">Wed, 18 Nov</span></div>
+ <div><span class="wp-overline">Your day, your pace</span><h1>Ready when<br>you are, Nayef.</h1></div>
+ <div class="wp-streak wp-row"><div class="wp-flex"><span class="wp-flame">${icon('flame')}</span><div><strong>${s.finished?3:2}-day streak</strong><small>${s.finished?'You showed up today.':'Mon & Tue · keep it going today'}</small></div></div><div class="wp-days" aria-label="Monday and Tuesday completed${s.finished?', Wednesday completed':''}">${['M','T','W','T','F'].map((d,i)=>`<span class="wp-day ${i<2||i===2&&s.finished?'done':''} ${i===2?'today':''}">${d}</span>`).join('')}</div></div>
+ <section class="wp-panel" aria-label="Workout time"><div class="wp-row"><span class="wp-label">Active workout time</span><div class="wp-segment"><button data-period="day" aria-pressed="${s.period==='day'}">Today</button><button data-period="week" aria-pressed="${s.period==='week'}">Week</button></div></div><div class="wp-metric">${mins(s.period==='week'?total:added)}<span> min</span></div><p class="wp-muted">${s.period==='week'?`${Math.abs(Math.round(total-45))} min ${total>=45?'more':'less'} than last week by Wednesday`:`${Math.round(38-added)>0?Math.round(38-added)+' min less':'More time'} than yesterday`}</p>${dayChart()}</section>
+ ${lastWorkoutSummary()}
+ <div><section class="wp-rec"><span class="wp-overline">Recommended next location</span><h3>${place}</h3><p>${why}</p></section><label class="wp-goal">Your goal <select id="wp-goal" aria-label="Main fitness goal">${Object.entries(goals).map(([k,v])=>`<option value="${k}" ${s.goal===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
+ <div class="wp-bottom"><button class="wp-primary" data-action="locations">${icon('play')}Start workout</button></div>`,true);}
+ function locations(){const [recommended,why]=recommendation();return shell(`${back('home','Today')}<div><span class="wp-overline">Step 1 · Your space</span><h1>Where are we<br>working out?</h1><p class="wp-subtitle">Choose one of your saved locations.</p></div><div class="wp-stack">${Object.entries(places).sort(([a],[b])=>a===recommended?-1:b===recommended?1:0).map(([name,p])=>`<button class="wp-location ${name===recommended?'recommended':''}" data-location="${esc(name)}"><span class="wp-icon">${icon(p.icon)}</span><span style="flex:1">${name===recommended?'<span class="wp-badge">Suggested for today</span>':''}<strong>${esc(name)}</strong><small>${esc(p.equipment)}</small></span>${icon('chevron-right')}</button>`).join('')}</div><div class="wp-note">${why}</div><button class="wp-quiet" data-action="manageLocations">Manage locations &amp; equipment</button>`);}
+ function sessionTitle(){return s.focus==='Cardio'?'Cardio at your pace':s.focus==='Upper body'?'Upper-body strength':s.focus==='Legs'?'Legs, today':'Today’s lower-body session';}
+ function preview(){const a=plan();return shell(`${back('locations','Locations')}<div><span class="wp-overline">${esc(s.location)} · Your plan</span><h1>${sessionTitle()}</h1><p class="wp-subtitle">${s.focus==='Suggested'?'Your last session was upper body. Today gives your lower body the focus.':`Refreshed for your ${s.focus.toLowerCase()} focus and ${s.minutes}-minute window.`}</p></div><section><span class="wp-label">Time available</span><div class="wp-chips">${[20,30,45].map(n=>`<button class="wp-chip" data-minutes="${n}" aria-pressed="${s.minutes===n}">${n} min</button>`).join('')}</div></section><section><span class="wp-label">Make it your kind of day</span><div class="wp-chips">${['Suggested','Legs','Cardio','Upper body'].map(f=>`<button class="wp-chip" data-focus="${f}" aria-pressed="${s.focus===f}">${f==='Suggested'?'For me':f==='Legs'?'Focus on legs':f==='Cardio'?'Mainly cardio':f}</button>`).join('')}</div></section><section aria-live="polite"><div class="wp-row"><h3>${a.length} exercises</h3><button class="wp-quiet" data-action="shuffle">${icon('shuffle')}Reshuffle</button></div><p class="wp-muted">Includes time for warm-up and transitions.</p><ol class="wp-plan-list">${a.map((e,i)=>`<li class="wp-exercise-row"><span class="wp-order">${String(i+1).padStart(2,'0')}</span><div><strong>${e.name}</strong><small>${desc(e)}</small></div></li>`).join('')}</ol></section><div class="wp-bottom"><button class="wp-primary" data-action="begin" ${a.length?'':'disabled'}>${icon('play')}Start this session</button><p class="wp-muted" style="text-align:center;font-size:11px">You’ll see a demo and suggestion before each exercise.</p></div>`);}
+ function exercise(){const a=plan(),e=a[s.index];const resting=s.clockMode.startsWith('rest'),running=['work','rest'].includes(s.clockMode);const times=currentLogs();const count=e.sets;const clock=resting?Math.max(0,60000-(times[s.setIndex-1]?.restMs||0)):(times[s.setIndex]?.workMs||0);const adjusted=e.weight?`${e.weight} kg`:e.kind==='cardio'?'Steady':'Bodyweight';return shell(`${back('overview','Session')}<div class="wp-row"><span class="wp-overline" style="margin:0">Exercise ${s.index+1} of ${a.length}</span><span class="wp-timer" id="wp-elapsed">${elapsed()} active</span></div><div><h1>${e.name}</h1><p class="wp-subtitle">${e.history}</p></div><div class="wp-media" role="img" aria-label="Placeholder for a large looping demonstration of ${e.name}"><span class="wp-media-tag">Looping exercise demonstration</span><span class="wp-play">${icon('repeat-2')}</span><p>${e.name}</p><small>Exercise GIF goes here</small></div><div class="wp-prescription"><div><strong>${s.setIndex+1}<span style="font-size:15px;color:var(--wp-muted)"> / ${count}</span></strong><small>${e.kind==='cardio'?'block':'set'}</small></div><div><strong>${e.reps}</strong><small>${e.kind==='cardio'?'planned minutes':'reps per set'}</small></div><div><strong style="font-size:${e.weight?'27':'16'}px">${adjusted}</strong><small>${e.weight?'suggested load':'suggested effort'}</small></div></div><div><p class="wp-player-label">${resting?`Rest before set ${s.setIndex+1}${running?'':' · paused'}`:s.clockMode==='ready'?(s.setIndex>0?`Rest done · ready for set ${s.setIndex+1}`:'Ready when you are'):running?'Set time · recording':'Set time · paused'}</p><div class="wp-live-clock" id="wp-set-clock">${formatTime(clock,resting)}</div></div><div class="wp-player-controls"><button class="wp-primary" data-action="toggle-clock">${icon(running?'pause':'play')}${running?'Pause':resting?'Resume rest':s.clockMode==='work-paused'?'Resume set':'Start set'}</button><button class="wp-chip" data-action="previous-set" ${s.setIndex===0?'disabled':''}>${icon('skip-back')}Back</button><button class="wp-chip" data-action="next-set" ${resting||s.setIndex===count-1||!(times[s.setIndex]?.workMs>0)?'disabled':''}>Next set${icon('skip-forward')}</button><button class="wp-chip wp-finish" data-action="finish-exercise" ${times.some(l=>l.workMs>0)?'':'disabled'}>${icon('check')}Finish exercise</button></div><p class="wp-muted" style="font-size:11px;text-align:center">${resting?'Rest time is recorded separately. Start the next set when the countdown finishes.':'Next starts a 60-second rest. Back clears the previous set and any later attempt so you can redo it.'}</p>`);}
+ function review(){const e=plan()[s.index],logs=currentLogs(),completed=logs.filter(l=>l.workMs>0);return shell(`${back('exercise','Exercise')}<div><div class="wp-success">${icon('check')}</div><span class="wp-overline">Exercise finished</span><h1>Nice work.</h1><p class="wp-subtitle">${e.name}</p></div><section class="wp-panel"><span class="wp-overline">Your recorded sets</span><h2>${completed.length} of ${e.sets} ${e.kind==='cardio'?'blocks':'sets'} recorded</h2><ul class="wp-set-times">${completed.map((l,i)=>`<li><span>Set ${i+1}</span><span>${formatTime(l.workMs)} active · ${formatTime(l.restMs)} rest</span></li>`).join('')}</ul><p class="wp-muted" style="margin-top:12px">${e.kind==='cardio'?'Steady effort':`${e.reps} reps per set${e.weight?` · ${e.weight} kg`:''}`}</p>${e.kind==='cardio'?'':`<button class="wp-quiet" data-action="edit">${icon('pencil')}Edit reps or weight</button>${s.edited?`<div class="wp-edit"><label>Reps per set<input id="wp-reps" type="number" min="1" max="100" value="${e.reps}"></label><label>Weight kg<input id="wp-weight" type="number" min="0" max="500" step="0.5" value="${e.weight}"></label></div>`:''}`}<p class="wp-muted" style="margin-top:8px">Confirm the reps and weight match what you completed.</p></section><section><h3>How did it feel?</h3><div class="wp-feedback">${['Too easy','About right','Too hard'].map(f=>`<button class="wp-chip" data-feedback="${f}" aria-pressed="${s.feedback===f}">${f}</button>`).join('')}</div></section><div class="wp-bottom"><button class="wp-primary" data-action="save-result">${s.index===plan().length-1?'Finish workout':'Save & next exercise'}${icon('arrow-right')}</button></div>`);}
+ function overview(){return shell(`${back('exercise','Continue')}<div><span class="wp-overline">Session in progress · ${esc(s.location)}</span><h1>Your workout.</h1><p class="wp-subtitle">${s.results.length} of ${plan().length} exercises completed.</p></div><ol class="wp-plan-list">${plan().map((e,i)=>`<li class="wp-exercise-row"><span class="wp-order">${i+1}</span><div><strong>${e.name}</strong><small>${i<s.index?'Completed':i===s.index?(currentLogs().some(l=>l.workMs>0)?'In progress':'Up next'):desc(e)}</small></div>${i<s.index?`<span class="wp-check">${icon('check')}</span>`:''}</li>`).join('')}</ol><div class="wp-bottom"><button class="wp-primary" data-action="exercise">Continue workout${icon('arrow-right')}</button><button class="wp-quiet" data-action="end-early">${s.results.length?'End workout here':'Leave without saving'}</button><p class="wp-muted wp-end-early">${s.results.length?'Completed exercises are saved. Finish the current exercise first to keep its sets.':currentLogs().some(l=>l.workMs>0)?'Sets on this exercise are only kept once you finish it.':'Nothing has been recorded yet.'}</p></div>`);}
+ function complete(){return shell(`<div class="wp-top"><span class="wp-brand">${icon('activity')}Anywhere</span><span class="wp-date">Session saved</span></div><div><div class="wp-success">${icon('check')}</div><span class="wp-overline">You made time for yourself</span><h1>Workout<br>complete.</h1><p class="wp-subtitle">${sessionTitle()} · ${esc(s.location)}</p></div><div class="wp-panel wp-prescription"><div><strong>${s.results.length}</strong><small>exercises</small></div><div><strong>${s.results.reduce((n,e)=>n+e.sets,0)}</strong><small>sets / blocks</small></div><div><strong style="font-size:21px">${elapsed()}</strong><small>active time</small></div></div><p class="wp-muted">Rest recorded separately: ${formatTime(sessionTimes().rest)}. Pauses are excluded.</p><div class="wp-streak wp-flex"><span class="wp-flame">${icon('flame')}</span><div><strong>3-day streak</strong><small>Another day you showed up.</small></div></div><ol class="wp-plan-list">${s.results.map(e=>`<li class="wp-exercise-row"><span class="wp-icon">${icon('check')}</span><div><strong>${e.name}</strong><small>${desc(e)} · ${e.feedback.toLowerCase()}</small></div></li>`).join('')}</ol><div class="wp-bottom"><button class="wp-primary" data-action="home">Back to your dashboard${icon('arrow-right')}</button><button class="wp-quiet" data-action="reset">Restart prototype</button></div>`);}
+ function history(){return progress();}
+ function formatTime(ms,ceil=false){const seconds=Math.max(0,(ceil?Math.ceil:Math.floor)(ms/1000));return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}
+ function currentLogs(){const logs=s.setLogs.map(l=>({...l}));const i=s.clockMode==='rest'?s.setIndex-1:s.setIndex;if(['work','rest'].includes(s.clockMode)&&s.runningAt){while(logs.length<=i)logs.push({workMs:0,restMs:0});const delta=Math.max(0,Date.now()-s.runningAt);if(s.clockMode==='rest')logs[i].restMs=Math.min(60000,logs[i].restMs+delta);else logs[i].workMs+=delta;}return logs;}
+ function settleClock(){s.setLogs=currentLogs();s.runningAt=0;}
+ function sessionTimes(){const all=[...s.results.flatMap(e=>e.logs||[]),...(s.finished?[]:currentLogs())];return all.reduce((t,l)=>({work:t.work+l.workMs,rest:t.rest+l.restMs}),{work:0,rest:0});}
+ function elapsed(){return formatTime(sessionTimes().work);}
+ function resetExercise(){s.setIndex=0;s.setLogs=[];s.clockMode='ready';s.runningAt=0;}
+ function finishWorkout(){s.finished=Date.now();const totals=sessionTimes();s.savedWorkouts=[...(s.savedWorkouts||[]),{id:'u'+s.finished,date:today,location:s.location,title:sessionTitle(),active:totals.work/60000,rest:totals.rest/60000,exercises:s.results.map(e=>({...e,minutes:e.kind==='cardio'?e.reps:null,effort:null}))}].slice(-10);s.screen='complete';resetExercise();}
+ function render(){const views={home,locations,preview,exercise,review,overview,complete,history,workoutDetail,exerciseDetail,manageLocations,locationEditor};screen.className=s.screen==='exercise'?'wp-playing':'';screen.innerHTML=(views[s.screen]||home)();linkExerciseNames();if(globalThis.lucide)globalThis.lucide.createIcons({attrs:{width:18,height:18}});}
+ function persist(){s.revision=(s.revision||0)+1;if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{prototype:'Workout Plan Anywhere',mainGoal:goals[s.goal],location:s.location,focus:s.focus,minutes:s.minutes,screen:s.screen,completion:'per-set start/pause/resume, next with rest, back erases previous set and later attempt, finish exercise',activeSeconds:Math.floor(sessionTimes().work/1000)},privateContent:JSON.parse(JSON.stringify(s))}).catch(()=>{});}
+ function restore(value,initial=false){const p=value?.privateContent;if(!initial&&(p?.revision||0)<=(s.revision||0))return false;if(!p||p.schema!==2||!goals[p.goal]||!['Suggested','Legs','Cardio','Upper body'].includes(p.focus)||![20,30,45].includes(p.minutes))return;s={...defaults,...p};s.placeConfigs=Array.isArray(p.placeConfigs)&&p.placeConfigs.length?p.placeConfigs:initialPlaces.map(p=>({...p,gear:[...p.gear]}));s.savedWorkouts=Array.isArray(p.savedWorkouts)?p.savedWorkouts:[];s.trail=Array.isArray(p.trail)?p.trail:[];syncPlaces();if(!places[s.location])s.location=Object.keys(places)[0];if(!Array.isArray(s.results)||!Array.isArray(s.setLogs)||s.index<0||s.index>=Math.max(1,plan().length)){s.index=0;resetExercise();}return true;}
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const gearOptions=['Dumbbells','Kettlebell','Barbell','Bench','Mat','Resistance bands','Treadmill','Stationary bike','Elliptical','Walking route','Open space','Wall'];
+ const initialPlaces=[{name:'Home',icon:'house',gear:['Dumbbells','Mat']},{name:'Gym',icon:'dumbbell',gear:['Dumbbells','Barbell','Bench','Mat','Treadmill','Stationary bike','Elliptical']},{name:'Park',icon:'trees',gear:['Walking route','Open space']}];
+ const today='2026-11-18';
+ const record=(name,sets,reps,weight,effort,minutes=null)=>({name,sets,reps,weight,effort,kind:minutes===null?'strength':'cardio',minutes});
+ const lower=w=>[record('Goblet squat',3,10,w, w===8?8:7),record('Dumbbell Romanian deadlift',3,10,w===8?8:10,7),record('Reverse lunge',2,8,0,7)];
+ const upper=w=>[record('Dumbbell bench press',3,10,w,7),record('One-arm dumbbell row',3,10,w+2,7),record('Dumbbell curl',2,10,w-2,7)];
+ const baseHistory=[
+ {id:'h01',date:'2026-10-21',location:'Home',title:'Full-body strength',active:30,rest:9,exercises:lower(8)},
+ {id:'h02',date:'2026-10-24',location:'Gym',title:'Upper-body strength',active:30,rest:8,exercises:upper(6)},
+ {id:'h03',date:'2026-10-27',location:'Park',title:'Outdoor cardio',active:24,rest:2,exercises:[record('Easy walk',1,5,0,3,5),record('Brisk walk',1,14,0,5,14),record('Easy march',1,5,0,3,5)]},
+ {id:'h04',date:'2026-10-30',location:'Home',title:'Lower-body strength',active:34,rest:10,exercises:lower(10)},
+ {id:'h05',date:'2026-11-02',location:'Gym',title:'Upper-body strength',active:28,rest:8,exercises:upper(6)},
+ {id:'h06',date:'2026-11-04',location:'Home',title:'Lower-body strength',active:32,rest:9,exercises:lower(10)},
+ {id:'h07',date:'2026-11-07',location:'Park',title:'Outdoor cardio',active:25,rest:2,exercises:[record('Easy walk',1,5,0,3,5),record('Brisk walk',1,15,0,5,15),record('Easy march',1,5,0,3,5)]},
+ {id:'h08',date:'2026-11-09',location:'Home',title:'Lower-body strength',active:25,rest:8,exercises:lower(10)},
+ {id:'h09',date:'2026-11-10',location:'Gym',title:'Upper-body strength',active:20,rest:7,exercises:upper(8)},
+ {id:'h10',date:'2026-11-12',location:'Home',title:'Lower-body strength',active:32,rest:9,exercises:lower(12)},
+ {id:'h11',date:'2026-11-16',location:'Home',title:'Full-body strength',active:32,rest:9,exercises:[...lower(12),record('Dead bug',2,10,0,6)]},
+ {id:'h12',date:'2026-11-17',location:'Gym',title:'Upper-body strength',active:38,rest:10,exercises:[...upper(8),record('Seated dumbbell press',2,10,6,7)]}
+ ];
+ function rows(){return [...baseHistory,...(s.savedWorkouts||[])].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));}
+ function fmtDate(d){return new Date(d+'T12:00:00+04:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Dubai'});}
+ function mins(n){return n>0&&n<1?'<1':String(Math.round(n));}
+ function byExercise(name){return rows().flatMap(w=>w.exercises.filter(e=>e.name===name).map(e=>({...e,workout:w}))).reverse();}
+ function exNames(){return [...new Set([...Object.values(catalogs).flatMap(c=>Object.values(c).flat()).map(e=>e.name),...rows().flatMap(w=>w.exercises.map(e=>e.name))])].sort();}
+ function exLink(name){return `<button class="wp-ex-link" data-exercise="${esc(name)}" aria-label="View history for ${esc(name)}">${esc(name)}${icon('chevron-right')}</button>`;}
+ function syncPlaces(){for(const k of Object.keys(places))delete places[k];for(const p of s.placeConfigs||initialPlaces)places[p.name]={...p,equipment:p.gear.length?p.gear.join(' · '):'Bodyweight only'};}
+ function equipmentPlan(){const gear=new Set(places[s.location]?.gear||[]);const defaultKey=s.location==='Gym'?'Gym':s.location==='Park'?'Park':'Home';let pool=[...catalogs[defaultKey][s.focus],...catalogs.Home[s.focus],...catalogs.Park[s.focus],...catalogs.Gym[s.focus]];const seen=new Set();pool=pool.filter(e=>{if(seen.has(e.name))return false;seen.add(e.name);const n=e.name;const required=[];if(/dumbbell|goblet/i.test(n))required.push('Dumbbells');if(/bench/i.test(n))required.push('Bench');if(/dead bug/i.test(n))required.push('Mat');if(/treadmill/i.test(n))required.push('Treadmill');if(/stationary bike/i.test(n))required.push('Stationary bike');if(/elliptical/i.test(n))required.push('Elliptical');if(/wall/i.test(n))required.push('Wall');if(/walk/i.test(n)&&!/treadmill/i.test(n))required.push('Walking route');return required.every(g=>gear.has(g));});if(s.shuffle%2&&pool.length>1)[pool[0],pool[1]]=[pool[1],pool[0]];const count=s.minutes===20?3:4;pool=pool.slice(0,count).map(e=>({...e,sets:e.kind==='cardio'?1:s.minutes===20?2:3}));if(s.focus==='Cardio'&&pool.length)pool=pool.map(e=>({...e,reps:Math.floor((s.minutes-6)/pool.length)}));return pool;}
+ function nextLocation(){const values=Object.values(places);const cardio=s.goal==='cardio'||(s.finished&&s.focus!=='Cardio'&&s.goal!=='strength');const picked=values.find(p=>p.gear.includes(cardio?'Walking route':'Dumbbells'))||values[0];return [picked.name,cardio?'A cardio option to balance your recent strength sessions. This location has equipment or space for today’s plan.':'Your recent sessions and goal suggest a strength session. This location supports the suggested exercises.'];}
+ function dayValues(){return Array.from({length:7},(_,i)=>{const date='2026-11-'+(16+i);const ws=rows().filter(w=>w.date===date);return {date,active:ws.reduce((n,w)=>n+w.active,0),rest:ws.reduce((n,w)=>n+w.rest,0),count:ws.length,future:i>2};});}
+ function dayText(i){const d=dayValues()[i];return `${fmtDate(d.date)} · ${d.future?'Not yet':`${mins(d.active)} min active · ${mins(d.rest)} min rest · ${d.count} workout${d.count===1?'':'s'}`}`;}
+ function dayChart(){return `<div class="wp-chart wp-day-chart" role="group" aria-label="Daily workout time. Hover, focus or tap a day">${dayValues().map((d,i)=>`<button class="wp-bar-col wp-day-button" data-day="${i}" aria-label="${dayText(i)}" aria-pressed="${s.day===i}"><span class="wp-bar ${d.future?'future':''}" style="height:${Math.max(3,Math.min(48,d.active*1.2))}px"></span><span>${['M','T','W','T','F','S','S'][i]}</span></button>`).join('')}</div><p id="wp-day-detail" class="wp-day-detail" aria-live="polite">${s.day===null?'Hover or tap a day for its time.':dayText(s.day)}</p>`;}
+ function chooseDay(i){s.day=i;const el=root.querySelector('#wp-day-detail');if(el)el.textContent=dayText(i);root.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===i)));}
+ function workoutCard(w){return `<button class="wp-workout-card" data-workout="${esc(w.id)}"><span class="wp-row"><span class="wp-overline">${fmtDate(w.date)} · ${esc(w.location)}</span>${icon('chevron-right')}</span><strong>${esc(w.title)}</strong><span class="wp-muted">${mins(w.active)} min active · ${mins(w.rest)} min rest · ${w.exercises.length} exercises</span></button>`;}
+ function filteredRows(){const cutoff=s.range==='7'?'2026-11-12':s.range==='28'?'2026-10-22':'0000';return rows().filter(w=>w.date>=cutoff);}
+ function progress(){const ws=filteredRows();const total=rows().length;const next=Math.ceil((total+1)/5)*5;const remaining=next-total;const names=[...new Set(ws.flatMap(w=>w.exercises.map(e=>e.name)))].sort();const active=ws.reduce((n,w)=>n+w.active,0),rest=ws.reduce((n,w)=>n+w.rest,0);const workouts=ws.length;const squat=byExercise('Goblet squat'),firstSquat=squat[0],lastSquat=squat[squat.length-1];let content='';
+ if(s.progressTab==='overview'){const weeks=['2026-10-19','2026-10-26','2026-11-02','2026-11-09','2026-11-16'].map((start,i)=>({label:['19 Oct','26 Oct','2 Nov','9 Nov','16 Nov'][i],value:ws.filter(w=>w.date>=start&&w.date<(['2026-10-26','2026-11-02','2026-11-09','2026-11-16','2026-11-23'][i])).reduce((n,w)=>n+w.active,0)}));const max=Math.max(1,...weeks.map(w=>w.value));const counts={};for(const w of ws)counts[w.location]=(counts[w.location]||0)+1;content=`<section class="wp-rec"><span class="wp-overline">Your next milestone</span><h2>${remaining} more to ${next} workouts.</h2><p>You’ve logged ${total} sessions. Keep building the habit, then use your next ${remaining} sessions to check how your reps, load and effort are changing.</p><div class="wp-milestone-track"><span style="width:${total/next*100}%"></span></div><p>${total} / ${next} sessions · a milestone at your pace</p></section><div class="wp-stat-grid"><div><span>Workouts</span><strong>${workouts}</strong></div><div><span>Active time</span><strong>${mins(active)}<small> min</small></strong></div><div><span>Rest time</span><strong>${mins(rest)}<small> min</small></strong></div><div><span>Sets / blocks</span><strong>${ws.reduce((n,w)=>n+w.exercises.reduce((a,e)=>a+e.sets,0),0)}</strong></div></div><section><div class="wp-row"><h3>Time you put in</h3><span class="wp-muted" style="font-size:11px">Active minutes</span></div><div class="wp-week-bars">${weeks.map(w=>`<div><span>${mins(w.value)}</span><span class="wp-week-track"><span style="height:${Math.max(2,w.value/max*90)}px"></span></span><small>${w.label}</small></div>`).join('')}</div><p class="wp-muted" style="font-size:11px">Week starting · current week is through Wednesday.</p></section><section class="wp-panel"><span class="wp-overline">A change worth noticing</span><h3>${exLink('Goblet squat')}</h3><div class="wp-compare"><div><span>Load</span><strong>${firstSquat.weight} → ${lastSquat.weight}<small> kg</small></strong></div><div><span>Sets × reps</span><strong>${firstSquat.sets}×${firstSquat.reps} → ${lastSquat.sets}×${lastSquat.reps}</strong></div><div><span>Effort</span><strong>${effortShort(firstSquat)} → ${effortShort(lastSquat)}</strong></div></div><p class="wp-muted" style="margin-top:10px;font-size:11px">First to latest across all history. A change in recorded load is not a measured change in strength.</p></section><section><h3>Where you train</h3>${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([loc,n])=>`<div class="wp-distribution"><span>${esc(loc)}</span><span class="wp-distribution-track"><span style="width:${n/Math.max(1,workouts)*100}%"></span></span><strong>${n}</strong></div>`).join('')}</section><button class="wp-chip wp-chip-wide" data-progress-tab="workouts">Explore all your workouts${icon('arrow-right')}</button>`;}
+ else if(s.progressTab==='workouts')content=`<div class="wp-row"><h3>${ws.length} workouts</h3><span class="wp-muted" style="font-size:11px">Newest first</span></div><div class="wp-stack">${ws.map(workoutCard).join('')}</div>`;
+ else content=`<p class="wp-muted">Open an exercise to compare your first, latest and best recorded performance.</p><div>${names.map(name=>{const h=byExercise(name),a=h[0],b=h[h.length-1];return `<div class="wp-exercise-row"><span class="wp-icon">${icon(a.kind==='cardio'?'footprints':'dumbbell')}</span><div style="flex:1;min-width:0"><strong>${exLink(name)}</strong><small>${h.length} sessions · ${a.kind==='cardio'?`${a.minutes} → ${b.minutes} min`:a.weight||b.weight?`${a.weight} → ${b.weight} kg`:`${a.sets} × ${a.reps} → ${b.sets} × ${b.reps} reps`}</small></div></div>`;}).join('')}</div>`;
+ return shell(`${back('home','Today')}<div><span class="wp-overline">Your progress</span><h1>See what’s<br>changing.</h1></div><div class="wp-progress-tabs" role="group" aria-label="Progress views">${['overview','workouts','exercises'].map(t=>`<button class="wp-chip" data-progress-tab="${t}" aria-pressed="${s.progressTab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><label class="wp-filter">Show <select id="wp-range" aria-label="Progress date range"><option value="7" ${s.range==='7'?'selected':''}>Last 7 days</option><option value="28" ${s.range==='28'?'selected':''}>Last 4 weeks</option><option value="all" ${s.range==='all'?'selected':''}>All history</option></select></label>${content}`,true);}
+ function workoutDetail(){const w=rows().find(w=>w.id===s.workoutId);if(!w)return shell(`${back('go-back','Back')}<h1>Workout not found.</h1>`);return shell(`${back('go-back','Back')}<div><span class="wp-overline">${fmtDate(w.date)} · ${esc(w.location)}</span><h1>${esc(w.title)}</h1></div><div class="wp-stat-grid"><div><span>Active time</span><strong>${mins(w.active)}<small> min</small></strong></div><div><span>Rest time</span><strong>${mins(w.rest)}<small> min</small></strong></div></div><section><h3>What you completed</h3><div class="wp-stack" style="margin-top:12px">${w.exercises.map(e=>`<section class="wp-panel"><h3>${exLink(e.name)}</h3><p class="wp-muted">${e.kind==='cardio'?`${e.minutes} minutes`:`${e.sets} × ${e.reps} reps · ${e.weight?e.weight+' kg':'bodyweight'}`} · ${effortText(e)}</p><details class="wp-set-detail"><summary>Set details</summary><div class="wp-table-wrap"><table class="wp-table"><thead><tr><th>Set</th><th>${e.kind==='cardio'?'Minutes':'Reps'}</th><th>${e.kind==='cardio'?'Effort':'Load'}</th></tr></thead><tbody>${Array.from({length:e.sets},(_,i)=>`<tr><td>${i+1}</td><td>${e.kind==='cardio'?e.minutes:e.reps}</td><td>${e.kind==='cardio'?effortShort(e):e.weight?e.weight+' kg':'Bodyweight'}</td></tr>`).join('')}</tbody></table></div>${e.logs?`<p class="wp-muted">${e.logs.map((l,i)=>`Set ${i+1}: ${formatTime(l.workMs)} active / ${formatTime(l.restMs)} rest`).join(' · ')}</p>`:''}</details></section>`).join('')}</div></section>`);}
+ function exerciseDetail(){const h=byExercise(s.exerciseName);if(!h.length)return shell(`${back('go-back','Back')}<div><span class="wp-overline">Exercise history</span><h1>${esc(s.exerciseName)}</h1></div><div class="wp-panel"><h2>Your first entry is ahead.</h2><p class="wp-muted">Once you log this exercise, your sets, weight, effort and time will appear here.</p></div>`);const first=h[0],last=h[h.length-1],cardio=first.kind==='cardio',loaded=h.some(e=>e.weight>0);const metric=cardio?'minutes':loaded?'weight':'reps';const unit=cardio?'min':loaded?'kg':'reps / set';const best=Math.max(...h.map(e=>e[metric]||0));const delta=(last[metric]||0)-(first[metric]||0);const min=0,max=Math.max(1,best);return shell(`${back('go-back','Back')}<div><span class="wp-overline">Exercise history · ${h.length} sessions</span><h1>${esc(s.exerciseName)}</h1><p class="wp-subtitle">${fmtDate(first.workout.date)} — ${fmtDate(last.workout.date)}</p></div><div class="wp-first-latest"><div><span>Started at</span><strong>${first[metric]} <small>${unit}</small></strong><p>${cardio?'':first.sets+' × '+first.reps+' reps · '}${effortText(first)}</p></div><div><span>Latest</span><strong>${last[metric]} <small>${unit}</small></strong><p>${cardio?'':last.sets+' × '+last.reps+' reps · '}${effortText(last)}</p></div></div><div class="wp-note">${delta>0?'+':''}${delta} ${unit} recorded since your first session. Best recorded: ${best} ${unit}.${loaded?' Compare sets, reps and effort alongside load.':''}</div><section><h3>${cardio?'Duration':loaded?'Recorded load':'Reps per set'} over time</h3><div class="wp-trend-bars">${h.map(e=>`<button data-expand-session="${esc(e.workout.id)}" aria-label="${fmtDate(e.workout.date)}: ${e[metric]} ${unit}; expand session details here"><strong>${e[metric]}</strong><span class="wp-trend-track"><span style="height:${Math.max(3,(e[metric]-min)/max*80)}px"></span></span><small>${fmtDate(e.workout.date)}</small></button>`).join('')}</div></section><section><h3>Every recorded session</h3><div class="wp-stack" style="margin-top:12px">${[...h].reverse().map(exerciseSessionCard).join('')}</div></section>`);}
+ function manageLocations(){return shell(`${back('home','Today')}<div><span class="wp-overline">Your spaces</span><h1>Anywhere<br>starts here.</h1><p class="wp-subtitle">Save a place and the equipment you can use there.</p></div><div class="wp-stack">${Object.values(places).map(p=>`<button class="wp-location" data-edit-location="${esc(p.name)}"><span class="wp-icon">${icon(p.icon)}</span><span style="flex:1;min-width:0"><strong>${esc(p.name)}</strong><small>${esc(p.equipment)}</small></span>${icon('pencil')}</button>`).join('')}</div><button class="wp-primary" data-action="new-location">${icon('plus')}Add location</button>`,true);}
+ function locationEditor(){const p=(s.placeConfigs||initialPlaces).find(p=>p.name===s.editLocation);return shell(`${back('manageLocations','Locations')}<div><span class="wp-overline">${p?'Edit your space':'A new space'}</span><h1>${p?'Make it yours.':'Where else<br>do you train?'}</h1></div><form id="wp-location-form" class="wp-stack"><label class="wp-field">Location name<input name="locationName" required maxlength="40" value="${esc(p?.name||'')}" placeholder="e.g. Office gym" autocomplete="off"></label><fieldset class="wp-equipment-field"><legend>Available equipment</legend><p class="wp-muted">Bodyweight is always available.</p><div class="wp-equipment-grid">${gearOptions.map(g=>`<label><input type="checkbox" name="gear" value="${g}" ${p?.gear.includes(g)?'checked':''}><span>${g}</span></label>`).join('')}</div></fieldset><p id="wp-location-error" role="alert"></p><button class="wp-primary" type="button" data-action="save-location">${icon('check')}Save location</button>${p&&(s.placeConfigs||initialPlaces).length>1?(s.confirmRemove?`<div class="wp-confirm" role="group" aria-label="Confirm removal">Remove ${esc(p.name)} from your locations? Workouts you logged there stay in your history.<div class="wp-chips"><button class="wp-chip" type="button" data-action="confirm-remove">Yes, remove</button><button class="wp-chip" type="button" data-action="cancel-remove" aria-pressed="true">Keep it</button></div></div>`:`<button class="wp-quiet wp-danger" type="button" data-action="remove-location">${icon('trash-2')}Remove this location</button>`):''}</form>`);}
+ function openDetail(screenName,key,value){if(['work','rest'].includes(s.clockMode)){settleClock();s.clockMode+='-paused';}s.trail=[...(s.trail||[]),{screen:s.screen,exerciseName:s.exerciseName,workoutId:s.workoutId}].slice(-12);s[key]=value;s.screen=screenName;}
+ function linkExerciseNames(){for(const el of screen.querySelectorAll('h1,h2,h3,strong,.wp-subtitle')){if(el.closest('button')||el.querySelector('button')||s.screen==='exerciseDetail')continue;const name=el.textContent.trim();if(exNames().includes(name))el.innerHTML=exLink(name);}}
+ root.addEventListener('pointerover',e=>{const b=e.target.closest('[data-day]');if(b&&e.pointerType!=='touch')chooseDay(Number(b.dataset.day));});
+ root.addEventListener('focusin',e=>{const b=e.target.closest('[data-day]');if(b)chooseDay(Number(b.dataset.day));});
+ root.addEventListener('change',e=>{if(e.target.id==='wp-range'){s.range=e.target.value;render();persist();}});
+ function saveLocation(){const form=root.querySelector('#wp-location-form');if(!form||!form.reportValidity())return;const data=new FormData(form),name=String(data.get('locationName')||'').trim().replace(/\s+/g,' ');const error=root.querySelector('#wp-location-error');if(!name){error.textContent='Give this location a name.';return;}if((s.placeConfigs||initialPlaces).some(p=>p.name.toLowerCase()===name.toLowerCase()&&p.name!==s.editLocation)){error.textContent='You already have a location with this name.';return;}const gear=data.getAll('gear').filter(g=>gearOptions.includes(g));const existing=(s.placeConfigs||initialPlaces).find(p=>p.name===s.editLocation);const p={name,gear,icon:existing?.icon||(gear.includes('Walking route')?'trees':'map-pin')};s.placeConfigs=existing?s.placeConfigs.map(x=>x.name===s.editLocation?p:x):[...(s.placeConfigs||initialPlaces),p];if(s.location===s.editLocation)s.location=name;syncPlaces();s.screen='manageLocations';render();persist();}
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#wp-location-form input[name=locationName]')){e.preventDefault();saveLocation();}});
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.type==='submit'&&b.closest('#wp-location-form')){e.stopImmediatePropagation();return;}let handled=true;if(b.dataset.day!==undefined){chooseDay(Number(b.dataset.day));persist();e.stopImmediatePropagation();return;}else if(b.dataset.progressTab){s.progressTab=b.dataset.progressTab;if(s.progressTab==='workouts')s.range='all';}else if(b.dataset.workout)openDetail('workoutDetail','workoutId',b.dataset.workout);else if(b.dataset.exercise)openDetail('exerciseDetail','exerciseName',b.dataset.exercise);else if(b.dataset.editLocation){s.editLocation=b.dataset.editLocation;s.confirmRemove=false;s.screen='locationEditor';}else if(b.dataset.action==='remove-location'){s.confirmRemove=true;}else if(b.dataset.action==='cancel-remove'){s.confirmRemove=false;}else if(b.dataset.action==='confirm-remove'){const gone=s.editLocation;s.placeConfigs=(s.placeConfigs||initialPlaces).filter(x=>x.name!==gone);syncPlaces();if(s.location===gone)s.location=Object.keys(places)[0];s.editLocation=null;s.confirmRemove=false;s.screen='manageLocations';}else if(b.dataset.action==='save-location'){e.stopImmediatePropagation();saveLocation();return;}else if(b.dataset.action==='new-location'){s.editLocation=null;s.confirmRemove=false;s.screen='locationEditor';}else if(b.dataset.action==='go-back'){const trail=[...(s.trail||[])];const prior=trail.pop();if(prior)s={...s,...prior,trail};else s.screen='history';}else handled=false;if(handled){e.stopImmediatePropagation();render();persist();}},true);
+
+ function lastWorkoutSummary(){const w=rows()[0];return `<section><span class="wp-overline">Last workout</span>${workoutCard(w)}</section>`;}
+ Object.setPrototypeOf(places,null);s.placeConfigs=initialPlaces.map(p=>({...p,gear:[...p.gear]}));syncPlaces();
+
+ function exerciseSessionCard(e){const open=s.expandedExerciseSessions?.[s.exerciseName]?.includes(e.workout.id);const cardio=e.kind==='cardio';return `<details class="wp-session-card" data-exercise-session="${esc(e.workout.id)}" ${open?'open':''}><summary><span class="wp-row"><strong>${fmtDate(e.workout.date)} · ${esc(e.workout.location)}</strong><span class="wp-session-chevron">${icon('chevron-down')}</span></span><span class="wp-session-description">${cardio?e.minutes+' min':`${e.sets} × ${e.reps} reps · ${e.weight?e.weight+' kg':'bodyweight'}`} · ${effortText(e)}</span><span class="wp-session-cue"><span class="wp-when-closed">Show set details</span><span class="wp-when-open">Hide set details</span></span></summary><div class="wp-session-body"><span class="wp-overline">${esc(e.name)} · completed sets</span><table class="wp-table"><caption class="wp-sr-only">${esc(e.name)} on ${fmtDate(e.workout.date)}</caption><thead><tr><th scope="col">Set</th><th scope="col">${cardio?'Minutes':'Reps'}</th><th scope="col">${cardio?'Effort':'Load'}</th></tr></thead><tbody>${Array.from({length:e.sets},(_,i)=>`<tr><th scope="row">${i+1}</th><td>${cardio?e.minutes:e.reps}</td><td>${cardio?effortShort(e):e.weight?e.weight+' kg':'Bodyweight'}</td></tr>`).join('')}</tbody></table>${e.logs?.length?`<ul class="wp-set-times">${e.logs.map((l,i)=>`<li><span>Set ${i+1}</span><span>${formatTime(l.workMs)} active · ${formatTime(l.restMs)} rest</span></li>`).join('')}</ul>`:'<p class="wp-muted wp-timing-note">Set timing wasn’t recorded for this session.</p>'}${e.feedback?`<p class="wp-muted wp-timing-note">How it felt: ${esc(e.feedback)}</p>`:''}</div></details>`;}
+ root.addEventListener('toggle',e=>{const card=e.target;if(!card.matches?.('details[data-exercise-session]'))return;const key=s.exerciseName;const open=new Set(s.expandedExerciseSessions?.[key]||[]);const id=card.dataset.exerciseSession;if(card.open===open.has(id))return;if(card.open)open.add(id);else open.delete(id);s.expandedExerciseSessions={...(s.expandedExerciseSessions||{}),[key]:[...open]};persist();},true);
+ root.addEventListener('click',e=>{const b=e.target.closest('button[data-expand-session]');if(!b)return;e.stopImmediatePropagation();const card=[...screen.querySelectorAll('[data-exercise-session]')].find(c=>c.dataset.exerciseSession===b.dataset.expandSession);if(card){card.open=true;card.scrollIntoView({block:'nearest',behavior:'instant'});card.querySelector('summary').focus({preventScroll:true});}},true);
+
+ restore(window.openai?.widgetState,true);
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){if(restore(e.detail.globals.widgetState))render();}});
+ root.addEventListener('change',e=>{if(e.target.id==='wp-goal'){s.goal=e.target.value;render();persist();}});
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.period)s.period=b.dataset.period;
+  else if(b.dataset.location){s.location=b.dataset.location;s.focus=s.goal==='cardio'?'Cardio':'Suggested';s.screen='preview';}
+  else if(b.dataset.minutes)s.minutes=Number(b.dataset.minutes);
+  else if(b.dataset.focus){s.focus=b.dataset.focus;s.shuffle=0;}
+  else if(b.dataset.feedback){s.feedback=b.dataset.feedback;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));persist();return;}
+  else {const a=b.dataset.action;
+   if(a==='shuffle')s.shuffle++;
+   else if(a==='begin'){s.started=Date.now();s.finished=0;s.results=[];s.index=0;resetExercise();s.screen='exercise';}
+   else if(a==='toggle-clock'){if(['work','rest'].includes(s.clockMode)){settleClock();s.clockMode+='-paused';}else{s.clockMode=s.clockMode==='rest-paused'?'rest':'work';s.runningAt=Date.now();}}
+   else if(a==='next-set'){settleClock();s.setIndex++;s.clockMode='rest';s.runningAt=Date.now();}
+   else if(a==='previous-set'){settleClock();const target=s.setIndex-1;s.setLogs=s.setLogs.slice(0,target);s.setIndex=target;s.clockMode='ready';}
+   else if(a==='finish-exercise'){settleClock();s.clockMode=s.clockMode.startsWith('rest')?'rest-paused':'work-paused';s.screen='review';s.edited=false;s.feedback='About right';}
+   else if(a==='edit')s.edited=true;
+   else if(a==='save-result'){const logs=currentLogs().filter(l=>l.workMs>0);const current={...plan()[s.index],sets:logs.length,logs,feedback:s.feedback};if(current.kind==='cardio')current.reps=Math.round(logs.reduce((n,l)=>n+l.workMs,0)/6000)/10;if(s.edited){const inputs=[...root.querySelectorAll('.wp-edit input')];if(inputs.some(x=>!x.reportValidity()||x.value===''))return;current.reps=Number(root.querySelector('#wp-reps').value);current.weight=Number(root.querySelector('#wp-weight').value);}s.results.push(current);if(s.index===plan().length-1)finishWorkout();else{s.index++;resetExercise();s.screen='exercise';}}
+   else if(a==='end-early'){settleClock();if(s.results.length)finishWorkout();else{s.results=[];resetExercise();s.screen='home';}}
+   else if(a==='reset'){s={...defaults,results:[],setLogs:[],placeConfigs:initialPlaces.map(p=>({...p,gear:[...p.gear]})),savedWorkouts:[],trail:[]};syncPlaces();}
+   else if(a)s.screen=a;
+  }
+  render();persist();
+ });
+ render();
+ const tick=setInterval(()=>{if(!root.isConnected){clearInterval(tick);return;}const logs=currentLogs();if(s.clockMode==='rest'&&(logs[s.setIndex-1]?.restMs||0)>=60000){settleClock();s.clockMode='ready';render();persist();return;}const t=root.querySelector('#wp-elapsed');if(t)t.textContent=`${elapsed()} active`;const c=root.querySelector('#wp-set-clock');const rest=s.clockMode.startsWith('rest');if(c)c.textContent=formatTime(rest?Math.max(0,60000-(logs[s.setIndex-1]?.restMs||0)):(logs[s.setIndex]?.workMs||0),rest);const n=root.querySelector('[data-action="next-set"]');if(n)n.disabled=rest||s.setIndex===plan()[s.index].sets-1||!(logs[s.setIndex]?.workMs>0);const f=root.querySelector('[data-action="finish-exercise"]');if(f)f.disabled=!logs.some(l=>l.workMs>0);},250);
+ const design={radius:28};if(globalThis.Tweak){const t=new Tweak({container:root.querySelector('.workout-phone'),onChange:()=>root.querySelector('.workout-phone').style.borderRadius=`${design.radius}px`});t.addSlider(design,'radius',{label:'Screen corners',min:0,max:32,unit:'px'});}
+})();
+</script>
