@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.catalog.schema import Equipment, Level, Pattern, Tag
 from app.planner import rules
+from app.planner.progression import LoadHint, LoadSuggestion
 
 Mode = Literal["rules", "hybrid"]
 ActualMode = Literal["rules", "hybrid", "rules_fallback"]
@@ -66,6 +67,8 @@ class PlannerInput(BaseModel):
     excluded_tags: set[Tag] = Field(default_factory=set)
     recent_sessions: list[list[str]] = Field(default_factory=list)  # most recent first
     seed: int = 0
+    # the progression rule's answer per exercise id (#39); the AI may tune within its band (#40)
+    load_hints: dict[str, LoadHint] = Field(default_factory=dict)
 
 
 class PlannedExercise(BaseModel):
@@ -83,6 +86,7 @@ class PlannedExercise(BaseModel):
     estimated_seconds: int  # work + rest + transition
     reason: str
     instructions: list[str]
+    load: LoadSuggestion | None = None  # suggested working weight (#39); attached by the route
 
 
 class WarmUp(BaseModel):
@@ -161,6 +165,8 @@ class RerankOutcome(BaseModel):
 
     ranking_ids: list[str]  # validated candidate ids, best first; empty on fallback
     info: AiInfo
+    loads: dict[str, float] = Field(default_factory=dict)  # AI loads kept within the rule's band
+    dropped_loads: int = 0  # AI loads outside the band, for unknown ids, or malformed
 
 
 class GenerateResponse(BaseModel):
@@ -174,3 +180,4 @@ class GenerateResponse(BaseModel):
     plan: Plan | None = None
     no_plan: NoPlan | None = None
     history_sessions_used: int = 0  # completed sessions loaded from the database (#5)
+    ai_loads: dict[str, float] = Field(default_factory=dict)  # validated AI load tweaks (#40)

@@ -4,7 +4,14 @@ from sqlalchemy import inspect
 
 from app.db import database_ready, init_db, make_engine
 
-EXPECTED_TABLES = {"locations", "exercises", "sessions", "session_exercises", "set_logs"}
+EXPECTED_TABLES = {
+    "locations",
+    "exercises",
+    "exercise_images",
+    "sessions",
+    "session_exercises",
+    "set_logs",
+}
 
 
 def test_init_db_is_idempotent(tmp_path: Path) -> None:

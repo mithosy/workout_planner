@@ -62,8 +62,9 @@ cd backend && uv sync --locked
 cd frontend && npm ci
 ```
 
-Nothing else is needed: the exercise catalog is in the repository, the SQLite database is
-created on first start, and no account or API key is required to run the app.
+Nothing else is needed: the exercise catalog and its photos are in the repository, the SQLite
+database is created (and the catalog and photos loaded into it) on first start, and no account or
+API key is required to run the app. The app makes no request to any third party while running.
 
 ## Configuration
 
@@ -81,8 +82,9 @@ cp frontend/.env.example frontend/.env.local
 ```
 
 - **Sign-in gate.** Set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and restart the
-  backend; saving then requires signing in with it. Without it, writes are open in development
-  only. In production the backend refuses writes until the secret is set.
+  backend; the app then shows a sign-in screen before any tab, and saving requires the signed-in
+  cookie. Without it, writes are open in development only. In production the backend refuses
+  writes until the secret is set.
 - **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` (a Claude API key from
   https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
   is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say
@@ -106,20 +108,37 @@ Start the frontend in a second terminal:
 cd frontend && npm run dev
 ```
 
-Open http://localhost:3000. A navigation bar links the four screens:
+Open http://localhost:3000. The layout is a phone-width column with a bottom navigation bar
+(Today · Progress · Locations), following the design in `docs/design/handoff`:
 
-- **Home** — the quick start from the original plan: choose today's location, how much time you
-  have (15, 20, 30, 45 or 60 minutes) and your level, then generate and start. Your last choices
-  are remembered in the browser. A short progress glance appears once you have logged workouts.
-- **Locations** (`/locations`) — create locations and tick their equipment.
-- **Generate** (`/plan`) — the full form with planner mode, movements to avoid and exercises to
-  exclude; it builds a rule-compliant workout or says clearly why none is feasible. Each exercise
-  has instructions and a "Guide on YouTube" link (a search, opened in a new tab).
-- **Start this workout** opens the logging page (`/sessions/{id}`): save reps/seconds, optional
-  weight and effort per set, an optional "how it felt" note per exercise, then finish.
-- **History** (`/history`) — a progress summary (totals including minutes and volume, workouts
+- **Today** (`/`) — the dashboard: your streak, active workout time today or this week with a
+  day-by-day chart (hover, tap or focus a day), your last workout and a suggested next location
+  (a simple rule: a saved location other than the last one used, preferring more equipment).
+  Everything is computed in the browser from your completed workouts. **Start workout** opens
+  the plan form.
+- **Start workout / Generate** (`/plan`) — pick the location, slide the time (15–60 minutes),
+  optionally say what to go easy on today (no jumping, no floor work, …) and skip specific
+  exercises from a sheet that only lists what is feasible at that location; it builds a
+  rule-compliant workout or says clearly why none is feasible. Your level and whether the AI may
+  order the exercises come from your profile. Each exercise with a weight shows a suggested kg,
+  progressed from your own last session by a transparent rule (one step up, hold, or one step
+  down; see `docs/planner-rules.md` §11); with an AI provider configured the model may tune it
+  within one step either way. Last choices are remembered in the browser. Each
+  exercise shows its two photos (start and end position, served from the app's database) as a
+  loop, its instructions and a "Guide on YouTube" link (a search, opened in a new tab).
+- **Start this workout** opens the session (`/sessions/{id}`): an overview of the exercises with
+  their status, in any order. Opening one shows its photo loop and a set timer: Start/Pause/Resume
+  (paused time never counts), Next starts the planned rest, Back redoes the previous set, Finish
+  reviews the timed sets (reps or seconds, optional weight and effort, "how it felt") and saves
+  them with their active and rest time. Finish workout closes the session.
+- **Progress** (`/history`) — a progress summary (totals including minutes and volume, workouts
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
-  completed workouts.
+  completed workouts of one month, chosen with a month selector that covers every month since
+  your first workout.
+- **Locations** (`/locations`) — one card per place you train: the equipment there, how many catalog
+  exercises the planner can pick at your level, workouts logged there and the last one, with
+  "Plan a workout here". Add or edit in a sheet with a searchable equipment list and a live count; a
+  location with logged workouts cannot be deleted (the API refuses it).
 
 The planner automatically varies the next plan against your last three completed sessions. On
 the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible

@@ -2,61 +2,63 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/access-gate";
+import { useEffect, useMemo, useState } from "react";
+import { canRead, useAuth } from "@/components/auth-context";
+import { ExcludeSheet } from "@/components/exclude-sheet";
+import { CloseIcon } from "@/components/icons";
 import {
   ApiError,
   generateWorkout,
-  getAuthStatus,
   getCatalog,
-  LEVELS,
   listLocations,
-  RESTRICTION_TAGS,
   sessionFromPlan,
   startSession,
-  TIME_PRESETS,
-  type AuthStatus,
   type CatalogExercise,
   type GenerateResponse,
   type Location,
-  type Mode,
   type RestrictionTag,
   type UserLevel,
 } from "@/lib/api";
+import { feasibleWith } from "@/lib/equipment";
+import { readPlanPrefs as readPrefs, writePlanPrefs as writePrefs } from "@/lib/plan-prefs";
+import { useProfile } from "@/lib/profile";
 import { PlanView } from "./plan-view";
 
-const PREFS_KEY = "awp.plan-prefs";
-type Prefs = { locationId?: number; minutes?: number; level?: UserLevel };
+const MIN_MINUTES = 15;
+const MAX_MINUTES = 60;
+const STEP_MINUTES = 5;
 
-function readPrefs(): Prefs {
-  try {
-    return JSON.parse(window.localStorage.getItem(PREFS_KEY) ?? "{}") as Prefs;
-  } catch {
-    return {}; // private mode or blocked storage: the form simply starts from its defaults
-  }
-}
-function writePrefs(prefs: Prefs): void {
-  try {
-    window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
-  } catch {
-    /* a convenience only */
-  }
+/** Plain words for the catalog's restriction tags, one to one. */
+const EASY_ON: { tag: RestrictionTag; label: string }[] = [
+  { tag: "jump", label: "No jumping" },
+  { tag: "floor", label: "No floor work" },
+  { tag: "overhead", label: "Nothing overhead" },
+  { tag: "rotation", label: "No twisting" },
+  { tag: "bent_over", label: "No bending forward" },
+  { tag: "spinal_flexion", label: "No crunching or curling" },
+  { tag: "single_leg", label: "No balancing on one leg" },
+  { tag: "inverted", label: "Nothing upside down" },
+];
+
+/** What the planner could pick at this location for this level (same test as the backend). */
+export function feasibleAt(ex: CatalogExercise, location: Location, level: UserLevel): boolean {
+  return feasibleWith(ex, location.equipment, level);
 }
 
-/** `compact` is the home-screen quick start: location cards, time, level, and the rest of the
- *  options folded under "More options". The full form lives on /plan. */
-export function PlanForm({ compact = false }: { compact?: boolean }) {
+export function PlanForm() {
   const router = useRouter();
-  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const { auth } = useAuth();
+  const profile = useProfile();
+  const level = profile.level;
+  const mode = profile.ai ? "hybrid" : "rules";
+
   const [locations, setLocations] = useState<Location[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
   const [locationId, setLocationId] = useState<number | null>(null);
   const [minutes, setMinutes] = useState<number>(30);
-  const [level, setLevel] = useState<UserLevel>("beginner");
-  const [mode, setMode] = useState<Mode>("rules");
   const [tags, setTags] = useState<RestrictionTag[]>([]);
   const [excluded, setExcluded] = useState<string[]>([]);
-  const [showExcluded, setShowExcluded] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [result, setResult] = useState<GenerateResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -64,26 +66,58 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
   const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([listLocations(), getCatalog(), getAuthStatus()])
-      .then(([locs, cat, a]) => {
+    Promise.all([listLocations(), getCatalog()])
+      .then(([locs, cat]) => {
         setLocations(locs);
         setCatalog(cat.exercises);
-        setAuth(a);
         // start from the last choices (fewer decisions before a workout)
         const prefs = readPrefs();
         const remembered = locs.find((l) => l.id === prefs.locationId);
         if (locs.length > 0) setLocationId((remembered ?? locs[0]).id);
-        if ((TIME_PRESETS as readonly number[]).includes(prefs.minutes ?? -1)) {
-          setMinutes(prefs.minutes as number);
-        }
-        if (prefs.level && (LEVELS as readonly string[]).includes(prefs.level)) {
-          setLevel(prefs.level);
+        const m = prefs.minutes;
+        if (typeof m === "number" && m >= MIN_MINUTES && m <= MAX_MINUTES && m % STEP_MINUTES === 0) {
+          setMinutes(m);
         }
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
 
-  const canStart = auth !== null && (!auth.gate_enabled || auth.authenticated);
+  const location = locations?.find((l) => l.id === locationId) ?? null;
+  const eligible = useMemo(
+    () => (location ? catalog.filter((ex) => feasibleAt(ex, location, level)) : []),
+    [catalog, location, level],
+  );
+  // picks that no longer fit the location or level are simply not sent
+  const skipped = excluded.filter((id) => eligible.some((ex) => ex.id === id));
+  const nameOf = (id: string) => catalog.find((ex) => ex.id === id)?.name ?? id;
+  const canStart = canRead(auth);
+
+  const toggle = <T,>(list: T[], item: T) =>
+    list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+
+  async function build(seed?: number) {
+    if (locationId === null) return;
+    setBusy(true);
+    setError(null);
+    writePrefs({ locationId, minutes });
+    try {
+      setResult(
+        await generateWorkout({
+          location_id: locationId,
+          minutes,
+          level,
+          excluded_tags: tags,
+          excluded_exercise_ids: skipped,
+          mode,
+          ...(seed === undefined ? {} : { seed }),
+        }),
+      );
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not build a workout");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function start() {
     if (!result || locationId === null) return;
@@ -106,122 +140,28 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
-  const toggle = <T,>(list: T[], item: T) =>
-    list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
-
-  const advanced = (
-    <>
-      <fieldset className="equipment">
-        <legend>Planner</legend>
-        {(["rules", "hybrid"] as const).map((m) => (
-          <label key={m} className={`chip ${mode === m ? "chip-on" : ""}`} htmlFor={`mode-${m}`}>
-            <input
-              id={`mode-${m}`}
-              type="radio"
-              name="mode"
-              checked={mode === m}
-              onChange={() => setMode(m)}
-            />
-            {m === "rules" ? "rules only" : "AI reranking (hybrid)"}
-          </label>
-        ))}
-        <p className="muted mode-help">
-          Hybrid lets an AI model order the already-feasible exercises; every plan still passes
-          the same rule checks, and the rules planner is used when the AI is unavailable.
-        </p>
-      </fieldset>
-
-      <fieldset className="equipment">
-        <legend>Avoid movements (optional)</legend>
-        {RESTRICTION_TAGS.map((t) => (
-          <label key={t} className={`chip ${tags.includes(t) ? "chip-on" : ""}`} htmlFor={`tag-${t}`}>
-            <input
-              id={`tag-${t}`}
-              type="checkbox"
-              checked={tags.includes(t)}
-              onChange={() => setTags(toggle(tags, t))}
-            />
-            {t.replace("_", " ")}
-          </label>
-        ))}
-      </fieldset>
-
-      <button type="button" className="btn btn-quiet" onClick={() => setShowExcluded((s) => !s)}>
-        {showExcluded ? "Hide" : "Exclude specific exercises"}
-        {excluded.length ? ` (${excluded.length})` : ""}
-      </button>
-      {showExcluded && (
-        <fieldset className="equipment exclude-list">
-          <legend>Excluded exercises</legend>
-          {catalog.map((ex) => (
-            <label
-              key={ex.id}
-              className={`chip ${excluded.includes(ex.id) ? "chip-on" : ""}`}
-              htmlFor={`ex-${ex.id}`}
-            >
-              <input
-                id={`ex-${ex.id}`}
-                type="checkbox"
-                checked={excluded.includes(ex.id)}
-                onChange={() => setExcluded(toggle(excluded, ex.id))}
-              />
-              {ex.name}
-            </label>
-          ))}
-        </fieldset>
-      )}
-    </>
-  );
-
   return (
     <>
-      {auth?.gate_enabled && (
-        <section className="card">
-          <h2>Access</h2>
-          <AccessGate status={auth} onChange={setAuth} />
-          {!auth.authenticated && (
-            <p className="muted">Generating is open; sign in to start and log a workout.</p>
-          )}
-        </section>
-      )}
       <form
-        className="card"
-        onSubmit={async (e) => {
+        className="card plan-form"
+        onSubmit={(e) => {
           e.preventDefault();
-          if (locationId === null) return;
-          setBusy(true);
-          setError(null);
-          writePrefs({ locationId, minutes, level });
-          try {
-            setResult(
-              await generateWorkout({
-                location_id: locationId,
-                minutes,
-                level,
-                excluded_tags: tags,
-                excluded_exercise_ids: excluded,
-                mode,
-              }),
-            );
-          } catch (err) {
-            setError(err instanceof ApiError ? err.message : "Could not generate a workout");
-          } finally {
-            setBusy(false);
-          }
+          void build();
         }}
       >
-        <h2>{compact ? "Today's workout" : "Settings"}</h2>
+        <span className="overline">Today&rsquo;s session</span>
+        <h2 className="plan-title">Dial it in.</h2>
+        <p className="muted">Make it your kind of day.</p>
 
-        {!compact && <label htmlFor="location">Location</label>}
         {locations === null ? (
           <p className="muted">Loading…</p>
         ) : locations.length === 0 ? (
           <p className="muted">
             No locations yet — <Link href="/locations">add one</Link> first.
           </p>
-        ) : compact ? (
+        ) : (
           <fieldset className="equipment location-cards">
-            <legend>Choose today&apos;s location</legend>
+            <legend>Where are you?</legend>
             {locations.map((l) => (
               <label
                 key={l.id}
@@ -244,66 +184,104 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
               </label>
             ))}
           </fieldset>
-        ) : (
-          <select
-            id="location"
-            value={locationId ?? ""}
-            onChange={(e) => setLocationId(Number(e.target.value))}
-          >
-            {locations.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.name} — bodyweight{l.equipment.length ? `, ${l.equipment.join(", ")}` : ""}
-              </option>
-            ))}
-          </select>
         )}
 
-        <fieldset className="equipment">
-          <legend>{compact ? "How much time do you have today?" : "Time"}</legend>
-          {TIME_PRESETS.map((m) => (
-            <label key={m} className={`chip ${minutes === m ? "chip-on" : ""}`} htmlFor={`min-${m}`}>
-              <input
-                id={`min-${m}`}
-                type="radio"
-                name="minutes"
-                checked={minutes === m}
-                onChange={() => setMinutes(m)}
-              />
-              {m} min
+        <div className="slider-block">
+          <div className="row-between">
+            <label htmlFor="minutes" className="label">
+              Time available
             </label>
-          ))}
-        </fieldset>
-
-        <fieldset className="equipment">
-          <legend>Experience</legend>
-          {LEVELS.map((lv) => (
-            <label key={lv} className={`chip ${level === lv ? "chip-on" : ""}`} htmlFor={`lvl-${lv}`}>
-              <input
-                id={`lvl-${lv}`}
-                type="radio"
-                name="level"
-                checked={level === lv}
-                onChange={() => setLevel(lv)}
-              />
-              {lv}
-            </label>
-          ))}
-        </fieldset>
-
-        {compact ? (
-          <details className="more-options">
-            <summary>More options</summary>
-            {advanced}
-          </details>
-        ) : (
-          advanced
-        )}
-
-        <div className="row">
-          <button type="submit" className="btn" disabled={busy || locationId === null}>
-            {busy ? "Generating…" : "Generate workout"}
-          </button>
+            <span className="metric metric-inline" aria-hidden="true">
+              {minutes}
+              <span> min</span>
+            </span>
+          </div>
+          <input
+            id="minutes"
+            type="range"
+            min={MIN_MINUTES}
+            max={MAX_MINUTES}
+            step={STEP_MINUTES}
+            value={minutes}
+            aria-valuetext={`${minutes} minutes`}
+            onChange={(e) => setMinutes(Number(e.target.value))}
+          />
+          <div className="slider-scale" aria-hidden="true">
+            <span>15</span>
+            <span>30</span>
+            <span>45</span>
+            <span>60</span>
+          </div>
         </div>
+
+        <p className="muted plan-level">
+          Planning as <strong>{level}</strong>
+          {profile.ai ? ", AI ordering when available" : ", rules only"} ·{" "}
+          <Link href="/profile">change in your profile</Link>
+        </p>
+
+        <details className="easy-on">
+          <summary>
+            Anything to go easy on today?
+            {tags.length > 0 && <span className="muted"> · {tags.length} chosen</span>}
+          </summary>
+          <div className="chips">
+            {EASY_ON.map(({ tag, label }) => (
+              <label key={tag} className={`chip ${tags.includes(tag) ? "chip-on" : ""}`} htmlFor={`tag-${tag}`}>
+                <input
+                  id={`tag-${tag}`}
+                  type="checkbox"
+                  checked={tags.includes(tag)}
+                  onChange={() => setTags(toggle(tags, tag))}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </details>
+
+        <div className="not-today">
+          <div className="row-between">
+            <span className="label">Not today</span>
+            <button
+              type="button"
+              className="btn btn-quiet btn-small"
+              aria-haspopup="dialog"
+              aria-expanded={sheetOpen}
+              aria-controls="exclude-sheet"
+              disabled={!location}
+              onClick={() => setSheetOpen(true)}
+            >
+              Skip some exercises
+            </button>
+          </div>
+          {skipped.length > 0 ? (
+            <ul className="pick-chips" aria-label="Skipped exercises">
+              {skipped.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    className="pick-chip"
+                    aria-label={`Remove ${nameOf(id)} from the skipped list`}
+                    onClick={() => setExcluded(toggle(excluded, id))}
+                  >
+                    {nameOf(id)}
+                    <CloseIcon />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">
+              Nothing skipped. Everything you can do{location ? ` at ${location.name}` : ""} is in
+              play.
+            </p>
+          )}
+        </div>
+
+        <button type="submit" className="btn btn-primary" disabled={busy || locationId === null}>
+          {busy ? "Building…" : "Build my workout"}
+        </button>
         {error && (
           <p className="error" role="alert">
             {error}
@@ -311,13 +289,27 @@ export function PlanForm({ compact = false }: { compact?: boolean }) {
         )}
       </form>
 
+      {location && (
+        <ExcludeSheet
+          open={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+          exercises={eligible}
+          selected={skipped}
+          onToggle={(id) => setExcluded(toggle(excluded, id))}
+          locationName={location.name}
+        />
+      )}
+
       {result && (
         <PlanView
           result={result}
+          catalog={catalog}
           canStart={canStart}
           starting={starting}
           startError={startError}
           onStart={start}
+          onReshuffle={() => void build(1 + Math.floor(Math.random() * 1_000_000))}
+          reshuffling={busy}
         />
       )}
     </>

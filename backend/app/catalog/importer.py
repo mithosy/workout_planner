@@ -2,10 +2,13 @@
 
     uv run python -m app.catalog.importer check
     uv run python -m app.catalog.importer build --source /path/to/exercises.json
+    uv run python -m app.catalog.importer images   # fetch the two photos per exercise (#35)
 
 `build` regenerates data/sample/exercises.json from the selection file and the pinned source
-(download it from SOURCE_URL first, or pass --source URL to fetch it). `check` validates the
-committed catalog offline against the schema and the selection file; CI runs `check`.
+(download it from SOURCE_URL first, or pass --source URL to fetch it). `images` downloads the
+start/end photo of every catalog exercise from the same pinned commit into data/sample/images and
+writes a manifest with their hashes. `check` validates the committed catalog and photos offline
+against the schema, the selection file and the manifest; CI runs `check`.
 """
 
 from __future__ import annotations
@@ -26,13 +29,23 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data" / "sample"
 SELECTION_FILE = DATA_DIR / "catalog_selection.json"
 CATALOG_FILE = DATA_DIR / "exercises.json"
+IMAGES_DIR = DATA_DIR / "images"
+IMAGES_MANIFEST = DATA_DIR / "images.manifest.json"
+FRAMES = (0, 1)  # start and end position
 
 SOURCE_REPOSITORY = "https://github.com/yuhonas/free-exercise-db"
 SOURCE_COMMIT = "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5"  # pinned 2026-11-07
 SOURCE_FILE = "dist/exercises.json"
-SOURCE_LICENSE = "Unlicense (public domain) — metadata only; images not imported"
+SOURCE_LICENSE = (
+    "Unlicense (public domain) — metadata and the two photos per exercise, imported at the pinned "
+    "commit; the photos' original authorship is not documented upstream"
+)
 SOURCE_URL = (
     f"https://raw.githubusercontent.com/yuhonas/free-exercise-db/{SOURCE_COMMIT}/{SOURCE_FILE}"
+)
+SOURCE_IMAGE_URL = (
+    f"https://raw.githubusercontent.com/yuhonas/free-exercise-db/{SOURCE_COMMIT}/exercises/"
+    "{id}/{n}.jpg"
 )
 
 # source "equipment" values the MVP supports and the required item they imply
@@ -132,6 +145,67 @@ def check_catalog(
     return catalog
 
 
+def fetch_images(
+    catalog: Catalog, images_dir: Path = IMAGES_DIR, manifest_path: Path = IMAGES_MANIFEST
+) -> dict:
+    """Download both frames of every catalog exercise from the pinned commit; write the manifest."""
+    frames: dict[str, list[dict]] = {}
+    for ex in catalog.exercises:
+        entries = []
+        for n in FRAMES:
+            data = _read_source(SOURCE_IMAGE_URL.format(id=ex.id, n=n))
+            if not data.startswith(b"\xff\xd8"):
+                raise ImportError_(f"{ex.id}/{n}.jpg: not a JPEG")
+            rel = f"{ex.id}/{n}.jpg"
+            target = images_dir / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            entries.append(
+                {"file": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            )
+        frames[ex.id] = entries
+    manifest = {
+        "source": {
+            "repository": SOURCE_REPOSITORY,
+            "commit": SOURCE_COMMIT,
+            "path": "exercises/<id>/<n>.jpg",
+            "license": SOURCE_LICENSE,
+        },
+        "fetched_at": datetime.now(UTC).date().isoformat(),
+        "frames": dict(sorted(frames.items())),
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
+def check_images(
+    catalog: Catalog, images_dir: Path = IMAGES_DIR, manifest_path: Path = IMAGES_MANIFEST
+) -> dict:
+    """Offline: every catalog exercise has both frames on disk, byte-identical to the manifest."""
+    manifest = json.loads(manifest_path.read_text())
+    frames: dict[str, list[dict]] = manifest["frames"]
+    problems: list[str] = []
+    ids = set(catalog.by_id())
+    for extra in sorted(set(frames) - ids):
+        problems.append(f"{extra}: photos in manifest but not in catalog")
+    for ex in catalog.exercises:
+        entries = frames.get(ex.id)
+        if not entries or len(entries) != len(FRAMES):
+            problems.append(f"{ex.id}: expected {len(FRAMES)} photos in the manifest")
+            continue
+        for entry in entries:
+            path = images_dir / entry["file"]
+            if not path.is_file():
+                problems.append(f"{entry['file']}: missing")
+                continue
+            data = path.read_bytes()
+            if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                problems.append(f"{entry['file']}: differs from the manifest")
+    if problems:
+        raise ImportError_("\n".join(problems))
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -140,7 +214,8 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="regenerate data/sample/exercises.json")
     b.add_argument("--source", default=SOURCE_URL, help="path or URL of the pinned exercises.json")
     b.add_argument("--out", default=str(CATALOG_FILE))
-    sub.add_parser("check", help="validate the committed catalog offline")
+    sub.add_parser("images", help="fetch the two photos per exercise from the pinned commit")
+    sub.add_parser("check", help="validate the committed catalog and photos offline")
     args = parser.parse_args(argv)
     try:
         if args.cmd == "build":
@@ -149,10 +224,21 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"wrote {args.out}: {catalog.provenance.count} exercises from {SOURCE_COMMIT[:7]}"
             )
+        elif args.cmd == "images":
+            manifest = fetch_images(Catalog.model_validate_json(CATALOG_FILE.read_text()))
+            total = sum(e["bytes"] for entries in manifest["frames"].values() for e in entries)
+            print(
+                f"fetched {len(manifest['frames'])} exercises x {len(FRAMES)} photos "
+                f"({total / 1_000_000:.1f} MB) into {IMAGES_DIR}"
+            )
         else:
             catalog = check_catalog()
+            manifest = check_images(catalog)
             short = catalog.provenance.commit[:7]
-            print(f"catalog OK: {catalog.provenance.count} exercises, source {short}")
+            print(
+                f"catalog OK: {catalog.provenance.count} exercises, source {short}; "
+                f"photos OK: {len(manifest['frames'])} exercises x {len(FRAMES)}"
+            )
     except (ImportError_, ValidationError, OSError) as exc:
         print(f"catalog check FAILED:\n{exc}", file=sys.stderr)
         return 1

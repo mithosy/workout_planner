@@ -1,0 +1,78 @@
+/**
+ * Equipment words and the feasibility test the Locations tab and the plan form share.
+ *
+ * The counts here mirror the backend's selection filter (planner rules §2): an exercise is
+ * available at a location when its level is allowed and every piece of equipment it needs is
+ * there; bodyweight is always there.
+ */
+import { SELECTABLE_EQUIPMENT, type CatalogExercise, type Equipment, type UserLevel } from "./api";
+
+export const EQUIPMENT_LABEL: Record<Equipment, string> = {
+  bodyweight: "Bodyweight",
+  dumbbells: "Dumbbells",
+  bench: "Bench",
+  mat: "Mat",
+};
+
+/**
+ * Equipment the source dataset names that this build's catalog import does not map yet
+ * (backend/app/catalog/importer.py, SOURCE_EQUIPMENT). Shown greyed in the location sheet so
+ * the search already covers the list it will grow into; picking one changes nothing.
+ */
+export const PENDING_EQUIPMENT = [
+  "Barbell",
+  "Kettlebells",
+  "Resistance bands",
+  "Cable station",
+  "Machine",
+  "Medicine ball",
+  "Exercise ball",
+  "E-Z curl bar",
+  "Foam roller",
+] as const;
+
+/** Mirrors backend rules.LEVEL_ALLOWS: expert-tagged exercises are never prescribed. */
+export const LEVEL_ALLOWS: Record<UserLevel, string[]> = {
+  beginner: ["beginner"],
+  intermediate: ["beginner", "intermediate"],
+};
+
+/** What the planner could pick with this equipment for this level (same test as the backend). */
+export function feasibleWith(
+  ex: CatalogExercise,
+  equipment: Equipment[],
+  level: UserLevel,
+): boolean {
+  return (
+    LEVEL_ALLOWS[level].includes(ex.level) &&
+    ex.equipment.every((e) => e === "bodyweight" || equipment.includes(e))
+  );
+}
+
+export const countFeasible = (
+  catalog: CatalogExercise[],
+  equipment: Equipment[],
+  level: UserLevel,
+) => catalog.filter((ex) => feasibleWith(ex, equipment, level)).length;
+
+/** "Dumbbells · Mat", or "Bodyweight only". */
+export function gearWords(equipment: Equipment[]): string {
+  const gear = equipment.filter((e) => e !== "bodyweight");
+  return gear.length ? gear.map((e) => EQUIPMENT_LABEL[e]).join(" · ") : "Bodyweight only";
+}
+
+/** The single missing item that would unlock the most exercises, with the count it reaches. */
+export function bestAddition(
+  catalog: CatalogExercise[],
+  equipment: Equipment[],
+  level: UserLevel,
+): { item: Equipment; count: number } | null {
+  const missing = SELECTABLE_EQUIPMENT.filter((e) => !equipment.includes(e));
+  const now = countFeasible(catalog, equipment, level);
+  let best: { item: Equipment; count: number } | null = null;
+  for (const item of missing) {
+    const count = countFeasible(catalog, [...equipment, item], level);
+    if (count > now && (!best || count > best.count)) best = { item, count };
+  }
+  return best;
+}

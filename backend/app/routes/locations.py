@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.auth import require_access
 from app.catalog.schema import Equipment
 from app.db import get_session
-from app.models import Location
+from app.models import Location, WorkoutSession
 
 router = APIRouter(prefix="/api/locations", tags=["locations"])
 
@@ -88,5 +88,13 @@ def delete_location(location_id: int, session: Session = Depends(get_session)) -
     row = session.get(Location, location_id)
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+    # Issue #43: a location with logged workouts stays, so Progress keeps its name.
+    logged = session.query(WorkoutSession).filter(WorkoutSession.location_id == location_id).count()
+    if logged:
+        noun = "workout" if logged == 1 else "workouts"
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            f"This location has {logged} logged {noun} and cannot be deleted",
+        )
     session.delete(row)
     session.commit()

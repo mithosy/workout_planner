@@ -1,6 +1,6 @@
 import { PlanForm } from "./plan-form";
 
-export const metadata = { title: "Generate a workout — AI Workout Planner" };
+export const metadata = { title: "Generate a workout — Workout Plan Anywhere" };
 
 export default function PlanPage() {
   return (

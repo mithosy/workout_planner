@@ -33,6 +33,12 @@ export function CatalogSummary() {
         </a>{" "}
         @ {provenance.commit.slice(0, 7)} — {provenance.license}
       </dd>
+      <dt>Photos</dt>
+      <dd>
+        Two frames per exercise imported from the same repository at the pinned commit and served
+        from this app&rsquo;s database; the repository publishes them under the Unlicense, though
+        the photos&rsquo; original authorship is not documented there.
+      </dd>
     </dl>
   );
 }

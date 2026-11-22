@@ -4,7 +4,7 @@
     "commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
     "file": "dist/exercises.json",
     "source_sha256": "5bb747e3fc658f095a60dcbf6d53c96627acdcc6ffb6fffde86f7e26995d40bf",
-    "license": "Unlicense (public domain) — metadata only; images not imported",
+    "license": "Unlicense (public domain) — metadata and the two photos per exercise, imported at the pinned commit; the photos' original authorship is not documented upstream",
     "imported_at": "2026-11-07",
     "selection_file": "data/sample/catalog_selection.json",
     "count": 57

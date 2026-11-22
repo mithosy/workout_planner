@@ -114,6 +114,14 @@ export type GenerateRequest = {
   use_history?: boolean;
 };
 
+/** Suggested working weight (#39/#40): the progression rule's number, or the AI's within its band. */
+export type LoadSuggestion = {
+  weight_kg: number | null;
+  change: "up" | "same" | "down" | "start";
+  basis: string;
+  source: "rules" | "ai";
+};
+
 export type PlannedExercise = {
   exercise_id: string;
   name: string;
@@ -127,6 +135,7 @@ export type PlannedExercise = {
   estimated_seconds: number;
   reason: string;
   instructions: string[];
+  load: LoadSuggestion | null;
 };
 
 export type Plan = {
@@ -183,6 +192,9 @@ export type SetLog = {
   hold_seconds: number | null;
   weight_kg: number | null;
   effort: number | null;
+  /** Measured by the exercise player; null for sets logged without a timer. */
+  active_seconds: number | null;
+  rest_seconds: number | null;
   logged_at: string;
 };
 export type SessionExercise = {
@@ -190,11 +202,17 @@ export type SessionExercise = {
   exercise_id: string;
   name: string;
   position: number;
+  /** The session's warm-up is one timed block; everything else is a main exercise (#42). */
+  role: "main" | "warm_up";
   sets: number;
   reps: number | null;
   hold_seconds: number | null;
   reason: string;
   note: string | null;
+  /** Planned rest between sets, from the level's rule. */
+  rest_seconds: number;
+  completed_at: string | null;
+  load: LoadSuggestion | null;
   set_logs: SetLog[];
 };
 export type WorkoutSession = {
@@ -222,6 +240,8 @@ export type SessionStart = {
     reps: number | null;
     hold_seconds: number | null;
     reason: string;
+    load?: LoadSuggestion | null;
+    role?: "main" | "warm_up";
   }[];
 };
 export type SetInput = {
@@ -230,6 +250,8 @@ export type SetInput = {
   hold_seconds?: number | null;
   weight_kg?: number | null;
   effort?: number | null;
+  active_seconds?: number | null;
+  rest_seconds?: number | null;
 };
 export type HistoryItem = {
   id: number;
@@ -250,19 +272,39 @@ export function sessionFromPlan(
   result: GenerateResponse,
 ): SessionStart | null {
   if (!result.plan) return null;
+  const { warm_up } = result.plan;
+  // the warm-up is the session's first timed block when the planner picked a catalog exercise (#42)
+  const warmUp: SessionStart["exercises"] = warm_up.exercise_id
+    ? [
+        {
+          exercise_id: warm_up.exercise_id,
+          sets: 1,
+          reps: null,
+          hold_seconds: warm_up.minutes * 60,
+          reason: warm_up.suggestion,
+          load: null,
+          role: "warm_up",
+        },
+      ]
+    : [];
   return {
     location_id: locationId,
     level,
     minutes: result.plan.minutes_budget,
     requested_mode: result.requested_mode,
     actual_mode: result.actual_mode,
-    exercises: result.plan.exercises.map((e) => ({
-      exercise_id: e.exercise_id,
-      sets: e.sets,
-      reps: e.reps,
-      hold_seconds: e.hold_seconds,
-      reason: e.reason,
-    })),
+    exercises: [
+      ...warmUp,
+      ...result.plan.exercises.map((e) => ({
+        exercise_id: e.exercise_id,
+        sets: e.sets,
+        reps: e.reps,
+        hold_seconds: e.hold_seconds,
+        reason: e.reason,
+        load: e.load,
+        role: "main" as const,
+      })),
+    ],
   };
 }
 
@@ -279,11 +321,24 @@ export const setExerciseNote = (sessionId: number, sessionExerciseId: number, no
     `/api/sessions/${sessionId}/exercises/${sessionExerciseId}/note`,
     { method: "PUT", body: JSON.stringify({ note }) },
   );
+export const finishExercise = (sessionId: number, sessionExerciseId: number) =>
+  request<{ session_exercise_id: number; completed_at: string }>(
+    `/api/sessions/${sessionId}/exercises/${sessionExerciseId}/finish`,
+    { method: "POST" },
+  );
 export const completeSession = (id: number) =>
   request<WorkoutSession>(`/api/sessions/${id}/complete`, { method: "POST" });
 export const discardSession = (id: number) =>
   request<void>(`/api/sessions/${id}`, { method: "DELETE" });
-export const listHistory = (limit = 10) => request<HistoryItem[]>(`/api/sessions?limit=${limit}`);
+/** Without a window: the last `limit` (≤ 20). With one: sessions completed in [from, to) (≤ 200). */
+export const listHistory = (limit = 10, window?: { from: string; to: string }) => {
+  const q = new URLSearchParams({ limit: String(limit) });
+  if (window) {
+    q.set("from", window.from);
+    q.set("to", window.to);
+  }
+  return request<HistoryItem[]>(`/api/sessions?${q.toString()}`);
+};
 
 // ---- progress summary (issue #15) ----
 export type WeekBucket = { week_start: string; sessions: number; sets: number };
@@ -296,6 +351,7 @@ export type Stats = {
   sessions_last_30_days: number;
   average_effort: number | null;
   last_completed_at: string | null;
+  first_completed_at: string | null;
   weeks: WeekBucket[];
   patterns: { pattern: string; sets: number }[];
   top_exercises: {

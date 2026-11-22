@@ -15,10 +15,18 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.auth import require_access
 from app.catalog.loader import load_catalog
+from app.catalog.schema import Level
 from app.db import get_session
 from app.models import Location, SessionExercise, SetLog, WorkoutSession
 from app.planner import rules
 from app.planner.models import ActualMode, Mode
+from app.planner.progression import (
+    LastPerformance,
+    LoadHint,
+    LoadSuggestion,
+    PastSet,
+    hint_from,
+)
 from app.stats import StatsOut, compute_stats
 
 router = APIRouter(
@@ -35,8 +43,11 @@ LOGGED_REPS = (1, 100)
 LOGGED_HOLD_SECONDS = (1, 600)
 WEIGHT_KG = (0.0, 500.0)  # exclusive lower bound: omit the field for bodyweight sets
 EFFORT = (1, 10)
+SET_SECONDS = (0, 3600)  # measured active or rest time of one set
 NOTE_MAX = 280
 HISTORY_DEFAULT, HISTORY_MAX = 10, 20
+# With a completed-at window (one month in the UI) the list may be longer.
+HISTORY_WINDOW_MAX = 200
 
 
 class ExerciseIn(BaseModel):
@@ -49,6 +60,8 @@ class ExerciseIn(BaseModel):
         default=None, ge=PLANNED_HOLD_SECONDS[0], le=PLANNED_HOLD_SECONDS[1]
     )
     reason: str = Field(default="", max_length=500)
+    load: LoadSuggestion | None = None  # what the plan showed; kept with the session (#39)
+    role: Literal["main", "warm_up"] = "main"  # the warm-up is one timed block (#42)
 
     @model_validator(mode="after")
     def _one_unit(self) -> "ExerciseIn":
@@ -88,6 +101,8 @@ class SetIn(BaseModel):
         default=None, gt=WEIGHT_KG[0], le=WEIGHT_KG[1], allow_inf_nan=False
     )
     effort: int | None = Field(default=None, ge=EFFORT[0], le=EFFORT[1])
+    active_seconds: int | None = Field(default=None, ge=SET_SECONDS[0], le=SET_SECONDS[1])
+    rest_seconds: int | None = Field(default=None, ge=SET_SECONDS[0], le=SET_SECONDS[1])
 
     @model_validator(mode="after")
     def _one_unit(self) -> "SetIn":
@@ -121,7 +136,14 @@ class SetOut(BaseModel):
     hold_seconds: int | None
     weight_kg: float | None
     effort: int | None
+    active_seconds: int | None
+    rest_seconds: int | None
     logged_at: datetime
+
+
+class FinishOut(BaseModel):
+    session_exercise_id: int
+    completed_at: datetime
 
 
 class SessionExerciseOut(BaseModel):
@@ -129,11 +151,15 @@ class SessionExerciseOut(BaseModel):
     exercise_id: str
     name: str
     position: int
+    role: Literal["main", "warm_up"]
     sets: int
     reps: int | None
     hold_seconds: int | None
     reason: str
     note: str | None
+    rest_seconds: int  # planned rest between sets, from the level's rule
+    completed_at: datetime | None
+    load: LoadSuggestion | None  # suggested working weight shown when the plan was made (#39)
     set_logs: list[SetOut]
 
 
@@ -175,6 +201,17 @@ def _utc(dt: datetime) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)  # SQLite drops the offset
 
 
+def _stored_load(se: SessionExercise) -> LoadSuggestion | None:
+    if se.suggestion_change is None or se.suggestion_source is None:
+        return None
+    return LoadSuggestion(
+        weight_kg=se.suggested_weight_kg,
+        change=se.suggestion_change,  # type: ignore[arg-type]
+        basis=se.suggestion_basis or "",
+        source=se.suggestion_source,  # type: ignore[arg-type]
+    )
+
+
 def _session_out(row: WorkoutSession) -> SessionOut:
     return SessionOut(
         id=row.id,
@@ -193,11 +230,15 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                 exercise_id=se.exercise_id,
                 name=se.exercise.name,
                 position=se.position,
+                role="warm_up" if se.role == "warm_up" else "main",
                 sets=se.planned_sets,
                 reps=se.planned_reps,
                 hold_seconds=se.planned_hold_seconds,
                 reason=se.reason,
                 note=se.note,
+                rest_seconds=rules.REST_SECONDS[Level(row.level)],
+                completed_at=_utc(se.completed_at) if se.completed_at else None,
+                load=_stored_load(se),
                 set_logs=[
                     SetOut(
                         id=s.id,
@@ -206,6 +247,8 @@ def _session_out(row: WorkoutSession) -> SessionOut:
                         hold_seconds=s.hold_seconds,
                         weight_kg=s.weight_kg,
                         effort=s.effort,
+                        active_seconds=s.active_seconds,
+                        rest_seconds=s.rest_seconds,
                         logged_at=_utc(s.logged_at),
                     )
                     for s in se.set_logs
@@ -231,12 +274,25 @@ def _load(db: Session, session_id: int) -> WorkoutSession:
     return row
 
 
-def _completed_sessions(db: Session, limit: int | None) -> list[WorkoutSession]:
+def _naive_utc(dt: datetime) -> datetime:
+    """SQLite stores the UTC wall time without an offset, so compare against the same shape."""
+    return (dt.astimezone(UTC) if dt.tzinfo else dt).replace(tzinfo=None)
+
+
+def _completed_sessions(
+    db: Session,
+    limit: int | None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> list[WorkoutSession]:
+    query = select(WorkoutSession).where(WorkoutSession.status == "completed")
+    if since is not None:
+        query = query.where(WorkoutSession.completed_at >= _naive_utc(since))
+    if until is not None:
+        query = query.where(WorkoutSession.completed_at < _naive_utc(until))
     return list(
         db.scalars(
-            select(WorkoutSession)
-            .where(WorkoutSession.status == "completed")
-            .order_by(WorkoutSession.completed_at.desc(), WorkoutSession.id.desc())
+            query.order_by(WorkoutSession.completed_at.desc(), WorkoutSession.id.desc())
             .limit(limit)
             .options(
                 selectinload(WorkoutSession.location),
@@ -247,11 +303,48 @@ def _completed_sessions(db: Session, limit: int | None) -> list[WorkoutSession]:
     )
 
 
+LOAD_HISTORY_SESSIONS = 20  # how far back the progression rule looks for an exercise
+
+
+def last_performances(
+    db: Session, limit: int = LOAD_HISTORY_SESSIONS
+) -> dict[str, LastPerformance]:
+    """Per exercise id, the sets of the most recent completed session that logged a weight."""
+    out: dict[str, LastPerformance] = {}
+    for s in _completed_sessions(db, limit):
+        for se in s.exercises:
+            if se.exercise_id in out or not any(log.weight_kg for log in se.set_logs):
+                continue
+            out[se.exercise_id] = LastPerformance(
+                planned_reps=se.planned_reps,
+                sets=[
+                    PastSet(
+                        reps=log.reps,
+                        hold_seconds=log.hold_seconds,
+                        weight_kg=log.weight_kg,
+                        effort=log.effort,
+                    )
+                    for log in se.set_logs
+                ],
+            )
+    return out
+
+
+def load_hints_from_history(db: Session) -> dict[str, LoadHint]:
+    """The progression rule's answer for every exercise with a weighted history (#39)."""
+    hints: dict[str, LoadHint] = {}
+    for eid, last in last_performances(db).items():
+        hint = hint_from(last)
+        if hint is not None:
+            hints[eid] = hint
+    return hints
+
+
 def recent_exercise_ids(db: Session, limit: int = rules.HISTORY_WINDOW) -> list[list[str]]:
     """Exercise ids actually performed (≥ 1 logged set) in the last completed sessions, most
     recent first. This is the planner's `recent_sessions` input (docs/planner-rules.md §2)."""
     return [
-        [se.exercise_id for se in s.exercises if se.set_logs]
+        [se.exercise_id for se in s.exercises if se.set_logs and se.role != "warm_up"]
         for s in _completed_sessions(db, limit)
     ]
 
@@ -283,6 +376,11 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
                 planned_reps=e.reps,
                 planned_hold_seconds=e.hold_seconds,
                 reason=e.reason,
+                role=e.role,
+                suggested_weight_kg=e.load.weight_kg if e.load else None,
+                suggestion_change=e.load.change if e.load else None,
+                suggestion_source=e.load.source if e.load else None,
+                suggestion_basis=e.load.basis if e.load else None,
             )
         )
     db.add(row)
@@ -292,12 +390,29 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
 
 @router.get("", response_model=list[HistoryItem])
 def list_history(
-    limit: int = Query(default=HISTORY_DEFAULT, ge=1, le=HISTORY_MAX),
+    limit: int | None = Query(default=None, ge=1),
+    since: datetime | None = Query(default=None, alias="from"),
+    until: datetime | None = Query(default=None, alias="to"),
     db: Session = Depends(get_session),
 ) -> list[HistoryItem]:
-    """Most recent completed sessions first. Started-but-unfinished sessions are not listed."""
+    """Most recent completed sessions first. Started-but-unfinished sessions are not listed.
+
+    Without a window: the last `limit` sessions (default 10, at most 20). With `from`/`to`
+    (both required, half-open [from, to), instants): the sessions completed in that window,
+    at most `limit` (default and maximum 200). The client picks the window in its own time zone.
+    """
+    windowed = since is not None or until is not None
+    if windowed and (since is None or until is None or since >= until):
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "give both from and to, with from before to"
+        )
+    cap = HISTORY_WINDOW_MAX if windowed else HISTORY_MAX
+    if limit is None:
+        limit = HISTORY_WINDOW_MAX if windowed else HISTORY_DEFAULT
+    if limit > cap:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"limit must be at most {cap}")
     items: list[HistoryItem] = []
-    for s in _completed_sessions(db, limit):
+    for s in _completed_sessions(db, limit, since, until):
         assert s.completed_at is not None
         exercises = [
             HistoryExercise(
@@ -355,6 +470,7 @@ def log_set(
         db.add(log)
     log.reps, log.hold_seconds = body.reps, body.hold_seconds
     log.weight_kg, log.effort = body.weight_kg, body.effort
+    log.active_seconds, log.rest_seconds = body.active_seconds, body.rest_seconds
     log.logged_at = datetime.now(UTC)
     db.commit()
     db.refresh(log)
@@ -365,8 +481,31 @@ def log_set(
         hold_seconds=log.hold_seconds,
         weight_kg=log.weight_kg,
         effort=log.effort,
+        active_seconds=log.active_seconds,
+        rest_seconds=log.rest_seconds,
         logged_at=_utc(log.logged_at),
     )
+
+
+@router.post("/{session_id}/exercises/{session_exercise_id}/finish", response_model=FinishOut)
+def finish_exercise(
+    session_id: int, session_exercise_id: int, db: Session = Depends(get_session)
+) -> FinishOut:
+    """Mark an exercise finished (#37). Idempotent; needs at least one logged set."""
+    row = _load(db, session_id)
+    if row.status != "started":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
+    se = next((x for x in row.exercises if x.id == session_exercise_id), None)
+    if se is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise is not part of this session")
+    if not se.set_logs:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Log at least one set before finishing"
+        )
+    if se.completed_at is None:
+        se.completed_at = datetime.now(UTC)
+        db.commit()
+    return FinishOut(session_exercise_id=se.id, completed_at=_utc(se.completed_at))
 
 
 @router.put("/{session_id}/exercises/{session_exercise_id}/note", response_model=NoteOut)

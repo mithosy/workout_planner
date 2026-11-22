@@ -122,6 +122,95 @@ def test_log_sets_upsert_and_complete(client: TestClient) -> None:
     assert client.delete(f"/api/sessions/{sid}").status_code == 409
 
 
+def test_set_timing_and_exercise_finish(client: TestClient) -> None:
+    """Issue #37: measured active/rest seconds per set and a per-exercise finish."""
+    loc = _location(client)
+    plan = _plan(client, loc)
+    s = client.post("/api/sessions", json=_start_body(loc, plan)).json()
+    first, second = s["exercises"][0], s["exercises"][1]
+    assert first["rest_seconds"] == 60 and first["completed_at"] is None  # beginner rule
+    unit = {"reps": first["reps"]} if first["reps"] is not None else {"hold_seconds": 30}
+
+    # finishing before any set is logged is refused
+    url = f"/api/sessions/{s['id']}/exercises/{first['id']}"
+    assert client.post(f"{url}/finish").status_code == 422
+
+    logged = client.post(
+        f"{url}/sets", json={"set_number": 1, **unit, "active_seconds": 42, "rest_seconds": 60}
+    )
+    assert logged.status_code == 200, logged.text
+    assert logged.json()["active_seconds"] == 42 and logged.json()["rest_seconds"] == 60
+    untimed = client.post(f"{url}/sets", json={"set_number": 2, **unit})
+    assert untimed.json()["active_seconds"] is None and untimed.json()["rest_seconds"] is None
+    for bad in ({"active_seconds": -1}, {"rest_seconds": 3601}):
+        res = client.post(f"{url}/sets", json={"set_number": 3, **unit, **bad})
+        assert res.status_code == 422, res.text
+
+    done = client.post(f"{url}/finish")
+    assert done.status_code == 200, done.text
+    stamp = done.json()["completed_at"]
+    assert client.post(f"{url}/finish").json()["completed_at"] == stamp  # idempotent
+
+    body = client.get(f"/api/sessions/{s['id']}").json()
+    ex = {e["id"]: e for e in body["exercises"]}
+    assert ex[first["id"]]["completed_at"] == stamp
+    assert ex[first["id"]]["set_logs"][0]["active_seconds"] == 42
+    assert ex[second["id"]]["completed_at"] is None
+    assert client.post(f"/api/sessions/{s['id']}/exercises/999/finish").status_code == 404
+
+    client.post(f"/api/sessions/{s['id']}/complete")
+    assert client.post(f"{url}/finish").status_code == 409
+
+
+def test_exercise_finish_requires_login_when_gated(gated_client: TestClient) -> None:
+    assert gated_client.post("/api/sessions/1/exercises/1/finish").status_code == 401
+
+
+def test_warm_up_is_a_timed_block_outside_the_history(client: TestClient) -> None:
+    """Issue #42: the warm-up joins the session as one block and never skews variety."""
+    from sqlalchemy.orm import Session
+
+    from app.db import get_engine
+    from app.routes.sessions import recent_exercise_ids
+
+    loc = _location(client)
+    plan = _plan(client, loc)
+    assert plan["warm_up"]["exercise_id"], "the test location has a catalog warm-up"
+    body = _start_body(loc, plan)
+    body["exercises"].insert(
+        0,
+        {
+            "exercise_id": plan["warm_up"]["exercise_id"],
+            "sets": 1,
+            "reps": None,
+            "hold_seconds": plan["warm_up"]["minutes"] * 60,
+            "reason": plan["warm_up"]["suggestion"],
+            "role": "warm_up",
+        },
+    )
+    res = client.post("/api/sessions", json=body)
+    assert res.status_code == 201, res.text
+    s = res.json()
+    warm, first_main = s["exercises"][0], s["exercises"][1]
+    assert warm["role"] == "warm_up" and warm["hold_seconds"] == 180 and warm["sets"] == 1
+    assert first_main["role"] == "main" and warm["position"] == 1
+    for ex, unit in ((warm, {"hold_seconds": 170, "active_seconds": 170}), (first_main, None)):
+        unit = unit or (
+            {"reps": ex["reps"]} if ex["reps"] is not None else {"hold_seconds": ex["hold_seconds"]}
+        )
+        ok = client.post(
+            f"/api/sessions/{s['id']}/exercises/{ex['id']}/sets", json={"set_number": 1, **unit}
+        )
+        assert ok.status_code == 200, ok.text
+    assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 200
+    again = client.get(f"/api/sessions/{s['id']}").json()
+    assert again["exercises"][0]["role"] == "warm_up"
+    with Session(get_engine()) as db:
+        recent = recent_exercise_ids(db)
+    assert recent and first_main["exercise_id"] in recent[0]
+    assert warm["exercise_id"] not in recent[0]
+
+
 def test_complete_requires_a_logged_set(client: TestClient) -> None:
     s = _start(client)
     assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 422

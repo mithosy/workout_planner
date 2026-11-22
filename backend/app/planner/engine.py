@@ -300,6 +300,11 @@ def generate(
             )
             if ai.rationale:
                 explanation.append(f"Model rationale: {ai.rationale}")
+            if outcome.loads or outcome.dropped_loads:
+                explanation.append(
+                    f"AI load suggestions: {len(outcome.loads)} kept within one step of the "
+                    f"progression rule, {outcome.dropped_loads} dropped."
+                )
             for sets in (rules.DEFAULT_SETS, rules.REDUCED_SETS):
                 for n in range(min(rules.MAX_EXERCISES, len(ranking)), rules.MIN_EXERCISES - 1, -1):
                     chosen = [
@@ -322,6 +327,7 @@ def generate(
                             explanation=explanation,
                             plan=plan,
                             ai=ai,
+                            ai_loads=outcome.loads,
                             **base,
                         )
             ai.status, ai.fallback_reason = "fallback", "validation_failed"

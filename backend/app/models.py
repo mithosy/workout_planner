@@ -5,7 +5,15 @@ Schema baseline from #1; logging/history behaviour and the hold-seconds columns 
 
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -42,6 +50,20 @@ class Exercise(Base):
     source_id: Mapped[str] = mapped_column(String(80), default="")
 
 
+class ExerciseImage(Base):
+    """One photo of an exercise (position 0 = start, 1 = end), imported with the catalog (#35)."""
+
+    __tablename__ = "exercise_images"
+    __table_args__ = (UniqueConstraint("exercise_id", "position", name="uq_exercise_image"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    exercise_id: Mapped[str] = mapped_column(ForeignKey("exercises.id"))
+    position: Mapped[int] = mapped_column(Integer)
+    content_type: Mapped[str] = mapped_column(String(40), default="image/jpeg")
+    sha256: Mapped[str] = mapped_column(String(64))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+
+
 class WorkoutSession(Base):
     """One workout started from a generated plan. States: started → completed (immutable)."""
 
@@ -75,8 +97,17 @@ class SessionExercise(Base):
     planned_reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
     planned_hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     reason: Mapped[str] = mapped_column(Text, default="")
+    # "warm_up" for the session's warm-up block (#42); None/"main" otherwise; nullable addition
+    role: Mapped[str | None] = mapped_column(String(10), nullable=True)
     # optional "how it felt" note for this exercise (#17); nullable so init_db can add it
     note: Mapped[str | None] = mapped_column(String(280), nullable=True)
+    # set by the exercise player's Finish (#37); nullable so init_db can add it
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # the suggested working weight shown when the plan was made (#39/#40); nullable additions
+    suggested_weight_kg: Mapped[float | None] = mapped_column(nullable=True)
+    suggestion_change: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    suggestion_source: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    suggestion_basis: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
     exercise: Mapped[Exercise] = relationship()
@@ -98,6 +129,9 @@ class SetLog(Base):
     hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     weight_kg: Mapped[float | None] = mapped_column(nullable=True)
     effort: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1–10 (RPE-style)
+    # measured by the exercise player (#37): time the set was actively worked, and the rest after it
+    active_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rest_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     logged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     session_exercise: Mapped[SessionExercise] = relationship(back_populates="set_logs")

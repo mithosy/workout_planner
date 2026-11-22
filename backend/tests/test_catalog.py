@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -5,11 +6,18 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
-from app.catalog.importer import CATALOG_FILE, ImportError_, build_catalog, check_catalog
-from app.catalog.loader import load_catalog, sync_catalog_to_db
+from app.catalog.importer import (
+    CATALOG_FILE,
+    IMAGES_MANIFEST,
+    ImportError_,
+    build_catalog,
+    check_catalog,
+    check_images,
+)
+from app.catalog.loader import load_catalog, sync_catalog_to_db, sync_images_to_db
 from app.catalog.schema import CATALOG_MAX, CATALOG_MIN, Catalog, CatalogExercise
 from app.db import init_db, make_engine
-from app.models import Exercise
+from app.models import Exercise, ExerciseImage
 
 BASE = {
     "id": "Test_Move",
@@ -138,3 +146,59 @@ def test_exercises_endpoint(client: TestClient) -> None:
     assert CATALOG_MIN <= len(body["exercises"]) <= CATALOG_MAX
     assert body["provenance"]["repository"].endswith("free-exercise-db")
     assert all("bodyweight" not in e["equipment"] for e in body["exercises"])
+
+
+# ---- photos (issue #35) ----
+
+
+def test_committed_photos_match_manifest() -> None:
+    catalog = load_catalog()
+    manifest = check_images(catalog)
+    assert set(manifest["frames"]) == set(catalog.by_id())
+    assert all(len(entries) == 2 for entries in manifest["frames"].values())
+    assert manifest["source"]["commit"] == catalog.provenance.commit
+
+
+def test_photo_check_detects_a_changed_file(tmp_path) -> None:
+    catalog = load_catalog()
+    manifest = json.loads(IMAGES_MANIFEST.read_text())
+    ex_id = next(iter(manifest["frames"]))
+    broken = tmp_path / "images"
+    for entries in manifest["frames"].values():
+        for e in entries:
+            target = broken / e["file"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((IMAGES_MANIFEST.parent / "images" / e["file"]).read_bytes())
+    (broken / manifest["frames"][ex_id][1]["file"]).write_bytes(b"\xff\xd8not the photo")
+    with pytest.raises(ImportError_, match="differs from the manifest"):
+        check_images(catalog, images_dir=broken)
+    (broken / manifest["frames"][ex_id][0]["file"]).unlink()
+    with pytest.raises(ImportError_, match="missing"):
+        check_images(catalog, images_dir=broken)
+
+
+def test_sync_photos_to_db_is_idempotent(tmp_path) -> None:
+    engine = make_engine(f"sqlite:///{tmp_path / 'p.db'}")
+    init_db(engine)
+    catalog = load_catalog()
+    with Session(engine) as session:
+        sync_catalog_to_db(session, catalog)
+        assert sync_images_to_db(session, catalog) == 2 * len(catalog.exercises)
+        assert sync_images_to_db(session, catalog) == 2 * len(catalog.exercises)
+        assert session.query(ExerciseImage).count() == 2 * len(catalog.exercises)
+        # a checkout without the photos still starts
+        assert sync_images_to_db(session, catalog, manifest_path=tmp_path / "none.json") == 0
+
+
+def test_photo_endpoint_serves_the_committed_bytes(client: TestClient) -> None:
+    manifest = json.loads(IMAGES_MANIFEST.read_text())
+    ex_id, entries = next(iter(manifest["frames"].items()))
+    res = client.get(f"/api/exercises/{ex_id}/images/0")
+    assert res.status_code == 200, res.text
+    assert res.headers["content-type"] == "image/jpeg"
+    assert hashlib.sha256(res.content).hexdigest() == entries[0]["sha256"]
+    assert "immutable" in res.headers["cache-control"]
+    assert res.headers["etag"] == f'"{entries[0]["sha256"]}"'
+    assert client.get(f"/api/exercises/{ex_id}/images/1").status_code == 200
+    assert client.get(f"/api/exercises/{ex_id}/images/2").status_code == 404
+    assert client.get("/api/exercises/Not_An_Exercise/images/0").status_code == 404
