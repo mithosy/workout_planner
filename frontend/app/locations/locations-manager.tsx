@@ -12,6 +12,7 @@ import {
   getCatalog,
   listHistory,
   listLocations,
+  SELECTABLE_EQUIPMENT,
   updateLocation,
   type CatalogExercise,
   type Equipment,
@@ -35,6 +36,9 @@ const ADD_WORDS: Partial<Record<Equipment, string>> = {
   mat: "A mat",
   bench: "A bench",
   dumbbells: "Dumbbells",
+  kettlebells: "Kettlebells",
+  barbell: "A barbell",
+  bands: "Resistance bands",
 };
 
 type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
@@ -222,7 +226,8 @@ export function LocationsManager() {
         <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
       )}
       <p className="muted loc-note">
-        The catalog knows dumbbells, bench and mat. Anything else counts as bodyweight.
+        The catalog knows dumbbells, bench, mat, kettlebells, barbell and resistance bands. Anything
+        else counts as bodyweight.
       </p>
 
       <LocationSheet
@@ -255,7 +260,8 @@ function FirstRun({
     { label: "Bodyweight", equipment: [] },
     { label: "+ Mat", equipment: ["mat"] },
     { label: "+ Dumbbells", equipment: ["dumbbells"] },
-    { label: "All three", equipment: ["dumbbells", "bench", "mat"] },
+    { label: "+ Resistance bands", equipment: ["bands"] },
+    { label: "Everything", equipment: [...SELECTABLE_EQUIPMENT] },
   ];
   const counts = rows.map((r) => countFeasible(catalog, r.equipment, level));
   const max = Math.max(1, ...counts);

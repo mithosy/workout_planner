@@ -210,10 +210,12 @@ are **not evaluated** yet and are reported as such.
 
 ## Data, models and external services
 
-- **Data.** The exercise catalog (`data/sample/exercises.json`, 57 entries) is a curated subset
-  of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
-  `f00c92c` (Unlicense; metadata only, no images). It is in the repository, so nothing has to be
-  downloaded. Selection rules, licence notes and the regeneration command are in
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 95 entries: bodyweight, dumbbell,
+  bench, mat, kettlebell, barbell and resistance-band exercises) is a curated subset of
+  [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
+  `f00c92c` (Unlicense). Its two photos per exercise (`data/sample/images/`, about 11 MB, hashes in
+  `images.manifest.json`) come from the same commit. Everything is in the repository, so nothing
+  has to be downloaded. Selection rules, licence notes and the regeneration commands are in
   [docs/dataset-and-scope.md](docs/dataset-and-scope.md). There are no large datasets.
 - **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
   Claude model through the API; the model id is set by `AWP_AI_MODEL` and recorded in every

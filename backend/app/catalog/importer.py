@@ -48,8 +48,16 @@ SOURCE_IMAGE_URL = (
     "{id}/{n}.jpg"
 )
 
-# source "equipment" values the MVP supports and the required item they imply
-SOURCE_EQUIPMENT = {"body only": None, "dumbbell": Equipment.dumbbells}
+# source "equipment" values the MVP supports and the required item they imply (#2, widened in #44)
+SOURCE_EQUIPMENT = {
+    "body only": None,
+    "dumbbell": Equipment.dumbbells,
+    "kettlebells": Equipment.kettlebells,
+    "barbell": Equipment.barbell,
+    "bands": Equipment.bands,
+}
+# items a source entry can imply; a selection may require at most the one its source names
+WEIGHTED = {e.value for e in SOURCE_EQUIPMENT.values() if e is not None}
 
 
 class ImportError_(Exception):
@@ -83,8 +91,9 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
         required = list(rule["equipment"])
         if implied is not None and implied.value not in required:
             problems.append(f"{sid}: source needs {implied.value} but selection omits it")
-        if implied is None and Equipment.dumbbells.value in required:
-            problems.append(f"{sid}: selection requires dumbbells but source is body-only")
+        for extra in sorted((set(required) & WEIGHTED) - {implied.value if implied else None}):
+            source_is = "body-only" if implied is None else implied.value
+            problems.append(f"{sid}: selection requires {extra} but source is {source_is}")
         try:
             exercises.append(
                 CatalogExercise(

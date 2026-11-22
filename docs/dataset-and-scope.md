@@ -1,4 +1,4 @@
-# Dataset and scope — exercise catalog (issue #2)
+# Dataset and scope — exercise catalog (issue #2; widened in #44)
 
 ## Source
 
@@ -13,22 +13,26 @@
 
 ## What was imported
 
-`data/sample/exercises.json` holds **57 exercises** (brief target: 30–60), produced by
+`data/sample/exercises.json` holds **95 exercises**: the 57 imported for #2 (brief suggestion:
+30–60) plus 38 kettlebell, barbell and resistance-band exercises imported in #44, when the schema's
+cap (`CATALOG_MAX`) was raised from 60 to 100. All are produced by
 `backend/app/catalog/importer.py` from the hand-curated selection in
-`data/sample/catalog_selection.json`.
+`data/sample/catalog_selection.json`; the #44 import changed no field of any earlier exercise, so
+the frozen evaluation fixtures (`run_evaluation.py --check`) reproduce byte-identically.
 
 Selection criteria:
 
-1. Source `equipment` is `body only` or `dumbbell` — the only source values that map onto the MVP equipment set.
+1. Source `equipment` is `body only`, `dumbbell`, `kettlebells`, `barbell` or `bands` — the source values that map onto the equipment set (`SOURCE_EQUIPMENT` in the importer). Still not mapped, by decision in #44: `cable` and `machine` (gym stations; "machine" is many different machines), `medicine ball` (mostly partner or wall throws), `exercise ball`, `e-z curl bar` and `foam roll` (few entries, little the planner's patterns need). The Locations sheet lists them as "Not imported yet".
 2. Category `strength`, plus a few `stretching`/`plyometrics` entries for warm-up/conditioning variety.
 3. At least one instruction step (one candidate, `Side_Bridge`, has none and was dropped).
 4. Coverage: every equipment combination, every movement pattern, mostly beginner with some intermediate and **one expert** entry (`Handstand_Push-Ups`) so the "beginner never receives expert" rule is testable.
 5. Exercises needing a pull-up bar, parallel bars or machines are excluded — those items are not in the equipment set.
+6. (#44) For kettlebells, barbell and bands: about a dozen each, beginner entries first where the source has them (the source grades almost every kettlebell exercise intermediate), covering squat, hinge, push and pull plus arms, shoulders or calves, and at most one support item (bench or mat) next to the weighted one. Two source entries that would have qualified cannot be imported: `One-Arm_Kettlebell_Swings` has no instructions and `Kettlebell_Halo` has no photos.
 
 | Level | Count |
 |---|---|
-| beginner | 42 |
-| intermediate | 14 |
+| beginner | 68 |
+| intermediate | 26 |
 | expert | 1 |
 
 | Required equipment | Count |
@@ -38,8 +42,15 @@ Selection criteria:
 | bench | 5 |
 | dumbbells | 20 |
 | dumbbells + bench | 11 |
+| kettlebells | 11 |
+| kettlebells + mat | 2 |
+| barbell | 10 |
+| barbell + bench | 2 |
+| barbell + mat | 1 |
+| bands | 10 |
+| bands + bench | 2 |
 
-Movement patterns: squat 5, lunge 5, hinge 7, push_horizontal 8, push_vertical 5, pull_horizontal 6, core 8, arms 6, shoulders 2, calves 1, conditioning 2, mobility 2.
+Movement patterns: squat 10, lunge 7, hinge 13, push_horizontal 14, push_vertical 8, pull_horizontal 12, core 9, arms 9, shoulders 6, calves 2, conditioning 2, mobility 3.
 
 ## Fields added by curation (not in the source)
 
@@ -53,14 +64,16 @@ Rules applied when assigning them:
 
 - **Mat rule:** exercises performed lying on the floor (back or prone) require `mat`. Hands-and-feet exercises (push-ups, planks, inchworm) do not.
 - **Bench rule:** exercises that use a bench for support, incline or elevation require `bench` even when the source labels them `body only` (e.g. `Bench_Dips`, `Incline_Push-Up`).
+- **Weighted rule (#44):** source `dumbbell`, `kettlebells`, `barbell` and `bands` map to the item of the same name, which the selection must list; the importer refuses a selection that names a weighted item its source does not (and a body-only source that requires one). `barbell` means a bar with plates; where the source starts the bar at shoulder height (`Barbell_Squat`, `Standing_Military_Press`, the bench presses) a rack is assumed, as in any gym with a barbell. A few band entries anchor the band to a post or under a bench, as their source instructions say.
 - Source `level` values are copied verbatim; no re-grading was done.
 - Tags describe what the movement involves, not medical suitability. A user excluding `overhead` removes all overhead-tagged exercises; the app makes no claim about why that is appropriate for them (brief §4 safety terminology).
 
 ## Equipment model
 
-`Equipment` enum: `bodyweight`, `dumbbells`, `bench`, `mat`. A location stores the subset of
-`dumbbells | bench | mat` it has; `bodyweight` is always available and is dropped if submitted.
-Any other value is rejected with HTTP 422.
+`Equipment` enum: `bodyweight`, `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands`
+(the last three since #44). A location stores the subset of the non-bodyweight items it has, in
+enum order; `bodyweight` is always available and is dropped if submitted. Any other value is
+rejected with HTTP 422.
 
 ## Reproducing / updating the catalog
 
@@ -69,11 +82,14 @@ cd backend
 uv run python -m app.catalog.importer check              # offline: committed file vs schema + selection (CI runs this)
 uv run python -m app.catalog.importer build              # re-download the pinned revision and regenerate
 uv run python -m app.catalog.importer build --source /path/to/exercises.json   # from a local copy
+uv run python -m app.catalog.importer images             # fetch both photos of every catalog exercise at the pinned commit
 ```
 
-Changing the selection file or the pinned commit is a reviewed change: rerun `build`, commit the
-regenerated `exercises.json`, and note the change here. After #6, any catalog change also
-requires rerunning the evaluation suite (brief §5).
+Changing the selection file or the pinned commit is a reviewed change: rerun `build` and
+`images`, commit the regenerated `exercises.json`, the new photos and the manifest, and note the
+change here. After #6, any catalog change also requires rerunning the evaluation suite (brief §5);
+an additive change whose new exercises need equipment no scenario has (as in #44) must leave
+`run_evaluation.py --check` byte-identical.
 
 ## Scope confirmation
 

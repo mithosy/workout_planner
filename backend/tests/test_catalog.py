@@ -13,9 +13,10 @@ from app.catalog.importer import (
     build_catalog,
     check_catalog,
     check_images,
+    load_selection,
 )
 from app.catalog.loader import load_catalog, sync_catalog_to_db, sync_images_to_db
-from app.catalog.schema import CATALOG_MAX, CATALOG_MIN, Catalog, CatalogExercise
+from app.catalog.schema import CATALOG_MAX, CATALOG_MIN, Catalog, CatalogExercise, Equipment
 from app.db import init_db, make_engine
 from app.models import Exercise, ExerciseImage
 
@@ -52,10 +53,37 @@ def test_committed_catalog_covers_each_equipment_and_level() -> None:
     assert {"beginner", "intermediate", "expert"} <= levels
 
 
+@pytest.mark.parametrize("item", ["kettlebells", "barbell", "bands"])
+def test_committed_catalog_gives_each_new_equipment_item_exercises(item: str) -> None:
+    """#44: a location that ticks one of these gets a real set of exercises, beginners included."""
+    catalog = load_catalog()
+    needing = [e for e in catalog.exercises if item in {x.value for x in e.equipment}]
+    assert len(needing) >= 10, f"{item} unlocks only {len(needing)} exercises"
+    assert any(e.level.value == "beginner" for e in needing)
+    patterns = {e.pattern.value for e in needing}
+    assert {"squat", "hinge", "push_horizontal", "pull_horizontal"} <= patterns
+    # every one of them needs the item plus at most one support item (bench or mat)
+    assert all(
+        set(e.equipment) - {Equipment(item)} <= {Equipment.bench, Equipment.mat} for e in needing
+    )
+
+
+def test_pre_44_exercises_are_unchanged() -> None:
+    """The evaluation fixtures rest on the 57 exercises imported in #2: same ids, same fields."""
+    catalog = load_catalog()
+    selection = load_selection()["selection"]
+    weighted_new = {"kettlebells", "barbell", "bands"}
+    original = [
+        e for e in catalog.exercises if not set(selection[e.id]["equipment"]) & weighted_new
+    ]
+    assert len(original) == 57
+    assert all(set(x.value for x in e.equipment) <= {"dumbbells", "bench", "mat"} for e in original)
+
+
 @pytest.mark.parametrize(
     "patch, message",
     [
-        ({"equipment": ["barbell"]}, "Input should be"),
+        ({"equipment": ["cable"]}, "Input should be"),
         ({"equipment": ["bodyweight"]}, "implicit"),
         ({"equipment": ["dumbbells", "dumbbells"]}, "duplicate"),
         ({"tags": ["jump", "jump"]}, "duplicate"),
@@ -82,7 +110,7 @@ def _catalog_json(n: int, sort: bool = True) -> dict:
 
 def test_catalog_integrity_rules() -> None:
     Catalog.model_validate(_catalog_json(CATALOG_MIN))
-    with pytest.raises(ValidationError, match="30-60"):
+    with pytest.raises(ValidationError, match="30-100"):
         Catalog.model_validate(_catalog_json(CATALOG_MIN - 1))
     with pytest.raises(ValidationError, match="sorted"):
         Catalog.model_validate(_catalog_json(CATALOG_MIN, sort=False))
@@ -121,7 +149,25 @@ def test_importer_detects_selection_source_mismatch() -> None:
     with pytest.raises(ImportError_, match="not found"):
         build_catalog(_source([]), selection)
     with pytest.raises(ImportError_, match="unsupported"):
-        build_catalog(_source([{"id": "A", "equipment": "barbell"}]), selection)
+        build_catalog(_source([{"id": "A", "equipment": "cable"}]), selection)
+    # #44: the same cross-checks for the other weighted items
+    selection = {"selection": {"A": {"equipment": ["mat"], "pattern": "core", "tags": []}}}
+    with pytest.raises(ImportError_, match="needs kettlebells"):
+        build_catalog(_source([{"id": "A", "equipment": "kettlebells"}]), selection)
+    selection = {"selection": {"A": {"equipment": ["barbell"], "pattern": "core", "tags": []}}}
+    with pytest.raises(ImportError_, match="requires barbell but source is kettlebells"):
+        build_catalog(_source([{"id": "A", "equipment": "kettlebells"}]), selection)
+    # a support item (bench, mat) next to the weighted one is fine
+    filler = [{"id": f"B{i:02d}", "equipment": "body only"} for i in range(CATALOG_MIN - 1)]
+    rules = {
+        f"B{i:02d}": {"equipment": [], "pattern": "core", "tags": []}
+        for i in range(CATALOG_MIN - 1)
+    }
+    rules["A"] = {"equipment": ["bands", "bench"], "pattern": "arms", "tags": []}
+    built = build_catalog(
+        _source([{"id": "A", "equipment": "bands"}, *filler]), {"selection": rules}
+    )
+    assert [e.value for e in built.by_id()["A"].equipment] == ["bands", "bench"]
 
 
 def test_sync_catalog_to_db_is_idempotent(tmp_path) -> None:
@@ -142,7 +188,15 @@ def test_exercises_endpoint(client: TestClient) -> None:
     res = client.get("/api/exercises")
     assert res.status_code == 200
     body = res.json()
-    assert body["equipment_options"] == ["bodyweight", "dumbbells", "bench", "mat"]
+    assert body["equipment_options"] == [
+        "bodyweight",
+        "dumbbells",
+        "bench",
+        "mat",
+        "kettlebells",
+        "barbell",
+        "bands",
+    ]
     assert CATALOG_MIN <= len(body["exercises"]) <= CATALOG_MAX
     assert body["provenance"]["repository"].endswith("free-exercise-db")
     assert all("bodyweight" not in e["equipment"] for e in body["exercises"])

@@ -27,7 +27,7 @@ MIN_MINUTES, MAX_MINUTES = 10, 90
 LEVEL_ALLOWS = {"beginner": {"beginner"}, "intermediate": {"beginner", "intermediate"}}
 USER_LEVELS = set(LEVEL_ALLOWS)
 WARM_UP_PATTERNS = {"mobility", "conditioning"}
-EQUIPMENT = {"bodyweight", "dumbbells", "bench", "mat"}
+EQUIPMENT = {"bodyweight", "dumbbells", "bench", "mat", "kettlebells", "barbell", "bands"}
 TAGS = {
     "overhead",
     "jump",
