@@ -1,14 +1,17 @@
-"""Build or check the curated catalog from the pinned free-exercise-db revision.
+"""Build or check the catalog from the pinned free-exercise-db revision.
 
     uv run python -m app.catalog.importer check
     uv run python -m app.catalog.importer build --source /path/to/exercises.json
     uv run python -m app.catalog.importer images   # fetch the two photos per exercise (#35)
 
-`build` regenerates data/sample/exercises.json from the selection file and the pinned source
-(download it from SOURCE_URL first, or pass --source URL to fetch it). `images` downloads the
-start/end photo of every catalog exercise from the same pinned commit into data/sample/images and
-writes a manifest with their hashes. `check` validates the committed catalog and photos offline
-against the schema, the selection file and the manifest; CI runs `check`.
+`build` regenerates data/sample/exercises.json from the annotation layer
+(data/sample/annotations.v1.json: every entry whose status is `reviewed` or `auto`; `flagged`
+entries are never imported, see app/catalog/annotate.py) and the pinned source (download it from
+SOURCE_URL first, or pass --source URL to fetch it). `images` downloads the start/end photo of
+every catalog exercise from the same pinned commit into data/sample/images and writes a manifest
+with their hashes (photos already on disk are hashed, not downloaded again). `check` validates
+the committed catalog and photos offline against the schema, the annotation file and the
+manifest; CI runs `check`.
 """
 
 from __future__ import annotations
@@ -16,18 +19,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
 from pydantic import ValidationError
 
+from app.catalog.annotate import ANNOTATIONS_FILE, SOURCE_EQUIPMENT, TEXT_ITEMS
 from app.catalog.schema import Catalog, CatalogExercise, Equipment, Provenance
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data" / "sample"
-SELECTION_FILE = DATA_DIR / "catalog_selection.json"
+SELECTION_FILE = ANNOTATIONS_FILE  # the annotation layer replaced catalog_selection.json (#46)
+IMPORT_STATUSES = frozenset({"reviewed", "auto"})  # `flagged` entries are never imported
 CATALOG_FILE = DATA_DIR / "exercises.json"
 IMAGES_DIR = DATA_DIR / "images"
 IMAGES_MANIFEST = DATA_DIR / "images.manifest.json"
@@ -48,24 +55,24 @@ SOURCE_IMAGE_URL = (
     "{id}/{n}.jpg"
 )
 
-# source "equipment" values the MVP supports and the required item they imply (#2, widened in #44)
-SOURCE_EQUIPMENT = {
-    "body only": None,
-    "dumbbell": Equipment.dumbbells,
-    "kettlebells": Equipment.kettlebells,
-    "barbell": Equipment.barbell,
-    "bands": Equipment.bands,
-}
-# items a source entry can imply; a selection may require at most the one its source names
-WEIGHTED = {e.value for e in SOURCE_EQUIPMENT.values() if e is not None}
-
 
 class ImportError_(Exception):
     pass
 
 
 def load_selection(path: Path = SELECTION_FILE) -> dict:
+    """The annotation file; `selection` keeps the name the #2 selection file had."""
     return json.loads(path.read_text())
+
+
+def imported_entries(annotations: dict) -> dict[str, dict]:
+    return {
+        sid: e for sid, e in annotations["entries"].items() if e.get("status") in IMPORT_STATUSES
+    }
+
+
+def _named_in(item: Equipment, text: str) -> bool:
+    return any(i == item and re.search(pat, text, re.I) for i, pat in TEXT_ITEMS)
 
 
 def _read_source(source: str) -> bytes:
@@ -79,7 +86,7 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
     source = {e["id"]: e for e in json.loads(source_bytes)}
     problems: list[str] = []
     exercises: list[CatalogExercise] = []
-    for sid, rule in sorted(selection["selection"].items()):
+    for sid, entry in sorted(imported_entries(selection).items()):
         src = source.get(sid)
         if src is None:
             problems.append(f"{sid}: not found in source")
@@ -88,12 +95,25 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
         if implied == "unsupported":
             problems.append(f"{sid}: source equipment {src.get('equipment')!r} unsupported")
             continue
-        required = list(rule["equipment"])
-        if implied is not None and implied.value not in required:
-            problems.append(f"{sid}: source needs {implied.value} but selection omits it")
-        for extra in sorted((set(required) & WEIGHTED) - {implied.value if implied else None}):
-            source_is = "body-only" if implied is None else implied.value
-            problems.append(f"{sid}: selection requires {extra} but source is {source_is}")
+        required = list(entry["equipment"])
+        ez_for_barbell = (
+            implied == Equipment.barbell
+            and Equipment.ez_curl_bar.value in required
+            and re.search(r"\be-?z\b", src["name"], re.I)
+        )
+        if isinstance(implied, Equipment) and implied.value not in required and not ez_for_barbell:
+            problems.append(f"{sid}: source needs {implied.value} but the annotation omits it")
+        # an implement the source does not name may be required only when the title or the
+        # instructions name it (pull-up bars, "with bands" variants, a dumbbell in the title)
+        text = f"{src['name']}. {' '.join(src.get('instructions') or [])}"
+        for extra in required:
+            item = Equipment(extra)
+            if item in (Equipment.bench, Equipment.mat) or item == implied:
+                continue
+            if not _named_in(item, text):
+                source_is = "body-only" if implied is None else implied.value
+                problems.append(f"{sid}: annotation requires {extra} but source is {source_is}")
+        instructions = [step for step in src.get("instructions") or [] if step.strip()]
         try:
             exercises.append(
                 CatalogExercise(
@@ -101,14 +121,14 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
                     name=src["name"],
                     level=src["level"],
                     equipment=required,
-                    pattern=rule["pattern"],
-                    tags=rule["tags"],
+                    pattern=entry["pattern"],
+                    tags=entry["tags"],
                     primary_muscles=src.get("primaryMuscles", []),
                     secondary_muscles=src.get("secondaryMuscles", []),
                     category=src["category"],
                     mechanic=src.get("mechanic"),
                     force=src.get("force"),
-                    instructions=src["instructions"],
+                    instructions=instructions,
                     source_id=sid,
                 )
             )
@@ -132,23 +152,23 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
 def check_catalog(
     catalog_path: Path = CATALOG_FILE, selection_path: Path = SELECTION_FILE
 ) -> Catalog:
-    """Offline validation: schema + agreement with the selection file. Raises on any problem."""
+    """Offline validation: schema + agreement with the annotation file. Raises on any problem."""
     catalog = Catalog.model_validate_json(catalog_path.read_text())
-    selection = load_selection(selection_path)["selection"]
+    selection = imported_entries(load_selection(selection_path))
     problems: list[str] = []
     ids = set(catalog.by_id())
     for missing in sorted(set(selection) - ids):
-        problems.append(f"{missing}: in selection but not in catalog")
+        problems.append(f"{missing}: importable annotation but not in catalog")
     for extra in sorted(ids - set(selection)):
-        problems.append(f"{extra}: in catalog but not in selection")
+        problems.append(f"{extra}: in catalog but its annotation is missing or flagged")
     for ex in catalog.exercises:
         rule = selection.get(ex.id)
         if rule is None:
             continue
         if [e.value for e in ex.equipment] != list(rule["equipment"]):
-            problems.append(f"{ex.id}: equipment differs from selection")
+            problems.append(f"{ex.id}: equipment differs from the annotation")
         if ex.pattern.value != rule["pattern"] or [t.value for t in ex.tags] != list(rule["tags"]):
-            problems.append(f"{ex.id}: pattern/tags differ from selection")
+            problems.append(f"{ex.id}: pattern/tags differ from the annotation")
     if problems:
         raise ImportError_("\n".join(problems))
     return catalog
@@ -157,22 +177,31 @@ def check_catalog(
 def fetch_images(
     catalog: Catalog, images_dir: Path = IMAGES_DIR, manifest_path: Path = IMAGES_MANIFEST
 ) -> dict:
-    """Download both frames of every catalog exercise from the pinned commit; write the manifest."""
-    frames: dict[str, list[dict]] = {}
-    for ex in catalog.exercises:
-        entries = []
-        for n in FRAMES:
-            data = _read_source(SOURCE_IMAGE_URL.format(id=ex.id, n=n))
+    """Both frames of every catalog exercise from the pinned commit; write the manifest.
+
+    A photo already on disk is hashed rather than downloaded again (the committed manifest is
+    the guard that it is the pinned file); missing ones are fetched, eight at a time.
+    """
+
+    def one(ex_id: str, n: int) -> dict:
+        rel = f"{ex_id}/{n}.jpg"
+        target = images_dir / rel
+        if target.is_file():
+            data = target.read_bytes()
+        else:
+            data = _read_source(SOURCE_IMAGE_URL.format(id=ex_id, n=n))
             if not data.startswith(b"\xff\xd8"):
-                raise ImportError_(f"{ex.id}/{n}.jpg: not a JPEG")
-            rel = f"{ex.id}/{n}.jpg"
-            target = images_dir / rel
+                raise ImportError_(f"{rel}: not a JPEG")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-            entries.append(
-                {"file": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
-            )
-        frames[ex.id] = entries
+        return {"file": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    jobs = [(ex.id, n) for ex in catalog.exercises for n in FRAMES]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda job: one(*job), jobs))
+    frames: dict[str, list[dict]] = {}
+    for (ex_id, _), entry in zip(jobs, results, strict=True):
+        frames.setdefault(ex_id, []).append(entry)
     manifest = {
         "source": {
             "repository": SOURCE_REPOSITORY,

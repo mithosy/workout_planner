@@ -1,0 +1,19 @@
+{
+  "arm": "hybrid_mock",
+  "started_at": "2026-11-21T14:26:16.490122+00:00",
+  "finished_at": "2026-11-21T14:26:16.580904+00:00",
+  "scenarios_version": 1,
+  "catalog_file": "data/sample/exercises.json",
+  "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+  "catalog_count": 511,
+  "git_commit": "5b50412",
+  "python": "3.12.14",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "ai": {
+    "provider": "mock",
+    "model": "mock-reverse-order",
+    "prompt_version": "v1",
+    "timeout_seconds": null,
+    "settings": null
+  }
+}

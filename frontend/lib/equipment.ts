@@ -15,21 +15,19 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   kettlebells: "Kettlebells",
   barbell: "Barbell",
   bands: "Resistance bands",
+  pull_up_bar: "Pull-up bar",
+  medicine_ball: "Medicine ball",
+  exercise_ball: "Exercise ball",
+  ez_curl_bar: "E-Z curl bar",
+  foam_roller: "Foam roller",
 };
 
 /**
- * Equipment the source dataset names that this build's catalog import does not map yet
- * (backend/app/catalog/importer.py, SOURCE_EQUIPMENT). Shown greyed in the location sheet so
- * the search already covers the list it will grow into; picking one changes nothing.
+ * Equipment the source dataset names that the catalog import does not map, by decision
+ * (backend/app/catalog/annotate.py: a cable station or "machine" is many different machines).
+ * Shown greyed in the location sheet so the search covers them; picking one changes nothing.
  */
-export const PENDING_EQUIPMENT = [
-  "Cable station",
-  "Machine",
-  "Medicine ball",
-  "Exercise ball",
-  "E-Z curl bar",
-  "Foam roller",
-] as const;
+export const PENDING_EQUIPMENT = ["Cable station", "Machine"] as const;
 
 /** Mirrors backend rules.LEVEL_ALLOWS: expert-tagged exercises are never prescribed. */
 export const LEVEL_ALLOWS: Record<UserLevel, string[]> = {

@@ -1,4 +1,4 @@
-# Dataset and scope — exercise catalog (issue #2; widened in #44)
+# Dataset and scope — exercise catalog (issue #2; widened in #44 and #46)
 
 ## Source
 
@@ -13,85 +13,103 @@
 
 ## What was imported
 
-`data/sample/exercises.json` holds **95 exercises**: the 57 imported for #2 (brief suggestion:
-30–60) plus 38 kettlebell, barbell and resistance-band exercises imported in #44, when the schema's
-cap (`CATALOG_MAX`) was raised from 60 to 100. All are produced by
-`backend/app/catalog/importer.py` from the hand-curated selection in
-`data/sample/catalog_selection.json`; the #44 import changed no field of any earlier exercise, so
-the frozen evaluation fixtures (`run_evaluation.py --check`) reproduce byte-identically.
+`data/sample/exercises.json` holds **511 exercises**: every source exercise that the annotation
+layer (`data/sample/annotations.v1.json`, see below) marks `reviewed` (95: the 57 hand-picked for
+#2 and the 38 kettlebell, barbell and band entries of #44) or `auto` (416, proposed by the rules
+of `backend/app/catalog/annotate.py`). The brief's 30–60 figure was a suggestion and #44 raised
+the cap to 100; #46 removed the upper bound (`CATALOG_MIN` stays as a truncation guard) and imported
+every suitable exercise. The full audit — counts by equipment, level, category, instruction
+completeness and photos, the criteria for "suitable", every exclusion with its reason and the
+quality of the rules — is `docs/catalog-audit.md`.
 
-Selection criteria:
-
-1. Source `equipment` is `body only`, `dumbbell`, `kettlebells`, `barbell` or `bands` — the source values that map onto the equipment set (`SOURCE_EQUIPMENT` in the importer). Still not mapped, by decision in #44: `cable` and `machine` (gym stations; "machine" is many different machines), `medicine ball` (mostly partner or wall throws), `exercise ball`, `e-z curl bar` and `foam roll` (few entries, little the planner's patterns need). The Locations sheet lists them as "Not imported yet".
-2. Category `strength`, plus a few `stretching`/`plyometrics` entries for warm-up/conditioning variety.
-3. At least one instruction step (one candidate, `Side_Bridge`, has none and was dropped).
-4. Coverage: every equipment combination, every movement pattern, mostly beginner with some intermediate and **one expert** entry (`Handstand_Push-Ups`) so the "beginner never receives expert" rule is testable.
-5. Exercises needing a pull-up bar, parallel bars or machines are excluded — those items are not in the equipment set.
-6. (#44) For kettlebells, barbell and bands: about a dozen each, beginner entries first where the source has them (the source grades almost every kettlebell exercise intermediate), covering squat, hinge, push and pull plus arms, shoulders or calves, and at most one support item (bench or mat) next to the weighted one. Two source entries that would have qualified cannot be imported: `One-Arm_Kettlebell_Swings` has no instructions and `Kettlebell_Halo` has no photos.
+Selection criteria (the audit's §3): data complete (instructions and both photos at the pinned
+commit); every required item can be stated in the equipment model; no partner; category
+`strength`, `powerlifting`, `plyometrics` or `stretching` (olympic weightlifting, strongman and
+cardio are out); and an unambiguous pattern and tag annotation. 365 source entries fail at least
+one criterion and are listed as `flagged` with their reasons; 21 of them only need a human
+decision and are the review queue.
 
 | Level | Count |
 |---|---|
-| beginner | 68 |
-| intermediate | 26 |
-| expert | 1 |
+| beginner | 315 |
+| intermediate | 168 |
+| expert | 28 (never prescribed) |
 
-| Required equipment | Count |
+| Required item | Exercises needing it |
 |---|---|
-| none (bodyweight only) | 11 |
-| mat | 10 |
-| bench | 5 |
-| dumbbells | 20 |
-| dumbbells + bench | 11 |
-| kettlebells | 11 |
-| kettlebells + mat | 2 |
-| barbell | 10 |
-| barbell + bench | 2 |
-| barbell + mat | 1 |
-| bands | 10 |
-| bands + bench | 2 |
+| none (bodyweight only) | 74 |
+| bench | 150 |
+| dumbbells | 122 |
+| barbell | 112 |
+| mat | 87 |
+| kettlebells | 52 |
+| bands | 29 |
+| pull_up_bar | 14 |
+| foam_roller | 11 |
+| exercise_ball | 11 |
+| ez_curl_bar | 10 |
+| medicine_ball | 7 |
 
-Movement patterns: squat 10, lunge 7, hinge 13, push_horizontal 14, push_vertical 8, pull_horizontal 12, core 9, arms 9, shoulders 6, calves 2, conditioning 2, mobility 3.
+Movement patterns: mobility 92, arms 81, core 53, push_horizontal 50, hinge 49, push_vertical 34,
+shoulders 31, pull_horizontal 31, conditioning 30, squat 28, lunge 15, pull_vertical 10, calves 7.
+
+The 95 earlier exercises keep their ids and every curated field (`test_pre_44_exercises_are_unchanged`
+checks the 57 of #2 against the frozen copy in `evaluation/fixtures/catalog-v1.json`).
 
 ## Fields added by curation (not in the source)
 
 | Field | Meaning | Who uses it |
 |---|---|---|
-| `equipment` | items that **must** be available at the location; `bodyweight` is implicit and never listed | equipment constraint (#3) |
-| `pattern` | one primary movement pattern from a 12-value enum | variety/recovery heuristic (#3) |
+| `equipment` | every item that **must** be available at the location; `bodyweight` is implicit and never listed | equipment constraint (#3) |
+| `pattern` | one primary movement pattern from a 13-value enum (`pull_vertical` added in #46) | variety/recovery heuristic (#3) |
 | `tags` | restriction tags: `overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over` | user exclusions (#3) |
 
-Rules applied when assigning them:
+Rules applied when assigning them (hand-applied in #2 and #44; automated for the rest in #46,
+see `docs/catalog-audit.md` §4–5 for every rule):
 
 - **Mat rule:** exercises performed lying on the floor (back or prone) require `mat`. Hands-and-feet exercises (push-ups, planks, inchworm) do not.
 - **Bench rule:** exercises that use a bench for support, incline or elevation require `bench` even when the source labels them `body only` (e.g. `Bench_Dips`, `Incline_Push-Up`).
 - **Weighted rule (#44):** source `dumbbell`, `kettlebells`, `barbell` and `bands` map to the item of the same name, which the selection must list; the importer refuses a selection that names a weighted item its source does not (and a body-only source that requires one). `barbell` means a bar with plates; where the source starts the bar at shoulder height (`Barbell_Squat`, `Standing_Military_Press`, the bench presses) a rack is assumed, as in any gym with a barbell. A few band entries anchor the band to a post or under a bench, as their source instructions say.
-- Source `level` values are copied verbatim; no re-grading was done.
+- **Annotation layer (#46):** `data/sample/annotations.v1.json` (version 1) has one entry per source
+  exercise with `equipment`, `pattern`, `tags`, the `source` of the values (rule names, or
+  `reviewed`) and a `status`. `reviewed` entries are never overwritten by the rules; `auto` entries
+  are imported as proposed; `flagged` entries carry their reasons and are **never imported** — a
+  missing or unreviewed annotation is never read as "no restrictions". Regenerate with
+  `python -m app.catalog.annotate propose --source <exercises.json>`; accept a flagged entry by
+  setting its status to `reviewed` with the chosen values.
+- Source `level` values are copied verbatim; no re-grading was done. A blank instruction step
+  (two source entries) is dropped at import; every other field is verbatim.
 - Tags describe what the movement involves, not medical suitability. A user excluding `overhead` removes all overhead-tagged exercises; the app makes no claim about why that is appropriate for them (brief §4 safety terminology).
 
 ## Equipment model
 
 `Equipment` enum: `bodyweight`, `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands`
-(the last three since #44). A location stores the subset of the non-bodyweight items it has, in
-enum order; `bodyweight` is always available and is dropped if submitted. Any other value is
-rejected with HTTP 422.
+(since #44), `pull_up_bar`, `medicine_ball`, `exercise_ball`, `ez_curl_bar`, `foam_roller` (since
+#46). A location stores the subset of the non-bodyweight items it has, in enum order; `bodyweight`
+is always available and is dropped if submitted. Any other value is rejected with HTTP 422. Not
+modelled, by decision: cable stations and machines (many different machines), dip stations, plyo
+boxes, suspension trainers and strongman implements; exercises that need them are flagged.
 
 ## Reproducing / updating the catalog
 
 ```bash
 cd backend
-uv run python -m app.catalog.importer check              # offline: committed file vs schema + selection (CI runs this)
-uv run python -m app.catalog.importer build              # re-download the pinned revision and regenerate
-uv run python -m app.catalog.importer build --source /path/to/exercises.json   # from a local copy
-uv run python -m app.catalog.importer images             # fetch both photos of every catalog exercise at the pinned commit
+uv run python -m app.catalog.importer check              # offline: committed file vs schema + annotations + photo manifest (CI runs this)
+uv run python -m app.catalog.annotate propose --source /path/to/exercises.json  # re-propose auto/flagged entries; reviewed ones are kept
+uv run python -m app.catalog.importer build --source /path/to/exercises.json    # regenerate from the annotation file (reviewed + auto)
+uv run python -m app.catalog.importer build              # same, downloading the pinned revision first
+uv run python -m app.catalog.importer images             # fetch the photos that are not on disk yet; rewrite the manifest
 ```
 
-Changing the selection file or the pinned commit is a reviewed change: rerun `build` and
-`images`, commit the regenerated `exercises.json`, the new photos and the manifest, and note the
-change here. After #6, any catalog change also requires rerunning the evaluation suite (brief §5);
-an additive change whose new exercises need equipment no scenario has (as in #44) must leave
-`run_evaluation.py --check` byte-identical.
+Changing the annotation file, the rules or the pinned commit is a reviewed change: rerun `build`
+and `images`, commit the regenerated `exercises.json`, the new photos and the manifest, and note
+the change here. The frozen v1 evaluation always runs against `evaluation/fixtures/catalog-v1.json`
+(the 57 exercises of #2), so `run_evaluation.py --check` stays byte-identical whatever the catalog
+does; a catalog change must instead regenerate baseline v2 (`run_evaluation.py --v2`) and update
+`docs/evaluation.md` (brief §5).
 
 ## Scope confirmation
 
-Not built, by decision (brief §2): equipment photo/video recognition, exercise images, large
-catalog, commercial integrations, multi-user accounts.
+Not built, by decision (brief §2): equipment photo/video recognition, commercial integrations,
+multi-user accounts. The "small catalog" and "no exercise images" limits of the brief were lifted
+by the owner in #35 (photos) and #46 (every suitable source exercise).

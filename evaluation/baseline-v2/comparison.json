@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "scenarios_version": 1,
+  "note": "Same 40 frozen scenarios on the 57-exercise catalog the v1 results used and on the committed expanded catalog. The scenarios' pre-labelled expectations describe the 57-exercise catalog, so 'expected_outcome_match' is reported but is not a target for the expanded catalog; ground truth comes from eval_validator on each catalog. Generation time is in <catalog>/<arm>/timing.json and is machine-dependent.",
+  "catalogs": {
+    "catalog-v1": {
+      "file": "evaluation/fixtures/catalog-v1.json",
+      "arms": {
+        "rules": {
+          "plans": 33,
+          "no_plans": 6,
+          "feasible_per_ground_truth": 33,
+          "expected_outcome_match": 40,
+          "violations_total": 0,
+          "violations_by_rule": {
+            "equipment": 0,
+            "experience": 0,
+            "restrictions": 0,
+            "volume": 0,
+            "duration": 0,
+            "catalog": 0
+          },
+          "mean_eligible": 26.0769,
+          "min_eligible": 0,
+          "mean_eligible_share": 0.4575,
+          "scenarios_with_all_five_families": 20,
+          "mean_distinct_patterns": 3.9697,
+          "mean_families_covered": 3.6061,
+          "plans_covering_all_available_families": 20,
+          "plans_within_budget": 33,
+          "mean_budget_utilisation": 0.8061,
+          "variety_mean_consecutive_overlap": 0.3061,
+          "variety_identical_consecutive": 8,
+          "variety_mean_distinct_share": 0.7091
+        },
+        "hybrid_mock": {
+          "plans": 33,
+          "no_plans": 6,
+          "feasible_per_ground_truth": 33,
+          "expected_outcome_match": 40,
+          "violations_total": 0,
+          "violations_by_rule": {
+            "equipment": 0,
+            "experience": 0,
+            "restrictions": 0,
+            "volume": 0,
+            "duration": 0,
+            "catalog": 0
+          },
+          "mean_eligible": 26.0769,
+          "min_eligible": 0,
+          "mean_eligible_share": 0.4575,
+          "scenarios_with_all_five_families": 20,
+          "mean_distinct_patterns": 3.1515,
+          "mean_families_covered": 2.5758,
+          "plans_covering_all_available_families": 9,
+          "plans_within_budget": 33,
+          "mean_budget_utilisation": 0.7926,
+          "variety_mean_consecutive_overlap": 0.8485,
+          "variety_identical_consecutive": 28,
+          "variety_mean_distinct_share": 0.3621
+        }
+      },
+      "catalog_size": 57
+    },
+    "catalog-expanded": {
+      "file": "data/sample/exercises.json",
+      "arms": {
+        "rules": {
+          "plans": 36,
+          "no_plans": 3,
+          "feasible_per_ground_truth": 36,
+          "expected_outcome_match": 37,
+          "violations_total": 0,
+          "violations_by_rule": {
+            "equipment": 0,
+            "experience": 0,
+            "restrictions": 0,
+            "volume": 0,
+            "duration": 0,
+            "catalog": 0
+          },
+          "mean_eligible": 86.0513,
+          "min_eligible": 7,
+          "mean_eligible_share": 0.1684,
+          "scenarios_with_all_five_families": 20,
+          "mean_distinct_patterns": 4.0556,
+          "mean_families_covered": 3.5833,
+          "plans_covering_all_available_families": 23,
+          "plans_within_budget": 36,
+          "mean_budget_utilisation": 0.865,
+          "variety_mean_consecutive_overlap": 0.2056,
+          "variety_identical_consecutive": 3,
+          "variety_mean_distinct_share": 0.7604
+        },
+        "hybrid_mock": {
+          "plans": 36,
+          "no_plans": 3,
+          "feasible_per_ground_truth": 36,
+          "expected_outcome_match": 37,
+          "violations_total": 0,
+          "violations_by_rule": {
+            "equipment": 0,
+            "experience": 0,
+            "restrictions": 0,
+            "volume": 0,
+            "duration": 0,
+            "catalog": 0
+          },
+          "mean_eligible": 86.0513,
+          "min_eligible": 7,
+          "mean_eligible_share": 0.1684,
+          "scenarios_with_all_five_families": 20,
+          "mean_distinct_patterns": 2.4167,
+          "mean_families_covered": 1.9444,
+          "plans_covering_all_available_families": 2,
+          "plans_within_budget": 36,
+          "mean_budget_utilisation": 0.8526,
+          "variety_mean_consecutive_overlap": 0.8611,
+          "variety_identical_consecutive": 31,
+          "variety_mean_distinct_share": 0.3528
+        }
+      },
+      "catalog_size": 511
+    }
+  },
+  "annotation_review_sample": {
+    "file": "evaluation/annotation_review_sample.json",
+    "sample_size": 40,
+    "agree_all_fields": 32,
+    "equipment_ok": 36,
+    "pattern_ok": 39,
+    "tags_ok": 36,
+    "tag_misses_that_remove_a_restriction": [
+      "Hip_Extension_with_Bands",
+      "Push_Up_to_Side_Plank"
+    ],
+    "tag_over_tags": [
+      "Anti-Gravity_Press",
+      "Hip_Extension_with_Bands",
+      "Windmills"
+    ],
+    "verdicts_that_led_to_rule_changes": [
+      "Close-Grip_EZ-Bar_Curl_with_Band",
+      "Close-Grip_EZ_Bar_Curl",
+      "Dumbbell_One-Arm_Shoulder_Press",
+      "Hip_Extension_with_Bands",
+      "Push_Up_to_Side_Plank"
+    ]
+  }
+}

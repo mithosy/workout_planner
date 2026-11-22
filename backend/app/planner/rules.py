@@ -39,6 +39,7 @@ PATTERN_PRIORITY = [
     Pattern.squat,
     Pattern.push_horizontal,
     Pattern.pull_horizontal,
+    Pattern.pull_vertical,  # #46: pull-ups and chin-ups, when a pull-up bar is available
     Pattern.hinge,
     Pattern.core,
     Pattern.lunge,

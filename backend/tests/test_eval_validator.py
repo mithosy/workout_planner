@@ -17,8 +17,10 @@ from app.planner import rules  # noqa: E402
 from app.planner.engine import generate  # noqa: E402
 from app.planner.models import PlannerInput  # noqa: E402
 
-CAT = ev.load_catalog()
-APP_CAT = load_catalog()
+# ground-truth facts below (three bodyweight mains, 760 s minimum) describe the frozen v1 catalog
+V1_CATALOG = Path(__file__).resolve().parents[2] / "evaluation" / "fixtures" / "catalog-v1.json"
+CAT = ev.load_catalog(V1_CATALOG)
+APP_CAT = load_catalog(V1_CATALOG)
 
 
 def _inp(equipment=("dumbbells", "bench", "mat"), minutes=30, level="beginner", ids=(), tags=()):

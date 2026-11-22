@@ -210,13 +210,17 @@ are **not evaluated** yet and are reported as such.
 
 ## Data, models and external services
 
-- **Data.** The exercise catalog (`data/sample/exercises.json`, 95 entries: bodyweight, dumbbell,
-  bench, mat, kettlebell, barbell and resistance-band exercises) is a curated subset of
-  [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
-  `f00c92c` (Unlicense). Its two photos per exercise (`data/sample/images/`, about 11 MB, hashes in
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 511 entries) is every suitable
+  exercise of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to
+  commit `f00c92c` (Unlicense): bodyweight, dumbbell, bench, mat, kettlebell, barbell, band,
+  pull-up-bar, medicine-ball, exercise-ball, E-Z-bar and foam-roller exercises. Each carries its
+  complete equipment list, a movement pattern and restriction tags from a versioned annotation
+  layer (`data/sample/annotations.v1.json`: 95 hand-reviewed, 416 rule-proposed, 365 flagged and
+  not imported). Its two photos per exercise (`data/sample/images/`, about 53 MB, hashes in
   `images.manifest.json`) come from the same commit. Everything is in the repository, so nothing
-  has to be downloaded. Selection rules, licence notes and the regeneration commands are in
-  [docs/dataset-and-scope.md](docs/dataset-and-scope.md). There are no large datasets.
+  has to be downloaded. The audit of the full dataset is [docs/catalog-audit.md](docs/catalog-audit.md);
+  selection rules, licence notes and the regeneration commands are in
+  [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
 - **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
   Claude model through the API; the model id is set by `AWP_AI_MODEL` and recorded in every
   hybrid response.
@@ -261,6 +265,8 @@ channel. The submission checklist is in
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
+- [Catalog audit](docs/catalog-audit.md) — the full source dataset, the criteria for "suitable", the annotation rules and their measured quality
+- [Evaluation (baseline v2)](docs/evaluation.md) — 57-exercise vs expanded catalog on the frozen scenarios: violations, coverage, completeness, variety, generation time
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [Deployment](docs/deployment.md) — provider options and costs, blueprint, procedures, security checklist, evidence
