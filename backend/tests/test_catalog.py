@@ -106,8 +106,8 @@ def test_annotation_layer_governs_the_catalog() -> None:
     reviewed = [sid for sid, e in entries.items() if e["status"] == "reviewed"]
     # the #2 and #44 selections (95), the #50 machine exercises (41) and the #53 implement, cable,
     # machine, pattern and neck decisions (195), values copied verbatim
-    assert len(reviewed) == 95 + 41 + 195
-    assert sum(1 for e in entries.values() if e["status"] == "flagged") == 129  # #53: 324 → 129
+    assert len(reviewed) == 95 + 41 + 195 + 14  # + the #54 cardio entries
+    assert sum(1 for e in entries.values() if e["status"] == "flagged") == 115  # #53/#54
     # the equipment convention: implements first, then bench / mat
     for ex in catalog.exercises:
         items = [e.value for e in ex.equipment]
@@ -306,7 +306,7 @@ def test_exercises_endpoint(client: TestClient) -> None:
         # #53: implements, strongman kit and more machines (appended: the order above is stable)
         *[e.value for e in Equipment][25:],
     ]
-    assert len(body["equipment_options"]) == len(Equipment) == 68
+    assert len(body["equipment_options"]) == len(Equipment) == 77  # 68 after #53, 77 after #54
     assert len(body["exercises"]) >= CATALOG_MIN
     assert body["provenance"]["repository"].endswith("free-exercise-db")
     assert all("bodyweight" not in e["equipment"] for e in body["exercises"])

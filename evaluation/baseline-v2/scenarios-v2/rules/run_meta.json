@@ -1,13 +1,13 @@
 {
   "arm": "rules",
-  "started_at": "2026-11-22T07:11:31.579918+00:00",
-  "finished_at": "2026-11-22T07:11:31.660009+00:00",
+  "started_at": "2026-11-22T07:28:04.621395+00:00",
+  "finished_at": "2026-11-22T07:28:04.707604+00:00",
   "scenarios_version": 2,
   "scenarios_file": "evaluation/scenarios.v2.json",
   "catalog_file": "evaluation/fixtures/catalog-v2.json",
   "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
   "catalog_count": 552,
-  "git_commit": "51196fa",
+  "git_commit": "8ae9e7d",
   "python": "3.12.14",
   "platform": "macOS-27.2-arm64-arm-64bit",
   "ai": {

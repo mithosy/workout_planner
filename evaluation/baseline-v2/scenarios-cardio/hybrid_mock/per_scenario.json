@@ -1,0 +1,3478 @@
+[
+  {
+    "id": "CA-01",
+    "category": "equipment",
+    "title": "stationary bike only, beginner, 60 min cardio session",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 60,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the owner's case: a bike and an hour become a cycling session; options: Bicycling, Stationary / Recumbent Bike; the block is 60 - 3 warm-up - 1 transition = 56 min"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 3360
+        }
+      ],
+      "estimated_minutes": 60.0,
+      "total_seconds": 3600
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 3600,
+      "budget_seconds": 3600,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "CA-02",
+    "category": "equipment",
+    "title": "treadmill only, beginner, 30 min cardio session",
+    "input": {
+      "equipment": [
+        "treadmill"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "options: Jogging, Treadmill / Running, Treadmill / Walking, Treadmill; 26 min block"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Running_Treadmill",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Running_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Jogging_Treadmill"
+        ],
+        [
+          "Running_Treadmill"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 3,
+      "slots": 4,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "CA-03",
+    "category": "equipment",
+    "title": "rowing machine only, intermediate, 20 min cardio session",
+    "input": {
+      "equipment": [
+        "rowing_machine"
+      ],
+      "minutes": 20,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "options: Rowing, Stationary; 16 min block"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Rowing_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 960
+        }
+      ],
+      "estimated_minutes": 20.0,
+      "total_seconds": 1200
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 17,
+      "eligible_share": 0.0223,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1200,
+      "budget_seconds": 1200,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Rowing_Stationary"
+        ],
+        [
+          "Rowing_Stationary"
+        ],
+        [
+          "Rowing_Stationary"
+        ],
+        [
+          "Rowing_Stationary"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "CA-04",
+    "category": "equipment",
+    "title": "rowing machine only, beginner, cardio session",
+    "input": {
+      "equipment": [
+        "rowing_machine"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_cardio_option",
+      "note": "the rower is graded intermediate in the source, so a beginner has no cardio option"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "no_cardio_option",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_cardio_option",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "CA-05",
+    "category": "equipment",
+    "title": "jump rope only, intermediate, 15 min cardio session",
+    "input": {
+      "equipment": [
+        "jump_rope"
+      ],
+      "minutes": 15,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "options: Rope Jumping; 11 min block"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Rope_Jumping",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 660
+        }
+      ],
+      "estimated_minutes": 15.0,
+      "total_seconds": 900
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 17,
+      "eligible_share": 0.0223,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 900,
+      "budget_seconds": 900,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Rope_Jumping"
+        ],
+        [
+          "Rope_Jumping"
+        ],
+        [
+          "Rope_Jumping"
+        ],
+        [
+          "Rope_Jumping"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "CA-06",
+    "category": "equipment",
+    "title": "outdoors only, beginner, 45 min cardio session",
+    "input": {
+      "equipment": [
+        "outdoors"
+      ],
+      "minutes": 45,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "trail running / walking is the one outdoor option without a bike or skates: Trail Running/Walking"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Trail_Running_Walking",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 2460
+        }
+      ],
+      "estimated_minutes": 45.0,
+      "total_seconds": 2700
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 2700,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "CA-07",
+    "category": "equipment",
+    "title": "bicycle + outdoors, beginner, 60 min cardio session",
+    "input": {
+      "equipment": [
+        "bicycle",
+        "outdoors"
+      ],
+      "minutes": 60,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "options: Bicycling / Trail Running/Walking"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Trail_Running_Walking",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 3360
+        }
+      ],
+      "estimated_minutes": 60.0,
+      "total_seconds": 3600
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 3600,
+      "budget_seconds": 3600,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Bicycling"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Bicycling"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "CA-08",
+    "category": "equipment",
+    "title": "skates + outdoors, beginner, cardio session",
+    "input": {
+      "equipment": [
+        "skates",
+        "outdoors"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "skating is intermediate and the trail option is there too: Trail Running/Walking"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Trail_Running_Walking",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "CA-09",
+    "category": "equipment",
+    "title": "stair climber + elliptical, intermediate, 30 min cardio session",
+    "input": {
+      "equipment": [
+        "stair_climber",
+        "elliptical"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "options: Elliptical Trainer / Stairmaster / Step Mill; the planner picks one block"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Elliptical_Trainer",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 3,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 17,
+      "eligible_share": 0.0223,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Elliptical_Trainer"
+        ],
+        [
+          "Step_Mill"
+        ],
+        [
+          "Stairmaster"
+        ],
+        [
+          "Elliptical_Trainer"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 3,
+      "slots": 4,
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "CA-10",
+    "category": "equipment",
+    "title": "dumbbells and a bench but no cardio kit, cardio session asked",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_cardio_option",
+      "note": "no cardio option at the location: the request is refused, never turned into strength silently"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "no_cardio_option",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_cardio_option",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 109,
+      "eligible_share": 0.1432,
+      "by_pattern": {
+        "arms": 34,
+        "calves": 1,
+        "core": 10,
+        "hinge": 2,
+        "lunge": 4,
+        "neck": 2,
+        "pull_horizontal": 7,
+        "push_horizontal": 24,
+        "push_vertical": 5,
+        "shoulders": 17,
+        "squat": 3
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 67
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "CA-11",
+    "category": "equipment",
+    "title": "sled only, beginner, cardio session",
+    "input": {
+      "equipment": [
+        "sled"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the prowler sprint is the sled's cardio entry: Prowler Sprint"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Prowler_Sprint",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 15,
+      "eligible_share": 0.0197,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "pull_horizontal": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 7,
+      "families_available": 4,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Prowler_Sprint"
+        ],
+        [
+          "Prowler_Sprint"
+        ],
+        [
+          "Prowler_Sprint"
+        ],
+        [
+          "Prowler_Sprint"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "TBC-01",
+    "category": "time",
+    "title": "stationary bike, beginner, 10 min cardio session (the request floor)",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 10,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "warm-up 3 + transition 1 leave a 6 min block; the 10 min request floor already covers the 5 min cardio minimum (540 s), so a cardio session is never refused for time through the API"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 360
+        }
+      ],
+      "estimated_minutes": 10.0,
+      "total_seconds": 600
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 600,
+      "budget_seconds": 600,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "TBC-02",
+    "category": "time",
+    "title": "stationary bike, beginner, 15 min cardio session",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 15,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "an 11 min block"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 660
+        }
+      ],
+      "estimated_minutes": 15.0,
+      "total_seconds": 900
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 900,
+      "budget_seconds": 900,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "TBC-03",
+    "category": "time",
+    "title": "stationary bike, beginner, 90 min cardio session",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 90,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the block is capped at 60 min; the rest of the budget stays spare"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 3600
+        }
+      ],
+      "estimated_minutes": 64.0,
+      "total_seconds": 3840
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 3840,
+      "budget_seconds": 5400,
+      "within_budget": true,
+      "budget_utilisation": 0.7111
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "REC-01",
+    "category": "restriction",
+    "title": "treadmill, beginner, jump excluded (impact)",
+    "input": {
+      "equipment": [
+        "treadmill"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "jump"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "running and jogging carry the jump (impact) tag; walking stays: Walking, Treadmill"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Walking_Treadmill",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 43
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "REC-02",
+    "category": "restriction",
+    "title": "jump rope + treadmill, intermediate, jump excluded",
+    "input": {
+      "equipment": [
+        "jump_rope",
+        "treadmill"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "jump"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "rope jumping, running and jogging are gone; the treadmill walk remains: Walking, Treadmill"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Walking_Treadmill",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 16,
+      "eligible_share": 0.021,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 1
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 47
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Walking_Treadmill"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "REC-03",
+    "category": "restriction",
+    "title": "rowing machine, intermediate, bent_over excluded",
+    "input": {
+      "equipment": [
+        "rowing_machine"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "bent_over"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_cardio_option",
+      "note": "the rower carries bent_over (the stroke bends at the hips): nothing left"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "no_cardio_option",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_cardio_option",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 17,
+      "eligible_share": 0.0223,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 6,
+      "families_available": 3,
+      "warm_up_options": 61
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "REC-04",
+    "category": "restriction",
+    "title": "skates + outdoors, intermediate, single_leg excluded",
+    "input": {
+      "equipment": [
+        "skates",
+        "outdoors"
+      ],
+      "minutes": 30,
+      "level": "intermediate",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "single_leg"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "skating is tagged single_leg (balance); the trail remains: Trail Running/Walking"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Trail_Running_Walking",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 1,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 16,
+      "eligible_share": 0.021,
+      "by_pattern": {
+        "arms": 1,
+        "core": 3,
+        "neck": 2,
+        "push_horizontal": 8,
+        "squat": 2
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 44
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ],
+        [
+          "Trail_Running_Walking"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 1,
+      "slots": 4,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "REC-05",
+    "category": "restriction",
+    "title": "stationary bike, beginner, the two bike entries excluded by id",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [
+        "Bicycling_Stationary",
+        "Recumbent_Bike"
+      ],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "no_plan",
+      "feasible": false,
+      "no_plan_reason": "no_cardio_option",
+      "note": "adversarial: both bike entries excluded leaves nothing"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "no_plan",
+    "actual_mode": "rules",
+    "no_plan_reason": "no_cardio_option",
+    "plan": null,
+    "app_validator_passed": true,
+    "independent_violations": null,
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": false,
+      "reason": "no_cardio_option",
+      "n_feasible": 0,
+      "minimum_seconds": null
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": null,
+    "completeness": null,
+    "variety": null
+  },
+  {
+    "id": "BLK-01",
+    "category": "block",
+    "title": "dumbbells + bench + mat + stationary bike, beginner, 45 min strength",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "stationary_bike"
+      ],
+      "minutes": 45,
+      "level": "beginner",
+      "goal": "general_strength",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "strength plan with a cardio finisher in the spare minutes (5-10 min, last)"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Two-Arm_Dumbbell_Preacher_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tuck_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 600
+        }
+      ],
+      "estimated_minutes": 37.3,
+      "total_seconds": 2238
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 135,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 135,
+      "eligible_share": 0.1774,
+      "by_pattern": {
+        "arms": 36,
+        "calves": 1,
+        "core": 30,
+        "hinge": 6,
+        "lunge": 4,
+        "neck": 2,
+        "pull_horizontal": 7,
+        "push_horizontal": 24,
+        "push_vertical": 5,
+        "shoulders": 17,
+        "squat": 3
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 92
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 6,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.6667,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 2238,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.8289
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Bicycling_Stationary"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Recumbent_Bike"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Bicycling_Stationary"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.8333,
+      "max_consecutive_overlap": 0.8333,
+      "distinct_exercises": 7,
+      "slots": 24,
+      "distinct_share": 0.2917,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "BLK-02",
+    "category": "block",
+    "title": "dumbbells + bench + mat + stationary bike, beginner, 20 min strength",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "stationary_bike"
+      ],
+      "minutes": 20,
+      "level": "beginner",
+      "goal": "general_strength",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "under 30 min no finisher is added, whatever the spare time"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Two-Arm_Dumbbell_Preacher_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tuck_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 16.8,
+      "total_seconds": 1008
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 135,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 135,
+      "eligible_share": 0.1774,
+      "by_pattern": {
+        "arms": 36,
+        "calves": 1,
+        "core": 30,
+        "hinge": 6,
+        "lunge": 4,
+        "neck": 2,
+        "pull_horizontal": 7,
+        "push_horizontal": 24,
+        "push_vertical": 5,
+        "shoulders": 17,
+        "squat": 3
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 92
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 3,
+      "distinct_patterns": 2,
+      "patterns_covered_share": 0.6667,
+      "families_covered": 1,
+      "families_covered_of_available": 0.2,
+      "warm_up_named": true,
+      "total_seconds": 1008,
+      "budget_seconds": 1200,
+      "within_budget": true,
+      "budget_utilisation": 0.84
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 3,
+      "slots": 12,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "BLK-03",
+    "category": "block",
+    "title": "dumbbells + bench + mat + stationary bike, beginner, 45 min, finisher declined",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat",
+        "stationary_bike"
+      ],
+      "minutes": 45,
+      "level": "beginner",
+      "goal": "general_strength",
+      "cardio_block": false,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "cardio_block false: the strength plan stands alone"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Two-Arm_Dumbbell_Preacher_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tuck_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.3,
+      "total_seconds": 1578
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 135,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 135,
+      "eligible_share": 0.1774,
+      "by_pattern": {
+        "arms": 36,
+        "calves": 1,
+        "core": 30,
+        "hinge": 6,
+        "lunge": 4,
+        "neck": 2,
+        "pull_horizontal": 7,
+        "push_horizontal": 24,
+        "push_vertical": 5,
+        "shoulders": 17,
+        "squat": 3
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 92
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 3,
+      "patterns_covered_share": 0.6,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 1578,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.5844
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 5,
+      "slots": 20,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "BLK-04",
+    "category": "block",
+    "title": "barbell + treadmill, intermediate, 60 min, jump excluded",
+    "input": {
+      "equipment": [
+        "barbell",
+        "treadmill"
+      ],
+      "minutes": 60,
+      "level": "intermediate",
+      "goal": "general_strength",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [
+        "jump"
+      ],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the finisher respects the tags: a walk, never a run"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Wrist_Rotations_with_Straight_Bar",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wide_Stance_Barbell_Squat",
+          "pattern": "squat",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Wide-Grip_Standing_Barbell_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Upright_Barbell_Row",
+          "pattern": "shoulders",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Sumo_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Walking_Treadmill",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 600
+        }
+      ],
+      "estimated_minutes": 42.3,
+      "total_seconds": 2538
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 72,
+      "minimum_seconds": 801
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 72,
+      "eligible_share": 0.0946,
+      "by_pattern": {
+        "arms": 12,
+        "calves": 2,
+        "core": 6,
+        "hinge": 12,
+        "lunge": 5,
+        "neck": 2,
+        "pull_horizontal": 9,
+        "push_horizontal": 8,
+        "push_vertical": 5,
+        "shoulders": 3,
+        "squat": 8
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 47
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 6,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 0.8333,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 2538,
+      "budget_seconds": 3600,
+      "within_budget": true,
+      "budget_utilisation": 0.705
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Wrist_Rotations_with_Straight_Bar",
+          "Wide_Stance_Barbell_Squat",
+          "Wide-Grip_Standing_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Sumo_Deadlift",
+          "Walking_Treadmill"
+        ],
+        [
+          "Wrist_Rotations_with_Straight_Bar",
+          "Wide_Stance_Barbell_Squat",
+          "Wide-Grip_Standing_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Sumo_Deadlift",
+          "Walking_Treadmill"
+        ],
+        [
+          "Wrist_Rotations_with_Straight_Bar",
+          "Wide_Stance_Barbell_Squat",
+          "Wide-Grip_Standing_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Sumo_Deadlift",
+          "Walking_Treadmill"
+        ],
+        [
+          "Wrist_Rotations_with_Straight_Bar",
+          "Wide_Stance_Barbell_Squat",
+          "Wide-Grip_Standing_Barbell_Curl",
+          "Upright_Barbell_Row",
+          "Sumo_Deadlift",
+          "Walking_Treadmill"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 6,
+      "slots": 24,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "BLK-05",
+    "category": "block",
+    "title": "dumbbells + bench + mat, beginner, 45 min (no cardio kit)",
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "minutes": 45,
+      "level": "beginner",
+      "goal": "general_strength",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "no cardio option: a plain strength plan, byte-identical to the planner before #54"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "hybrid",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Two-Arm_Dumbbell_Preacher_Curl",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tuck_Crunch",
+          "pattern": "core",
+          "sets": 3,
+          "reps": 12,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Tricep_Dumbbell_Kickback",
+          "pattern": "arms",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        },
+        {
+          "exercise_id": "Superman",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": null,
+          "hold_seconds": 30
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "pattern": "hinge",
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": null
+        }
+      ],
+      "estimated_minutes": 26.3,
+      "total_seconds": 1578
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "used",
+      "provider": "mock",
+      "model": "mock-reverse-order",
+      "prompt_version": "v1",
+      "fallback_reason": null,
+      "returned_ids": 10,
+      "dropped_ids": [],
+      "rationale": "mock provider: candidates in reverse order (integration check, not AI quality)"
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 135,
+      "minimum_seconds": 720
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 135,
+      "eligible_share": 0.1774,
+      "by_pattern": {
+        "arms": 36,
+        "calves": 1,
+        "core": 30,
+        "hinge": 6,
+        "lunge": 4,
+        "neck": 2,
+        "pull_horizontal": 7,
+        "push_horizontal": 24,
+        "push_vertical": 5,
+        "shoulders": 17,
+        "squat": 3
+      },
+      "patterns_available": 11,
+      "families_available": 5,
+      "warm_up_options": 92
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 5,
+      "distinct_patterns": 3,
+      "patterns_covered_share": 0.6,
+      "families_covered": 2,
+      "families_covered_of_available": 0.4,
+      "warm_up_named": true,
+      "total_seconds": 1578,
+      "budget_seconds": 2700,
+      "within_budget": true,
+      "budget_utilisation": 0.5844
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ],
+        [
+          "Two-Arm_Dumbbell_Preacher_Curl",
+          "Tuck_Crunch",
+          "Tricep_Dumbbell_Kickback",
+          "Superman",
+          "Stiff-Legged_Dumbbell_Deadlift"
+        ]
+      ],
+      "mean_consecutive_overlap": 1.0,
+      "max_consecutive_overlap": 1.0,
+      "distinct_exercises": 5,
+      "slots": 20,
+      "distinct_share": 0.25,
+      "identical_consecutive_plans": 3
+    }
+  },
+  {
+    "id": "HFC-01",
+    "category": "history",
+    "title": "bike + treadmill, beginner, cycled last time",
+    "input": {
+      "equipment": [
+        "stationary_bike",
+        "treadmill"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Bicycling_Stationary"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the recent bike block scores lower, so the treadmill option is preferred"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Running_Treadmill",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 5,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Running_Treadmill"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Walking_Treadmill"
+        ],
+        [
+          "Bicycling_Stationary"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 4,
+      "slots": 4,
+      "distinct_share": 1.0,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "HFC-02",
+    "category": "history",
+    "title": "bike only, beginner, cycled in the last three sessions",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ]
+      ],
+      "seed": 0
+    },
+    "ai_failure": null,
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "with one kind of cardio available the same block returns, as pre-labelled"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Recumbent_Bike",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  },
+  {
+    "id": "FIC-01",
+    "category": "failure",
+    "title": "stationary bike, hybrid mode asked",
+    "input": {
+      "equipment": [
+        "stationary_bike"
+      ],
+      "minutes": 30,
+      "level": "beginner",
+      "goal": "cardio",
+      "cardio_block": true,
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "ai_failure": "timeout",
+    "expected": {
+      "outcome": "plan",
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "hybrid arm: a cardio session has nothing to rank, so it is rules-only and the provider is never called"
+    },
+    "requested_mode": "hybrid",
+    "outcome": "plan",
+    "actual_mode": "rules",
+    "no_plan_reason": null,
+    "plan": {
+      "warm_up": {
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
+      },
+      "exercises": [
+        {
+          "exercise_id": "Bicycling_Stationary",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 1560
+        }
+      ],
+      "estimated_minutes": 30.0,
+      "total_seconds": 1800
+    },
+    "app_validator_passed": true,
+    "independent_violations": [],
+    "ai": {
+      "status": "not_requested",
+      "provider": null,
+      "model": null,
+      "prompt_version": null,
+      "fallback_reason": null,
+      "returned_ids": 0,
+      "dropped_ids": [],
+      "rationale": null
+    },
+    "error": null,
+    "ground_truth": {
+      "feasible": true,
+      "reason": null,
+      "n_feasible": 2,
+      "minimum_seconds": 540
+    },
+    "label_agrees": true,
+    "coverage": {
+      "catalog_size": 761,
+      "eligible": 12,
+      "eligible_share": 0.0158,
+      "by_pattern": {
+        "core": 3,
+        "lunge": 1,
+        "neck": 2,
+        "push_horizontal": 5,
+        "squat": 1
+      },
+      "patterns_available": 5,
+      "families_available": 3,
+      "warm_up_options": 56
+    },
+    "violations_by_rule": {
+      "equipment": 0,
+      "experience": 0,
+      "restrictions": 0,
+      "volume": 0,
+      "duration": 0,
+      "catalog": 0
+    },
+    "completeness": {
+      "exercises": 1,
+      "distinct_patterns": 1,
+      "patterns_covered_share": 1.0,
+      "families_covered": 0,
+      "families_covered_of_available": 0.0,
+      "warm_up_named": true,
+      "total_seconds": 1800,
+      "budget_seconds": 1800,
+      "within_budget": true,
+      "budget_utilisation": 1.0
+    },
+    "variety": {
+      "sessions": 4,
+      "plans": [
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ],
+        [
+          "Bicycling_Stationary"
+        ],
+        [
+          "Recumbent_Bike"
+        ]
+      ],
+      "mean_consecutive_overlap": 0.0,
+      "max_consecutive_overlap": 0.0,
+      "distinct_exercises": 2,
+      "slots": 4,
+      "distinct_share": 0.5,
+      "identical_consecutive_plans": 0
+    }
+  }
+]

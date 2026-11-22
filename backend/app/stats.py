@@ -42,6 +42,8 @@ class StatsOut(BaseModel):
     sets_logged: int
     total_volume_kg: float  # sum of reps x weight over sets that recorded a weight
     total_minutes: int  # elapsed start→finish time, each session capped at MAX_SESSION_MINUTES
+    cardio_minutes: int = 0  # #54: minutes logged on cardio blocks (planned-duration exercises)
+    cardio_sessions: int = 0  # #54: completed sessions with at least one logged cardio block
     sessions_last_7_days: int
     sessions_last_30_days: int
     average_effort: float | None  # mean of the 1-10 effort ratings that were recorded
@@ -70,6 +72,8 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
     sets_logged = 0
     volume = 0.0
     seconds = 0.0
+    cardio_seconds = 0
+    cardio_sessions = 0
     efforts: list[int] = []
     last: datetime | None = None
     first: datetime | None = None
@@ -91,11 +95,13 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
         if timedelta(0) <= age <= timedelta(days=30):
             last_30 += 1
         session_sets = 0
+        session_cardio = 0
         for se in s.exercises:
             n = len(se.set_logs)
             if n == 0:
                 continue
             session_sets += n
+            session_cardio += sum(log.duration_seconds or 0 for log in se.set_logs)
             patterns[se.exercise.pattern] = patterns.get(se.exercise.pattern, 0) + n
             row = per_exercise.setdefault(
                 se.exercise_id,
@@ -118,6 +124,8 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
                     if log.reps is not None:
                         volume += log.reps * log.weight_kg
         sets_logged += session_sets
+        cardio_seconds += session_cardio
+        cardio_sessions += session_cardio > 0
         bucket = weeks.get(_monday(done.date()))
         if bucket is not None:
             bucket.sessions += 1
@@ -129,6 +137,8 @@ def compute_stats(sessions: list[WorkoutSession], now: datetime | None = None) -
         sets_logged=sets_logged,
         total_volume_kg=round(volume, 1),
         total_minutes=round(seconds / 60),
+        cardio_minutes=round(cardio_seconds / 60),
+        cardio_sessions=cardio_sessions,
         sessions_last_7_days=last_7,
         sessions_last_30_days=last_30,
         average_effort=round(sum(efforts) / len(efforts), 1) if efforts else None,

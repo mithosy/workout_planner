@@ -63,7 +63,7 @@ something to refuse.
 | powerlifting | 38 | 34 |
 | olympic weightlifting | 35 | 0 |
 | strongman | 21 | 16 |
-| cardio | 14 | 0 (P1-36) |
+| cardio | 14 | 14 (#54) |
 
 `force`: push 371, pull 371, static 104, null 30. `mechanic`: compound 491, isolation 298, null 87.
 The planner reads both (static → timed hold; compound → 4 s per repetition) and treats null as
@@ -118,9 +118,9 @@ An exercise is imported when all of the following hold. Everything else is `flag
    also names (#50, #53).
 3. **No partner:** 32 entries need a second person.
 4. **In scope for the planner:** `olympic weightlifting` (35, technical lifts that need coaching)
-   and `cardio` (14 modalities such as bicycling, skating, trail running; a modality of its own,
-   P1-36) are out; `strength`, `powerlifting`, `plyometrics`, `stretching` and, since #53,
-   `strongman` are in. Neck-resistance exercises have their own accessory pattern since #53.
+   is out; `strength`, `powerlifting`, `plyometrics`, `stretching`, since #53 `strongman` and
+   since #54 `cardio` (a duration-based modality of its own, planner rules §13) are in.
+   Neck-resistance exercises have their own accessory pattern since #53.
 5. **Unambiguous annotation:** exactly one movement pattern rule fires (or a muscle fallback for
    abdominals, calves, arms, chest, traps) and no restriction-tag rule needs a judgement call.
 
@@ -263,9 +263,9 @@ The 129 entries still flagged after #53, with every reason as the file states it
 | stands on two benches with a weighted belt: unusual setup, not modelled | 1 |
 
 Grouped: **74** are the owner's hard exclusions (35 olympic lifts, 32 partner exercises, 8 with
-no instructions or photos — one entry is in two of these groups), **41** were reviewed in #53 and
-left out for the reason their entry now carries (listed in §9), and **14** are the cardio
-modalities (P1-36). The former review queue of 21 entries was decided in #53 (§9); there is no
+no instructions or photos — one entry is in two of these groups) and **41** were reviewed in #53
+and left out for the reason their entry now carries (listed in §9). The 14 cardio modalities were
+imported in #54 (§10); the table above is the #54 state (115 flagged). The former review queue of 21 entries was decided in #53 (§9); there is no
 open queue. To accept a flagged entry later, set its `status` to `reviewed` with the chosen
 values and run `importer build` (+ `images`); `annotate propose` keeps reviewed entries untouched.
 
@@ -803,3 +803,32 @@ The `neck` pattern is an accessory block: last in the planner's priority list, a
 session and always the closing exercise (`docs/planner-rules.md` §12). Two bodyweight neck
 isometrics are beginner mains available everywhere, which is why two version-2 evaluation labels
 flipped and the scenario set was versioned (`docs/evaluation.md`).
+
+## 10. The #54 cardio import
+
+The 14 `cardio` source entries were read against their text and set `reviewed` (`source`
+"reviewed:#54") with the `cardio` pattern (planner rules §13: a duration, never sets and reps)
+and these requirements; `outdoors` is a place, not a thing the text names, so like bench and mat it
+is never checked against the words of the source:
+
+| Exercise | Equipment | Tags | Note |
+|---|---|---|---|
+| Bicycling | bicycle, outdoors | — | a bike to ride outside |
+| Bicycling, Stationary | stationary_bike | — | |
+| Recumbent Bike | stationary_bike | — | the same item: a bike you sit on, upright or recumbent |
+| Elliptical Trainer | elliptical | — | intermediate in the source |
+| Jogging, Treadmill | treadmill | jump | impact |
+| Running, Treadmill | treadmill | jump | impact |
+| Walking, Treadmill | treadmill | — | the low-impact treadmill option |
+| Prowler Sprint | sled | — | the sled's cardio entry (the #53 drags are conditioning) |
+| Rope Jumping | jump_rope | overhead, jump | the rope turns over the head; impact |
+| Rowing, Stationary | rowing_machine | bent_over | the stroke bends at the hips; intermediate |
+| Skating | skates, outdoors | single_leg | balance; intermediate |
+| Stairmaster | stair_climber | — | intermediate |
+| Step Mill | stair_climber | — | the same item, stepper or stepmill; intermediate |
+| Trail Running/Walking | outdoors | jump | impact (running or hiking); beginner |
+
+Equipment model: +9 items (`stationary_bike`, `treadmill`, `elliptical`, `rowing_machine`,
+`stair_climber`, `jump_rope`, `bicycle`, `skates`, `outdoors`), 68 → 77. The cardio machines are
+`MACHINE_ITEMS` (a `machine`-source entry needs exactly one, named in its text); the kit is
+reviewed-only. Catalog 747 → 761; flagged 129 → 115; photos 1,522.

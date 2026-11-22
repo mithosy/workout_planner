@@ -7,7 +7,7 @@
     "license": "Unlicense (public domain) — metadata and the two photos per exercise, imported at the pinned commit; the photos' original authorship is not documented upstream",
     "imported_at": "2026-11-22",
     "selection_file": "data/sample/annotations.v1.json",
-    "count": 747
+    "count": 761
   },
   "exercises": [
     {
@@ -2375,6 +2375,58 @@
         "Return to an upright position, with the kettlebell above your head. Return the kettlebell to the shoulder and repeat for the desired number of repetitions."
       ],
       "source_id": "Bent_Press"
+    },
+    {
+      "id": "Bicycling",
+      "name": "Bicycling",
+      "level": "beginner",
+      "equipment": [
+        "bicycle",
+        "outdoors"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source_id": "Bicycling"
+    },
+    {
+      "id": "Bicycling_Stationary",
+      "name": "Bicycling, Stationary",
+      "level": "beginner",
+      "equipment": [
+        "stationary_bike"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, seat yourself on the bike and adjust the seat to your height.",
+        "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+      ],
+      "source_id": "Bicycling_Stationary"
     },
     {
       "id": "Body-Up",
@@ -6437,6 +6489,32 @@
       "source_id": "Elevated_Back_Lunge"
     },
     {
+      "id": "Elliptical_Trainer",
+      "name": "Elliptical Trainer",
+      "level": "intermediate",
+      "equipment": [
+        "elliptical"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the elliptical and select the desired option from the menu. Most ellipticals have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+      ],
+      "source_id": "Elliptical_Trainer"
+    },
+    {
       "id": "Exercise_Ball_Crunch",
       "name": "Exercise Ball Crunch",
       "level": "beginner",
@@ -9032,6 +9110,33 @@
         "Now drive yourself back up to the starting position by pushing with the feet . Tip: Keep the bar hanging at arm's length and your elbows locked with a slight bend. The arms only serve as hooks. Avoid doing any lifting with them. Do the lifting with your thighs; not your arms."
       ],
       "source_id": "Jefferson_Squats"
+    },
+    {
+      "id": "Jogging_Treadmill",
+      "name": "Jogging, Treadmill",
+      "level": "beginner",
+      "equipment": [
+        "treadmill"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "jump"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source_id": "Jogging_Treadmill"
     },
     {
       "id": "Keg_Load",
@@ -13557,6 +13662,35 @@
       "source_id": "Press_Sit-Up"
     },
     {
+      "id": "Prowler_Sprint",
+      "name": "Prowler Sprint",
+      "level": "beginner",
+      "equipment": [
+        "sled"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "chest",
+        "glutes",
+        "quadriceps",
+        "shoulders"
+      ],
+      "category": "cardio",
+      "mechanic": "compound",
+      "force": "push",
+      "instructions": [
+        "Place your sled on an appropriate surface, loaded to a suitable weight. The sled should provide enough resistance to require effort, but not so heavy that you are significantly slowed down.",
+        "You may use the upright or the low handles for this exercise. Place your hands on the handles with your arms extended, leaning into the implement.",
+        "With good posture, drive through the ground with alternating, short steps. Move as fast as you can for a short distance."
+      ],
+      "source_id": "Prowler_Sprint"
+    },
+    {
       "id": "Pull_Through",
       "name": "Pull Through",
       "level": "beginner",
@@ -13990,6 +14124,33 @@
         "Extend one leg up and behind you. The knee and hip should both extend. Repeat for 5-10 repetitions, and then switch sides."
       ],
       "source_id": "Rear_Leg_Raises"
+    },
+    {
+      "id": "Recumbent_Bike",
+      "name": "Recumbent Bike",
+      "level": "beginner",
+      "equipment": [
+        "stationary_bike"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, seat yourself on the bike and adjust the seat to your height.",
+        "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.",
+        "Recumbent bikes offer convenience, cardiovascular benefits, and have less impact than other activities. A 150 lb person will burn about 230 calories cycling at a moderate rate for 30 minutes, compared to 450 calories or more running."
+      ],
+      "source_id": "Recumbent_Bike"
     },
     {
       "id": "Reverse_Band_Bench_Press",
@@ -14756,6 +14917,34 @@
       "source_id": "Rope_Crunch"
     },
     {
+      "id": "Rope_Jumping",
+      "name": "Rope Jumping",
+      "level": "intermediate",
+      "equipment": [
+        "jump_rope"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "overhead",
+        "jump"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.",
+        "Rope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+      ],
+      "source_id": "Rope_Jumping"
+    },
+    {
       "id": "Rope_Straight-Arm_Pulldown",
       "name": "Rope Straight-Arm Pulldown",
       "level": "beginner",
@@ -14783,6 +14972,38 @@
       "source_id": "Rope_Straight-Arm_Pulldown"
     },
     {
+      "id": "Rowing_Stationary",
+      "name": "Rowing, Stationary",
+      "level": "intermediate",
+      "equipment": [
+        "rowing_machine"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "bent_over"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower back",
+        "middle back"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
+        "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
+        "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+      ],
+      "source_id": "Rowing_Stationary"
+    },
+    {
       "id": "Runners_Stretch",
       "name": "Runner's Stretch",
       "level": "beginner",
@@ -14806,6 +15027,34 @@
         "Place your hands on either side of your front leg. To get more out of this stretch, push your butt up toward the ceiling, and then gradually lower it back toward the floor. You'll Stretch the hip flexor of the back leg and the hamstring and buttocks of the front."
       ],
       "source_id": "Runners_Stretch"
+    },
+    {
+      "id": "Running_Treadmill",
+      "name": "Running, Treadmill",
+      "level": "beginner",
+      "equipment": [
+        "treadmill"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "jump"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than running outside. A 150 lb person will burn over 450 calories running 8 miles per hour for 30 minutes. Maintain proper posture as you run, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source_id": "Running_Treadmill"
     },
     {
       "id": "Russian_Twist",
@@ -16645,6 +16894,37 @@
       "source_id": "Sit_Squats"
     },
     {
+      "id": "Skating",
+      "name": "Skating",
+      "level": "intermediate",
+      "equipment": [
+        "skates",
+        "outdoors"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "single_leg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "abductors",
+        "adductors",
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "Roller skating is a fun activity which can be effective in improving cardiorespiratory fitness and muscular endurance. It requires relatively good balance and coordination. It is necessary to learn the basics of skating including turning and stopping and to wear protective gear to avoid possible injury.",
+        "You can skate at a comfortable pace for 30 minutes straight. If you want a cardio challenge, do interval skating — speed skate two minutes of every five minutes, using the remaining three minutes to recover. A 150 lb person will typically burn about 175 calories in 30 minutes skating at a comfortable pace, similar to brisk walking."
+      ],
+      "source_id": "Skating"
+    },
+    {
       "id": "Sled_Drag_-_Harness",
       "name": "Sled Drag - Harness",
       "level": "beginner",
@@ -17788,6 +18068,33 @@
         "Repeat for the recommended amount of repetitions."
       ],
       "source_id": "Squats_-_With_Bands"
+    },
+    {
+      "id": "Stairmaster",
+      "name": "Stairmaster",
+      "level": "intermediate",
+      "equipment": [
+        "stair_climber"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the stairmaster and select the desired option from the menu. You can choose a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise.",
+        "Pump your legs up and down in an established rhythm, driving the pedals down but not all the way to the floor. It is recommended that you maintain your grip on the handles so that you don't fall. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.",
+        "Stairmasters offer convenience, cardiovascular benefits, and usually have less impact than running outside. They are typically much harder than other cardio equipment. A 150 lb person will typically burn over 300 calories in 30 minutes, compared to about 175 calories walking."
+      ],
+      "source_id": "Stairmaster"
     },
     {
       "id": "Standing_Alternating_Dumbbell_Press",
@@ -19000,6 +19307,32 @@
       "source_id": "Step-up_with_Knee_Raise"
     },
     {
+      "id": "Step_Mill",
+      "name": "Step Mill",
+      "level": "intermediate",
+      "equipment": [
+        "stair_climber"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the stepmill and select the desired option from the menu. You can choose a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Use caution so that you don't trip as you climb the stairs. It is recommended that you maintain your grip on the handles so that you don't fall.",
+        "Stepmills offer convenience, cardiovascular benefits, and usually have less impact than running outside while offering a similar rate of calories burned. They are typically much harder than other cardio equipment. A 150 lb person will typically burn over 300 calories in 30 minutes, compared to about 175 calories walking."
+      ],
+      "source_id": "Step_Mill"
+    },
+    {
       "id": "Stiff-Legged_Barbell_Deadlift",
       "name": "Stiff-Legged Barbell Deadlift",
       "level": "intermediate",
@@ -19707,6 +20040,34 @@
       "source_id": "Torso_Rotation"
     },
     {
+      "id": "Trail_Running_Walking",
+      "name": "Trail Running/Walking",
+      "level": "beginner",
+      "equipment": [
+        "outdoors"
+      ],
+      "pattern": "cardio",
+      "tags": [
+        "jump"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "Running or hiking on trails will get the blood pumping and heart beating almost immediately. Make sure you have good shoes. While you use the muscles in your calves and buttocks to pull yourself up a hill, the knees, joints and ankles absorb the bulk of the pounding coming back down. Take smaller steps as you walk downhill, keep your knees bent to reduce the impact and slow down to avoid falling.",
+        "A 150 lb person can burn over 200 calories for 30 minutes walking uphill, compared to 175 on a flat surface. If running the trail, a 150 lb person can burn well over 500 calories in 30 minutes."
+      ],
+      "source_id": "Trail_Running_Walking"
+    },
+    {
       "id": "Trap_Bar_Deadlift",
       "name": "Trap Bar Deadlift",
       "level": "beginner",
@@ -20340,6 +20701,32 @@
         "As you land, absorb the impact through your legs and draw the dumbbell to your torso before the next repetition."
       ],
       "source_id": "Vertical_Swing"
+    },
+    {
+      "id": "Walking_Treadmill",
+      "name": "Walking, Treadmill",
+      "level": "beginner",
+      "equipment": [
+        "treadmill"
+      ],
+      "pattern": "cardio",
+      "tags": [],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "category": "cardio",
+      "mechanic": null,
+      "force": null,
+      "instructions": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source_id": "Walking_Treadmill"
     },
     {
       "id": "Weighted_Ball_Hyperextension",

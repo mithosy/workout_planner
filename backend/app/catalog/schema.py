@@ -87,6 +87,17 @@ class Equipment(StrEnum):
     leverage_shrug_machine = "leverage_shrug_machine"  # plate-loaded shrug / deadlift frame
     glute_ham_developer = "glute_ham_developer"
     back_extension_bench = "back_extension_bench"  # hyperextension bench / roman chair
+    # #54: cardio — machines and the kit of the source's cardio entries, plus a flag for the
+    # outdoors (space to ride, run or skate); each unlocks only the reviewed cardio entries
+    stationary_bike = "stationary_bike"  # upright or recumbent exercise bike
+    treadmill = "treadmill"
+    elliptical = "elliptical"
+    rowing_machine = "rowing_machine"
+    stair_climber = "stair_climber"  # stepper or stepmill
+    jump_rope = "jump_rope"
+    bicycle = "bicycle"  # a bike to ride outdoors
+    skates = "skates"
+    outdoors = "outdoors"  # room outside to run, ride or skate
 
 
 class Level(StrEnum):
@@ -108,6 +119,7 @@ class Pattern(StrEnum):
     shoulders = "shoulders"
     calves = "calves"
     neck = "neck"  # #53: neck flexion/extension and isometrics; an accessory block, one per plan
+    cardio = "cardio"  # #54: steady-state cardio, prescribed as a duration, never sets and reps
     conditioning = "conditioning"
     mobility = "mobility"
 

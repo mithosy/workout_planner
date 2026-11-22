@@ -1,13 +1,13 @@
 {
   "arm": "hybrid_mock",
-  "started_at": "2026-11-22T07:11:31.451099+00:00",
-  "finished_at": "2026-11-22T07:11:31.558656+00:00",
+  "started_at": "2026-11-22T07:28:04.464864+00:00",
+  "finished_at": "2026-11-22T07:28:04.593525+00:00",
   "scenarios_version": 1,
   "scenarios_file": "evaluation/scenarios.json",
   "catalog_file": "data/sample/exercises.json",
   "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
-  "catalog_count": 747,
-  "git_commit": "51196fa",
+  "catalog_count": 761,
+  "git_commit": "8ae9e7d",
   "python": "3.12.14",
   "platform": "macOS-27.2-arm64-arm-64bit",
   "ai": {

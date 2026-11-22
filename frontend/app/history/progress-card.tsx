@@ -138,6 +138,12 @@ export function ProgressCard({ stats }: { stats: Stats }) {
           <span className="tile-value">{compact(stats.sets_logged)}</span>
         </div>
         <div className="tile">
+          <span className="tile-label">Cardio minutes</span>
+          <span className="tile-value">
+            {(stats.cardio_minutes ?? 0) > 0 ? compact(stats.cardio_minutes ?? 0) : "—"}
+          </span>
+        </div>
+        <div className="tile">
           <span className="tile-label">Average effort</span>
           <span className="tile-value">
             {stats.average_effort !== null ? stats.average_effort : "—"}

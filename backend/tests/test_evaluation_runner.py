@@ -288,7 +288,7 @@ def test_scenarios_v3_file_relabels_v2_and_covers_the_53_gear() -> None:
         c: sum(1 for x in s if x["category"] == c) for c in dict.fromkeys(x["category"] for x in s)
     }
     catalog = ev.load_catalog(ROOT / doc["catalog"]["file"])
-    assert len(catalog) == doc["catalog"]["count"] == 747
+    assert len(catalog) == doc["catalog"]["count"] == 761  # 747 when labelled (#53); 761 since #54
     for x in s:
         truth = ev.feasibility(catalog, x["input"])
         assert x["expected"]["feasible"] == truth["feasible"], x["id"]
@@ -307,7 +307,7 @@ def test_scenarios_v3_run_is_deterministic_with_zero_violations_and_one_neck_at_
     mod = _runner()
     a = mod.run_scenario_set(tmp_path / "a", mod.SCENARIOS_V3_LABEL)
     mod.run_scenario_set(tmp_path / "b", mod.SCENARIOS_V3_LABEL)
-    assert a["scenarios_version"] == 3 and a["catalog"]["size"] == 747
+    assert a["scenarios_version"] == 3 and a["catalog"]["size"] == 761
     catalog = json.loads((ROOT / "data" / "sample" / "exercises.json").read_text())["exercises"]
     pattern = {e["id"]: e["pattern"] for e in catalog}
     for arm in ("rules", "hybrid_mock"):

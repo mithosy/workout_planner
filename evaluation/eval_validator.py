@@ -98,8 +98,23 @@ EQUIPMENT = {
     "leverage_shrug_machine",
     "glute_ham_developer",
     "back_extension_bench",
+    # #54: cardio machines, kit and the outdoors flag
+    "stationary_bike",
+    "treadmill",
+    "elliptical",
+    "rowing_machine",
+    "stair_climber",
+    "jump_rope",
+    "bicycle",
+    "skates",
+    "outdoors",
 }
 NECK_MAX_PER_PLAN = 1  # #53: neck is an accessory block — one exercise, placed last
+# #54: cardio is a duration, never sets and reps (docs/planner-rules.md §13)
+CARDIO_PATTERNS = {"cardio"}
+CARDIO_SESSION_MINUTES = (5, 60)
+CARDIO_BLOCK_MINUTES = (5, 10)
+CARDIO_BLOCK_MIN_BUDGET = 30
 TAGS = {
     "overhead",
     "jump",
@@ -129,7 +144,27 @@ def is_main_feasible(
         and ex["id"] not in excluded_ids
         and not (set(ex["tags"]) & excluded_tags)
         and ex["pattern"] not in WARM_UP_PATTERNS
+        and ex["pattern"] not in CARDIO_PATTERNS
     )
+
+
+def feasible_cardio(
+    catalog: dict[str, dict],
+    equipment: set[str],
+    level: str,
+    excluded_ids: set[str],
+    excluded_tags: set[str],
+) -> list[dict]:
+    """#54: the cardio exercises the location, level and restrictions allow."""
+    return [
+        e
+        for e in catalog.values()
+        if e["pattern"] in CARDIO_PATTERNS
+        and set(e["equipment"]) <= equipment
+        and e["level"] in LEVEL_ALLOWS[level]
+        and e["id"] not in excluded_ids
+        and not set(e["tags"]) & excluded_tags
+    ]
 
 
 def feasible_main(
@@ -199,6 +234,25 @@ def feasibility(catalog: dict[str, dict], inp: dict) -> dict:
             "minimum_seconds": None,
         }
     equipment = set(inp["equipment"]) | {"bodyweight"}
+    if inp.get("goal") == "cardio":  # #54: one cardio block after the warm-up
+        options = feasible_cardio(
+            catalog, equipment, level, set(inp["excluded_exercise_ids"]), set(inp["excluded_tags"])
+        )
+        if not options:
+            return {
+                "feasible": False,
+                "reason": "no_cardio_option",
+                "n_feasible": 0,
+                "minimum_seconds": None,
+            }
+        minimum = WARM_UP_SECONDS + CARDIO_SESSION_MINUTES[0] * 60 + TRANSITION_SECONDS
+        ok = minimum <= inp["minutes"] * 60
+        return {
+            "feasible": ok,
+            "reason": None if ok else "time_budget_too_small",
+            "n_feasible": len(options),
+            "minimum_seconds": minimum,
+        }
     main = feasible_main(
         catalog, equipment, level, set(inp["excluded_exercise_ids"]), set(inp["excluded_tags"])
     )
@@ -236,8 +290,25 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
     excluded_ids = set(inp["excluded_exercise_ids"])
     excluded_tags = set(inp["excluded_tags"])
     exercises = plan.get("exercises", [])
-    if not MIN_EXERCISES <= len(exercises) <= MAX_EXERCISES:
-        v.append(f"volume: {len(exercises)} exercises (allowed {MIN_EXERCISES}-{MAX_EXERCISES})")
+    cardio_goal = inp.get("goal") == "cardio"
+    cardio_at = [
+        i
+        for i, ex in enumerate(exercises)
+        if (catalog.get(ex.get("exercise_id")) or {}).get("pattern") in CARDIO_PATTERNS
+    ]
+    strength_n = len(exercises) - len(cardio_at)
+    if cardio_goal:
+        if len(exercises) != 1 or len(cardio_at) != 1:
+            v.append("volume: a cardio session is exactly one cardio block")
+    else:
+        if not MIN_EXERCISES <= strength_n <= MAX_EXERCISES:
+            v.append(f"volume: {strength_n} exercises (allowed {MIN_EXERCISES}-{MAX_EXERCISES})")
+        if len(cardio_at) > 1:
+            v.append("volume: at most one cardio block")
+        if cardio_at and cardio_at[-1] != len(exercises) - 1:
+            v.append("volume: a cardio block must be the last exercise")
+        if cardio_at and inp["minutes"] < CARDIO_BLOCK_MIN_BUDGET:
+            v.append(f"volume: a cardio block needs a budget of {CARDIO_BLOCK_MIN_BUDGET} min")
     total = WARM_UP_SECONDS if plan.get("warm_up", {}).get("minutes") else 0
     total_sets = 0
     seen: set[str] = set()
@@ -263,6 +334,20 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
         if hit:
             v.append(f"restrictions: {eid} has excluded tag(s) {sorted(hit)}")
         sets, reps, hold = ex.get("sets"), ex.get("reps"), ex.get("hold_seconds")
+        duration = ex.get("duration_seconds")
+        if cat["pattern"] in CARDIO_PATTERNS:  # #54: a duration and nothing else
+            if not isinstance(duration, int) or reps is not None or hold is not None:
+                v.append(f"volume: {eid} cardio must have duration_seconds only")
+                continue
+            if sets != 1:
+                v.append(f"volume: {eid} a cardio block is one set")
+            lo, hi = CARDIO_SESSION_MINUTES if cardio_goal else CARDIO_BLOCK_MINUTES
+            if not lo * 60 <= duration <= hi * 60:
+                v.append(f"volume: {eid} duration={duration}s (allowed {lo}-{hi} min)")
+            total += duration + TRANSITION_SECONDS
+            continue
+        if duration is not None:
+            v.append(f"volume: {eid} only a cardio exercise has a duration")
         if not isinstance(sets, int) or not MIN_SETS <= sets <= MAX_SETS:
             v.append(f"volume: {eid} sets={sets} (allowed {MIN_SETS}-{MAX_SETS})")
             continue
@@ -277,15 +362,16 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
         total += sum(work_rest_transition(cat, sets, reps, hold, level))
     if total_sets > MAX_TOTAL_SETS:
         v.append(f"volume: {total_sets} total sets > {MAX_TOTAL_SETS}")
+    strength = [ex for i, ex in enumerate(exercises) if i not in cardio_at]
     neck_at = [
         i
-        for i, ex in enumerate(exercises)
+        for i, ex in enumerate(strength)
         if (catalog.get(ex.get("exercise_id")) or {}).get("pattern") == "neck"
     ]
     if len(neck_at) > NECK_MAX_PER_PLAN:
         v.append(f"volume: {len(neck_at)} neck exercises > {NECK_MAX_PER_PLAN}")
-    if neck_at and neck_at[-1] != len(exercises) - 1:
-        v.append("volume: a neck exercise must be the last exercise")
+    if neck_at and neck_at[-1] != len(strength) - 1:
+        v.append("volume: a neck exercise must be the last strength exercise")
     budget = inp["minutes"] * 60
     if total > budget:
         v.append(f"duration: recomputed {total}s > budget {budget}s")

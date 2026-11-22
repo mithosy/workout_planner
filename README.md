@@ -236,17 +236,19 @@ are **not evaluated** yet and are reported as such.
 
 ## Data, models and external services
 
-- **Data.** The exercise catalog (`data/sample/exercises.json`, 747 entries) is every suitable
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 761 entries) is every suitable
   exercise of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to
   commit `f00c92c` (Unlicense): bodyweight, dumbbell, bench, mat, kettlebell, barbell, band,
   pull-up-bar, medicine-ball, exercise-ball, E-Z-bar and foam-roller exercises, plus hand-reviewed
   exercises on thirteen specific gym machines (#50) and, since #53, on cable stations, fifteen more
   machines, weight plates, chains, a trap bar, suspension trainer, rings, ropes, sled, plyo box,
-  cones and the strongman implements, and neck work with its own pattern. Each carries its
+  cones and the strongman implements, neck work with its own pattern, and (#54) the 14 cardio
+  entries — stationary bike, treadmill, elliptical, rower, stair climber, jump rope, sled sprint,
+  cycling, skating and trail running — prescribed as a duration. Each carries its
   complete equipment list, a movement pattern and restriction tags from a versioned annotation
-  layer (`data/sample/annotations.v1.json`: 331 hand-reviewed, 416 rule-proposed, 129 flagged and
-  not imported — partner exercises, olympic lifts, incomplete entries, cardio, and 41 reviewed
-  entries whose text is ambiguous). Its two photos per exercise (`data/sample/images/`, about 85 MB, hashes in
+  layer (`data/sample/annotations.v1.json`: 345 hand-reviewed, 416 rule-proposed, 115 flagged and
+  not imported — partner exercises, olympic lifts, incomplete entries, and 41 reviewed entries
+  whose text is ambiguous). Its two photos per exercise (`data/sample/images/`, about 87 MB, hashes in
   `images.manifest.json`) come from the same commit. Everything is in the repository, so nothing
   has to be downloaded. The audit of the full dataset is [docs/catalog-audit.md](docs/catalog-audit.md);
   selection rules, licence notes and the regeneration commands are in

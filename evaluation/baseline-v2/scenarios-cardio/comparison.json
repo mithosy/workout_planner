@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "scenarios_file": "evaluation/scenarios.cardio.v1.json",
+  "scenarios_version": 1,
+  "scenarios": 27,
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "size": 761
+  },
+  "note": "Cardio scenario set (#54): locations with cardio equipment (stationary bike, treadmill, elliptical, rower, stair climber, jump rope, bicycle, skates, outdoors) asked for a cardio session (goal: cardio) or a strength session with a cardio finisher, with restriction, time, history and hybrid-failure cases, run on the live catalog. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Strength-oriented completeness measures (families, patterns) are reported but do not apply to a one-block cardio plan. Generation time is in <arm>/timing.json and is machine-dependent.",
+  "arms": {
+    "rules": {
+      "plans": 23,
+      "no_plans": 4,
+      "feasible_per_ground_truth": 23,
+      "expected_outcome_match": 27,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 37.1852,
+      "min_eligible": 12,
+      "mean_eligible_share": 0.0489,
+      "scenarios_with_all_five_families": 6,
+      "mean_distinct_patterns": 1.8696,
+      "mean_families_covered": 1.0,
+      "plans_covering_all_available_families": 4,
+      "plans_within_budget": 23,
+      "mean_budget_utilisation": 0.9341,
+      "variety_mean_consecutive_overlap": 0.3551,
+      "variety_identical_consecutive": 8,
+      "variety_mean_distinct_share": 0.5482,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    },
+    "hybrid_mock": {
+      "plans": 23,
+      "no_plans": 4,
+      "feasible_per_ground_truth": 23,
+      "expected_outcome_match": 27,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 37.1852,
+      "min_eligible": 12,
+      "mean_eligible_share": 0.0489,
+      "scenarios_with_all_five_families": 6,
+      "mean_distinct_patterns": 1.5217,
+      "mean_families_covered": 0.3913,
+      "plans_covering_all_available_families": 0,
+      "plans_within_budget": 23,
+      "mean_budget_utilisation": 0.9241,
+      "variety_mean_consecutive_overlap": 0.558,
+      "variety_identical_consecutive": 12,
+      "variety_mean_distinct_share": 0.404,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    }
+  }
+}

@@ -57,8 +57,14 @@ function ModeChips({ result }: { result: GenerateResponse }) {
   );
 }
 
+const isCardio = (ex: PlannedExercise) => ex.duration_seconds != null;
 function prescription(ex: PlannedExercise): string {
+  if (isCardio(ex)) return `${Math.round((ex.duration_seconds ?? 0) / 60)} min`;
   return ex.reps !== null ? `${ex.sets} × ${ex.reps}` : `${ex.sets} × ${ex.hold_seconds}s`;
+}
+function prescriptionUnit(ex: PlannedExercise): string {
+  if (isCardio(ex)) return "steady pace";
+  return ex.reps !== null ? "sets × reps" : "sets × hold";
 }
 
 export function PlanView({
@@ -111,11 +117,15 @@ export function PlanView({
   }
 
   const { plan } = result;
-  const sets = plan.exercises.map((e) => e.sets);
+  const strength = plan.exercises.filter((e) => !isCardio(e));
+  const cardioBlock = plan.exercises.find(isCardio);
+  const sets = strength.map((e) => e.sets);
   const setsText =
-    Math.min(...sets) === Math.max(...sets)
-      ? `${sets[0]} sets each`
-      : `${Math.min(...sets)}–${Math.max(...sets)} sets`;
+    plan.kind === "cardio" && cardioBlock
+      ? `${Math.round((cardioBlock.duration_seconds ?? 0) / 60)} min steady`
+      : Math.min(...sets) === Math.max(...sets)
+        ? `${sets[0]} sets each${cardioBlock ? " + cardio" : ""}`
+        : `${Math.min(...sets)}–${Math.max(...sets)} sets${cardioBlock ? " + cardio" : ""}`;
 
   // time card: five segments of the budget, in seconds
   const t = plan.time;
@@ -141,9 +151,10 @@ export function PlanView({
     <section className="plan-result" aria-live="polite">
       <header className="plan-head">
         <span className="overline">Your plan</span>
-        <h2 className="plan-title">Your workout.</h2>
+        <h2 className="plan-title">{plan.kind === "cardio" ? "Your cardio session." : "Your workout."}</h2>
         <p className="muted">
-          {plural(plan.exercises.length, "exercise")} · {setsText} · {plan.level}
+          {plan.kind === "cardio" ? cardioBlock?.name : plural(plan.exercises.length, "exercise")} ·{" "}
+          {setsText} · {plan.level}
         </p>
       </header>
 
@@ -259,9 +270,14 @@ export function PlanView({
               <div className="ex-cells">
                 <div>
                   <strong>{prescription(ex)}</strong>
-                  <span>{ex.reps !== null ? "sets × reps" : "sets × hold"}</span>
+                  <span>{prescriptionUnit(ex)}</span>
                 </div>
-                {ex.load ? (
+                {isCardio(ex) ? (
+                  <div>
+                    <strong>{plan.kind === "cardio" ? "session" : "finisher"}</strong>
+                    <span>cardio block</span>
+                  </div>
+                ) : ex.load ? (
                   <div>
                     <strong>{ex.load.weight_kg !== null ? `${ex.load.weight_kg} kg` : "your pick"}</strong>
                     <span>{ex.load.source === "ai" ? "AI suggests" : "suggested"}</span>

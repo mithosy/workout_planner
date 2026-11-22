@@ -70,7 +70,16 @@
   "standing_leg_curl_machine",
   "leverage_shrug_machine",
   "glute_ham_developer",
-  "back_extension_bench"
+  "back_extension_bench",
+  "stationary_bike",
+  "treadmill",
+  "elliptical",
+  "rowing_machine",
+  "stair_climber",
+  "jump_rope",
+  "bicycle",
+  "skates",
+  "outdoors"
  ],
  "pattern_enum": [
   "squat",
@@ -85,6 +94,7 @@
   "shoulders",
   "calves",
   "neck",
+  "cardio",
   "conditioning",
   "mobility"
  ],
@@ -100,8 +110,8 @@
  ],
  "counts": {
   "auto": 416,
-  "flagged": 129,
-  "reviewed": 331
+  "flagged": 115,
+  "reviewed": 345
  },
  "entries": {
   "3_4_Sit-Up": {
@@ -1059,26 +1069,23 @@
    "status": "auto"
   },
   "Bicycling": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "bicycle",
+    "outdoors"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "implement not in the model: bicycle"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Bicycling_Stationary": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "stationary_bike"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Board_Press": {
    "equipment": [
@@ -2876,15 +2883,13 @@
    ]
   },
   "Elliptical_Trainer": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "elliptical"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Exercise_Ball_Crunch": {
    "equipment": [
@@ -4050,15 +4055,15 @@
    ]
   },
   "Jogging_Treadmill": {
-   "equipment": [],
-   "pattern": "conditioning",
-   "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "equipment": [
+    "treadmill"
+   ],
+   "pattern": "cardio",
+   "tags": [
+    "jump"
+   ],
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Keg_Load": {
    "equipment": [
@@ -6191,16 +6196,13 @@
    ]
   },
   "Prowler_Sprint": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'other' and no known implement in the text",
-    "implement needs a reviewed annotation: sled"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Pull_Through": {
    "equipment": [
@@ -6403,15 +6405,13 @@
    "status": "auto"
   },
   "Recumbent_Bike": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "stationary_bike"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Return_Push_from_Stance": {
    "equipment": [
@@ -6724,20 +6724,16 @@
    "status": "reviewed"
   },
   "Rope_Jumping": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "jump_rope"
+   ],
+   "pattern": "cardio",
    "tags": [
     "overhead",
     "jump"
    ],
-   "source": "category:cardio→conditioning; overhead:text; jump:name",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "implement named in the title needs a reviewed annotation: Rope",
-    "implement not in the model: rope",
-    "implement needs a reviewed annotation: climbing_rope"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Rope_Straight-Arm_Pulldown": {
    "equipment": [
@@ -6762,15 +6758,15 @@
    ]
   },
   "Rowing_Stationary": {
-   "equipment": [],
-   "pattern": "conditioning",
-   "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "equipment": [
+    "rowing_machine"
+   ],
+   "pattern": "cardio",
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Runners_Stretch": {
    "equipment": [],
@@ -6782,15 +6778,15 @@
    "status": "auto"
   },
   "Running_Treadmill": {
-   "equipment": [],
-   "pattern": "conditioning",
-   "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "equipment": [
+    "treadmill"
+   ],
+   "pattern": "cardio",
+   "tags": [
+    "jump"
+   ],
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Russian_Twist": {
    "equipment": [
@@ -7588,15 +7584,16 @@
    "status": "auto"
   },
   "Skating": {
-   "equipment": [],
-   "pattern": "conditioning",
-   "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "implement not in the model: skates"
-   ]
+   "equipment": [
+    "skates",
+    "outdoors"
+   ],
+   "pattern": "cardio",
+   "tags": [
+    "single_leg"
+   ],
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Sled_Drag_-_Harness": {
    "equipment": [
@@ -8158,15 +8155,13 @@
    "status": "reviewed"
   },
   "Stairmaster": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "stair_climber"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Standing_Alternating_Dumbbell_Press": {
    "equipment": [
@@ -8652,15 +8647,13 @@
    "status": "reviewed"
   },
   "Step_Mill": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "stair_climber"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Stiff-Legged_Barbell_Deadlift": {
    "equipment": [
@@ -8995,15 +8988,15 @@
    "status": "auto"
   },
   "Trail_Running_Walking": {
-   "equipment": [],
-   "pattern": "conditioning",
-   "tags": [],
-   "source": "null_equipment_as_bodyweight; category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "implement not in the model: treadmill or outdoors"
-   ]
+   "equipment": [
+    "outdoors"
+   ],
+   "pattern": "cardio",
+   "tags": [
+    "jump"
+   ],
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Trap_Bar_Deadlift": {
    "equipment": [
@@ -9240,15 +9233,13 @@
    "status": "auto"
   },
   "Walking_Treadmill": {
-   "equipment": [],
-   "pattern": "conditioning",
+   "equipment": [
+    "treadmill"
+   ],
+   "pattern": "cardio",
    "tags": [],
-   "source": "category:cardio→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "cardio modality, not a strength-session exercise",
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#54",
+   "status": "reviewed"
   },
   "Weighted_Ball_Hyperextension": {
    "equipment": [

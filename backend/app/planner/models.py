@@ -9,6 +9,8 @@ from app.planner import rules
 from app.planner.progression import LoadHint, LoadSuggestion
 
 Mode = Literal["rules", "hybrid"]
+Goal = Literal["general_strength", "cardio"]  # #54: a cardio session is one timed block
+PlanKind = Literal["strength", "cardio"]
 ActualMode = Literal["rules", "hybrid", "rules_fallback"]
 AiStatus = Literal["not_requested", "used", "fallback"]
 FallbackReason = Literal[
@@ -37,7 +39,10 @@ class GenerateRequest(BaseModel):
     location_id: int
     minutes: int = Field(ge=rules.MIN_MINUTES, le=rules.MAX_MINUTES)
     level: Literal["beginner", "intermediate"]
-    goal: Literal["general_strength"] = "general_strength"
+    goal: Goal = "general_strength"
+    # #54: add a 5–10 min cardio finisher to a strength session when the location has cardio
+    # equipment, the budget is 30 min or more and time is left after the strength selection
+    cardio_block: bool = True
     excluded_exercise_ids: list[str] = Field(default_factory=list, max_length=60)
     excluded_tags: list[Tag] = Field(default_factory=list)
     recent_sessions: list[RecentSession] = Field(
@@ -67,6 +72,8 @@ class PlannerInput(BaseModel):
     excluded_tags: set[Tag] = Field(default_factory=set)
     recent_sessions: list[list[str]] = Field(default_factory=list)  # most recent first
     seed: int = 0
+    goal: Goal = "general_strength"  # #54
+    cardio_block: bool = True  # #54
     # the progression rule's answer per exercise id (#39); the AI may tune within its band (#40)
     load_hints: dict[str, LoadHint] = Field(default_factory=dict)
 
@@ -82,6 +89,7 @@ class PlannedExercise(BaseModel):
     sets: int
     reps: int | None = None  # dynamic exercises
     hold_seconds: int | None = None  # static exercises
+    duration_seconds: int | None = None  # #54: cardio — exactly one of reps / hold / duration
     rest_seconds: int
     estimated_seconds: int  # work + rest + transition
     reason: str
@@ -109,6 +117,7 @@ class Plan(BaseModel):
 
     level: Level
     minutes_budget: int
+    kind: PlanKind = "strength"  # #54: a cardio session is one duration block after the warm-up
     warm_up: WarmUp
     exercises: list[PlannedExercise]
     time: TimeBreakdown
@@ -133,6 +142,7 @@ class FilterSummary(BaseModel):
     removed_excluded_id: int
     removed_excluded_tag: int
     removed_warm_up_only: int
+    cardio_options: int = 0  # #54: feasible cardio exercises (never part of the strength pool)
 
 
 class NoPlan(BaseModel):
@@ -141,6 +151,7 @@ class NoPlan(BaseModel):
         "too_few_feasible_exercises",
         "time_budget_too_small",
         "internal_validation_failed",
+        "no_cardio_option",  # #54: a cardio session was asked for and nothing cardio is feasible
     ]
     message: str
     minimum_minutes: int | None = None

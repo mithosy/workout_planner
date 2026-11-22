@@ -82,7 +82,7 @@
           },
           "mean_eligible": 91.2564,
           "min_eligible": 9,
-          "mean_eligible_share": 0.1222,
+          "mean_eligible_share": 0.1199,
           "scenarios_with_all_five_families": 20,
           "mean_distinct_patterns": 4.2778,
           "mean_families_covered": 3.5556,
@@ -109,7 +109,7 @@
           },
           "mean_eligible": 91.2564,
           "min_eligible": 9,
-          "mean_eligible_share": 0.1222,
+          "mean_eligible_share": 0.1199,
           "scenarios_with_all_five_families": 20,
           "mean_distinct_patterns": 2.4444,
           "mean_families_covered": 1.9167,
@@ -121,7 +121,7 @@
           "variety_mean_distinct_share": 0.3667
         }
       },
-      "catalog_size": 747
+      "catalog_size": 761
     }
   },
   "annotation_review_sample": {
