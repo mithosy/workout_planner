@@ -96,6 +96,8 @@ class SessionExercise(Base):
     # exactly one of the two is set: dynamic exercises prescribe reps, static ones a hold
     planned_reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
     planned_hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # #54: a cardio block prescribes a duration instead (one "set"); nullable addition
+    planned_duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     reason: Mapped[str] = mapped_column(Text, default="")
     # "warm_up" for the session's warm-up block (#42); None/"main" otherwise; nullable addition
     role: Mapped[str | None] = mapped_column(String(10), nullable=True)
@@ -127,6 +129,7 @@ class SetLog(Base):
     set_number: Mapped[int] = mapped_column(Integer)
     reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
     hold_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)  # #54 cardio
     weight_kg: Mapped[float | None] = mapped_column(nullable=True)
     effort: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1–10 (RPE-style)
     # measured by the exercise player (#37): time the set was actively worked, and the rest after it

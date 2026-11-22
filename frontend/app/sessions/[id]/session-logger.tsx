@@ -44,14 +44,27 @@ const clock = (ms: number, ceil = false) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 const isWarmUp = (ex: SessionExercise) => ex.role === "warm_up";
+/** A cardio block (#54): one timed block, prescribed and logged in minutes. */
+const isCardio = (ex: SessionExercise) => ex.role === "cardio";
+/** The warm-up and a cardio block are timed blocks, not sets. */
+const isBlock = (ex: SessionExercise) => isWarmUp(ex) || isCardio(ex);
 const warmMinutes = (ex: SessionExercise) => Math.max(1, Math.round((ex.hold_seconds ?? 0) / 60));
+const cardioMinutes = (ex: SessionExercise) =>
+  Math.max(1, Math.round((ex.duration_seconds ?? 0) / 60));
+const blockMinutes = (ex: SessionExercise) => (isCardio(ex) ? cardioMinutes(ex) : warmMinutes(ex));
 const planText = (ex: SessionExercise) =>
   isWarmUp(ex)
     ? `${warmMinutes(ex)} min · easy pace`
-    : `${ex.sets} × ${ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`}`;
+    : isCardio(ex)
+      ? `${cardioMinutes(ex)} min · steady pace`
+      : `${ex.sets} × ${ex.reps !== null ? `${ex.reps} reps` : `${ex.hold_seconds}s hold`}`;
 const setText = (l: SetLog) =>
   [
-    l.reps !== null ? `${l.reps} reps` : `${l.hold_seconds}s hold`,
+    l.duration_seconds != null
+      ? `${Math.round(l.duration_seconds / 60)} min`
+      : l.reps !== null
+        ? `${l.reps} reps`
+        : `${l.hold_seconds}s hold`,
     l.weight_kg !== null ? `${l.weight_kg} kg` : null,
     l.effort !== null ? `effort ${l.effort}/10` : null,
   ]
@@ -429,9 +442,16 @@ function Player({
         ? `Rest done · ready for set ${t.setIndex + 1}`
         : "Ready when you are"
       : running
-        ? "Set time · recording"
-        : "Set time · paused";
-  const primary = running ? "Pause" : resting ? "Resume rest" : t.clock === "work-paused" ? "Resume set" : "Start set";
+        ? `${isBlock(exercise) ? "Block" : "Set"} time · recording`
+        : `${isBlock(exercise) ? "Block" : "Set"} time · paused`;
+  const word = isBlock(exercise) ? "block" : "set";
+  const primary = running
+    ? "Pause"
+    : resting
+      ? "Resume rest"
+      : t.clock === "work-paused"
+        ? `Resume ${word}`
+        : `Start ${word}`;
   const [lastTime, verdict] = exercise.load ? splitBasis(exercise.load.basis) : [null, null];
 
   return (
@@ -446,7 +466,7 @@ function Player({
         <h2 className="plan-title">{exercise.name}</h2>
         <p className="muted player-line">
           {planText(exercise)}
-          {!isWarmUp(exercise) && ` · ${exercise.rest_seconds} s rest`}
+          {!isBlock(exercise) && ` · ${exercise.rest_seconds} s rest`}
           {instructions.length > 0 && (
             <>
               {" · "}
@@ -482,22 +502,22 @@ function Player({
             {t.setIndex + 1}
             <span className="cell-of"> / {exercise.sets}</span>
           </strong>
-          <span>{isWarmUp(exercise) ? "block" : "set"}</span>
+          <span>{isBlock(exercise) ? "block" : "set"}</span>
         </div>
         <div>
           <strong>
-            {isWarmUp(exercise)
-              ? `${warmMinutes(exercise)} min`
+            {isBlock(exercise)
+              ? `${blockMinutes(exercise)} min`
               : exercise.reps !== null
                 ? exercise.reps
                 : `${exercise.hold_seconds}s`}
           </strong>
-          <span>{isWarmUp(exercise) ? "target" : exercise.reps !== null ? "reps" : "hold"}</span>
+          <span>{isBlock(exercise) ? "target" : exercise.reps !== null ? "reps" : "hold"}</span>
         </div>
-        {isWarmUp(exercise) ? (
+        {isBlock(exercise) ? (
           <div>
-            <strong>easy</strong>
-            <span>effort</span>
+            <strong>{isCardio(exercise) ? "steady" : "easy"}</strong>
+            <span>{isCardio(exercise) ? "pace" : "effort"}</span>
           </div>
         ) : exercise.load ? (
           <div className="cell-load">
@@ -542,7 +562,9 @@ function Player({
       <p className="muted center small">
         {isWarmUp(exercise)
           ? "Move easily until the target, then press Finish."
-          : resting
+          : isCardio(exercise)
+            ? "Keep a steady pace; pause if you must. Press Finish when you stop and log the minutes."
+            : resting
             ? "Rest is recorded separately. Press Start when you are ready."
             : `Next set starts a ${exercise.rest_seconds} s rest. Back a set clears the previous one.`}
       </p>
@@ -571,16 +593,32 @@ function Review({
   onDiscard: () => void;
   onSaved: () => Promise<void>;
 }) {
-  const isHold = exercise.reps === null;
-  const planned = isHold ? (exercise.hold_seconds ?? 30) : (exercise.reps ?? 10);
+  const cardio = isCardio(exercise);
+  const isHold = !cardio && exercise.reps === null;
+  const unit = cardio ? "Minutes" : isHold ? "Seconds" : "Reps";
+  const planned = cardio
+    ? cardioMinutes(exercise)
+    : isHold
+      ? (exercise.hold_seconds ?? 30)
+      : (exercise.reps ?? 10);
   const timed = logs.map((l, i) => ({ ...l, setNumber: i + 1 })).filter((l) => l.workMs > 0);
   const totalActive = logs.reduce((n, l) => n + l.workMs, 0);
   const suggested = exercise.load?.weight_kg;
   const [drafts, setDrafts] = useState<Draft[]>(() =>
     timed.map((l) => {
       const existing = exercise.set_logs.find((s) => s.set_number === l.setNumber);
+      // a cardio block is prefilled with the minutes actually timed, else the planned minutes
+      const measured = cardio ? Math.max(1, Math.round(l.workMs / 60000)) : null;
       return {
-        value: String(existing ? (isHold ? existing.hold_seconds : existing.reps) : planned),
+        value: String(
+          existing
+            ? cardio
+              ? Math.round((existing.duration_seconds ?? 0) / 60)
+              : isHold
+                ? existing.hold_seconds
+                : existing.reps
+            : (measured ?? planned),
+        ),
         weight: existing?.weight_kg?.toString() ?? suggested?.toString() ?? "",
         effort: existing?.effort?.toString() ?? "",
       };
@@ -605,8 +643,9 @@ function Review({
             const n = Number(drafts[i].value);
             await logSet(session.id, exercise.id, {
               set_number: l.setNumber,
-              reps: isHold ? null : n,
+              reps: cardio || isHold ? null : n,
               hold_seconds: isHold ? n : null,
+              duration_seconds: cardio ? n * 60 : null,
               weight_kg: drafts[i].weight === "" ? null : Number(drafts[i].weight),
               effort: drafts[i].effort === "" ? null : Number(drafts[i].effort),
               active_seconds: Math.round(l.workMs / 1000),
@@ -636,7 +675,7 @@ function Review({
         <div>
           <h2 className="plan-title">Nice work.</h2>
           <p className="muted">
-            {exercise.name} · {timed.length} of {exercise.sets} {isWarmUp(exercise) ? "blocks" : "sets"} recorded
+            {exercise.name} · {timed.length} of {exercise.sets} {isBlock(exercise) ? "blocks" : "sets"} recorded
           </p>
         </div>
       </div>
@@ -644,7 +683,7 @@ function Review({
       <section className="card review-table" aria-label="Recorded sets">
         <div className="review-row review-cols" aria-hidden="true">
           <span />
-          <span>{isHold ? "Seconds" : "Reps"}</span>
+          <span>{unit}</span>
           <span>Weight kg</span>
           <span>Effort</span>
         </div>
@@ -660,16 +699,16 @@ function Review({
               </div>
               <input
                 id={`${prefix}-value`}
-                aria-label={`${isHold ? "Seconds" : "Reps"}, set ${l.setNumber}`}
+                aria-label={`${unit}, set ${l.setNumber}`}
                 type="number"
                 inputMode="numeric"
                 min={1}
-                max={isHold ? 600 : 100}
+                max={cardio ? 120 : isHold ? 600 : 100}
                 required
                 value={drafts[i].value}
                 onChange={(e) => edit(i, { value: e.target.value })}
               />
-              {isWarmUp(exercise) ? (
+              {isBlock(exercise) ? (
                 <span className="muted center">—</span>
               ) : (
                 <input
@@ -703,7 +742,9 @@ function Review({
         })}
         <p className="muted small review-foot">
           {suggested != null ? `Weight prefilled with the ${suggested} kg suggestion. ` : ""}
-          Times under each set are active · rest. Only timed sets are saved.
+          {cardio
+            ? "Minutes are prefilled with what you timed; correct them if you stopped the clock late."
+            : "Times under each set are active · rest. Only timed sets are saved."}
         </p>
       </section>
 

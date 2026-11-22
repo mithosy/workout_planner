@@ -48,6 +48,7 @@ def test_history_lists_completed_sessions_newest_first(client: TestClient) -> No
         "completed_at",
         "exercise_count",
         "sets_logged",
+        "cardio_minutes",  # #54
         "exercises",
     }
     assert client.get("/api/sessions?limit=1").json()[0]["id"] == second["id"]

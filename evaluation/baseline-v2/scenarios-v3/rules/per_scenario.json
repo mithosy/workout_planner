@@ -92,9 +92,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 14,
-      "eligible_share": 0.0187,
+      "eligible_share": 0.0184,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -260,9 +260,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 53,
-      "eligible_share": 0.071,
+      "eligible_share": 0.0696,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -432,9 +432,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 41,
-      "eligible_share": 0.0549,
+      "eligible_share": 0.0539,
       "by_pattern": {
         "arms": 10,
         "calves": 2,
@@ -605,9 +605,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 74,
-      "eligible_share": 0.0991,
+      "eligible_share": 0.0972,
       "by_pattern": {
         "arms": 12,
         "calves": 2,
@@ -778,9 +778,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 25,
-      "eligible_share": 0.0335,
+      "eligible_share": 0.0329,
       "by_pattern": {
         "calves": 1,
         "core": 3,
@@ -943,9 +943,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 30,
-      "eligible_share": 0.0402,
+      "eligible_share": 0.0394,
       "by_pattern": {
         "arms": 1,
         "calves": 1,
@@ -1112,9 +1112,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 17,
-      "eligible_share": 0.0228,
+      "eligible_share": 0.0223,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -1273,9 +1273,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 28,
-      "eligible_share": 0.0375,
+      "eligible_share": 0.0368,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -1439,9 +1439,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 13,
-      "eligible_share": 0.0174,
+      "eligible_share": 0.0171,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -1599,9 +1599,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 18,
-      "eligible_share": 0.0241,
+      "eligible_share": 0.0237,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -1763,9 +1763,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 14,
-      "eligible_share": 0.0187,
+      "eligible_share": 0.0184,
       "by_pattern": {
         "core": 4,
         "hinge": 1,
@@ -1924,9 +1924,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 23,
-      "eligible_share": 0.0308,
+      "eligible_share": 0.0302,
       "by_pattern": {
         "arms": 1,
         "core": 5,
@@ -2089,9 +2089,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 14,
-      "eligible_share": 0.0187,
+      "eligible_share": 0.0184,
       "by_pattern": {
         "arms": 2,
         "core": 3,
@@ -2250,9 +2250,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 21,
-      "eligible_share": 0.0281,
+      "eligible_share": 0.0276,
       "by_pattern": {
         "arms": 4,
         "core": 3,
@@ -2414,9 +2414,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 12,
-      "eligible_share": 0.0161,
+      "eligible_share": 0.0158,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -2574,9 +2574,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 17,
-      "eligible_share": 0.0228,
+      "eligible_share": 0.0223,
       "by_pattern": {
         "arms": 1,
         "core": 3,
@@ -2739,9 +2739,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 39,
-      "eligible_share": 0.0522,
+      "eligible_share": 0.0512,
       "by_pattern": {
         "core": 22,
         "hinge": 4,
@@ -2909,9 +2909,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 126,
-      "eligible_share": 0.1687,
+      "eligible_share": 0.1656,
       "by_pattern": {
         "arms": 21,
         "calves": 3,
@@ -3083,9 +3083,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 31,
-      "eligible_share": 0.0415,
+      "eligible_share": 0.0407,
       "by_pattern": {
         "calves": 1,
         "core": 4,
@@ -3258,9 +3258,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 57,
-      "eligible_share": 0.0763,
+      "eligible_share": 0.0749,
       "by_pattern": {
         "arms": 6,
         "core": 28,
@@ -3422,9 +3422,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 110,
-      "eligible_share": 0.1473,
+      "eligible_share": 0.1445,
       "by_pattern": {
         "arms": 12,
         "calves": 2,
@@ -3601,9 +3601,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 383,
-      "eligible_share": 0.5127,
+      "eligible_share": 0.5033,
       "by_pattern": {
         "arms": 83,
         "calves": 7,
@@ -3771,9 +3771,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 225,
-      "eligible_share": 0.3012,
+      "eligible_share": 0.2957,
       "by_pattern": {
         "arms": 60,
         "calves": 5,
@@ -3939,9 +3939,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 42,
-      "eligible_share": 0.0562,
+      "eligible_share": 0.0552,
       "by_pattern": {
         "core": 27,
         "hinge": 6,
@@ -4062,9 +4062,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 53,
-      "eligible_share": 0.071,
+      "eligible_share": 0.0696,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -4164,9 +4164,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 53,
-      "eligible_share": 0.071,
+      "eligible_share": 0.0696,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -4314,9 +4314,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 17,
-      "eligible_share": 0.0228,
+      "eligible_share": 0.0223,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -4460,9 +4460,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 41,
-      "eligible_share": 0.0549,
+      "eligible_share": 0.0539,
       "by_pattern": {
         "arms": 10,
         "calves": 2,
@@ -4620,9 +4620,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 19,
-      "eligible_share": 0.0254,
+      "eligible_share": 0.025,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -4753,9 +4753,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 3,
-      "eligible_share": 0.004,
+      "eligible_share": 0.0039,
       "by_pattern": {
         "core": 1,
         "neck": 2
@@ -4856,9 +4856,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 56,
-      "eligible_share": 0.075,
+      "eligible_share": 0.0736,
       "by_pattern": {
         "arms": 12,
         "calves": 2,
@@ -5020,9 +5020,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 23,
-      "eligible_share": 0.0308,
+      "eligible_share": 0.0302,
       "by_pattern": {
         "arms": 1,
         "core": 5,
@@ -5187,9 +5187,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 13,
-      "eligible_share": 0.0174,
+      "eligible_share": 0.0171,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -5358,9 +5358,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 12,
-      "eligible_share": 0.0161,
+      "eligible_share": 0.0158,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -5529,9 +5529,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 11,
-      "eligible_share": 0.0147,
+      "eligible_share": 0.0145,
       "by_pattern": {
         "core": 3,
         "neck": 2,
@@ -5692,9 +5692,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 4,
-      "eligible_share": 0.0054,
+      "eligible_share": 0.0053,
       "by_pattern": {
         "arms": 2,
         "neck": 2
@@ -5856,9 +5856,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 53,
-      "eligible_share": 0.071,
+      "eligible_share": 0.0696,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -6051,9 +6051,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 126,
-      "eligible_share": 0.1687,
+      "eligible_share": 0.1656,
       "by_pattern": {
         "arms": 21,
         "calves": 3,
@@ -6232,9 +6232,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 17,
-      "eligible_share": 0.0228,
+      "eligible_share": 0.0223,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -6417,9 +6417,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 383,
-      "eligible_share": 0.5127,
+      "eligible_share": 0.5033,
       "by_pattern": {
         "arms": 83,
         "calves": 7,
@@ -6585,9 +6585,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 126,
-      "eligible_share": 0.1687,
+      "eligible_share": 0.1656,
       "by_pattern": {
         "arms": 21,
         "calves": 3,
@@ -6747,9 +6747,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 53,
-      "eligible_share": 0.071,
+      "eligible_share": 0.0696,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -6915,9 +6915,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 37,
-      "eligible_share": 0.0495,
+      "eligible_share": 0.0486,
       "by_pattern": {
         "arms": 10,
         "core": 10,
@@ -7089,9 +7089,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 86,
-      "eligible_share": 0.1151,
+      "eligible_share": 0.113,
       "by_pattern": {
         "arms": 21,
         "core": 17,
@@ -7262,9 +7262,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 16,
-      "eligible_share": 0.0214,
+      "eligible_share": 0.021,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -7423,9 +7423,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 23,
-      "eligible_share": 0.0308,
+      "eligible_share": 0.0302,
       "by_pattern": {
         "arms": 1,
         "core": 5,
@@ -7570,10 +7570,18 @@
           "sets": 3,
           "reps": 15,
           "hold_seconds": null
+        },
+        {
+          "exercise_id": "Prowler_Sprint",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 600
         }
       ],
-      "estimated_minutes": 33.1,
-      "total_seconds": 1986
+      "estimated_minutes": 44.1,
+      "total_seconds": 2646
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -7596,9 +7604,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 26,
-      "eligible_share": 0.0348,
+      "eligible_share": 0.0342,
       "by_pattern": {
         "arms": 2,
         "core": 3,
@@ -7622,16 +7630,16 @@
       "catalog": 0
     },
     "completeness": {
-      "exercises": 5,
-      "distinct_patterns": 5,
+      "exercises": 6,
+      "distinct_patterns": 6,
       "patterns_covered_share": 1.0,
       "families_covered": 5,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1986,
+      "total_seconds": 2646,
       "budget_seconds": 2700,
       "within_budget": true,
-      "budget_utilisation": 0.7356
+      "budget_utilisation": 0.98
     },
     "variety": {
       "sessions": 4,
@@ -7641,35 +7649,39 @@
           "Clock_Push-Up",
           "Sled_Row",
           "Keg_Load",
-          "Butt-Ups"
+          "Butt-Ups",
+          "Prowler_Sprint"
         ],
         [
           "Bodyweight_Walking_Lunge",
           "Body-Up",
           "Bodyweight_Squat",
           "Push-Ups_-_Close_Triceps_Position",
-          "Isometric_Neck_Exercise_-_Front_And_Back"
+          "Isometric_Neck_Exercise_-_Front_And_Back",
+          "Prowler_Sprint"
         ],
         [
           "Sled_Row",
           "Rickshaw_Deadlift",
           "Spider_Crawl",
           "Freehand_Jump_Squat",
-          "Forward_Drag_with_Press"
+          "Forward_Drag_with_Press",
+          "Prowler_Sprint"
         ],
         [
           "Bodyweight_Walking_Lunge",
           "Sled_Overhead_Triceps_Extension",
           "Bodyweight_Squat",
           "Single-Arm_Push-Up",
-          "Isometric_Neck_Exercise_-_Sides"
+          "Isometric_Neck_Exercise_-_Sides",
+          "Prowler_Sprint"
         ]
       ],
-      "mean_consecutive_overlap": 0.0,
-      "max_consecutive_overlap": 0.0,
-      "distinct_exercises": 16,
-      "slots": 20,
-      "distinct_share": 0.8,
+      "mean_consecutive_overlap": 0.1667,
+      "max_consecutive_overlap": 0.1667,
+      "distinct_exercises": 17,
+      "slots": 24,
+      "distinct_share": 0.7083,
       "identical_consecutive_plans": 0
     }
   },
@@ -7774,9 +7786,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 16,
-      "eligible_share": 0.0214,
+      "eligible_share": 0.021,
       "by_pattern": {
         "arms": 1,
         "core": 3,
@@ -7931,9 +7943,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 12,
-      "eligible_share": 0.0161,
+      "eligible_share": 0.0158,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -8104,9 +8116,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 35,
-      "eligible_share": 0.0469,
+      "eligible_share": 0.046,
       "by_pattern": {
         "arms": 2,
         "calves": 2,
@@ -8289,9 +8301,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 26,
-      "eligible_share": 0.0348,
+      "eligible_share": 0.0342,
       "by_pattern": {
         "arms": 1,
         "calves": 2,
@@ -8462,9 +8474,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 30,
-      "eligible_share": 0.0402,
+      "eligible_share": 0.0394,
       "by_pattern": {
         "arms": 2,
         "core": 8,
@@ -8627,9 +8639,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 42,
-      "eligible_share": 0.0562,
+      "eligible_share": 0.0552,
       "by_pattern": {
         "arms": 4,
         "core": 9,
@@ -8780,9 +8792,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 37,
-      "eligible_share": 0.0495,
+      "eligible_share": 0.0486,
       "by_pattern": {
         "arms": 10,
         "core": 10,
@@ -8930,9 +8942,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 29,
-      "eligible_share": 0.0388,
+      "eligible_share": 0.0381,
       "by_pattern": {
         "arms": 3,
         "core": 3,
@@ -9097,9 +9109,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 32,
-      "eligible_share": 0.0428,
+      "eligible_share": 0.042,
       "by_pattern": {
         "arms": 8,
         "core": 8,
@@ -9252,10 +9264,18 @@
           "sets": 3,
           "reps": 12,
           "hold_seconds": null
+        },
+        {
+          "exercise_id": "Prowler_Sprint",
+          "pattern": "cardio",
+          "sets": 1,
+          "reps": null,
+          "hold_seconds": null,
+          "duration_seconds": 600
         }
       ],
-      "estimated_minutes": 33.1,
-      "total_seconds": 1986
+      "estimated_minutes": 44.1,
+      "total_seconds": 2646
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -9278,9 +9298,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 21,
-      "eligible_share": 0.0281,
+      "eligible_share": 0.0276,
       "by_pattern": {
         "arms": 2,
         "core": 3,
@@ -9303,16 +9323,16 @@
       "catalog": 0
     },
     "completeness": {
-      "exercises": 5,
-      "distinct_patterns": 5,
+      "exercises": 6,
+      "distinct_patterns": 6,
       "patterns_covered_share": 1.0,
       "families_covered": 4,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1986,
+      "total_seconds": 2646,
       "budget_seconds": 2700,
       "within_budget": true,
-      "budget_utilisation": 0.7356
+      "budget_utilisation": 0.98
     },
     "variety": {
       "sessions": 4,
@@ -9322,35 +9342,39 @@
           "Clock_Push-Up",
           "Sled_Row",
           "Butt-Ups",
-          "Bodyweight_Walking_Lunge"
+          "Bodyweight_Walking_Lunge",
+          "Prowler_Sprint"
         ],
         [
           "Body-Up",
           "Bodyweight_Squat",
           "Push-Ups_-_Close_Triceps_Position",
           "Sled_Reverse_Flye",
-          "Isometric_Neck_Exercise_-_Front_And_Back"
+          "Isometric_Neck_Exercise_-_Front_And_Back",
+          "Prowler_Sprint"
         ],
         [
           "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
           "Freehand_Jump_Squat",
           "Forward_Drag_with_Press",
-          "Sled_Row"
+          "Sled_Row",
+          "Prowler_Sprint"
         ],
         [
           "Sled_Overhead_Triceps_Extension",
           "Bodyweight_Squat",
           "Single-Arm_Push-Up",
           "Sled_Row",
-          "Isometric_Neck_Exercise_-_Sides"
+          "Isometric_Neck_Exercise_-_Sides",
+          "Prowler_Sprint"
         ]
       ],
-      "mean_consecutive_overlap": 0.0667,
-      "max_consecutive_overlap": 0.2,
-      "distinct_exercises": 15,
-      "slots": 20,
-      "distinct_share": 0.75,
+      "mean_consecutive_overlap": 0.2222,
+      "max_consecutive_overlap": 0.3333,
+      "distinct_exercises": 16,
+      "slots": 24,
+      "distinct_share": 0.6667,
       "identical_consecutive_plans": 0
     }
   },
@@ -9451,9 +9475,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 31,
-      "eligible_share": 0.0415,
+      "eligible_share": 0.0407,
       "by_pattern": {
         "arms": 4,
         "core": 4,
@@ -9616,9 +9640,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 71,
-      "eligible_share": 0.095,
+      "eligible_share": 0.0933,
       "by_pattern": {
         "arms": 19,
         "core": 17,
@@ -9786,9 +9810,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 42,
-      "eligible_share": 0.0562,
+      "eligible_share": 0.0552,
       "by_pattern": {
         "arms": 4,
         "core": 9,
@@ -9947,9 +9971,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 747,
+      "catalog_size": 761,
       "eligible": 71,
-      "eligible_share": 0.095,
+      "eligible_share": 0.0933,
       "by_pattern": {
         "arms": 19,
         "core": 17,

@@ -32,11 +32,13 @@ class Filtered:
     warm_up: list[CatalogExercise]
     summary: FilterSummary
     removed: dict[str, list[str]] = field(default_factory=dict)
+    cardio: list[CatalogExercise] = field(default_factory=list)  # #54: never in the strength pool
 
 
 def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
     main: list[CatalogExercise] = []
     warm: list[CatalogExercise] = []
+    cardio: list[CatalogExercise] = []
     counts = dict.fromkeys(["equipment", "level", "excluded_id", "excluded_tag", "warm_up_only"], 0)
     for ex in catalog.exercises:
         if set(ex.equipment) - inp.available_equipment:
@@ -50,6 +52,8 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
         elif ex.pattern in rules.WARM_UP_PATTERNS:
             counts["warm_up_only"] += 1
             warm.append(ex)
+        elif ex.pattern in rules.CARDIO_PATTERNS:
+            cardio.append(ex)
         else:
             main.append(ex)
     summary = FilterSummary(
@@ -60,8 +64,9 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
         removed_excluded_id=counts["excluded_id"],
         removed_excluded_tag=counts["excluded_tag"],
         removed_warm_up_only=counts["warm_up_only"],
+        cardio_options=len(cardio),
     )
-    return Filtered(main=main, warm_up=warm, summary=summary)
+    return Filtered(main=main, warm_up=warm, summary=summary, cardio=cardio)
 
 
 def usable_count(candidates: list[CatalogExercise]) -> int:
@@ -167,6 +172,54 @@ def prescribe(ex: CatalogExercise, level: Level, sets: int) -> PlannedExercise:
     return pe
 
 
+def prescribe_cardio(ex: CatalogExercise, minutes: int, why: str) -> PlannedExercise:
+    """#54: one steady-state block of `minutes`; no sets, reps, holds or rest."""
+    gear = ", ".join(e.value for e in ex.equipment) or "no equipment"
+    return PlannedExercise(
+        exercise_id=ex.id,
+        name=ex.name,
+        pattern=ex.pattern,
+        level=ex.level,
+        equipment=list(ex.equipment),
+        sets=1,
+        duration_seconds=minutes * 60,
+        rest_seconds=0,
+        estimated_seconds=minutes * 60 + rules.TRANSITION_SECONDS,
+        reason=f"Cardio: {minutes} min at a steady pace; {gear}; {why}",
+        instructions=ex.instructions,
+    )
+
+
+def pick_cardio(options: list[CatalogExercise], inp: PlannerInput) -> tuple[CatalogExercise, str]:
+    """The best cardio option: level match first, recently done ones last, then the seeded
+    tie-break (the same score rule as strength, minus the compound bonus)."""
+    scored = {ex.id: score(ex, inp, set()) for ex in options}
+    best = sorted(options, key=lambda ex: (-scored[ex.id][0], _tiebreak(inp.seed, ex.id), ex.id))[0]
+    return best, "; ".join(w for w in scored[best.id][1] if "compound" not in w)
+
+
+def with_time(plan: Plan) -> Plan:
+    """Recompute the plan's time breakdown from its exercises (after a block was appended)."""
+    work = rest = trans = 0
+    for pe in plan.exercises:
+        w, r, t = exercise_seconds(pe, plan.level, None if pe.duration_seconds else "compound")
+        if pe.duration_seconds is None:  # keep the per-exercise estimate the planner made
+            w = pe.estimated_seconds - r - t
+        work, rest, trans = work + w, rest + r, trans + t
+    wu = plan.warm_up.minutes * 60
+    total = wu + work + rest + trans
+    plan.time = TimeBreakdown(
+        warm_up_seconds=wu,
+        work_seconds=work,
+        rest_seconds=rest,
+        transition_seconds=trans,
+        total_seconds=total,
+        budget_seconds=plan.minutes_budget * 60,
+    )
+    plan.estimated_minutes = round(total / 60, 1)
+    return plan
+
+
 def build_plan(
     chosen: list[tuple[CatalogExercise, list[str]]], inp: PlannerInput, sets: int, warm_up: WarmUp
 ) -> Plan:
@@ -269,6 +322,97 @@ def generate(
 
     if hybrid:  # nothing to rank yet; corrected below if the AI step actually runs
         ai = AiInfo(status="fallback", fallback_reason="no_candidates")
+    if s.cardio_options:
+        explanation.append(
+            f"Cardio: {s.cardio_options} cardio option(s) at this location"
+            + (" (goal: cardio session)." if inp.goal == "cardio" else ".")
+        )
+
+    # ---- #54: a cardio session is one steady-state block after the warm-up ----------------
+    if inp.goal == "cardio":
+        if hybrid:
+            ai = AiInfo(status="not_requested")  # nothing to rank: one block, rules only
+            base["actual_mode"] = "rules"
+        if not f.cardio:
+            return no_plan(
+                "no_cardio_option",
+                "No cardio exercise fits this location's equipment, your level and exclusions.",
+            )
+        warm_up = pick_warm_up(f.warm_up, inp)
+        minimum = (
+            warm_up.minutes + rules.CARDIO_SESSION_MIN_MINUTES + rules.TRANSITION_SECONDS // 60
+        )
+        available = inp.minutes - warm_up.minutes - rules.TRANSITION_SECONDS // 60
+        if available < rules.CARDIO_SESSION_MIN_MINUTES:
+            return no_plan(
+                "time_budget_too_small",
+                f"A cardio session needs the {warm_up.minutes} min warm-up plus at least "
+                f"{rules.CARDIO_SESSION_MIN_MINUTES} min; budget is {inp.minutes} min.",
+                minimum,
+            )
+        minutes = min(available, rules.CARDIO_SESSION_MAX_MINUTES)
+        best, why = pick_cardio(f.cardio, inp)
+        plan = with_time(
+            Plan(
+                level=inp.level,
+                minutes_budget=inp.minutes,
+                kind="cardio",
+                warm_up=warm_up,
+                exercises=[prescribe_cardio(best, minutes, why)],
+                time=TimeBreakdown(
+                    warm_up_seconds=0,
+                    work_seconds=0,
+                    rest_seconds=0,
+                    transition_seconds=0,
+                    total_seconds=0,
+                    budget_seconds=inp.minutes * 60,
+                ),
+                estimated_minutes=0,
+            )
+        )
+        result = _fits_and_validates(plan, catalog, inp)
+        if result is None or not result.passed:  # must never happen; fail closed
+            return GenerateResponse(
+                status="no_plan",
+                validator=result or empty,
+                explanation=explanation + ["Internal validation failed; no plan returned."],
+                no_plan=NoPlan(
+                    reason_code="internal_validation_failed",
+                    message="Generated plan failed validation.",
+                ),
+                ai=ai,
+                **base,
+            )
+        explanation.append(
+            f"Cardio session: {best.name} for {minutes} min at a steady pace after the "
+            f"{warm_up.minutes} min warm-up ({plan.estimated_minutes} of {inp.minutes} min)."
+        )
+        return GenerateResponse(
+            status="plan", validator=result, explanation=explanation, plan=plan, ai=ai, **base
+        )
+
+    def finished(plan: Plan, result: ValidationResult) -> tuple[Plan, ValidationResult]:
+        """#54: append a 5–10 min cardio finisher when the location has one, the budget is
+        30 min or more and the time is left; never when it would break a rule."""
+        if not (inp.cardio_block and f.cardio and inp.minutes >= rules.CARDIO_BLOCK_MIN_BUDGET):
+            return plan, result
+        spare = inp.minutes * 60 - plan.time.total_seconds - rules.TRANSITION_SECONDS
+        minutes = min(rules.CARDIO_BLOCK_MAX_MINUTES, spare // 60)
+        if minutes < rules.CARDIO_BLOCK_MIN_MINUTES:
+            return plan, result
+        best, why = pick_cardio(f.cardio, inp)
+        trial = plan.model_copy(deep=True)
+        trial.exercises.append(prescribe_cardio(best, minutes, why))
+        trial = with_time(trial)
+        check = _fits_and_validates(trial, catalog, inp)
+        if check is None or not check.passed:
+            return plan, result
+        explanation.append(
+            f"Cardio finisher: {best.name} for {minutes} min in the time left "
+            f"({trial.estimated_minutes} of {inp.minutes} min)."
+        )
+        return trial, check
+
     if not f.main:
         return no_plan(
             "no_feasible_exercises",
@@ -335,6 +479,7 @@ def generate(
                             f"(work {t.work_seconds // 60} min, rest {t.rest_seconds // 60} min)."
                         )
                         base["actual_mode"] = "hybrid"
+                        plan, result = finished(plan, result)
                         return GenerateResponse(
                             status="plan",
                             validator=result,
@@ -388,6 +533,7 @@ def generate(
                     f"{t.work_seconds // 60} min, rest {t.rest_seconds // 60} min, transitions "
                     f"{t.transition_seconds // 60} min)."
                 )
+                plan, result = finished(plan, result)
                 return GenerateResponse(
                     status="plan",
                     validator=result,
@@ -429,6 +575,7 @@ def generate(
                 f"feasible exercises x {rules.REDUCED_SETS} sets were chosen "
                 f"({plan.estimated_minutes} of {inp.minutes} min)."
             )
+            plan, result = finished(plan, result)
             return GenerateResponse(
                 status="plan", validator=result, explanation=explanation, plan=plan, ai=ai, **base
             )

@@ -1,0 +1,777 @@
+{
+  "version": 1,
+  "frozen": "Do not edit after results are committed; bump version and rerun instead (rubric.md section 5). Version 1 (scenarios.json) is untouched by this set.",
+  "purpose": "Cardio set (#54): locations with cardio equipment asked for a cardio session (goal: cardio, one steady-state block after the warm-up) or a strength session with a cardio finisher (goal: general_strength, cardio_block). Labels are pre-computed against the live catalog named below with evaluation/eval_validator.py feasibility().",
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+    "count": 761
+  },
+  "mix": {
+    "equipment": 11,
+    "time": 3,
+    "restriction": 5,
+    "block": 5,
+    "history": 2,
+    "failure": 1
+  },
+  "fields": {
+    "input.equipment": "location equipment; bodyweight is always implicit",
+    "ai_failure": "hybrid arm only: failure injected into the mock provider (null = normal call)",
+    "expected.outcome": "plan | no_plan | rejected_input (ground truth, pre-labelled with eval_validator.feasibility on the catalog above)",
+    "expected.feasible": "ground truth: a rule-compliant 3-exercise, 2-set workout exists within the budget",
+    "paired_review": "eligible for a blind human A/B review (rubric.md section 3); no review has been run on this set",
+    "input.goal": "general_strength (default) or cardio",
+    "input.cardio_block": "strength sessions only: allow a 5-10 min cardio finisher when the budget is 30 min or more and time is left"
+  },
+  "scenarios": [
+    {
+      "id": "CA-01",
+      "category": "equipment",
+      "title": "stationary bike only, beginner, 60 min cardio session",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 60,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the owner's case: a bike and an hour become a cycling session; options: Bicycling, Stationary / Recumbent Bike; the block is 60 - 3 warm-up - 1 transition = 56 min"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "CA-02",
+      "category": "equipment",
+      "title": "treadmill only, beginner, 30 min cardio session",
+      "input": {
+        "equipment": [
+          "treadmill"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "options: Jogging, Treadmill / Running, Treadmill / Walking, Treadmill; 26 min block"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-03",
+      "category": "equipment",
+      "title": "rowing machine only, intermediate, 20 min cardio session",
+      "input": {
+        "equipment": [
+          "rowing_machine"
+        ],
+        "minutes": 20,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "options: Rowing, Stationary; 16 min block"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-04",
+      "category": "equipment",
+      "title": "rowing machine only, beginner, cardio session",
+      "input": {
+        "equipment": [
+          "rowing_machine"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "no_cardio_option",
+        "note": "the rower is graded intermediate in the source, so a beginner has no cardio option"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-05",
+      "category": "equipment",
+      "title": "jump rope only, intermediate, 15 min cardio session",
+      "input": {
+        "equipment": [
+          "jump_rope"
+        ],
+        "minutes": 15,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "options: Rope Jumping; 11 min block"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-06",
+      "category": "equipment",
+      "title": "outdoors only, beginner, 45 min cardio session",
+      "input": {
+        "equipment": [
+          "outdoors"
+        ],
+        "minutes": 45,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "trail running / walking is the one outdoor option without a bike or skates: Trail Running/Walking"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-07",
+      "category": "equipment",
+      "title": "bicycle + outdoors, beginner, 60 min cardio session",
+      "input": {
+        "equipment": [
+          "bicycle",
+          "outdoors"
+        ],
+        "minutes": 60,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "options: Bicycling / Trail Running/Walking"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-08",
+      "category": "equipment",
+      "title": "skates + outdoors, beginner, cardio session",
+      "input": {
+        "equipment": [
+          "skates",
+          "outdoors"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "skating is intermediate and the trail option is there too: Trail Running/Walking"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-09",
+      "category": "equipment",
+      "title": "stair climber + elliptical, intermediate, 30 min cardio session",
+      "input": {
+        "equipment": [
+          "stair_climber",
+          "elliptical"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "options: Elliptical Trainer / Stairmaster / Step Mill; the planner picks one block"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-10",
+      "category": "equipment",
+      "title": "dumbbells and a bench but no cardio kit, cardio session asked",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "no_cardio_option",
+        "note": "no cardio option at the location: the request is refused, never turned into strength silently"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "CA-11",
+      "category": "equipment",
+      "title": "sled only, beginner, cardio session",
+      "input": {
+        "equipment": [
+          "sled"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the prowler sprint is the sled's cardio entry: Prowler Sprint"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TBC-01",
+      "category": "time",
+      "title": "stationary bike, beginner, 10 min cardio session (the request floor)",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 10,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "warm-up 3 + transition 1 leave a 6 min block; the 10 min request floor already covers the 5 min cardio minimum (540 s), so a cardio session is never refused for time through the API"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TBC-02",
+      "category": "time",
+      "title": "stationary bike, beginner, 15 min cardio session",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 15,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "an 11 min block"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TBC-03",
+      "category": "time",
+      "title": "stationary bike, beginner, 90 min cardio session",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 90,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the block is capped at 60 min; the rest of the budget stays spare"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "REC-01",
+      "category": "restriction",
+      "title": "treadmill, beginner, jump excluded (impact)",
+      "input": {
+        "equipment": [
+          "treadmill"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "jump"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "running and jogging carry the jump (impact) tag; walking stays: Walking, Treadmill"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "REC-02",
+      "category": "restriction",
+      "title": "jump rope + treadmill, intermediate, jump excluded",
+      "input": {
+        "equipment": [
+          "jump_rope",
+          "treadmill"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "jump"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "rope jumping, running and jogging are gone; the treadmill walk remains: Walking, Treadmill"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "REC-03",
+      "category": "restriction",
+      "title": "rowing machine, intermediate, bent_over excluded",
+      "input": {
+        "equipment": [
+          "rowing_machine"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "bent_over"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "no_cardio_option",
+        "note": "the rower carries bent_over (the stroke bends at the hips): nothing left"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "REC-04",
+      "category": "restriction",
+      "title": "skates + outdoors, intermediate, single_leg excluded",
+      "input": {
+        "equipment": [
+          "skates",
+          "outdoors"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "single_leg"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "skating is tagged single_leg (balance); the trail remains: Trail Running/Walking"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "REC-05",
+      "category": "restriction",
+      "title": "stationary bike, beginner, the two bike entries excluded by id",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [
+          "Bicycling_Stationary",
+          "Recumbent_Bike"
+        ],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "no_cardio_option",
+        "note": "adversarial: both bike entries excluded leaves nothing"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "BLK-01",
+      "category": "block",
+      "title": "dumbbells + bench + mat + stationary bike, beginner, 45 min strength",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "stationary_bike"
+        ],
+        "minutes": 45,
+        "level": "beginner",
+        "goal": "general_strength",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "strength plan with a cardio finisher in the spare minutes (5-10 min, last)"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "BLK-02",
+      "category": "block",
+      "title": "dumbbells + bench + mat + stationary bike, beginner, 20 min strength",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "stationary_bike"
+        ],
+        "minutes": 20,
+        "level": "beginner",
+        "goal": "general_strength",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "under 30 min no finisher is added, whatever the spare time"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "BLK-03",
+      "category": "block",
+      "title": "dumbbells + bench + mat + stationary bike, beginner, 45 min, finisher declined",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "stationary_bike"
+        ],
+        "minutes": 45,
+        "level": "beginner",
+        "goal": "general_strength",
+        "cardio_block": false,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "cardio_block false: the strength plan stands alone"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "BLK-04",
+      "category": "block",
+      "title": "barbell + treadmill, intermediate, 60 min, jump excluded",
+      "input": {
+        "equipment": [
+          "barbell",
+          "treadmill"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "goal": "general_strength",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "jump"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the finisher respects the tags: a walk, never a run"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "BLK-05",
+      "category": "block",
+      "title": "dumbbells + bench + mat, beginner, 45 min (no cardio kit)",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat"
+        ],
+        "minutes": 45,
+        "level": "beginner",
+        "goal": "general_strength",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "no cardio option: a plain strength plan, byte-identical to the planner before #54"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "HFC-01",
+      "category": "history",
+      "title": "bike + treadmill, beginner, cycled last time",
+      "input": {
+        "equipment": [
+          "stationary_bike",
+          "treadmill"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Bicycling_Stationary"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the recent bike block scores lower, so the treadmill option is preferred"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "HFC-02",
+      "category": "history",
+      "title": "bike only, beginner, cycled in the last three sessions",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Bicycling_Stationary"
+          ],
+          [
+            "Recumbent_Bike"
+          ],
+          [
+            "Bicycling_Stationary"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "with one kind of cardio available the same block returns, as pre-labelled"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "FIC-01",
+      "category": "failure",
+      "title": "stationary bike, hybrid mode asked",
+      "input": {
+        "equipment": [
+          "stationary_bike"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "goal": "cardio",
+        "cardio_block": true,
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": "timeout",
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "hybrid arm: a cardio session has nothing to rank, so it is rules-only and the provider is never called"
+      },
+      "paired_review": false
+    }
+  ]
+}

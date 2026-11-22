@@ -15,6 +15,7 @@ import {
   startSession,
   type CatalogExercise,
   type GenerateResponse,
+  type Goal,
   type Location,
   type RestrictionTag,
   type UserLevel,
@@ -56,6 +57,9 @@ export function PlanForm() {
   const [catalog, setCatalog] = useState<CatalogExercise[]>([]);
   const [locationId, setLocationId] = useState<number | null>(null);
   const [minutes, setMinutes] = useState<number>(30);
+  // #54: a cardio session is one timed block; a strength session may end with a cardio finisher
+  const [goal, setGoal] = useState<Goal>("general_strength");
+  const [finisher, setFinisher] = useState(true);
   const [tags, setTags] = useState<RestrictionTag[]>([]);
   const [excluded, setExcluded] = useState<string[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -89,6 +93,9 @@ export function PlanForm() {
   );
   // picks that no longer fit the location or level are simply not sent
   const skipped = excluded.filter((id) => eligible.some((ex) => ex.id === id));
+  // cardio is offered only where the location has a cardio option at this level (#54)
+  const cardioOptions = eligible.filter((ex) => ex.pattern === "cardio").length;
+  const effectiveGoal: Goal = cardioOptions > 0 ? goal : "general_strength";
   const nameOf = (id: string) => catalog.find((ex) => ex.id === id)?.name ?? id;
   const canStart = canRead(auth);
 
@@ -106,6 +113,8 @@ export function PlanForm() {
           location_id: locationId,
           minutes,
           level,
+          goal: effectiveGoal,
+          cardio_block: finisher,
           excluded_tags: tags,
           excluded_exercise_ids: skipped,
           mode,
@@ -213,6 +222,50 @@ export function PlanForm() {
             <span>60</span>
           </div>
         </div>
+
+        {cardioOptions > 0 && (
+          <fieldset className="equipment session-kind">
+            <legend>What kind of session?</legend>
+            <div className="chips">
+              {(
+                [
+                  ["general_strength", "Strength"],
+                  ["cardio", "Cardio"],
+                ] as const
+              ).map(([value, label]) => (
+                <label
+                  key={value}
+                  className={`chip ${goal === value ? "chip-on" : ""}`}
+                  htmlFor={`goal-${value}`}
+                >
+                  <input
+                    id={`goal-${value}`}
+                    type="radio"
+                    name="goal"
+                    checked={goal === value}
+                    onChange={() => setGoal(value)}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {goal === "cardio" ? (
+              <p className="muted small">
+                One steady block on the cardio kit here, after the warm-up, for the time you have.
+              </p>
+            ) : (
+              <label className="check-row" htmlFor="cardio-finisher">
+                <input
+                  id="cardio-finisher"
+                  type="checkbox"
+                  checked={finisher}
+                  onChange={(e) => setFinisher(e.target.checked)}
+                />
+                Finish with 5–10 minutes of cardio when time allows (30 min or more)
+              </label>
+            )}
+          </fieldset>
+        )}
 
         <p className="muted plan-level">
           Planning as <strong>{level}</strong>

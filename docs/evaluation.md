@@ -18,8 +18,9 @@ provider says nothing about AI quality, see v1 §2).
 Reproduce: `cd backend && uv run python ../evaluation/run_evaluation.py --v2` (writes
 `baseline-v2/<catalog>/<arm>/{per_scenario.json,.csv,summary.json,metrics.json,timing.json,run_meta.json}`
 and `baseline-v2/comparison.json`, plus the second scenario set under `baseline-v2/scenarios-v2/`
-and the third under `baseline-v2/scenarios-v3/`, see below); `--check` verifies v1, v2 and the
-scenario sets byte-for-byte (except the two machine-dependent files). CI runs `--check`.
+the third under `baseline-v2/scenarios-v3/` and the cardio set under
+`baseline-v2/scenarios-cardio/`, see below); `--check` verifies v1, v2 and the scenario sets
+byte-for-byte (except the two machine-dependent files). CI runs `--check`.
 
 ## What is measured (`evaluation/metrics_v2.py`)
 
@@ -244,11 +245,63 @@ Reading the table:
   because the new single-item locations (suspension trainer, box and cones, the neck kit) have
   few alternatives — again a catalog fact, not a planner one.
 
+## Cardio scenario set — sessions and finishers (issue #54)
+
+Cardio is a modality of its own since #54 (planner rules §13): a `cardio` session is one
+steady-state block after the warm-up, prescribed as a duration, and a strength session may end
+with a 5–10 min cardio finisher. No earlier scenario lists cardio equipment and cardio entries are
+never strength mains, so the version-1/2/3 results are unchanged by the import (only
+`catalog_size` 747 → 761 and the `eligible_share` ratios moved in the live-catalog runs).
+`evaluation/scenarios.cardio.v1.json` (**27 scenarios**, a set of its own with `input.goal` and
+`input.cardio_block`) covers: each cardio item on its own at the level the source allows (the
+owner's case first — a stationary bike and 60 min), a location without cardio kit asked for a
+cardio session, the request floor (10 min) and the 60 min cap, four restriction cases (`jump` as
+impact on the treadmill and the rope, `bent_over` on the rower, `single_leg` on skates), an
+exclusion of every bike entry by id, five finisher cases (45 min with a bike, 20 min, the finisher
+declined, a treadmill with `jump` excluded, no cardio kit at all), two history cases and a hybrid
+timeout. Labels were pre-computed with `eval_validator.feasibility` (which now knows the cardio
+goal) and the independent validator mirrors the duration, one-block and placement rules. `--v2`
+writes `baseline-v2/scenarios-cardio/{rules,hybrid_mock}/` and its `comparison.json`; `--check`
+compares them.
+
+| | rules | hybrid (mock) |
+|---|---|---|
+| Plans returned / no_plans | 23 / 4 | 23 / 4 |
+| Feasible per independent ground truth | 23 | 23 |
+| Pre-labelled expected outcome matched | **27 / 27** | **27 / 27** |
+| Constraint violations (equipment · level · restrictions · volume · duration) | **0 · 0 · 0 · 0 · 0** | **0 · 0 · 0 · 0 · 0** |
+| Plans within the time budget / mean budget utilisation | 23 / 23 · 93.4 % | 23 / 23 · 92.4 % |
+| Variety: identical consecutive plans | 8 (single-option cardio locations) | 12 |
+| Generation time, median / p95 (ms, same laptop) | 0.23 / 0.61 | — |
+
+Reading the table (the strength-oriented completeness measures — families, patterns — are
+reported in the files but do not apply to a one-block plan):
+
+- **A bike and an hour become a cycling session** (CA-01): warm-up 3 min, Bicycling (Stationary)
+  for 56 min, one transition. The 90 min case is capped at a 60 min block (TBC-03); the 10 min
+  request floor leaves a 6 min block, so a cardio session is never refused for time (TBC-01).
+- **No cardio kit, no cardio session** (CA-10): the request is refused with `no_cardio_option`,
+  never turned into a strength plan silently. A beginner on a rower (CA-04) or with both bike
+  entries excluded (REC-05) gets the same answer; a beginner on skates still has the trail
+  (CA-08), since skating is intermediate but the outdoors flag is there.
+- **Restriction tags bite as reviewed**: `jump` (impact) leaves only the treadmill walk (REC-01,
+  REC-02); `bent_over` empties the rower (REC-03); `single_leg` removes skating (REC-04).
+- **The finisher is added only when it fits**: the 45 min strength session with a bike ends with
+  a cardio block (BLK-01), the 20 min one does not (BLK-02), nor the declined one (BLK-03); the
+  treadmill finisher respects `jump` (BLK-04, a walk); without cardio kit the plan is exactly the
+  plan the planner made before #54 (BLK-05).
+- **History rotates the option** where there is one to rotate to (HFC-01: treadmill after a bike)
+  and repeats it where there is not (HFC-02), as pre-labelled.
+- **The hybrid arm** never calls the provider for a cardio session (FIC-01: rules, nothing to
+  rank) and adds the same finisher after its own strength ordering.
+
 ## Limitations
 
 - The version-2 set covers each new item at both levels but only six combinations, and the
   version-3 set covers the #53 gear in groups rather than item by item (43 new items); no
   paired human review has been run on either (their `paired_review` flags only mark eligibility).
+- The cardio set has no human rating of whether a 56 min steady block is a *good* session; the
+  bounds (5–60 min, 5–10 min finisher) are project rules, not training guidance.
 - Variety is measured with a synthetic history (the planner's own plans fed back); real users log
   partial sessions.
 - Single machine for timing; the hybrid arm's latency is the provider's, not measured here.

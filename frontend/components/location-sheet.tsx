@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ApiError,
+  CARDIO_EQUIPMENT,
   CONDITIONING_EQUIPMENT,
   MACHINE_EQUIPMENT,
   SELECTABLE_EQUIPMENT,
@@ -104,10 +105,14 @@ export function LocationSheet(props: Props) {
     },
   );
   const kit = known.filter(
-    (row) => !MACHINE_EQUIPMENT.includes(row.item) && !CONDITIONING_EQUIPMENT.includes(row.item),
+    (row) =>
+      !MACHINE_EQUIPMENT.includes(row.item) &&
+      !CONDITIONING_EQUIPMENT.includes(row.item) &&
+      !CARDIO_EQUIPMENT.includes(row.item),
   );
   const conditioning = known.filter((row) => CONDITIONING_EQUIPMENT.includes(row.item));
   const machines = known.filter((row) => MACHINE_EQUIPMENT.includes(row.item));
+  const cardio = known.filter((row) => CARDIO_EQUIPMENT.includes(row.item));
   const pending = PENDING_EQUIPMENT.filter(matches);
   const title = mode === "add" ? "Add a location" : "Edit location";
   const photoReady = recognition?.configured ?? false;
@@ -296,6 +301,27 @@ export function LocationSheet(props: Props) {
               </p>
             )}
             {machines.map(({ item, label, on, gain }) => (
+              <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
+                <span>
+                  <input
+                    id={`eq-${item}`}
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => toggle(item)}
+                  />
+                  {label}
+                </span>
+                <span className="eq-gain">+{gain} exercises</span>
+              </label>
+            ))}
+            {cardio.length > 0 && <span className="overline">Cardio</span>}
+            {cardio.length > 0 && (
+              <p className="muted small">
+                Cardio entries are timed, not counted in sets; a bicycle or skates also need
+                &ldquo;Outdoors&rdquo;.
+              </p>
+            )}
+            {cardio.map(({ item, label, on, gain }) => (
               <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
                 <span>
                   <input
