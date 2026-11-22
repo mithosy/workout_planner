@@ -47,8 +47,12 @@ PATTERN_PRIORITY = [
     Pattern.arms,
     Pattern.shoulders,
     Pattern.calves,
+    Pattern.neck,  # #53: an accessory block, always placed last and capped per session
 ]
 WARM_UP_PATTERNS = {Pattern.mobility, Pattern.conditioning}
+# #53: patterns that close the session (chosen last, after every other pattern, and listed last)
+ACCESSORY_PATTERNS = {Pattern.neck}
+NECK_MAX_PER_PLAN = 1  # at most one neck exercise in a session
 
 # scoring weights (documented in docs/planner-rules.md)
 SCORE_COMPOUND = 0.5

@@ -8,12 +8,15 @@ list, one movement pattern and the restriction tags, from the source's name, cat
 mechanic, primary muscles and instruction text. Each proposal records which rules fired
 (`source`) and a `status`:
 
-* `reviewed` — values set by hand (the #2 and #44 selections); the rules never overwrite them;
+* `reviewed` — values set by hand (the #2 and #44 selections, the #50 machine entries and the
+               #53 implement, cable, machine and neck entries, whose `source` is
+               "reviewed:#53"); the rules never overwrite them;
 * `auto`     — every rule resolved without ambiguity; imported as proposed;
 * `flagged`  — not importable (unsupported equipment, no instructions or photos, partner work,
                a modality out of scope) or ambiguous (several patterns match, none matches,
-               an implement the model does not know). Never imported: a missing or unreviewed
-               annotation is never read as "no restrictions".
+               an implement the model does not know, or an implement or machine that is
+               imported only through a hand-reviewed annotation). Never imported: a missing or
+               unreviewed annotation is never read as "no restrictions".
 
 The rules are deliberately conservative: when in doubt they add a restriction tag (so a user who
 excludes a tag loses a few harmless exercises rather than receiving one they wanted to avoid) and
@@ -34,7 +37,7 @@ from app.catalog.schema import Equipment, Pattern, Tag
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ANNOTATIONS_FILE = REPO_ROOT / "data" / "sample" / "annotations.v1.json"
 ANNOTATIONS_VERSION = 1
-RULES_VERSION = "2026-11-21b"
+RULES_VERSION = "2026-11-22"
 
 # ---------------------------------------------------------------------------------------------
 # equipment
@@ -69,7 +72,7 @@ UNSUPPORTED_SOURCE = {"cable", "machine"}
 MACHINE_ITEMS: dict[Equipment, str] = {
     Equipment.lat_pulldown_machine: r"pull-?down machine|lat pull-?down|pulldown",
     Equipment.seated_row_machine: (
-        r"low pulley row machine|seated cable row|sit down on the machine"
+        r"low pulley row machine|seated cable row|seated row machine|sit down on the machine"
     ),
     Equipment.leg_press_machine: r"leg press",
     Equipment.leg_extension_machine: r"leg extension",
@@ -82,6 +85,63 @@ MACHINE_ITEMS: dict[Equipment, str] = {
     Equipment.seated_dip_machine: r"dip machine",
     Equipment.dip_station: r"dip bars?|parallel bars?|dip station|above the bars|\bdips?\b",
     Equipment.smith_machine: r"smith",
+    # #53: one adjustable pulley column (any "cable" exercise done on one pulley) versus two
+    # facing columns (both hands on a cable each); the word lists tell them apart
+    Equipment.cable_station: r"\bcable|pulley|\btower\b",
+    Equipment.cable_crossover_station: r"pulleys|cables|towers|cross-?over",
+    Equipment.hack_squat_machine: r"hack squat",
+    Equipment.standing_calf_raise_machine: (
+        r"calf[- ]machine|calf raise machine|standing calf raise"
+    ),
+    Equipment.seated_calf_raise_machine: r"seated calf raise",
+    Equipment.ab_crunch_machine: r"ab crunch machine|\bab machine",
+    Equipment.triceps_extension_machine: r"machine triceps extension|triceps extension machine",
+    Equipment.incline_chest_press_machine: (
+        r"leverage incline chest press|incline chest press machine"
+    ),
+    Equipment.decline_chest_press_machine: (
+        r"leverage decline chest press|decline chest press machine"
+    ),
+    Equipment.high_row_machine: r"leverage high row|high row machine",
+    Equipment.lever_row_machine: r"leverage iso row|iso-?lateral row",
+    Equipment.t_bar_row_machine: r"t-?bar row machine|lying t-?bar row",
+    Equipment.rear_delt_fly_machine: r"reverse machine fly|rear delt machine|reverse pec deck",
+    Equipment.standing_leg_curl_machine: r"standing leg curl",
+    Equipment.leverage_shrug_machine: r"leverage (shrug|deadlift)",
+    Equipment.glute_ham_developer: r"glute.ham",
+    Equipment.back_extension_bench: r"hyperextension bench|back extension bench|roman chair",
+}
+
+# #53: implements the model knows but the rules never propose — every exercise that needs one is
+# imported only through a hand-reviewed annotation (an auto proposal that names one is flagged).
+# The word list is what the importer checks the source text against.
+REVIEWED_ONLY_ITEMS: dict[Equipment, str] = {
+    Equipment.weight_plate: r"\bplates?\b",
+    Equipment.chains: r"\bchains?\b",
+    Equipment.trap_bar: r"trap bar|hex bar",
+    Equipment.suspension_trainer: r"suspension|\bstraps?\b|\btrx\b|suspended",
+    Equipment.gymnastic_rings: r"\brings?\b",
+    Equipment.battle_rope: r"battling ropes?|battle ropes?|heavy rope",
+    Equipment.climbing_rope: r"climbing rope|rope climb|\bthe rope\b",
+    Equipment.sled: r"\bsleds?\b|prowler",
+    Equipment.plyo_box: r"\bbox(es)?\b|\bplatform\b",
+    Equipment.cones: r"\bcones?\b|\bhurdles?\b",
+    Equipment.towel: r"\btowel\b",
+    Equipment.ab_roller: r"ab roller|ab wheel",
+    Equipment.wrist_roller: r"wrist roller",
+    Equipment.balance_board: r"balance board",
+    Equipment.heavy_bag: r"heavy bag|punching bag",
+    Equipment.dip_belt: r"dip belt",
+    Equipment.neck_harness: r"neck strap|head harness|neck harness",
+    Equipment.atlas_stone: r"atlas stones?",
+    Equipment.axle_bar: r"\baxle\b",
+    Equipment.keg: r"\bkegs?\b",
+    Equipment.strongman_log: r"\blog\b",
+    Equipment.sandbag: r"sandbags?",
+    Equipment.tire: r"\btires?\b|\btyres?\b",
+    Equipment.sledgehammer: r"sledge ?hammer",
+    Equipment.yoke: r"\byoke\b",
+    Equipment.rickshaw_frame: r"rickshaw|\bframe\b",
 }
 
 # implements named in the text that map onto the model (checked for "other"/null sources and,
@@ -94,7 +154,8 @@ TEXT_ITEMS: list[tuple[Equipment, str]] = [
     ),
     (Equipment.kettlebells, r"\bkettlebells?\b"),
     (Equipment.dumbbells, r"\bdumbbells?\b"),
-    (Equipment.barbell, r"\bbarbell\b"),
+    # #53: "position a bar in a rack" is a barbell on its rack (inverted rows, body triceps press)
+    (Equipment.barbell, r"\bbarbell\b|\bbar (in|on) (a|the) (power |squat )?rack\b"),
     (Equipment.bands, r"\b(resistance |exercise )?bands?\b|\btubing\b"),
     (Equipment.medicine_ball, r"medicine ball|med ball"),
     (Equipment.exercise_ball, r"exercise ball|stability ball|swiss ball|physio-?ball|fitness ball"),
@@ -116,38 +177,25 @@ OPTIONAL_RE = re.compile(
 )
 # implements the model does not have; any of these in an "other"/null entry flags it
 UNSUPPORTED_ITEMS: list[tuple[str, str]] = [
-    ("dip station", r"dip(ping)? bars?|parallel bars?|dip station|\bdips?\b|\brings?\b"),
-    ("suspension trainer", r"suspension|straps?\b|\btrx\b|suspended"),
-    ("sled", r"\bsleds?\b|prowler|\bharness\b"),
+    ("dip station", r"dip(ping)? bars?|parallel bars?|dip station|\bdips?\b"),
+    ("rope", r"\bropes?\b"),  # a cable attachment, a belt alternative or a rope to hang a bar
     (
-        "strongman implement",
-        r"\btires?\b|\btyres?\b|\bkegs?\b|sandbag|atlas|\byoke\b|\baxle\b|\blog\b"
-        r"|farmer|rickshaw|circus|conan|stone",
+        "strongman event apparatus",
+        r"farmer|circus|conan|stone trainer|car deadlift|power stairs|loading platform",
     ),
-    ("weight plate", r"\bplates?\b"),
-    ("chains", r"\bchains?\b"),
-    ("rope", r"\bropes?\b"),
-    ("towel", r"\btowel\b"),
-    ("cones or hurdles", r"\bcones?\b|\bhurdles?\b"),
-    ("ab roller", r"ab roller|ab wheel"),
-    ("balance board", r"balance board|\bbosu\b|wobble"),
-    ("wrist roller", r"wrist roller"),
-    ("trap bar", r"trap bar|hex bar"),
-    ("heavy bag", r"heavy bag|punching bag"),
+    ("bosu or wobble board", r"\bbosu\b|wobble"),
     ("cable or pulley", r"\bcables?\b|\bpulleys?\b"),
     ("machine", r"\bmachine\b|smith"),
     ("landmine", r"landmine"),
     ("bicycle", r"\bbicycle\b|\bbike\b"),
     ("skates", r"\bskates?\b|skating"),
     ("treadmill or outdoors", r"treadmill|\btrail\b"),
-    ("neck harness", r"head harness|neck harness"),
-    (
-        "glute-ham bench",
-        r"glute.ham|hyperextension bench|roman chair|back extension (machine|bench)",
-    ),
+    ("muscle roller stick", r"muscle roller|rolling pin|foot roller|pvc pipe"),
+    ("stick or bodybar", r"bodybar|broomstick"),
 ]
 PARTNER_RE = re.compile(r"\bpartner\b", re.I)
-# implements the model lacks when they appear in the *name* of an entry of any source
+# implements that need a reviewed annotation when they appear in the *name* of an entry of any
+# source (a "… with Chains" barbell lift, a "Sled …" entry, a "Smith …" lift labelled barbell)
 NAME_UNSUPPORTED_RE = re.compile(
     r"smith|machine|cable|chains?|landmine|jammer|t-bar|board|sled|\brope|straps?|\brings?\b"
     r"|plate movers|hanging bar|trap bar|wrist roller|ab roller",
@@ -298,7 +346,7 @@ MUSCLE_FALLBACK: dict[str, Pattern] = {
     "chest": Pattern.push_horizontal,
     "traps": Pattern.shoulders,
 }
-FLAG_MUSCLES = {"neck"}
+NECK_MUSCLES = {"neck"}  # #53: strength work for the neck is its own accessory pattern
 
 # ---------------------------------------------------------------------------------------------
 # tags
@@ -405,7 +453,7 @@ def propose_equipment(ex: dict) -> tuple[list[Equipment], list[str], list[str]]:
         flags.append("needs a partner")
     if NAME_UNSUPPORTED_RE.search(name):
         flags.append(
-            "implement not in the model named in the title: "
+            "implement named in the title needs a reviewed annotation: "
             + NAME_UNSUPPORTED_RE.search(name).group(0)
         )
     support_named = bool(BENCH_RE.search(both) or CHAIR_RE.search(both) or BOX_NAME_RE.search(name))
@@ -474,6 +522,17 @@ def propose_equipment(ex: dict) -> tuple[list[Equipment], list[str], list[str]]:
     if needs_mat(ex):
         items.add(Equipment.mat)
         rules.append("mat_rule")
+    if implied == "other" or src is None or src == "body only":
+        # #53: a known implement that only a hand-reviewed entry may require; a box or platform
+        # already served by a bench (box_as_bench, bench_rule) is not a plyo box
+        reviewed_only = [
+            item.value
+            for item, pat in REVIEWED_ONLY_ITEMS.items()
+            if re.search(pat, both, re.I)
+            and not (item == Equipment.plyo_box and Equipment.bench in items)
+        ]
+        if reviewed_only:
+            flags.append("implement needs a reviewed annotation: " + ", ".join(reviewed_only))
     return order_equipment(items), rules, flags
 
 
@@ -549,10 +608,10 @@ def propose_pattern(ex: dict) -> tuple[Pattern | None, list[str], list[str]]:
     name = _name(ex)
     primary = set(ex.get("primaryMuscles") or [])
     cat = ex.get("category")
-    if primary & FLAG_MUSCLES:
-        return None, [], ["neck exercise: no pattern in the model"]
     if cat == "stretching":
         return Pattern.mobility, ["category:stretching→mobility"], []
+    if primary & NECK_MUSCLES:
+        return Pattern.neck, ["muscle:neck→neck"], []
     if cat in ("plyometrics", "cardio"):
         return Pattern.conditioning, [f"category:{cat}→conditioning"], []
     hits: list[Pattern] = []
@@ -730,10 +789,13 @@ def stats(source: list[dict], annotations: dict) -> dict:
     reviewed = {k: v for k, v in annotations["entries"].items() if v["status"] == "reviewed"}
     agree = Counter()
     diffs: list[dict] = []
-    machines = {m.value for m in MACHINE_ITEMS}
+    machines = {m.value for m in MACHINE_ITEMS} | {m.value for m in REVIEWED_ONLY_ITEMS}
     for sid, rev in reviewed.items():
-        if set(rev["equipment"]) & machines:
-            agree["machine_reviewed"] += 1  # #50: the rules never propose a machine
+        if set(rev["equipment"]) & machines or rev["source"] != "reviewed":
+            # #50/#53: the rules never propose a machine or a reviewed-only implement, and the
+            # #53 entries (source "reviewed:#53") were flagged by the rules by design: a human
+            # decision was the point, so they say nothing about how well the rules reproduce one
+            agree["machine_reviewed"] += 1
             continue
         prop = propose(by_id[sid], True)
         same_e = prop["equipment"] == rev["equipment"]

@@ -8,18 +8,18 @@ frozen scenarios** (`scenarios.json`, version 1) on both catalogs with the measu
 asked for after the catalog grew: constraint violations by rule, eligible-exercise coverage per
 scenario, plan completeness, variety across repeated sessions, and generation time. The expanded
 catalog is the committed `data/sample/exercises.json` (511 exercises when this baseline was first
-measured; 552 since #50 added 41 machine exercises — the files under `baseline-v2/catalog-expanded`
-and `baseline-v2/scenarios-v2` were regenerated on 2026-11-21 and the only values that changed are
-`catalog_size` and the `eligible_share` ratios derived from it: no scenario lists a machine, so
-every plan, violation count and eligible count is identical). Both deterministic arms are
+measured; 552 after #50 added 41 machine exercises, when only `catalog_size` and the
+`eligible_share` ratios changed; **747 since #53** imported the reviewable rest of the source — the
+files under `baseline-v2/catalog-expanded` were regenerated on 2026-11-22 and the table below shows
+that catalog, with the 511 values kept in the text for comparison). Both deterministic arms are
 run: `rules` and `hybrid_mock`; `hybrid_live` was not run (no provider key authorised; the mock
 provider says nothing about AI quality, see v1 §2).
 
 Reproduce: `cd backend && uv run python ../evaluation/run_evaluation.py --v2` (writes
 `baseline-v2/<catalog>/<arm>/{per_scenario.json,.csv,summary.json,metrics.json,timing.json,run_meta.json}`
-and `baseline-v2/comparison.json`, plus the second scenario set under `baseline-v2/scenarios-v2/`,
-see below); `--check` verifies v1 and v2 byte-for-byte (except the two machine-dependent files).
-CI runs `--check`.
+and `baseline-v2/comparison.json`, plus the second scenario set under `baseline-v2/scenarios-v2/`
+and the third under `baseline-v2/scenarios-v3/`, see below); `--check` verifies v1, v2 and the
+scenario sets byte-for-byte (except the two machine-dependent files). CI runs `--check`.
 
 ## What is measured (`evaluation/metrics_v2.py`)
 
@@ -34,23 +34,30 @@ CI runs `--check`.
 
 ## Results (rules arm; `baseline-v2/comparison.json`)
 
-| | 57-exercise catalog (v1) | Expanded catalog (511) |
+| | 57-exercise catalog (v1) | Expanded catalog (747, #53) |
 |---|---|---|
 | Plans returned / no_plans | 33 / 6 | **36 / 3** |
 | Feasible per independent ground truth | 33 | 36 |
 | Pre-labelled expected outcome matched | 40 / 40 | 37 / 40 (see note) |
 | Constraint violations (equipment · level · restrictions · volume · duration) | 0 · 0 · 0 · 0 · 0 | **0 · 0 · 0 · 0 · 0** |
-| Eligible exercises per scenario: mean / median / min | 26.1 / 24 / 0 | **86.1 / 63 / 7** |
-| Eligible share of the catalog | 45.8 % | 16.8 % |
+| Eligible exercises per scenario: mean / median / min | 26.1 / 24 / 0 | **91.3 / 67 / 9** |
+| Eligible share of the catalog | 45.8 % | 12.2 % |
 | Scenarios with all five movement families available | 20 / 39 | 20 / 39 |
-| Distinct patterns per plan (mean) | 3.97 | 4.06 |
-| Families covered per plan (mean) / plans covering every available family | 3.61 / 20 | 3.58 / **23** |
+| Distinct patterns per plan (mean) | 3.97 | 4.28 |
+| Families covered per plan (mean) / plans covering every available family | 3.61 / 20 | 3.56 / **22** |
 | Plans with a named warm-up exercise | 33 / 33 | 36 / 36 |
-| Plans within the time budget / mean budget utilisation | 33 / 33 · 80.6 % | 36 / 36 · 86.5 % |
-| Variety: mean overlap between consecutive plans | 0.306 | **0.206** |
-| Variety: scenarios with an identical consecutive plan | 8 / 33 | **3 / 36** |
-| Variety: distinct exercises ÷ slots over 4 sessions | 0.709 | 0.760 |
-| Generation time, median / p95 / max (ms, Apple M-series laptop) | 0.09 / 0.56 / 0.59 | 0.35 / 1.75 / 1.76 |
+| Plans within the time budget / mean budget utilisation | 33 / 33 · 80.6 % | 36 / 36 · 86.1 % |
+| Variety: mean overlap between consecutive plans | 0.306 | **0.154** |
+| Variety: scenarios with an identical consecutive plan | 8 / 33 | **2 / 36** |
+| Variety: distinct exercises ÷ slots over 4 sessions | 0.709 | 0.800 |
+| Generation time, median / p95 / max (ms, Apple M-series laptop) | 0.09 / 0.56 / 0.59 | 0.40 / 1.91 / 2.06 |
+
+On the 511-exercise catalog of #46 the right-hand column read 36 / 3, 86.1 / 63 / 7, 16.8 %, 4.06,
+3.58 / 23, 86.5 %, 0.206, 3 / 36, 0.760 and 0.35 / 1.75 / 1.76 ms: #53 raised the eligible counts
+(the v1 scenarios' locations gain mostly bodyweight, bench, dumbbell and barbell entries — the
+incline push-ups, the box squats, the inverted row), improved variety further (two identical
+consecutive plans instead of three) and cost one plan that covers every available family. No
+scenario of this set lists any of the new items.
 
 Reading the table:
 
@@ -75,16 +82,16 @@ Reading the table:
   only three scenarios still repeat a plan verbatim — the three tight-budget cases (TB-03, TB-07,
   TB-09) where the cheapest-fit fallback has no alternative. On the v1 catalog eight scenarios
   repeated the same plan, five of them bodyweight-only beginners with three options.
-- **Generation time** grew with the catalog (about 4 × at the median) and stays well under 2 ms;
+- **Generation time** grew with the catalog (about 5 × at the median) and stays under 2.5 ms;
   the hybrid arm adds the provider call on top, which the mock does not model.
 
 ### The hybrid (mock) arm
 
-| | 57 (v1) | 511 |
+| | 57 (v1) | 747 |
 |---|---|---|
 | Plans / violations | 33 / 0 | 36 / 0 |
-| Families covered per plan (mean) | 2.58 | 1.94 |
-| Variety: consecutive overlap / identical consecutive plans | 0.85 / 28 | 0.86 / 31 |
+| Families covered per plan (mean) | 2.58 | 1.92 |
+| Variety: consecutive overlap / identical consecutive plans | 0.85 / 28 | 0.84 / 30 |
 
 The mock provider orders the feasible candidates in reverse on purpose and ignores history, so its
 plans are monotonous and pattern-poor; with more candidates it has more same-pattern exercises to
@@ -113,7 +120,10 @@ new exercises and two hybrid failure injections. Expected outcomes were pre-labe
 independent `eval_validator.feasibility` on the committed 511-exercise catalog (a test re-derives
 every label), each with a one-line note, so here "expected outcome matched" **is** a target. The
 freeze rule applies to this file as well: a later catalog change that flips a label means version 3,
-not an edit. `--v2` writes `baseline-v2/scenarios-v2/{rules,hybrid_mock}/` and
+not an edit — which #53 did (next section). Since #53 this set runs on a **frozen copy of the
+552-exercise catalog** its labels describe (`evaluation/fixtures/catalog-v2.json`, the catalog of
+#50; its labels were computed on 511 and did not move at 552), so the table below never moves
+again. `--v2` writes `baseline-v2/scenarios-v2/{rules,hybrid_mock}/` and
 `baseline-v2/scenarios-v2/comparison.json`; `--check` compares them like the rest.
 
 | | rules | hybrid (mock) |
@@ -167,13 +177,82 @@ Reading the table:
   ball, E-Z bar or foam roller adds one to three mains to the bodyweight set, which is a catalog
   fact, not a planner one.
 
+## Scenario set version 3 — the #53 gear and the neck cap (issue #53)
+
+Importing the reviewable rest of the source (`docs/catalog-audit.md` §9) flipped two version-2
+labels: the two **bodyweight neck isometrics** (30 s holds, beginner) are main-pattern exercises
+available everywhere, so TB2-03 (pull-up bar, 12 min) now fits in exactly 720 s and RE2-08 (E-Z
+bar with every bodyweight main excluded) has three mains instead of two. Per the freeze rule the
+version-2 file was pinned to its catalog (above) and `evaluation/scenarios.v3.json` (version 3,
+**61 scenarios**) carries the 42 version-2 scenarios **relabelled on the live 747-exercise catalog**
+(inputs untouched, the two flipped notes say why) plus 19 scenarios for the new gear: the cable
+station alone and with the crossover station and a bench, the suspension trainer at both levels,
+a strongman yard (sled, tyre, sledgehammer, yoke, axle, keg, sandbag, box, rickshaw) at both
+levels and with `bent_over` excluded, a plyo box and cones only, the fifteen new machines at both
+levels, the neck kit (plate, harness, bench) at both levels with a history case and an
+every-tag-excluded case, two tight budgets on the cable items, a cable restriction case, a cable
+history case and a hybrid timeout injection. Labels were pre-computed with the independent
+`eval_validator.feasibility` on the committed catalog (a test re-derives every one), and the
+independent validator now mirrors the neck rules (at most one, placed last; the cheapest
+rule-compliant workout counts one neck isometric at most). `--v2` writes
+`baseline-v2/scenarios-v3/{rules,hybrid_mock}/` and its `comparison.json`; `--check` compares them.
+
+| | rules | hybrid (mock) |
+|---|---|---|
+| Plans returned / no_plans | 59 / 2 | 59 / 2 |
+| Feasible per independent ground truth | 59 | 59 |
+| Pre-labelled expected outcome matched | **61 / 61** | **61 / 61** |
+| Constraint violations (equipment · level · restrictions · volume · duration) | **0 · 0 · 0 · 0 · 0** | **0 · 0 · 0 · 0 · 0** |
+| Eligible exercises per scenario: mean / median / min | 52.0 / 30 / 3 | same |
+| Scenarios with all five movement families available | 29 / 61 | same |
+| Distinct patterns per plan (mean) / families covered (mean) | 4.34 / 3.47 | 2.86 / 2.15 |
+| Plans covering every available family | 36 / 59 | 1 / 59 |
+| Plans within the time budget / mean budget utilisation | 59 / 59 · 87.6 % | 59 / 59 · 86.5 % |
+| Variety: mean overlap between consecutive plans / identical consecutive plans | 0.183 / 5 | 0.944 / 55 |
+| Generation time, median / p95 (ms, same laptop) | 0.28 / 0.73 | — |
+
+Reading the table:
+
+- **The new entries obey the rules**: no plan on any of the new items violates equipment, level,
+  restriction, volume or duration per the independent validator, and every pre-label holds,
+  including the two relabelled ones (TB2-03 is planned as Scapular Pull-Up, Plank and one neck
+  isometric in 720 s; RE2-08 as the two curls and one neck isometric).
+- **The neck cap and placement hold everywhere**: no plan has two neck exercises, and whenever one
+  appears it is the last exercise. With five other patterns available (the neck kit on its own,
+  EQ3-10/11, HF3-02) **no** neck exercise is chosen, as §12 of the planner rules says: the pattern
+  only closes a session that has few options left.
+- **Cable stations are used as intended**: the one-pulley station alone gives a beginner 37 mains
+  (pushdowns, curls, crunches, face pull, pull-through, shotgun row) and its plan takes a row, a
+  straight-arm pulldown and a pull-through from it (EQ3-01); adding the crossover station and a
+  bench raises an intermediate to 86 mains and the plan uses the face pull, the two-pulley
+  pulldown and the bench (EQ3-02). `overhead` + `spinal_flexion` removes the overhead triceps work
+  and every cable crunch and the plan still fills five slots (RE3-01).
+- **The strongman yard** contributes hinges and conditioning: the intermediate plan takes Sled Row
+  and Keg Load (EQ3-05); with `bent_over` excluded every floor lift is gone and only the bodyweight
+  set remains (RE3-02) — the restriction tags bite exactly where the review put them. A beginner
+  gains little (EQ3-06): the drags and box drills are conditioning (warm-up only) and the lifts
+  are intermediate, which is a catalog fact.
+- **The fifteen new machines** fill an intermediate's plan with a hack squat, a T-bar row and a
+  glute-ham raise (EQ3-08); a box-and-cones location is bodyweight mains with a box drill as the
+  warm-up suggestion (EQ3-07).
+- **Tight budgets** on the cable items are planned with three isolation moves at 2 sets (TB3-01
+  exactly 720 s; TB3-02 801 of 840 s); the two refusals of the set are the version-2 ones that
+  still hold (13 min on kettlebells, the pull-up bar with `overhead` excluded).
+- **The hybrid (mock) arm** stays rule-compliant and falls back on the injected timeout (FI3-01);
+  its completeness and variety are poor by construction, as before.
+- Variety is slightly worse than on the version-2 set (five identical repeats instead of two)
+  because the new single-item locations (suspension trainer, box and cones, the neck kit) have
+  few alternatives — again a catalog fact, not a planner one.
+
 ## Limitations
 
-- The version-2 set covers each new item at both levels but only six combinations; no
-  paired human review has been run on it (its `paired_review` flags only mark eligibility).
+- The version-2 set covers each new item at both levels but only six combinations, and the
+  version-3 set covers the #53 gear in groups rather than item by item (43 new items); no
+  paired human review has been run on either (their `paired_review` flags only mark eligibility).
 - Variety is measured with a synthetic history (the planner's own plans fed back); real users log
   partial sessions.
 - Single machine for timing; the hybrid arm's latency is the provider's, not measured here.
 - No human rating of plan quality on the expanded catalog (rubric §3) and no live AI arm.
-- No scenario reaches the thirteen machine items of #50; the photo-recognition model has its own,
-  separate harness (`evaluation/equipment_recognition/`, live evaluation **not run**).
+- No scenario reaches the thirteen machine items of #50 (the version-3 set reaches the #53
+  machines and cable stations, not those); the photo-recognition model has its own, separate
+  harness (`evaluation/equipment_recognition/`, live evaluation **not run**).

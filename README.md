@@ -148,7 +148,7 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
 - **Locations** (`/locations`) — one card per place you train: the equipment there, how many catalog
   exercises the planner can pick at your level, workouts logged there and the last one, with
   "Plan a workout here". Add or edit in a sheet with a searchable equipment list (free weights and
-  small kit, then the thirteen machines) and a live count; a location with logged workouts cannot
+  small kit, conditioning and strongman kit, then the machines) and a live count; a location with logged workouts cannot
   be deleted (the API refuses it). With a Roboflow key configured, **Identify equipment from
   photo** shows your photo with numbered boxes around the machines it recognised, pre-ticked
   suggestions with their confidence and the exercises each would unlock, a question where a label
@@ -236,14 +236,17 @@ are **not evaluated** yet and are reported as such.
 
 ## Data, models and external services
 
-- **Data.** The exercise catalog (`data/sample/exercises.json`, 552 entries) is every suitable
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 747 entries) is every suitable
   exercise of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to
   commit `f00c92c` (Unlicense): bodyweight, dumbbell, bench, mat, kettlebell, barbell, band,
-  pull-up-bar, medicine-ball, exercise-ball, E-Z-bar and foam-roller exercises, plus 41
-  hand-reviewed exercises on thirteen specific gym machines (#50). Each carries its complete
-  equipment list, a movement pattern and restriction tags from a versioned annotation layer
-  (`data/sample/annotations.v1.json`: 136 hand-reviewed, 416 rule-proposed, 324 flagged and not
-  imported). Its two photos per exercise (`data/sample/images/`, about 60 MB, hashes in
+  pull-up-bar, medicine-ball, exercise-ball, E-Z-bar and foam-roller exercises, plus hand-reviewed
+  exercises on thirteen specific gym machines (#50) and, since #53, on cable stations, fifteen more
+  machines, weight plates, chains, a trap bar, suspension trainer, rings, ropes, sled, plyo box,
+  cones and the strongman implements, and neck work with its own pattern. Each carries its
+  complete equipment list, a movement pattern and restriction tags from a versioned annotation
+  layer (`data/sample/annotations.v1.json`: 331 hand-reviewed, 416 rule-proposed, 129 flagged and
+  not imported — partner exercises, olympic lifts, incomplete entries, cardio, and 41 reviewed
+  entries whose text is ambiguous). Its two photos per exercise (`data/sample/images/`, about 85 MB, hashes in
   `images.manifest.json`) come from the same commit. Everything is in the repository, so nothing
   has to be downloaded. The audit of the full dataset is [docs/catalog-audit.md](docs/catalog-audit.md);
   selection rules, licence notes and the regeneration commands are in

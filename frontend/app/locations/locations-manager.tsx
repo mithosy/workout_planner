@@ -59,6 +59,49 @@ const ADD_WORDS: Partial<Record<Equipment, string>> = {
   seated_dip_machine: "A seated dip machine",
   dip_station: "A dip station",
   smith_machine: "A Smith machine",
+  weight_plate: "A weight plate",
+  chains: "Lifting chains",
+  trap_bar: "A trap bar",
+  suspension_trainer: "A suspension trainer",
+  gymnastic_rings: "Gymnastic rings",
+  battle_rope: "A battle rope",
+  climbing_rope: "A climbing rope",
+  sled: "A sled",
+  plyo_box: "A plyo box",
+  cones: "Cones or hurdles",
+  towel: "A towel",
+  ab_roller: "An ab roller",
+  wrist_roller: "A wrist roller",
+  balance_board: "A balance board",
+  heavy_bag: "A heavy bag",
+  dip_belt: "A dip belt",
+  neck_harness: "A neck harness",
+  atlas_stone: "An atlas stone",
+  axle_bar: "An axle bar",
+  keg: "A keg",
+  strongman_log: "A strongman log",
+  sandbag: "A sandbag",
+  tire: "A tyre",
+  sledgehammer: "A sledgehammer",
+  yoke: "A yoke",
+  rickshaw_frame: "A rickshaw frame",
+  cable_station: "A cable station",
+  cable_crossover_station: "A cable crossover station",
+  hack_squat_machine: "A hack squat machine",
+  standing_calf_raise_machine: "A standing calf raise machine",
+  seated_calf_raise_machine: "A seated calf raise machine",
+  ab_crunch_machine: "An ab crunch machine",
+  triceps_extension_machine: "A triceps extension machine",
+  incline_chest_press_machine: "An incline chest press machine",
+  decline_chest_press_machine: "A decline chest press machine",
+  high_row_machine: "A high row machine",
+  lever_row_machine: "A lever row machine",
+  t_bar_row_machine: "A T-bar row machine",
+  rear_delt_fly_machine: "A rear delt fly machine",
+  standing_leg_curl_machine: "A standing leg curl machine",
+  leverage_shrug_machine: "A leverage shrug machine",
+  glute_ham_developer: "A glute-ham developer",
+  back_extension_bench: "A back extension bench",
 };
 
 type Sheet = { mode: "add"; name?: string } | { mode: "edit"; location: Location };
@@ -250,10 +293,11 @@ export function LocationsManager() {
         <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
       )}
       <p className="muted loc-note">
-        The catalog knows dumbbells, bench, mat, kettlebells, barbell, resistance bands, a pull-up
-        bar, medicine and exercise balls, an E-Z curl bar, a foam roller and thirteen specific gym
-        machines (which a photo can identify). Cable crossover stations and other machines are not
-        imported; anything else counts as bodyweight.
+        The catalog knows free weights and small kit (dumbbells, bench, mat, kettlebells, barbell,
+        bands, pull-up bar, balls, E-Z bar, foam roller, weight plates, chains, a trap bar and the
+        like), conditioning and strongman kit (sled, ropes, rings, plyo box, cones, the event
+        implements), cable stations and thirty specific machines (thirteen of which a photo can
+        identify). Cardio machines come with the next build; anything else counts as bodyweight.
       </p>
 
       <LocationSheet

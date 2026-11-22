@@ -1,6 +1,6 @@
 {
  "version": 1,
- "rules_version": "2026-11-21b",
+ "rules_version": "2026-11-22",
  "$comment": "Annotation layer for yuhonas/free-exercise-db: one entry per source exercise at the pinned commit. equipment = every item that must be available (bodyweight implicit); pattern = primary movement pattern; tags = restriction tags a user can exclude. source = rules that fired, or 'reviewed'. status: reviewed (set by hand, never overwritten by the rules), auto (imported as proposed), flagged (never imported; see reasons). Regenerate with `python -m app.catalog.annotate propose`.",
  "equipment_enum": [
   "bodyweight",
@@ -27,7 +27,50 @@
   "arm_curl_machine",
   "seated_dip_machine",
   "dip_station",
-  "smith_machine"
+  "smith_machine",
+  "weight_plate",
+  "chains",
+  "trap_bar",
+  "suspension_trainer",
+  "gymnastic_rings",
+  "battle_rope",
+  "climbing_rope",
+  "sled",
+  "plyo_box",
+  "cones",
+  "towel",
+  "ab_roller",
+  "wrist_roller",
+  "balance_board",
+  "heavy_bag",
+  "dip_belt",
+  "neck_harness",
+  "atlas_stone",
+  "axle_bar",
+  "keg",
+  "strongman_log",
+  "sandbag",
+  "tire",
+  "sledgehammer",
+  "yoke",
+  "rickshaw_frame",
+  "cable_station",
+  "cable_crossover_station",
+  "hack_squat_machine",
+  "standing_calf_raise_machine",
+  "seated_calf_raise_machine",
+  "ab_crunch_machine",
+  "triceps_extension_machine",
+  "incline_chest_press_machine",
+  "decline_chest_press_machine",
+  "high_row_machine",
+  "lever_row_machine",
+  "t_bar_row_machine",
+  "rear_delt_fly_machine",
+  "standing_leg_curl_machine",
+  "leverage_shrug_machine",
+  "glute_ham_developer",
+  "back_extension_bench"
  ],
  "pattern_enum": [
   "squat",
@@ -41,6 +84,7 @@
   "arms",
   "shoulders",
   "calves",
+  "neck",
   "conditioning",
   "mobility"
  ],
@@ -56,8 +100,8 @@
  ],
  "counts": {
   "auto": 416,
-  "flagged": 324,
-  "reviewed": 136
+  "flagged": 129,
+  "reviewed": 331
  },
  "entries": {
   "3_4_Sit-Up": {
@@ -85,19 +129,19 @@
    "status": "auto"
   },
   "Ab_Crunch_Machine": {
-   "equipment": [],
+   "equipment": [
+    "ab_crunch_machine"
+   ],
    "pattern": "core",
    "tags": [
     "spinal_flexion"
    ],
-   "source": "name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Ab_Roller": {
    "equipment": [
+    "ab_roller",
     "mat"
    ],
    "pattern": "core",
@@ -105,12 +149,8 @@
     "floor",
     "spinal_flexion"
    ],
-   "source": "mat_rule; name→core; floor:mat_rule; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Ab Roller",
-    "implement not in the model: ab roller"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Adductor": {
    "equipment": [
@@ -219,16 +259,15 @@
    "status": "auto"
   },
   "Alternating_Cable_Shoulder_Press": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→push_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Alternating_Deltoid_Raise": {
    "equipment": [
@@ -325,7 +364,7 @@
    "source": "mat_rule; category:stretching→mobility; floor:mat_rule; single_leg:text",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs a hand-held muscle roller stick or rolling pin (not a foam roller)"
    ]
   },
   "Anti-Gravity_Press": {
@@ -376,32 +415,30 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
+    "needs a stone-trainer implement (loaded bar ends or pipe), not modelled"
    ]
   },
   "Atlas_Stones": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
-   ]
-  },
-  "Axle_Deadlift": {
-   "equipment": [],
+   "equipment": [
+    "atlas_stone"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Axle_Deadlift": {
+   "equipment": [
+    "axle_bar"
+   ],
+   "pattern": "hinge",
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Back_Flyes_-_With_Bands": {
    "equipment": [
@@ -413,15 +450,13 @@
    "status": "reviewed"
   },
   "Backward_Drag": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope, sled, suspension trainer",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Backward_Medicine_Ball_Throw": {
    "equipment": [
@@ -438,15 +473,13 @@
    ]
   },
   "Balance_Board": {
-   "equipment": [],
-   "pattern": "calves",
+   "equipment": [
+    "balance_board"
+   ],
+   "pattern": "mobility",
    "tags": [],
-   "source": "muscle:calves→calves",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Board",
-    "implement not in the model: balance board"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Ball_Leg_Curl": {
    "equipment": [
@@ -503,7 +536,7 @@
    "source": "source:bands",
    "status": "flagged",
    "reasons": [
-    "no pattern rule matched"
+    "standing hip abduction isolation: no movement pattern in the model"
    ]
   },
   "Band_Pull_Apart": {
@@ -802,28 +835,22 @@
    "status": "reviewed"
   },
   "Battling_Ropes": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "battle_rope"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Rope",
-    "implement not in the model: rope",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Bear_Crawl_Sled_Drags": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, sled",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Behind_Head_Chest_Stretch": {
    "equipment": [
@@ -883,15 +910,13 @@
   "Bench_Press_with_Chains": {
    "equipment": [
     "barbell",
+    "chains",
     "bench"
    ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "source:barbell; bench_rule; name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Bench_Sprint": {
    "equipment": [
@@ -967,17 +992,15 @@
    "status": "auto"
   },
   "Bent_Over_Low-Pulley_Side_Lateral": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "cable_station"
+   ],
+   "pattern": "pull_horizontal",
    "tags": [
     "bent_over"
    ],
-   "source": "bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model",
-    "several patterns match: pull_horizontal, shoulders"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Bent_Over_One-Arm_Long_Bar_Row": {
    "equipment": [
@@ -1068,7 +1091,7 @@
    "status": "flagged",
    "reasons": [
     "needs a partner",
-    "implement not in the model named in the title: Board",
+    "implement named in the title needs a reviewed annotation: Board",
     "several patterns match: push_horizontal, push_vertical"
    ]
   },
@@ -1080,14 +1103,13 @@
    "status": "auto"
   },
   "Body_Tricep_Press": {
-   "equipment": [],
+   "equipment": [
+    "barbell"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Bodyweight_Flyes": {
    "equipment": [
@@ -1104,11 +1126,8 @@
    ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "text:pull_up_bar; name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "'weighted' but the weight implement is not named"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Bodyweight_Squat": {
    "equipment": [],
@@ -1135,7 +1154,7 @@
    "source": "name→core; spinal_flexion:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "needs a Bosu ball, not modelled"
    ]
   },
   "Bottoms-Up_Clean_From_The_Hang_Position": {
@@ -1163,16 +1182,15 @@
    "status": "auto"
   },
   "Box_Jump_Multiple_Response": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Box_Skip": {
    "equipment": [],
@@ -1184,46 +1202,40 @@
    "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
    "status": "flagged",
    "reasons": [
-    "needs a box or platform (plyometric)"
+    "needs several boxes lined up 8 feet apart, not modelled"
    ]
   },
   "Box_Squat": {
-   "equipment": [
-    "barbell"
-   ],
-   "pattern": "squat",
-   "tags": [],
-   "source": "source:barbell; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
-  },
-  "Box_Squat_with_Bands": {
-   "equipment": [
-    "barbell",
-    "bands"
-   ],
-   "pattern": "squat",
-   "tags": [],
-   "source": "source:barbell; title:bands; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
-  },
-  "Box_Squat_with_Chains": {
    "equipment": [
     "barbell",
     "bench"
    ],
    "pattern": "squat",
    "tags": [],
-   "source": "source:barbell; box_as_bench; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Box_Squat_with_Bands": {
+   "equipment": [
+    "barbell",
+    "bands",
+    "bench"
+   ],
+   "pattern": "squat",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Box_Squat_with_Chains": {
+   "equipment": [
+    "barbell",
+    "chains",
+    "bench"
+   ],
+   "pattern": "squat",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Brachialis-SMR": {
    "equipment": [
@@ -1283,52 +1295,50 @@
    "source": "name→push_horizontal",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "a seated cable chest press machine the text never names"
    ]
   },
   "Cable_Crossover": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Crunch": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "core",
    "tags": [
+    "floor",
     "spinal_flexion"
    ],
-   "source": "name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Deadlifts": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Hammer_Curls_-_Rope_Attachment": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Hip_Adduction": {
    "equipment": [],
@@ -1337,106 +1347,104 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model",
-    "no pattern rule matched"
+    "needs an ankle cuff attachment; hip adduction has no movement pattern in the model"
    ]
   },
   "Cable_Incline_Pushdown": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
+   "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Incline_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Internal_Rotation": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "shoulders",
-   "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "floor"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Iron_Cross": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "muscle:chest→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Judo_Flip": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
-   "tags": [],
-   "source": "muscle:abdominals→core",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "rotation"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Lying_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_One_Arm_Tricep_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Preacher_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Rear_Delt_Fly": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "pull_horizontal",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_horizontal; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Reverse_Crunch": {
    "equipment": [],
@@ -1447,107 +1455,103 @@
    "source": "name→core; spinal_flexion:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "needs an ankle strap attachment on the low pulley, not modelled"
    ]
   },
   "Cable_Rope_Overhead_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Rope_Rear-Delt_Rows": {
-   "equipment": [],
+   "equipment": [
+    "seated_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Russian_Twists": {
-   "equipment": [],
+   "equipment": [
+    "exercise_ball",
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [
     "rotation"
    ],
-   "source": "name→core; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Seated_Crunch": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "core",
    "tags": [
     "spinal_flexion"
    ],
-   "source": "name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Seated_Lateral_Raise": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station",
+    "bench"
+   ],
    "pattern": "shoulders",
-   "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Shoulder_Press": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→push_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Shrugs": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Cable_Wrist_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Calf-Machine_Shoulder_Shrug": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "standing_calf_raise_machine"
+   ],
+   "pattern": "pull_horizontal",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model",
-    "several patterns match: calves, pull_horizontal"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Calf_Press": {
    "equipment": [],
@@ -1556,7 +1560,7 @@
    "source": "name→calves",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "a seated calf press (leg press) machine the text never names"
    ]
   },
   "Calf_Press_On_The_Leg_Press_Machine": {
@@ -1624,7 +1628,7 @@
    "source": "name→hinge; bent_over:name",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: strongman implement"
+    "strongman event apparatus (car deadlift frame), not modelled"
    ]
   },
   "Car_Drivers": {
@@ -1681,8 +1685,7 @@
    "source": "bench_rule; name→arms",
    "status": "flagged",
    "reasons": [
-    "implement not in the model named in the title: Chain",
-    "implement not in the model: cable or pulley, chains"
+    "chains clipped to cable handle attachments: a second implement the model lacks"
    ]
   },
   "Chain_Press": {
@@ -1695,8 +1698,7 @@
    "source": "text:dumbbells; bench_rule; name→push_horizontal",
    "status": "flagged",
    "reasons": [
-    "implement not in the model named in the title: Chain",
-    "implement not in the model: cable or pulley, chains"
+    "chains clipped to cable handle attachments: a second implement the model lacks"
    ]
   },
   "Chair_Leg_Extended_Stretch": {
@@ -1728,7 +1730,7 @@
    "source": "name→squat",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "a Smith machine squat whose text never names the machine"
    ]
   },
   "Chair_Upper_Body_Stretch": {
@@ -1747,7 +1749,7 @@
    "source": "category:stretching→mobility",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs a bodybar or broomstick, not modelled"
    ]
   },
   "Chest_Push_from_3_point_stance": {
@@ -1833,15 +1835,12 @@
    "equipment": [
     "mat"
    ],
-   "pattern": null,
+   "pattern": "mobility",
    "tags": [
     "floor"
    ],
-   "source": "null_equipment_as_bodyweight; mat_rule; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Circus_Bell": {
    "equipment": [
@@ -1854,8 +1853,7 @@
    "source": "text:dumbbells; overhead:text",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: dip station, strongman implement",
-    "no pattern rule matched"
+    "an oversized thick-handled dumbbell (event implement), not a dumbbell"
    ]
   },
   "Clean": {
@@ -2022,14 +2020,13 @@
    "status": "reviewed"
   },
   "Close-Grip_Push-Up_off_of_a_Dumbbell": {
-   "equipment": [],
+   "equipment": [
+    "dumbbells"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "body-only source but the text names dumbbells"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Close-Grip_Standing_Barbell_Curl": {
    "equipment": [
@@ -2060,8 +2057,7 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
+    "strongman event apparatus (Conan's wheel), not modelled"
    ]
   },
   "Concentration_Curls": {
@@ -2119,13 +2115,10 @@
    "equipment": [
     "dumbbells"
    ],
-   "pattern": null,
+   "pattern": "shoulders",
    "tags": [],
-   "source": "text:dumbbells",
-   "status": "flagged",
-   "reasons": [
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Crunch_-_Hands_Overhead": {
    "equipment": [
@@ -2142,6 +2135,7 @@
   },
   "Crunch_-_Legs_On_Exercise_Ball": {
    "equipment": [
+    "exercise_ball",
     "mat"
    ],
    "pattern": "core",
@@ -2149,11 +2143,8 @@
     "floor",
     "spinal_flexion"
    ],
-   "source": "mat_rule; name→core; floor:mat_rule; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "body-only source but the text names exercise_ball"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Crunches": {
    "equipment": [
@@ -2216,17 +2207,15 @@
   },
   "Deadlift_with_Chains": {
    "equipment": [
-    "barbell"
+    "barbell",
+    "chains"
    ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "source:barbell; name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Decline_Barbell_Bench_Press": {
    "equipment": [
@@ -2397,7 +2386,7 @@
    "source": "name→calves",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: machine"
+    "needs a donkey calf raise machine (rare), not modelled"
    ]
   },
   "Double_Kettlebell_Alternating_Hang_Clean": {
@@ -2472,13 +2461,10 @@
    "equipment": [
     "exercise_ball"
    ],
-   "pattern": null,
+   "pattern": "hinge",
    "tags": [],
-   "source": "source:exercise_ball",
-   "status": "flagged",
-   "reasons": [
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Drag_Curl": {
    "equipment": [
@@ -2496,7 +2482,7 @@
    "source": "category:plyometrics→conditioning",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs two low boxes or steps set apart, not modelled"
    ]
   },
   "Dumbbell_Alternate_Bicep_Curl": {
@@ -2886,7 +2872,7 @@
    "source": "name→pull_horizontal",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "needs a 4-6 inch platform on the seat of the row machine, not modelled"
    ]
   },
   "Elliptical_Trainer": {
@@ -2955,36 +2941,31 @@
    "status": "auto"
   },
   "External_Rotation_with_Cable": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Face_Pull": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Farmers_Walk": {
    "equipment": [
     "dumbbells"
    ],
-   "pattern": "arms",
+   "pattern": "conditioning",
    "tags": [],
-   "source": "text:dumbbells; muscle:forearms→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Fast_Skipping": {
    "equipment": [],
@@ -3006,14 +2987,14 @@
    "status": "auto"
   },
   "Flat_Bench_Cable_Flyes": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Flat_Bench_Leg_Pull-In": {
    "equipment": [
@@ -3059,8 +3040,7 @@
    "source": "null_equipment_as_bodyweight; mat_rule; name→hinge; floor:mat_rule",
    "status": "flagged",
    "reasons": [
-    "needs a partner",
-    "implement not in the model: glute-ham bench"
+    "needs a partner"
    ]
   },
   "Floor_Press": {
@@ -3078,17 +3058,15 @@
   "Floor_Press_with_Chains": {
    "equipment": [
     "barbell",
+    "chains",
     "mat"
    ],
    "pattern": "push_horizontal",
    "tags": [
     "floor"
    ],
-   "source": "source:barbell; mat_rule; name→push_horizontal; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Flutter_Kicks": {
    "equipment": [
@@ -3108,18 +3086,17 @@
    "source": "category:stretching→mobility",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs a foot roller or PVC pipe (not a foam roller)"
    ]
   },
   "Forward_Drag_with_Press": {
-   "equipment": [],
+   "equipment": [
+    "sled"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "muscle:chest→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: chains, rope, sled"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Frankenstein_Squat": {
    "equipment": [
@@ -3184,40 +3161,35 @@
    "status": "auto"
   },
   "Front_Box_Jump": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "single_leg"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Front_Cable_Raise": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Front_Cone_Hops_or_hurdle_hops": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "single_leg"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Front_Dumbbell_Raise": {
    "equipment": [
@@ -3251,15 +3223,12 @@
   },
   "Front_Plate_Raise": {
    "equipment": [
-    "barbell"
+    "weight_plate"
    ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "text:barbell; name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Front_Raise_And_Pullover": {
    "equipment": [
@@ -3277,13 +3246,10 @@
    "equipment": [
     "barbell"
    ],
-   "pattern": null,
+   "pattern": "squat",
    "tags": [],
-   "source": "source:barbell",
-   "status": "flagged",
-   "reasons": [
-    "several patterns match: squat, hinge"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Front_Squats_With_Two_Kettlebells": {
    "equipment": [
@@ -3304,16 +3270,15 @@
    "status": "auto"
   },
   "Full_Range-Of-Motion_Lat_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Gironda_Sternum_Chins": {
    "equipment": [
@@ -3327,16 +3292,13 @@
    "status": "auto"
   },
   "Glute_Ham_Raise": {
-   "equipment": [],
-   "pattern": "hinge",
-   "tags": [
-    "bent_over"
+   "equipment": [
+    "glute_ham_developer"
    ],
-   "source": "name→hinge; bent_over:hinge",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "pattern": "hinge",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Glute_Kickback": {
    "equipment": [
@@ -3383,19 +3345,15 @@
   },
   "Gorilla_Chin_Crunch": {
    "equipment": [
-    "pull_up_bar",
-    "mat"
+    "pull_up_bar"
    ],
-   "pattern": null,
+   "pattern": "pull_vertical",
    "tags": [
-    "floor",
+    "overhead",
     "spinal_flexion"
    ],
-   "source": "text:pull_up_bar; mat_rule; floor:mat_rule; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "several patterns match: pull_vertical, core"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Groin_and_Back_Stretch": {
    "equipment": [
@@ -3416,14 +3374,13 @@
    "status": "auto"
   },
   "Hack_Squat": {
-   "equipment": [],
+   "equipment": [
+    "hack_squat_machine"
+   ],
    "pattern": "squat",
    "tags": [],
-   "source": "name→squat",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Hammer_Curls": {
    "equipment": [
@@ -3457,6 +3414,7 @@
   },
   "Hamstring_Stretch": {
    "equipment": [
+    "bands",
     "mat"
    ],
    "pattern": "mobility",
@@ -3464,12 +3422,8 @@
     "floor",
     "single_leg"
    ],
-   "source": "null_equipment_as_bodyweight; mat_rule; category:stretching→mobility; floor:mat_rule; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope",
-    "body-only source but the text names bands"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Handstand_Push-Ups": {
    "equipment": [],
@@ -3552,7 +3506,7 @@
    "source": "source:barbell; name→hinge; bent_over:hinge",
    "status": "flagged",
    "reasons": [
-    "implement not in the model named in the title: Hanging Bar"
+    "a bar hung from chains or suspension straps in a rack: ambiguous setup"
    ]
   },
   "Hanging_Leg_Raise": {
@@ -3593,24 +3547,24 @@
    ]
   },
   "Heavy_Bag_Thrust": {
-   "equipment": [],
+   "equipment": [
+    "heavy_bag"
+   ],
    "pattern": "conditioning",
-   "tags": [],
-   "source": "category:plyometrics→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: heavy bag"
-   ]
+   "tags": [
+    "rotation"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "High_Cable_Curls": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Hip_Circles_prone": {
    "equipment": [
@@ -3644,7 +3598,7 @@
    "source": "source:bands",
    "status": "flagged",
    "reasons": [
-    "no pattern rule matched"
+    "standing hip flexion isolation: no movement pattern in the model"
    ]
   },
   "Hip_Lift_with_Band": {
@@ -3681,31 +3635,26 @@
    "status": "auto"
   },
   "Hurdle_Hops": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "single_leg"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Hyperextensions_Back_Extensions": {
    "equipment": [
-    "bench"
+    "back_extension_bench"
    ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "bench_rule; name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: glute-ham bench, weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Hyperextensions_With_No_Hyperextension_Bench": {
    "equipment": [
@@ -3725,13 +3674,11 @@
    ],
    "pattern": "mobility",
    "tags": [
-    "floor"
+    "floor",
+    "single_leg"
    ],
-   "source": "text:bands; mat_rule; category:stretching→mobility; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Iliotibial_Tract-SMR": {
    "equipment": [
@@ -3782,18 +3729,18 @@
    "source": "name→push_horizontal",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "a seated incline cable chest press machine the text never names"
    ]
   },
   "Incline_Cable_Flye": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station",
+    "bench"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Incline_Dumbbell_Bench_With_Palms_Facing_In": {
    "equipment": [
@@ -3882,11 +3829,8 @@
    ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "bench_rule; name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Incline_Push-Up_Depth_Jump": {
    "equipment": [
@@ -3899,7 +3843,7 @@
    "source": "bench_rule; category:plyometrics→conditioning; jump:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs a box plus two aerobic steps or thick mats, not modelled"
    ]
   },
   "Incline_Push-Up_Medium": {
@@ -3908,11 +3852,8 @@
    ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "bench_rule; name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Incline_Push-Up_Reverse_Grip": {
    "equipment": [
@@ -3920,11 +3861,8 @@
    ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "bench_rule; name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Incline_Push-Up_Wide": {
    "equipment": [
@@ -3932,11 +3870,8 @@
    ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "bench_rule; name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Intermediate_Groin_Stretch": {
    "equipment": [
@@ -3945,13 +3880,11 @@
    ],
    "pattern": "mobility",
    "tags": [
-    "floor"
+    "floor",
+    "single_leg"
    ],
-   "source": "text:bands; mat_rule; category:stretching→mobility; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Intermediate_Hip_Flexor_and_Quad_Stretch": {
    "equipment": [
@@ -3963,11 +3896,8 @@
     "floor",
     "single_leg"
    ],
-   "source": "text:bands; mat_rule; category:stretching→mobility; floor:mat_rule; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Internal_Rotation_with_Band": {
    "equipment": [
@@ -3979,25 +3909,22 @@
    "status": "auto"
   },
   "Inverted_Row": {
-   "equipment": [],
+   "equipment": [
+    "barbell"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "null_equipment_as_bodyweight; name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Inverted_Row_with_Straps": {
-   "equipment": [],
+   "equipment": [
+    "suspension_trainer"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Straps",
-    "implement not in the model: rope, suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Iron_Cross": {
    "equipment": [
@@ -4032,23 +3959,17 @@
   },
   "Isometric_Neck_Exercise_-_Front_And_Back": {
    "equipment": [],
-   "pattern": null,
+   "pattern": "neck",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Isometric_Neck_Exercise_-_Sides": {
    "equipment": [],
-   "pattern": null,
+   "pattern": "neck",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Isometric_Wipers": {
    "equipment": [],
@@ -4140,15 +4061,16 @@
    ]
   },
   "Keg_Load": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
-   ]
+   "equipment": [
+    "plyo_box",
+    "keg"
+   ],
+   "pattern": "hinge",
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kettlebell_Arnold_Press": {
    "equipment": [
@@ -4371,17 +4293,14 @@
   },
   "Kipping_Muscle_Up": {
    "equipment": [
-    "pull_up_bar"
+    "gymnastic_rings"
    ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "text:pull_up_bar; name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Knee_Across_The_Body": {
    "equipment": [
@@ -4403,17 +4322,14 @@
   },
   "Knee_Hip_Raise_On_Parallel_Bars": {
    "equipment": [
-    "bench"
+    "dip_station"
    ],
    "pattern": "core",
    "tags": [
     "spinal_flexion"
    ],
-   "source": "bench_rule; name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station, machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Knee_Tuck_Jump": {
    "equipment": [],
@@ -4421,11 +4337,8 @@
    "tags": [
     "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kneeling_Arm_Drill": {
    "equipment": [
@@ -4439,29 +4352,32 @@
    "status": "auto"
   },
   "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "core",
    "tags": [
+    "floor",
     "spinal_flexion",
     "rotation"
    ],
-   "source": "name→core; spinal_flexion:name; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kneeling_Cable_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench",
+    "mat"
+   ],
    "pattern": "arms",
    "tags": [
-    "overhead"
+    "overhead",
+    "floor"
    ],
-   "source": "name→arms; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kneeling_Forearm_Stretch": {
    "equipment": [
@@ -4475,16 +4391,17 @@
    "status": "auto"
   },
   "Kneeling_High_Pulley_Row": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "pull_horizontal",
    "tags": [
-    "overhead"
+    "overhead",
+    "floor"
    ],
-   "source": "name→pull_horizontal; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kneeling_Hip_Flexor": {
    "equipment": [
@@ -4514,14 +4431,16 @@
    ]
   },
   "Kneeling_Single-Arm_High_Pulley_Row": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "pull_horizontal",
-   "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "floor"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Kneeling_Squat": {
    "equipment": [
@@ -4543,11 +4462,8 @@
    "tags": [
     "rotation"
    ],
-   "source": "source:barbell; name→core; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Landmine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Landmine_Linear_Jammer": {
    "equipment": [
@@ -4558,8 +4474,7 @@
    "source": "source:barbell",
    "status": "flagged",
    "reasons": [
-    "implement not in the model named in the title: Landmine",
-    "no pattern rule matched"
+    "needs a landmine handle (jammer) attachment, not modelled"
    ]
   },
   "Lateral_Bound": {
@@ -4573,30 +4488,26 @@
    "status": "reviewed"
   },
   "Lateral_Box_Jump": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station",
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lateral_Cone_Hops": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "single_leg"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lateral_Raise_-_With_Bands": {
    "equipment": [
@@ -4693,56 +4604,51 @@
    "status": "reviewed"
   },
   "Leverage_Deadlift": {
-   "equipment": [],
+   "equipment": [
+    "leverage_shrug_machine"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Leverage_Decline_Chest_Press": {
-   "equipment": [],
+   "equipment": [
+    "decline_chest_press_machine"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Leverage_High_Row": {
-   "equipment": [],
+   "equipment": [
+    "high_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Leverage_Incline_Chest_Press": {
-   "equipment": [],
+   "equipment": [
+    "incline_chest_press_machine"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Leverage_Iso_Row": {
-   "equipment": [],
+   "equipment": [
+    "lever_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Leverage_Shoulder_Press": {
    "equipment": [
@@ -4756,14 +4662,13 @@
    "status": "reviewed"
   },
   "Leverage_Shrug": {
-   "equipment": [],
+   "equipment": [
+    "leverage_shrug_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Linear_3-Part_Start_Technique": {
    "equipment": [],
@@ -4791,17 +4696,16 @@
    "status": "auto"
   },
   "Log_Lift": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [
-    "overhead"
+   "equipment": [
+    "strongman_log"
    ],
-   "source": "overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
-   ]
+   "pattern": "push_vertical",
+   "tags": [
+    "overhead",
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "London_Bridges": {
    "equipment": [
@@ -4814,8 +4718,7 @@
    "source": "mat_rule; floor:mat_rule",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: machine, rope",
-    "no pattern rule matched"
+    "a climbing rope over a locked Smith bar or box: two-implement setup, not modelled"
    ]
   },
   "Looking_At_Ceiling": {
@@ -4830,36 +4733,33 @@
    "status": "auto"
   },
   "Low_Cable_Crossover": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Low_Cable_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "seated_row_machine"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Low_Pulley_Row_To_Neck": {
-   "equipment": [],
+   "equipment": [
+    "seated_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lower_Back-SMR": {
    "equipment": [
@@ -4894,16 +4794,16 @@
    "status": "reviewed"
   },
   "Lunge_Sprint": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine"
+   ],
    "pattern": "lunge",
    "tags": [
+    "jump",
     "single_leg"
    ],
-   "source": "name→lunge; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Bent_Leg_Groin": {
    "equipment": [
@@ -4922,14 +4822,16 @@
    ]
   },
   "Lying_Cable_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "arms",
-   "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "floor"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Cambered_Barbell_Row": {
    "equipment": [
@@ -4942,14 +4844,14 @@
    "status": "auto"
   },
   "Lying_Close-Grip_Bar_Curl_On_High_Pulley": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
    "equipment": [
@@ -4968,13 +4870,10 @@
     "ez_curl_bar",
     "bench"
    ],
-   "pattern": null,
+   "pattern": "arms",
    "tags": [],
-   "source": "source:ez_curl_bar; bench_rule",
-   "status": "flagged",
-   "reasons": [
-    "several patterns match: pull_vertical, arms"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Crossover": {
    "equipment": [
@@ -5004,29 +4903,23 @@
   },
   "Lying_Face_Down_Plate_Neck_Resistance": {
    "equipment": [
+    "weight_plate",
     "bench"
    ],
-   "pattern": null,
+   "pattern": "neck",
    "tags": [],
-   "source": "bench_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate",
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Face_Up_Plate_Neck_Resistance": {
    "equipment": [
+    "weight_plate",
     "bench"
    ],
-   "pattern": null,
+   "pattern": "neck",
    "tags": [],
-   "source": "bench_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate",
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Glute": {
    "equipment": [
@@ -5085,7 +4978,7 @@
    "source": "name→squat",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "needs a lying squat machine (rare), not modelled"
    ]
   },
   "Lying_One-Arm_Lateral_Raise": {
@@ -5133,14 +5026,13 @@
    "status": "auto"
   },
   "Lying_T-Bar_Row": {
-   "equipment": [],
+   "equipment": [
+    "t_bar_row_machine"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Lying_Triceps_Press": {
    "equipment": [
@@ -5190,14 +5082,13 @@
    "status": "reviewed"
   },
   "Machine_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "triceps_extension_machine"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Medicine_Ball_Chest_Pass": {
    "equipment": [
@@ -5309,27 +5200,23 @@
   },
   "Muscle_Up": {
    "equipment": [
-    "pull_up_bar"
+    "gymnastic_rings"
    ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "text:pull_up_bar; name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Narrow_Stance_Hack_Squats": {
-   "equipment": [],
+   "equipment": [
+    "hack_squat_machine"
+   ],
    "pattern": "squat",
    "tags": [],
-   "source": "name→squat",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Narrow_Stance_Leg_Press": {
    "equipment": [
@@ -5361,19 +5248,18 @@
    "status": "flagged",
    "reasons": [
     "needs a partner",
-    "implement not in the model: glute-ham bench, machine",
+    "implement not in the model: machine",
     "body-only source but the text names bands"
    ]
   },
   "Neck-SMR": {
    "equipment": [],
-   "pattern": null,
+   "pattern": "mobility",
    "tags": [],
-   "source": "no rule fired",
+   "source": "category:stretching→mobility",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text",
-    "neck exercise: no pattern in the model"
+    "needs a hand-held muscle roller stick or rolling pin (not a foam roller)"
    ]
   },
   "Neck_Press": {
@@ -5470,16 +5356,13 @@
    "status": "auto"
   },
   "One-Arm_High-Pulley_Cable_Side_Bends": {
-   "equipment": [],
-   "pattern": "core",
-   "tags": [
-    "bent_over"
+   "equipment": [
+    "cable_station"
    ],
-   "source": "name→core; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "pattern": "core",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "One-Arm_Incline_Lateral_Raise": {
    "equipment": [
@@ -5703,7 +5586,7 @@
    "source": "name→hinge; single_leg:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "needs an ankle cuff attachment on the low pulley, not modelled"
    ]
   },
   "One_Arm_Against_Wall": {
@@ -5715,17 +5598,15 @@
   },
   "One_Arm_Chin-Up": {
    "equipment": [
-    "pull_up_bar"
+    "pull_up_bar",
+    "towel"
    ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "text:pull_up_bar; name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: towel"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "One_Arm_Dumbbell_Bench_Press": {
    "equipment": [
@@ -5865,20 +5746,19 @@
    "source": "mat_rule; name→core; overhead:text; floor:mat_rule; spinal_flexion:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "the weight held is not named (plate, dumbbell or ball)"
    ]
   },
   "Overhead_Cable_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Overhead_Lat": {
    "equipment": [
@@ -5946,26 +5826,24 @@
    ]
   },
   "Pallof_Press": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [],
-   "source": "name→core",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Pallof_Press_With_Rotation": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [
     "rotation"
    ],
-   "source": "name→core; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
    "equipment": [
@@ -6060,11 +5938,8 @@
    "tags": [
     "single_leg"
    ],
-   "source": "text:bands; category:stretching→mobility; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Physioball_Hip_Bridge": {
    "equipment": [
@@ -6104,17 +5979,17 @@
    "status": "reviewed"
   },
   "Plate_Pinch": {
-   "equipment": [],
+   "equipment": [
+    "weight_plate"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "muscle:forearms→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Plate_Twist": {
    "equipment": [
+    "weight_plate",
     "mat"
    ],
    "pattern": "core",
@@ -6122,27 +5997,20 @@
     "floor",
     "rotation"
    ],
-   "source": "mat_rule; name→core; floor:mat_rule; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Platform_Hamstring_Slides": {
    "equipment": [
-    "bench",
-    "mat"
+    "towel"
    ],
-   "pattern": null,
+   "pattern": "hinge",
    "tags": [
-    "floor"
+    "floor",
+    "single_leg"
    ],
-   "source": "box_as_bench; mat_rule; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: towel",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Plie_Dumbbell_Squat": {
    "equipment": [
@@ -6181,11 +6049,8 @@
    "tags": [
     "single_leg"
    ],
-   "source": "text:bands; category:stretching→mobility; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Power_Clean": {
    "equipment": [
@@ -6273,9 +6138,7 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "implement not in the model: strongman implement",
-    "needs a box or platform (plyometric)",
-    "no pattern rule matched"
+    "strongman event apparatus (power stairs with a tyre or box), not modelled"
    ]
   },
   "Preacher_Curl": {
@@ -6335,20 +6198,20 @@
    "status": "flagged",
    "reasons": [
     "cardio modality, not a strength-session exercise",
-    "implement not in the model: sled"
+    "source equipment 'other' and no known implement in the text",
+    "implement needs a reviewed annotation: sled"
    ]
   },
   "Pull_Through": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Pullups": {
    "equipment": [
@@ -6465,11 +6328,8 @@
     "floor",
     "single_leg"
    ],
-   "source": "text:bands; mat_rule; category:stretching→mobility; overhead:text; floor:mat_rule; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Quadriceps-SMR": {
    "equipment": [
@@ -6485,18 +6345,16 @@
    "status": "auto"
   },
   "Quick_Leap": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
     "overhead",
     "jump"
    ],
-   "source": "category:plyometrics→conditioning; overhead:text; jump:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'other' and no known implement in the text",
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Rack_Delivery": {
    "equipment": [
@@ -6581,15 +6439,13 @@
   "Reverse_Band_Box_Squat": {
    "equipment": [
     "barbell",
-    "bands"
+    "bands",
+    "bench"
    ],
    "pattern": "squat",
    "tags": [],
-   "source": "source:barbell; title:bands; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Reverse_Band_Deadlift": {
    "equipment": [
@@ -6645,14 +6501,13 @@
    "status": "auto"
   },
   "Reverse_Cable_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Reverse_Crunch": {
    "equipment": [
@@ -6699,14 +6554,13 @@
    "status": "auto"
   },
   "Reverse_Grip_Triceps_Pushdown": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Reverse_Hyperextension": {
    "equipment": [],
@@ -6717,28 +6571,26 @@
    "source": "name→hinge; bent_over:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "needs a reverse hyperextension machine (rare), not modelled"
    ]
   },
   "Reverse_Machine_Flyes": {
-   "equipment": [],
-   "pattern": "push_horizontal",
+   "equipment": [
+    "rear_delt_fly_machine"
+   ],
+   "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Reverse_Plate_Curls": {
-   "equipment": [],
+   "equipment": [
+    "weight_plate"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Reverse_Triceps_Bench_Press": {
    "equipment": [
@@ -6763,37 +6615,33 @@
    "status": "auto"
   },
   "Rickshaw_Carry": {
-   "equipment": [],
-   "pattern": "arms",
+   "equipment": [
+    "rickshaw_frame"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "muscle:forearms→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Rickshaw_Deadlift": {
-   "equipment": [],
+   "equipment": [
+    "rickshaw_frame"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Ring_Dips": {
-   "equipment": [],
+   "equipment": [
+    "gymnastic_rings"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Ring",
-    "implement not in the model: dip station"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Rocket_Jump": {
    "equipment": [],
@@ -6851,31 +6699,29 @@
    ]
   },
   "Rope_Climb": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "climbing_rope"
+   ],
+   "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Rope",
-    "implement not in the model: rope",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Rope_Crunch": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "mat"
+   ],
    "pattern": "core",
    "tags": [
     "overhead",
+    "floor",
     "spinal_flexion"
    ],
-   "source": "name→core; overhead:text; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Rope_Jumping": {
    "equipment": [],
@@ -6888,21 +6734,22 @@
    "status": "flagged",
    "reasons": [
     "cardio modality, not a strength-session exercise",
-    "implement not in the model named in the title: Rope",
-    "implement not in the model: rope"
+    "implement named in the title needs a reviewed annotation: Rope",
+    "implement not in the model: rope",
+    "implement needs a reviewed annotation: climbing_rope"
    ]
   },
   "Rope_Straight-Arm_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "pull_vertical",
    "tags": [
-    "overhead"
+    "overhead",
+    "bent_over"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Round_The_World_Shoulder_Stretch": {
    "equipment": [],
@@ -6911,7 +6758,7 @@
    "source": "category:stretching→mobility",
    "status": "flagged",
    "reasons": [
-    "source equipment 'other' and no known implement in the text"
+    "needs a bodybar or broomstick, not modelled"
    ]
   },
   "Rowing_Stationary": {
@@ -6958,16 +6805,16 @@
    "status": "reviewed"
   },
   "Sandbag_Load": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "needs a box or platform (plyometric)",
-    "no pattern rule matched"
-   ]
+   "equipment": [
+    "plyo_box",
+    "sandbag"
+   ],
+   "pattern": "hinge",
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Scapular_Pull-Up": {
    "equipment": [
@@ -7105,18 +6952,17 @@
    "source": "name→push_vertical; overhead:pattern",
    "status": "flagged",
    "reasons": [
-    "source equipment 'cable' is not in the model"
+    "a seated cable shoulder press machine the text never names"
    ]
   },
   "Seated_Calf_Raise": {
-   "equipment": [],
+   "equipment": [
+    "seated_calf_raise_machine"
+   ],
    "pattern": "calves",
    "tags": [],
-   "source": "name→calves",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Seated_Calf_Stretch": {
    "equipment": [
@@ -7127,12 +6973,8 @@
     "floor",
     "single_leg"
    ],
-   "source": "null_equipment_as_bodyweight; mat_rule; category:stretching→mobility; floor:mat_rule; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: towel",
-    "body-only source but the text names bands"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Seated_Close-Grip_Concentration_Barbell_Curl": {
    "equipment": [
@@ -7266,33 +7108,26 @@
   },
   "Seated_Hamstring_and_Calf_Stretch": {
    "equipment": [
-    "bands"
+    "bands",
+    "mat"
    ],
    "pattern": "mobility",
    "tags": [
+    "floor",
     "single_leg"
    ],
-   "source": "text:bands; category:stretching→mobility; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Seated_Head_Harness_Neck_Resistance": {
    "equipment": [
-    "bench",
-    "mat"
+    "neck_harness",
+    "bench"
    ],
-   "pattern": null,
-   "tags": [
-    "floor"
-   ],
-   "source": "bench_rule; mat_rule; floor:mat_rule",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: neck harness, sled, suspension trainer",
-    "neck exercise: no pattern in the model"
-   ]
+   "pattern": "neck",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Seated_Leg_Curl": {
    "equipment": [
@@ -7396,14 +7231,14 @@
    "status": "auto"
   },
   "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station",
+    "bench"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "See-Saw_Press_Alternating_Side_Press": {
    "equipment": [
@@ -7417,14 +7252,13 @@
    "status": "auto"
   },
   "Shotgun_Row": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Shoulder_Circles": {
    "equipment": [],
@@ -7485,17 +7319,15 @@
    ]
   },
   "Side_Hop-Sprint": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "single_leg"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Side_Jackknife": {
    "equipment": [],
@@ -7552,13 +7384,10 @@
   },
   "Side_Neck_Stretch": {
    "equipment": [],
-   "pattern": null,
+   "pattern": "mobility",
    "tags": [],
-   "source": "null_equipment_as_bodyweight",
-   "status": "flagged",
-   "reasons": [
-    "neck exercise: no pattern in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Side_Standing_Long_Jump": {
    "equipment": [],
@@ -7588,40 +7417,35 @@
    "status": "auto"
   },
   "Side_to_Side_Box_Shuffle": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
-    "jump",
-    "rotation"
+    "jump"
    ],
-   "source": "category:plyometrics→conditioning; jump:text; rotation:name",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Arm_Cable_Crossover": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Arm_Linear_Jammer": {
    "equipment": [
     "barbell"
    ],
-   "pattern": null,
-   "tags": [],
-   "source": "source:barbell",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Jammer",
-    "no pattern rule matched"
-   ]
+   "pattern": "push_vertical",
+   "tags": [
+    "overhead"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Arm_Push-Up": {
    "equipment": [],
@@ -7631,55 +7455,49 @@
    "status": "auto"
   },
   "Single-Cone_Sprint_Drill": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [],
-   "source": "category:plyometrics→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Leg_High_Box_Squat": {
    "equipment": [
     "bands",
-    "bench"
+    "plyo_box"
    ],
    "pattern": "lunge",
    "tags": [
     "single_leg"
    ],
-   "source": "text:bands; box_as_bench; name→lunge; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Leg_Hop_Progression": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump",
     "single_leg"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Leg_Lateral_Hop": {
-   "equipment": [],
+   "equipment": [
+    "cones"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump",
     "single_leg"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: cones or hurdles"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single-Leg_Leg_Extension": {
    "equipment": [
@@ -7693,17 +7511,16 @@
    "status": "reviewed"
   },
   "Single-Leg_Stride_Jump": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump",
     "single_leg"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'other' and no known implement in the text"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Single_Dumbbell_Raise": {
    "equipment": [
@@ -7737,17 +7554,16 @@
    "status": "reviewed"
   },
   "Single_Leg_Push-off": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
+    "jump",
     "single_leg"
    ],
-   "source": "category:plyometrics→conditioning; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'other' and no known implement in the text",
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Sit-Up": {
    "equipment": [
@@ -7783,88 +7599,75 @@
    ]
   },
   "Sled_Drag_-_Harness": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: sled, suspension trainer",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Sled_Overhead_Backward_Walk": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "conditioning",
    "tags": [
     "overhead"
    ],
-   "source": "overhead:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, rope, sled",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Sled_Overhead_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "sled"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, rope, sled"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Sled_Push": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, sled",
-    "no pattern rule matched"
-   ]
-  },
-  "Sled_Reverse_Flye": {
-   "equipment": [],
-   "pattern": "pull_horizontal",
-   "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, rope, sled"
-   ]
-  },
-  "Sled_Row": {
-   "equipment": [],
-   "pattern": "pull_horizontal",
-   "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: chains, rope, sled"
-   ]
-  },
-  "Sledgehammer_Swings": {
-   "equipment": [],
+   "equipment": [
+    "sled"
+   ],
    "pattern": "conditioning",
    "tags": [],
-   "source": "category:plyometrics→conditioning",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Sled",
-    "implement not in the model: strongman implement"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Sled_Reverse_Flye": {
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "pull_horizontal",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Sled_Row": {
+   "equipment": [
+    "sled"
+   ],
+   "pattern": "pull_horizontal",
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
+  },
+  "Sledgehammer_Swings": {
+   "equipment": [
+    "tire",
+    "sledgehammer"
+   ],
+   "pattern": "conditioning",
+   "tags": [
+    "overhead",
+    "rotation"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Smith_Incline_Shoulder_Raise": {
    "equipment": [
@@ -7907,14 +7710,14 @@
    "status": "reviewed"
   },
   "Smith_Machine_Calf_Raise": {
-   "equipment": [],
+   "equipment": [
+    "smith_machine",
+    "weight_plate"
+   ],
    "pattern": "calves",
    "tags": [],
-   "source": "name→calves",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Smith_Machine_Close-Grip_Bench_Press": {
    "equipment": [
@@ -7946,7 +7749,7 @@
    "source": "name→hinge; overhead:name; bent_over:name",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "hang power clean on a Smith machine: an olympic-style lift, out of planner scope"
    ]
   },
   "Smith_Machine_Hip_Raise": {
@@ -7978,7 +7781,7 @@
    "source": "name→squat",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "lying under a Smith bar and pressing it with the feet: left out on purpose (#50)"
    ]
   },
   "Smith_Machine_One-Arm_Upright_Row": {
@@ -8020,7 +7823,7 @@
    "source": "name→calves",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model"
+    "needs a raised platform under the Smith bar, not modelled"
    ]
   },
   "Smith_Machine_Squat": {
@@ -8168,15 +7971,14 @@
   },
   "Speed_Box_Squat": {
    "equipment": [
-    "barbell"
+    "barbell",
+    "bands",
+    "bench"
    ],
    "pattern": "squat",
    "tags": [],
-   "source": "source:barbell; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "needs a box or platform (plyometric)"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Speed_Squats": {
    "equipment": [
@@ -8328,29 +8130,23 @@
   },
   "Squat_with_Chains": {
    "equipment": [
-    "barbell"
+    "barbell",
+    "chains"
    ],
    "pattern": "squat",
    "tags": [],
-   "source": "source:barbell; name→squat",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Squat_with_Plate_Movers": {
    "equipment": [
-    "barbell"
+    "barbell",
+    "weight_plate"
    ],
    "pattern": "squat",
-   "tags": [
-    "single_leg"
-   ],
-   "source": "source:barbell; name→squat; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Plate Movers"
-   ]
+   "tags": [],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Squats_-_With_Bands": {
    "equipment": [
@@ -8426,24 +8222,20 @@
    "status": "auto"
   },
   "Standing_Biceps_Cable_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Biceps_Stretch": {
    "equipment": [],
    "pattern": "mobility",
    "tags": [],
-   "source": "category:stretching→mobility",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'other' and no known implement in the text"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Bradford_Press": {
    "equipment": [
@@ -8457,49 +8249,45 @@
    "status": "auto"
   },
   "Standing_Cable_Chest_Press": {
-   "equipment": [],
+   "equipment": [
+    "cable_crossover_station"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Cable_Lift": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [
-    "overhead"
+    "overhead",
+    "rotation"
    ],
-   "source": "muscle:abdominals→core; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Cable_Wood_Chop": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [
-    "rotation",
-    "single_leg"
+    "rotation"
    ],
-   "source": "name→core; rotation:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Calf_Raises": {
-   "equipment": [],
+   "equipment": [
+    "standing_calf_raise_machine"
+   ],
    "pattern": "calves",
    "tags": [],
-   "source": "name→calves",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Concentration_Curl": {
    "equipment": [
@@ -8609,11 +8397,8 @@
    "tags": [
     "single_leg"
    ],
-   "source": "text:bands; category:stretching→mobility; single_leg:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: rope"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Hip_Circles": {
    "equipment": [],
@@ -8650,14 +8435,15 @@
    "status": "auto"
   },
   "Standing_Leg_Curl": {
-   "equipment": [],
+   "equipment": [
+    "standing_leg_curl_machine"
+   ],
    "pattern": "hinge",
-   "tags": [],
-   "source": "name→hinge",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'machine' is not in the model"
-   ]
+   "tags": [
+    "single_leg"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Long_Jump": {
    "equipment": [],
@@ -8669,24 +8455,24 @@
    "status": "auto"
   },
   "Standing_Low-Pulley_Deltoid_Raise": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Low-Pulley_One-Arm_Triceps_Extension": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
-   "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "tags": [
+    "overhead"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Military_Press": {
    "equipment": [
@@ -8700,24 +8486,22 @@
    "status": "reviewed"
   },
   "Standing_Olympic_Plate_Hand_Squeeze": {
-   "equipment": [],
+   "equipment": [
+    "weight_plate"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "muscle:forearms→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_One-Arm_Cable_Curl": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": {
    "equipment": [
@@ -8794,16 +8578,15 @@
    "status": "auto"
   },
   "Standing_Rope_Crunch": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "core",
    "tags": [
     "spinal_flexion"
    ],
-   "source": "name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Standing_Soleus_And_Achilles_Stretch": {
    "equipment": [],
@@ -8831,7 +8614,7 @@
    "status": "flagged",
    "reasons": [
     "needs a partner",
-    "implement not in the model: towel"
+    "implement needs a reviewed annotation: towel"
    ]
   },
   "Standing_Two-Arm_Overhead_Throw": {
@@ -8932,16 +8715,16 @@
    "status": "reviewed"
   },
   "Straight-Arm_Pulldown": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
-    "overhead"
+    "overhead",
+    "bent_over"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Straight_Bar_Bench_Mid_Rows": {
    "equipment": [
@@ -8964,18 +8747,16 @@
    "status": "auto"
   },
   "Stride_Jump_Crossover": {
-   "equipment": [],
+   "equipment": [
+    "plyo_box"
+   ],
    "pattern": "conditioning",
    "tags": [
     "jump",
-    "rotation",
     "single_leg"
    ],
-   "source": "category:plyometrics→conditioning; jump:name; rotation:name; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'other' and no known implement in the text"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Sumo_Deadlift": {
    "equipment": [
@@ -9002,17 +8783,15 @@
   },
   "Sumo_Deadlift_with_Chains": {
    "equipment": [
-    "barbell"
+    "barbell",
+    "chains"
    ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "source:barbell; name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Chains"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Superman": {
    "equipment": [
@@ -9073,73 +8852,64 @@
    ]
   },
   "Suspended_Fallout": {
-   "equipment": [],
+   "equipment": [
+    "suspension_trainer"
+   ],
    "pattern": "core",
    "tags": [
     "overhead"
    ],
-   "source": "muscle:abdominals→core; overhead:text",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Suspended_Push-Up": {
-   "equipment": [],
+   "equipment": [
+    "suspension_trainer"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Suspended_Reverse_Crunch": {
    "equipment": [
-    "mat"
+    "suspension_trainer"
    ],
    "pattern": "core",
    "tags": [
-    "floor",
     "spinal_flexion"
    ],
-   "source": "mat_rule; name→core; floor:mat_rule; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Suspended_Row": {
-   "equipment": [],
+   "equipment": [
+    "suspension_trainer"
+   ],
    "pattern": "pull_horizontal",
    "tags": [],
-   "source": "name→pull_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Suspended_Split_Squat": {
-   "equipment": [],
+   "equipment": [
+    "suspension_trainer"
+   ],
    "pattern": "lunge",
    "tags": [
     "single_leg"
    ],
-   "source": "name→lunge; single_leg:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: suspension trainer"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Svend_Press": {
-   "equipment": [],
+   "equipment": [
+    "weight_plate"
+   ],
    "pattern": "push_horizontal",
    "tags": [],
-   "source": "name→push_horizontal",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: weight plate"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "T-Bar_Row_with_Handle": {
    "equipment": [
@@ -9150,7 +8920,7 @@
    "source": "source:barbell; name→pull_horizontal",
    "status": "flagged",
    "reasons": [
-    "implement not in the model named in the title: T-Bar"
+    "needs a double-D row handle on the bar, not modelled"
    ]
   },
   "Tate_Press": {
@@ -9177,8 +8947,7 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model",
-    "no pattern rule matched"
+    "seated hip abduction machine: no movement pattern in the model"
    ]
   },
   "Thigh_Adductor": {
@@ -9188,20 +8957,19 @@
    "source": "no rule fired",
    "status": "flagged",
    "reasons": [
-    "source equipment 'machine' is not in the model",
-    "no pattern rule matched"
+    "seated hip adduction machine: no movement pattern in the model"
    ]
   },
   "Tire_Flip": {
-   "equipment": [],
-   "pattern": null,
-   "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
-   ]
+   "equipment": [
+    "tire"
+   ],
+   "pattern": "hinge",
+   "tags": [
+    "bent_over"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Toe_Touchers": {
    "equipment": [
@@ -9238,17 +9006,15 @@
    ]
   },
   "Trap_Bar_Deadlift": {
-   "equipment": [],
+   "equipment": [
+    "trap_bar"
+   ],
    "pattern": "hinge",
    "tags": [
     "bent_over"
    ],
-   "source": "name→hinge; bent_over:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Trap Bar",
-    "implement not in the model: trap bar"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Tricep_Dumbbell_Kickback": {
    "equipment": [
@@ -9269,46 +9035,42 @@
    "status": "auto"
   },
   "Triceps_Overhead_Extension_with_Rope": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [
     "overhead"
    ],
-   "source": "name→arms; overhead:name",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Triceps_Pushdown": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Triceps_Pushdown_-_Rope_Attachment": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Triceps_Pushdown_-_V-Bar_Attachment": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Triceps_Stretch": {
    "equipment": [],
@@ -9418,14 +9180,13 @@
    "status": "reviewed"
   },
   "Upright_Cable_Row": {
-   "equipment": [],
+   "equipment": [
+    "cable_station"
+   ],
    "pattern": "shoulders",
    "tags": [],
-   "source": "name→shoulders",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Upright_Row_-_With_Bands": {
    "equipment": [
@@ -9549,17 +9310,15 @@
   },
   "Weighted_Pull_Ups": {
    "equipment": [
-    "pull_up_bar"
+    "pull_up_bar",
+    "dip_belt"
    ],
-   "pattern": null,
-   "tags": [],
-   "source": "text:pull_up_bar",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: dip station",
-    "'weighted' but the weight implement is not named",
-    "no pattern rule matched"
-   ]
+   "pattern": "pull_vertical",
+   "tags": [
+    "overhead"
+   ],
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Weighted_Sissy_Squat": {
    "equipment": [
@@ -9579,11 +9338,8 @@
    "tags": [
     "spinal_flexion"
    ],
-   "source": "text:bands; bench_rule; name→core; spinal_flexion:name",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: machine"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Weighted_Squat": {
    "equipment": [
@@ -9594,7 +9350,7 @@
    "source": "bench_rule; name→squat",
    "status": "flagged",
    "reasons": [
-    "'weighted' but the weight implement is not named"
+    "stands on two benches with a weighted belt: unusual setup, not modelled"
    ]
   },
   "Wide-Grip_Barbell_Bench_Press": {
@@ -9641,16 +9397,15 @@
    "status": "reviewed"
   },
   "Wide-Grip_Pulldown_Behind_The_Neck": {
-   "equipment": [],
+   "equipment": [
+    "lat_pulldown_machine"
+   ],
    "pattern": "pull_vertical",
    "tags": [
     "overhead"
    ],
-   "source": "name→pull_vertical; overhead:pattern",
-   "status": "flagged",
-   "reasons": [
-    "source equipment 'cable' is not in the model"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Wide-Grip_Rear_Pull-Up": {
    "equipment": [
@@ -9733,15 +9488,13 @@
    "status": "auto"
   },
   "Wrist_Roller": {
-   "equipment": [],
+   "equipment": [
+    "wrist_roller"
+   ],
    "pattern": "arms",
    "tags": [],
-   "source": "name→arms",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model named in the title: Wrist Roller",
-    "implement not in the model: rope, wrist roller"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Wrist_Rotations_with_Straight_Bar": {
    "equipment": [
@@ -9753,15 +9506,13 @@
    "status": "auto"
   },
   "Yoke_Walk": {
-   "equipment": [],
-   "pattern": null,
+   "equipment": [
+    "yoke"
+   ],
+   "pattern": "conditioning",
    "tags": [],
-   "source": "no rule fired",
-   "status": "flagged",
-   "reasons": [
-    "implement not in the model: strongman implement",
-    "no pattern rule matched"
-   ]
+   "source": "reviewed:#53",
+   "status": "reviewed"
   },
   "Zercher_Squats": {
    "equipment": [

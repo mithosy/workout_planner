@@ -33,15 +33,61 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   seated_dip_machine: "Seated dip machine",
   dip_station: "Dip station (parallel bars)",
   smith_machine: "Smith machine",
+  weight_plate: "Weight plate",
+  chains: "Lifting chains",
+  trap_bar: "Trap (hex) bar",
+  suspension_trainer: "Suspension trainer (straps)",
+  gymnastic_rings: "Gymnastic rings",
+  battle_rope: "Battle rope",
+  climbing_rope: "Climbing rope",
+  sled: "Sled (with straps or handles)",
+  plyo_box: "Plyo box",
+  cones: "Cones or low hurdles",
+  towel: "Towel",
+  ab_roller: "Ab roller",
+  wrist_roller: "Wrist roller",
+  balance_board: "Balance board",
+  heavy_bag: "Heavy bag",
+  dip_belt: "Dip belt (with a weight)",
+  neck_harness: "Neck harness",
+  atlas_stone: "Atlas stone",
+  axle_bar: "Axle bar",
+  keg: "Keg",
+  strongman_log: "Strongman log",
+  sandbag: "Sandbag",
+  tire: "Tyre (to flip or hit)",
+  sledgehammer: "Sledgehammer",
+  yoke: "Yoke",
+  rickshaw_frame: "Rickshaw frame",
+  cable_station: "Cable station (one adjustable pulley)",
+  cable_crossover_station: "Cable crossover station (two pulleys)",
+  hack_squat_machine: "Hack squat machine",
+  standing_calf_raise_machine: "Standing calf raise machine",
+  seated_calf_raise_machine: "Seated calf raise machine",
+  ab_crunch_machine: "Ab crunch machine",
+  triceps_extension_machine: "Triceps extension machine",
+  incline_chest_press_machine: "Incline chest press machine",
+  decline_chest_press_machine: "Decline chest press machine",
+  high_row_machine: "High row machine (plate-loaded)",
+  lever_row_machine: "Lever row machine (plate-loaded)",
+  t_bar_row_machine: "T-bar row machine (chest-supported)",
+  rear_delt_fly_machine: "Rear delt fly machine (reverse pec deck)",
+  standing_leg_curl_machine: "Standing leg curl machine",
+  leverage_shrug_machine: "Leverage shrug / deadlift machine",
+  glute_ham_developer: "Glute-ham developer",
+  back_extension_bench: "Back extension bench (hyperextension)",
 };
 
 /**
  * Equipment the source dataset names that the catalog import does not map, by decision
- * (backend/app/catalog/annotate.py: a cable crossover station or a generic "machine" is many
- * different machines; #50 imported the specific ones the photo recognition can see instead).
+ * (backend/app/catalog/annotate.py; docs/catalog-audit.md §5 lists the entries and why). #53
+ * made the cable stations and most machines real items; what is left is rare or a one-off setup.
  * Shown greyed in the location sheet so the search covers them; picking one changes nothing.
  */
-export const PENDING_EQUIPMENT = ["Cable crossover station", "Other machines"] as const;
+export const PENDING_EQUIPMENT = [
+  "Other machines (donkey calf, reverse hyper, lying squat)",
+  "Cardio machines (bike, treadmill, rower)",
+] as const;
 
 /** Keeps `base` as it is and appends what is new in `items`; bodyweight is never stored. */
 export function mergeEquipment(base: Equipment[], items: Equipment[]): Equipment[] {

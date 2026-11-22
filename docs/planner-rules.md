@@ -12,7 +12,7 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 
 | Field | Source | Notes |
 |---|---|---|
-| available equipment | the chosen location (+ bodyweight, always) | `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands` (since #44), `pull_up_bar`, `medicine_ball`, `exercise_ball`, `ez_curl_bar`, `foam_roller` (since #46) |
+| available equipment | the chosen location (+ bodyweight, always) | `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands` (since #44), `pull_up_bar`, `medicine_ball`, `exercise_ball`, `ez_curl_bar`, `foam_roller` (since #46), thirteen specific machines (since #50), and since #53 the implements, strongman kit, cable stations and further machines of `docs/catalog-audit.md` §9 — 67 selectable items in all, each unlocking only the exercises whose complete list it completes |
 | minutes | user; 10–90, presets 15 / 20 / 30 / 45 / 60 | |
 | level | user: `beginner` or `intermediate` | catalog has `expert` entries that are never prescribed |
 | excluded exercise ids | user | must be catalog ids (422 otherwise) |
@@ -43,8 +43,8 @@ doubt a tag is added), so an exclusion may remove a few harmless exercises.
 ## 2. Order patterns (variety + recovery heuristic)
 
 Priority for general strength: `squat, push_horizontal, pull_horizontal, pull_vertical, hinge,
-core, lunge, push_vertical, arms, shoulders, calves` (`pull_vertical` — pull-ups and chin-ups,
-which need a pull-up bar — was added in #46). Patterns that appeared in the **most recent** session are
+core, lunge, push_vertical, arms, shoulders, calves, neck` (`pull_vertical` — pull-ups and
+chin-ups, which need a pull-up bar — was added in #46; `neck` in #53, always last, see §12). Patterns that appeared in the **most recent** session are
 moved to the end of this list (stable order). This is the whole "recovery" rule: it prefers a
 different pattern *when one is available*; it does not prevent repetition when nothing else fits.
 
@@ -103,7 +103,7 @@ prescription rather than trusting the planner:
 | equipment | required items ⊆ location equipment |
 | experience | exercise level allowed for the user level |
 | restrictions | no excluded id, no excluded tag |
-| volume | 3–5 exercises, no duplicates, 2–4 sets, 5–20 reps or 15–60 s holds, exactly one of reps/hold, ≤ 18 total sets |
+| volume | 3–5 exercises, no duplicates, 2–4 sets, 5–20 reps or 15–60 s holds, exactly one of reps/hold, ≤ 18 total sets; at most one `neck` exercise, and it is the last exercise (#53, §12) |
 | time | recomputed total ≤ budget |
 
 `GenerateResponse.validator` carries the result; the API never returns `status: "plan"` with
@@ -189,6 +189,25 @@ exercise that uses a weight, in the plan, the exercise player and the review.
   weight field with it.
 - **Anonymous callers** (gate on, not signed in) never see history, so their plans carry no
   suggestion.
+
+## 12. Neck work: an accessory block (#53)
+
+The catalog has five `neck` exercises since #53: two bodyweight isometric holds (beginner) and
+three loaded flexion/extension movements on a bench with a plate or a head harness
+(intermediate). They are main-pattern exercises with the ordinary prescription (holds for the
+isometrics, reps for the loaded ones), with three extra rules, all project choices:
+
+- `neck` is **last in the priority list** (§2), so it enters a plan only when fewer than five
+  other patterns are feasible — it never displaces a squat, push, pull, hinge or core slot. A
+  location with the usual equipment therefore never shows a neck exercise; a bare location with a
+  few options left (the E-Z bar alone, two curls) may close with one.
+- **At most one** neck exercise per session, in every search path (pattern pick, second pass,
+  tight-budget fallback). The validator rejects a second one.
+- A neck exercise is **always the last exercise** of the plan, whatever the recovery heuristic did
+  to the pattern order; the validator rejects a neck exercise before the rest.
+
+The independent evaluation validator mirrors the cap and the placement, and its "cheapest
+rule-compliant workout" counts at most one neck isometric among the three cheapest exercises.
 
 ## 10. Where each rule comes from
 

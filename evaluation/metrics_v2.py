@@ -32,6 +32,7 @@ MAIN_PATTERNS = [
     "arms",
     "shoulders",
     "calves",
+    "neck",  # #53
 ]
 # a balanced session touches these five families (docs/planner-rules.md §2 priority list)
 FAMILIES = {

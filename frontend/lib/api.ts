@@ -34,14 +34,73 @@ export const EQUIPMENT = [
   "seated_dip_machine",
   "dip_station",
   "smith_machine",
+  // #53: implements of the hand-reviewed import (free weights and small kit)
+  "weight_plate",
+  "chains",
+  "trap_bar",
+  "suspension_trainer",
+  "gymnastic_rings",
+  "battle_rope",
+  "climbing_rope",
+  "sled",
+  "plyo_box",
+  "cones",
+  "towel",
+  "ab_roller",
+  "wrist_roller",
+  "balance_board",
+  "heavy_bag",
+  "dip_belt",
+  "neck_harness",
+  // #53: strongman implements
+  "atlas_stone",
+  "axle_bar",
+  "keg",
+  "strongman_log",
+  "sandbag",
+  "tire",
+  "sledgehammer",
+  "yoke",
+  "rickshaw_frame",
+  // #53: more specific machines
+  "cable_station",
+  "cable_crossover_station",
+  "hack_squat_machine",
+  "standing_calf_raise_machine",
+  "seated_calf_raise_machine",
+  "ab_crunch_machine",
+  "triceps_extension_machine",
+  "incline_chest_press_machine",
+  "decline_chest_press_machine",
+  "high_row_machine",
+  "lever_row_machine",
+  "t_bar_row_machine",
+  "rear_delt_fly_machine",
+  "standing_leg_curl_machine",
+  "leverage_shrug_machine",
+  "glute_ham_developer",
+  "back_extension_bench",
 ] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 /** Items the user can toggle; bodyweight is always available and never stored. */
 export const SELECTABLE_EQUIPMENT = EQUIPMENT.filter((e) => e !== "bodyweight");
-/** The machine group (#50): shown under their own heading in the location sheet. */
-export const MACHINE_EQUIPMENT: readonly Equipment[] = EQUIPMENT.slice(
-  EQUIPMENT.indexOf("lat_pulldown_machine"),
-);
+/** The machine group (#50, #53): shown under their own heading in the location sheet. */
+export const MACHINE_EQUIPMENT: readonly Equipment[] = [
+  ...EQUIPMENT.slice(EQUIPMENT.indexOf("lat_pulldown_machine"), EQUIPMENT.indexOf("weight_plate")),
+  ...EQUIPMENT.slice(EQUIPMENT.indexOf("cable_station")),
+];
+/** Conditioning and strongman kit (#53): sleds, ropes, boxes, cones and the event implements. */
+export const CONDITIONING_EQUIPMENT: readonly Equipment[] = [
+  "suspension_trainer",
+  "gymnastic_rings",
+  "battle_rope",
+  "climbing_rope",
+  "sled",
+  "plyo_box",
+  "cones",
+  "heavy_bag",
+  ...EQUIPMENT.slice(EQUIPMENT.indexOf("atlas_stone"), EQUIPMENT.indexOf("cable_station")),
+];
 
 export type HealthResponse = {
   status: "ok" | "degraded";

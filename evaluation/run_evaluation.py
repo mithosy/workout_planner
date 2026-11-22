@@ -23,8 +23,10 @@ measurements of `metrics_v2.py` (violations by rule, eligible-exercise coverage,
 variety across repeated sessions) into `baseline-v2/<catalog>/<arm>/`, plus `comparison.json`;
 generation time goes to `timing.json`, which `--check` does not compare. `--v2` also runs the
 second scenario set (`scenarios.v2.json`, version 2, issue #48: the equipment imported in #44 and
-#46) on the live catalog into `baseline-v2/scenarios-v2/<arm>/` with its own `comparison.json`.
-`--check` verifies all of it byte-for-byte.
+#46) on the frozen 552-exercise catalog its labels describe into `baseline-v2/scenarios-v2/<arm>/`
+and the third set (`scenarios.v3.json`, version 3, issue #53: the version-2 scenarios relabelled
+plus the #53 gear) on the live catalog into `baseline-v2/scenarios-v3/<arm>/`, each with its own
+`comparison.json`. `--check` verifies all of it byte-for-byte.
 """
 
 from __future__ import annotations
@@ -59,13 +61,22 @@ from app.planner.models import GenerateRequest, PlannerInput  # noqa: E402
 
 SCENARIOS_FILE = EVAL_DIR / "scenarios.json"
 SCENARIOS_V2_FILE = EVAL_DIR / "scenarios.v2.json"  # version 2 (#48): the equipment of #44 and #46
+SCENARIOS_V3_FILE = EVAL_DIR / "scenarios.v3.json"  # version 3 (#53): v2 relabelled + the new gear
 RESULTS_DIR = EVAL_DIR / "results"
 REVIEW_SEED = 42
 V1_CATALOG = EVAL_DIR / "fixtures" / "catalog-v1.json"  # the 57 exercises the v1 results used
+V2_CATALOG = EVAL_DIR / "fixtures" / "catalog-v2.json"  # the 552 exercises the v2 labels describe
 LIVE_CATALOG = ROOT / "data" / "sample" / "exercises.json"
 BASELINE_V2_DIR = EVAL_DIR / "baseline-v2"
 V2_CATALOGS = {"catalog-v1": V1_CATALOG, "catalog-expanded": LIVE_CATALOG}
-SCENARIOS_V2_LABEL = "scenarios-v2"  # baseline-v2/<label>/<arm>/: the version-2 set, live catalog
+SCENARIOS_V2_LABEL = "scenarios-v2"  # baseline-v2/<label>/<arm>/: the version-2 set, frozen catalog
+SCENARIOS_V3_LABEL = "scenarios-v3"  # baseline-v2/<label>/<arm>/: the version-3 set, live catalog
+# scenario sets: label -> (file, catalog). A set is pinned to the catalog its labels were computed
+# on; a catalog change that flips a label means a new version, never an edit (docs/evaluation.md).
+SCENARIO_SETS = {
+    SCENARIOS_V2_LABEL: (SCENARIOS_V2_FILE, V2_CATALOG),
+    SCENARIOS_V3_LABEL: (SCENARIOS_V3_FILE, LIVE_CATALOG),
+}
 ANNOTATION_REVIEW = EVAL_DIR / "annotation_review_sample.json"
 COMPARED_FILES = ("per_scenario.json", "summary.json", "per_scenario.csv")
 V2_COMPARED_FILES = COMPARED_FILES + ("metrics.json",)
@@ -453,19 +464,18 @@ def check(out_root: Path, v2_root: Path = BASELINE_V2_DIR) -> int:
                         f"baseline-v2/{label}/{arm}",
                     )
             failures += _diff_dir(Path(tmp), v2_root, ("comparison.json",), "baseline-v2")
-            if (v2_root / SCENARIOS_V2_LABEL).exists():
+            for label in SCENARIO_SETS:
+                if not (v2_root / label).exists():
+                    continue
                 for arm in ("rules", "hybrid_mock"):
                     failures += _diff_dir(
-                        Path(tmp) / SCENARIOS_V2_LABEL / arm,
-                        v2_root / SCENARIOS_V2_LABEL / arm,
+                        Path(tmp) / label / arm,
+                        v2_root / label / arm,
                         V2_COMPARED_FILES,
-                        f"baseline-v2/{SCENARIOS_V2_LABEL}/{arm}",
+                        f"baseline-v2/{label}/{arm}",
                     )
                 failures += _diff_dir(
-                    Path(tmp) / SCENARIOS_V2_LABEL,
-                    v2_root / SCENARIOS_V2_LABEL,
-                    ("comparison.json",),
-                    f"baseline-v2/{SCENARIOS_V2_LABEL}",
+                    Path(tmp) / label, v2_root / label, ("comparison.json",), f"baseline-v2/{label}"
                 )
     print("check: OK (byte-identical)" if not failures else f"check: {failures} file(s) differ")
     return 1 if failures else 0
@@ -500,33 +510,55 @@ def run_v2(root: Path) -> dict:
             **review["summary"],
         }
     (root / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
-    run_scenarios_v2(root / SCENARIOS_V2_LABEL)
+    for label in SCENARIO_SETS:
+        run_scenario_set(root / label, label)
     return comparison
 
 
 def run_scenarios_v2(root: Path) -> dict:
-    """The version-2 scenario set (#48) on the live catalog, both deterministic arms."""
-    doc = load_scenarios(SCENARIOS_V2_FILE)
+    """The version-2 scenario set (#48) on the catalog its labels describe, both arms."""
+    return run_scenario_set(root, SCENARIOS_V2_LABEL)
+
+
+SET_NOTES = {
+    SCENARIOS_V2_LABEL: (
+        "Second scenario set: locations with the equipment imported in #44 and #46 "
+        "(kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl "
+        "bar, foam roller). Since #53 it runs on a frozen copy of the 552-exercise catalog its "
+        "labels describe (evaluation/fixtures/catalog-v2.json), so these results never move. "
+        "Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so "
+        "'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and "
+        "is machine-dependent."
+    ),
+    SCENARIOS_V3_LABEL: (
+        "Third scenario set (#53): the version-2 scenarios relabelled on the committed 747-"
+        "exercise catalog (two labels flip: two bodyweight neck isometrics are beginner mains) "
+        "plus locations with the #53 gear (cable stations, suspension trainer, strongman and "
+        "conditioning kit, the new machines, neck work), run on the live catalog. Expected "
+        "outcomes were pre-labelled with eval_validator.feasibility on that catalog, so "
+        "'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and "
+        "is machine-dependent."
+    ),
+}
+
+
+def run_scenario_set(root: Path, label: str) -> dict:
+    """One scenario set on the catalog it is pinned to, both deterministic arms."""
+    scenarios_file, catalog_path = SCENARIO_SETS[label]
+    doc = load_scenarios(scenarios_file)
     comparison: dict = {
         "version": 2,
-        "scenarios_file": str(SCENARIOS_V2_FILE.relative_to(ROOT)),
+        "scenarios_file": str(scenarios_file.relative_to(ROOT)),
         "scenarios_version": doc["version"],
         "scenarios": len(doc["scenarios"]),
-        "catalog": {"file": str(LIVE_CATALOG.relative_to(ROOT))},
-        "note": (
-            "Second scenario set: locations with the equipment imported in #44 and #46 "
-            "(kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl "
-            "bar, foam roller), run on the committed expanded catalog only. Expected outcomes "
-            "were pre-labelled with "
-            "eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target "
-            "here. Generation time is in <arm>/timing.json and is machine-dependent."
-        ),
+        "catalog": {"file": str(catalog_path.relative_to(ROOT))},
+        "note": SET_NOTES[label],
         "arms": {},
     }
     for mode in ("rules", "hybrid"):
         arm = "rules" if mode == "rules" else "hybrid_mock"
         _, summary = run(
-            mode, root, catalog_path=LIVE_CATALOG, extended=True, scenarios_path=SCENARIOS_V2_FILE
+            mode, root, catalog_path=catalog_path, extended=True, scenarios_path=scenarios_file
         )
         metrics = json.loads((root / arm / "metrics.json").read_text())
         comparison["catalog"]["size"] = metrics["coverage"]["catalog_size"]
@@ -726,11 +758,8 @@ def main(argv: list[str] | None = None) -> int:
         out = args.out if args.out != RESULTS_DIR else BASELINE_V2_DIR
         comparison = run_v2(out)
         print(json.dumps(comparison, indent=2))
-        print(
-            json.dumps(
-                json.loads((out / SCENARIOS_V2_LABEL / "comparison.json").read_text()), indent=2
-            )
-        )
+        for label in SCENARIO_SETS:
+            print(json.dumps(json.loads((out / label / "comparison.json").read_text()), indent=2))
         return 0
     if args.review_sheet:
         review_sheet(args.out, args.hybrid_arm)
