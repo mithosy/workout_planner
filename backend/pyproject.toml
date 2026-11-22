@@ -10,6 +10,9 @@ dependencies = [
     "pydantic>=2.7,<3",
     "pydantic-settings>=2.3,<3",
     "anthropic>=1,<2",
+    "httpx>=0.28,<1",  # #50: Roboflow hosted inference (one POST)
+    "pillow>=13,<14",  # #50: validate, orient and downsize the uploaded photo
+    "python-multipart>=0.0.34,<1",  # #50: multipart upload parsing for FastAPI
 ]
 
 [dependency-groups]

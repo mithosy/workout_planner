@@ -24,6 +24,22 @@ class Equipment(StrEnum):
     exercise_ball = "exercise_ball"  # #46: stability / swiss ball
     ez_curl_bar = "ez_curl_bar"  # #46: an E-Z curl bar with plates
     foam_roller = "foam_roller"  # #46: self-myofascial release (mobility entries only)
+    # #50: specific machines, one per class the photo-recognition model can see. Each unlocks
+    # only the hand-reviewed exercises performed on exactly that machine; the generic "cable"
+    # and "machine" buckets of the source stay unimported (a station is many machines).
+    lat_pulldown_machine = "lat_pulldown_machine"  # seated pulldown station with a knee pad
+    seated_row_machine = "seated_row_machine"  # low-pulley seated row with a foot platform
+    leg_press_machine = "leg_press_machine"
+    leg_extension_machine = "leg_extension_machine"
+    leg_curl_machine = "leg_curl_machine"  # lying (face-down) leg curl
+    seated_leg_curl_machine = "seated_leg_curl_machine"
+    chest_press_machine = "chest_press_machine"  # seated chest press (lever or stack)
+    chest_fly_machine = "chest_fly_machine"  # pec deck
+    shoulder_press_machine = "shoulder_press_machine"
+    arm_curl_machine = "arm_curl_machine"  # biceps curl machine, incl. the preacher type
+    seated_dip_machine = "seated_dip_machine"  # weight-stack dip / triceps press machine
+    dip_station = "dip_station"  # parallel bars, a chin/dip tower or an assisted dip machine
+    smith_machine = "smith_machine"  # a bar on rails; not a free barbell
 
 
 class Level(StrEnum):

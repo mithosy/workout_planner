@@ -92,9 +92,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 12,
-      "eligible_share": 0.0235,
+      "eligible_share": 0.0217,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -259,9 +259,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -430,9 +430,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 36,
-      "eligible_share": 0.0705,
+      "eligible_share": 0.0652,
       "by_pattern": {
         "arms": 9,
         "calves": 2,
@@ -602,9 +602,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 67,
-      "eligible_share": 0.1311,
+      "eligible_share": 0.1214,
       "by_pattern": {
         "arms": 11,
         "calves": 2,
@@ -774,9 +774,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 23,
-      "eligible_share": 0.045,
+      "eligible_share": 0.0417,
       "by_pattern": {
         "calves": 1,
         "core": 3,
@@ -938,9 +938,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 28,
-      "eligible_share": 0.0548,
+      "eligible_share": 0.0507,
       "by_pattern": {
         "arms": 1,
         "calves": 1,
@@ -1106,9 +1106,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 15,
-      "eligible_share": 0.0294,
+      "eligible_share": 0.0272,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -1266,9 +1266,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 24,
-      "eligible_share": 0.047,
+      "eligible_share": 0.0435,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -1430,9 +1430,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 11,
-      "eligible_share": 0.0215,
+      "eligible_share": 0.0199,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -1589,9 +1589,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 16,
-      "eligible_share": 0.0313,
+      "eligible_share": 0.029,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -1752,9 +1752,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 12,
-      "eligible_share": 0.0235,
+      "eligible_share": 0.0217,
       "by_pattern": {
         "core": 4,
         "hinge": 1,
@@ -1912,9 +1912,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 20,
-      "eligible_share": 0.0391,
+      "eligible_share": 0.0362,
       "by_pattern": {
         "arms": 1,
         "core": 5,
@@ -2076,9 +2076,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 12,
-      "eligible_share": 0.0235,
+      "eligible_share": 0.0217,
       "by_pattern": {
         "arms": 2,
         "core": 3,
@@ -2236,9 +2236,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 19,
-      "eligible_share": 0.0372,
+      "eligible_share": 0.0344,
       "by_pattern": {
         "arms": 4,
         "core": 3,
@@ -2399,9 +2399,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 10,
-      "eligible_share": 0.0196,
+      "eligible_share": 0.0181,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -2558,9 +2558,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 15,
-      "eligible_share": 0.0294,
+      "eligible_share": 0.0272,
       "by_pattern": {
         "arms": 1,
         "core": 3,
@@ -2722,9 +2722,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 37,
-      "eligible_share": 0.0724,
+      "eligible_share": 0.067,
       "by_pattern": {
         "core": 22,
         "hinge": 4,
@@ -2891,9 +2891,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 114,
-      "eligible_share": 0.2231,
+      "eligible_share": 0.2065,
       "by_pattern": {
         "arms": 20,
         "calves": 3,
@@ -3064,9 +3064,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 29,
-      "eligible_share": 0.0568,
+      "eligible_share": 0.0525,
       "by_pattern": {
         "calves": 1,
         "core": 4,
@@ -3238,9 +3238,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 6,
         "core": 28,
@@ -3401,9 +3401,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 103,
-      "eligible_share": 0.2016,
+      "eligible_share": 0.1866,
       "by_pattern": {
         "arms": 11,
         "calves": 2,
@@ -3579,9 +3579,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 361,
-      "eligible_share": 0.7065,
+      "eligible_share": 0.654,
       "by_pattern": {
         "arms": 81,
         "calves": 7,
@@ -3748,9 +3748,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 214,
-      "eligible_share": 0.4188,
+      "eligible_share": 0.3877,
       "by_pattern": {
         "arms": 59,
         "calves": 5,
@@ -3915,9 +3915,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 39,
-      "eligible_share": 0.0763,
+      "eligible_share": 0.0707,
       "by_pattern": {
         "core": 26,
         "hinge": 6,
@@ -4037,9 +4037,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -4138,9 +4138,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -4256,9 +4256,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 15,
-      "eligible_share": 0.0294,
+      "eligible_share": 0.0272,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -4353,9 +4353,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 36,
-      "eligible_share": 0.0705,
+      "eligible_share": 0.0652,
       "by_pattern": {
         "arms": 9,
         "calves": 2,
@@ -4512,9 +4512,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 16,
-      "eligible_share": 0.0313,
+      "eligible_share": 0.029,
       "by_pattern": {
         "arms": 1,
         "core": 4,
@@ -4643,9 +4643,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 1,
-      "eligible_share": 0.002,
+      "eligible_share": 0.0018,
       "by_pattern": {
         "core": 1
       },
@@ -4745,9 +4745,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 49,
-      "eligible_share": 0.0959,
+      "eligible_share": 0.0888,
       "by_pattern": {
         "arms": 11,
         "calves": 2,
@@ -4908,9 +4908,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 21,
-      "eligible_share": 0.0411,
+      "eligible_share": 0.038,
       "by_pattern": {
         "arms": 1,
         "core": 5,
@@ -5074,9 +5074,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 11,
-      "eligible_share": 0.0215,
+      "eligible_share": 0.0199,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -5244,9 +5244,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 10,
-      "eligible_share": 0.0196,
+      "eligible_share": 0.0181,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
@@ -5414,9 +5414,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 9,
-      "eligible_share": 0.0176,
+      "eligible_share": 0.0163,
       "by_pattern": {
         "core": 3,
         "push_horizontal": 5,
@@ -5545,9 +5545,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 2,
-      "eligible_share": 0.0039,
+      "eligible_share": 0.0036,
       "by_pattern": {
         "arms": 2
       },
@@ -5660,9 +5660,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 1,
         "core": 8,
@@ -5854,9 +5854,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 114,
-      "eligible_share": 0.2231,
+      "eligible_share": 0.2065,
       "by_pattern": {
         "arms": 20,
         "calves": 3,
@@ -6034,9 +6034,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 15,
-      "eligible_share": 0.0294,
+      "eligible_share": 0.0272,
       "by_pattern": {
         "core": 4,
         "lunge": 1,
@@ -6218,9 +6218,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 361,
-      "eligible_share": 0.7065,
+      "eligible_share": 0.654,
       "by_pattern": {
         "arms": 81,
         "calves": 7,
@@ -6388,9 +6388,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 114,
-      "eligible_share": 0.2231,
+      "eligible_share": 0.2065,
       "by_pattern": {
         "arms": 20,
         "calves": 3,
@@ -6549,9 +6549,9 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 511,
+      "catalog_size": 552,
       "eligible": 51,
-      "eligible_share": 0.0998,
+      "eligible_share": 0.0924,
       "by_pattern": {
         "arms": 1,
         "core": 8,

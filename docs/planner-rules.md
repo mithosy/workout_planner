@@ -26,7 +26,9 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 An exercise is **feasible** only if all hold; the first failing reason is counted in
 `filter_summary`:
 
-1. every required equipment item is available at the location;
+1. every required equipment item is available at the location (a machine exercise requires its one
+   specific machine plus any bench or mat its instructions demand; photo recognition (#50) only
+   ever *suggests* equipment for the user to confirm into the location, so this rule is unchanged);
 2. its level is allowed: beginner → `beginner` only; intermediate → `beginner` + `intermediate`;
 3. its id is not explicitly excluded;
 4. none of its tags is excluded;

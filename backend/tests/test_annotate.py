@@ -4,6 +4,7 @@ import json
 
 from app.catalog.annotate import (
     ANNOTATIONS_FILE,
+    MACHINE_ITEMS,
     build_annotations,
     needs_bench,
     needs_mat,
@@ -256,7 +257,13 @@ def test_rules_reproduce_most_reviewed_entries_on_the_real_source(tmp_path) -> N
     (name, muscles, instructions, category, force are copied verbatim) and score the rules."""
     catalog = json.loads(CATALOG_FILE.read_text())["exercises"]
     doc = json.loads(ANNOTATIONS_FILE.read_text())
-    reviewed = {sid for sid, e in doc["entries"].items() if e["status"] == "reviewed"}
+    # #50: the machine entries are reviewed *because* the rules cannot propose a machine (cable
+    # and machine sources are always flagged), so they are left out of this agreement measure
+    reviewed = {
+        sid
+        for sid, e in doc["entries"].items()
+        if e["status"] == "reviewed" and not set(e["equipment"]) & {m.value for m in MACHINE_ITEMS}
+    }
     source_equipment = {
         "dumbbells": "dumbbell",
         "kettlebells": "kettlebells",

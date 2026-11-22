@@ -16,11 +16,11 @@
     "plans_with_violations": 0
   },
   "coverage": {
-    "catalog_size": 511,
+    "catalog_size": 552,
     "mean_eligible": 86.0513,
     "median_eligible": 63,
     "min_eligible": 7,
-    "mean_eligible_share": 0.1684,
+    "mean_eligible_share": 0.1559,
     "mean_patterns_available": 7.3846,
     "scenarios_with_all_five_families": 20,
     "scenarios_with_a_warm_up_option": 39

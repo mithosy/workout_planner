@@ -49,3 +49,7 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/blob-report/
 backend/data/e2e.db*
+
+# #50: private equipment photos and live recognition runs
+evaluation/equipment_recognition/photos/
+evaluation/equipment_recognition/runs/

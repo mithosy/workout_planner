@@ -5,7 +5,8 @@ export const API_BASE_URL =
 
 /**
  * Mirrors the backend `Equipment` enum, in its order (#2; kettlebells, barbell, bands from #44;
- * pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller from #46).
+ * pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller from #46; the specific
+ * machines from #50, one per class the photo recognition can see).
  */
 export const EQUIPMENT = [
   "bodyweight",
@@ -20,10 +21,27 @@ export const EQUIPMENT = [
   "exercise_ball",
   "ez_curl_bar",
   "foam_roller",
+  "lat_pulldown_machine",
+  "seated_row_machine",
+  "leg_press_machine",
+  "leg_extension_machine",
+  "leg_curl_machine",
+  "seated_leg_curl_machine",
+  "chest_press_machine",
+  "chest_fly_machine",
+  "shoulder_press_machine",
+  "arm_curl_machine",
+  "seated_dip_machine",
+  "dip_station",
+  "smith_machine",
 ] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 /** Items the user can toggle; bodyweight is always available and never stored. */
 export const SELECTABLE_EQUIPMENT = EQUIPMENT.filter((e) => e !== "bodyweight");
+/** The machine group (#50): shown under their own heading in the location sheet. */
+export const MACHINE_EQUIPMENT: readonly Equipment[] = EQUIPMENT.slice(
+  EQUIPMENT.indexOf("lat_pulldown_machine"),
+);
 
 export type HealthResponse = {
   status: "ok" | "degraded";
@@ -102,6 +120,89 @@ export const updateLocation = (id: number, body: LocationInput) =>
 export const deleteLocation = (id: number) =>
   request<void>(`/api/locations/${id}`, { method: "DELETE" });
 export const getCatalog = () => request<Catalog>("/api/exercises");
+
+// ---- photo-based equipment recognition (issue #50) ----
+export type RecognitionLabel = {
+  label: string;
+  kind: "equipment" | "ambiguous" | "unsupported";
+  equipment: Equipment[];
+  candidates: Equipment[];
+  reason: string | null;
+};
+export type RecognitionInfo = {
+  configured: boolean;
+  provider: string;
+  model_id: string;
+  model_url: string;
+  model_license: string;
+  mapping_version: number;
+  confidence_threshold: number;
+  threshold_note: string;
+  max_upload_bytes: number;
+  accepted_types: string[];
+  privacy_note: string;
+  labels: RecognitionLabel[];
+};
+/** Centre-based box in the frame of `RecognizeResponse.image`. */
+export type DetectionBox = { x: number; y: number; width: number; height: number };
+export type Detection = {
+  id: number;
+  label: string;
+  confidence: number;
+  box: DetectionBox;
+  kind: "equipment" | "ambiguous" | "unsupported" | "unknown";
+};
+export type Suggestion = {
+  equipment: Equipment;
+  confidence: number;
+  detection_ids: number[];
+  labels: string[];
+  note: string | null;
+};
+export type Ambiguity = {
+  detection_id: number;
+  label: string;
+  confidence: number;
+  candidates: Equipment[];
+  question: string;
+  note: string | null;
+};
+export type RecognizeResponse = {
+  provider: { name: string; model_id: string; inference_id: string | null; latency_ms: number };
+  mapping_version: number;
+  confidence_threshold: number;
+  image: { width: number; height: number };
+  detections: Detection[];
+  suggestions: Suggestion[];
+  ambiguous: Ambiguity[];
+  unsupported: { detection_id: number; label: string; confidence: number; reason: string }[];
+  unknown: { detection_id: number; label: string; confidence: number }[];
+  below_threshold: number;
+  notes: string[];
+};
+export const getRecognitionInfo = () => request<RecognitionInfo>("/api/equipment/recognition");
+/** Multipart upload: the browser sets the boundary, so no JSON content type here. */
+export async function recognizeEquipment(photo: File): Promise<RecognizeResponse> {
+  const form = new FormData();
+  form.append("photo", photo, photo.name || "photo.jpg");
+  const res = await fetch(`${API_BASE_URL}/api/equipment/recognize`, {
+    method: "POST",
+    body: form,
+    credentials: "include",
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`;
+    try {
+      const body = (await res.json()) as { detail?: unknown };
+      if (typeof body.detail === "string") detail = body.detail;
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new ApiError(res.status, detail);
+  }
+  return (await res.json()) as RecognizeResponse;
+}
 
 // ---- workout generation (issue #3) ----
 export const TIME_PRESETS = [15, 20, 30, 45, 60] as const;

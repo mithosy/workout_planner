@@ -5,7 +5,7 @@
   "scenarios": 42,
   "catalog": {
     "file": "data/sample/exercises.json",
-    "size": 511
+    "size": 552
   },
   "note": "Second scenario set: locations with the equipment imported in #44 and #46 (kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller), run on the committed expanded catalog only. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and is machine-dependent.",
   "arms": {
@@ -25,7 +25,7 @@
       },
       "mean_eligible": 54.6905,
       "min_eligible": 1,
-      "mean_eligible_share": 0.107,
+      "mean_eligible_share": 0.0991,
       "scenarios_with_all_five_families": 18,
       "mean_distinct_patterns": 4.3421,
       "mean_families_covered": 3.5263,
@@ -55,7 +55,7 @@
       },
       "mean_eligible": 54.6905,
       "min_eligible": 1,
-      "mean_eligible_share": 0.107,
+      "mean_eligible_share": 0.0991,
       "scenarios_with_all_five_families": 18,
       "mean_distinct_patterns": 2.7105,
       "mean_families_covered": 2.2105,

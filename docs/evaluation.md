@@ -7,7 +7,11 @@ can never be moved by a catalog change. Baseline v2 (`evaluation/baseline-v2/`) 
 frozen scenarios** (`scenarios.json`, version 1) on both catalogs with the measurements the brief
 asked for after the catalog grew: constraint violations by rule, eligible-exercise coverage per
 scenario, plan completeness, variety across repeated sessions, and generation time. The expanded
-catalog is the committed `data/sample/exercises.json` (511 exercises). Both deterministic arms are
+catalog is the committed `data/sample/exercises.json` (511 exercises when this baseline was first
+measured; 552 since #50 added 41 machine exercises — the files under `baseline-v2/catalog-expanded`
+and `baseline-v2/scenarios-v2` were regenerated on 2026-11-21 and the only values that changed are
+`catalog_size` and the `eligible_share` ratios derived from it: no scenario lists a machine, so
+every plan, violation count and eligible count is identical). Both deterministic arms are
 run: `rules` and `hybrid_mock`; `hybrid_live` was not run (no provider key authorised; the mock
 provider says nothing about AI quality, see v1 §2).
 
@@ -171,3 +175,5 @@ Reading the table:
   partial sessions.
 - Single machine for timing; the hybrid arm's latency is the provider's, not measured here.
 - No human rating of plan quality on the expanded catalog (rubric §3) and no live AI arm.
+- No scenario reaches the thirteen machine items of #50; the photo-recognition model has its own,
+  separate harness (`evaluation/equipment_recognition/`, live evaluation **not run**).

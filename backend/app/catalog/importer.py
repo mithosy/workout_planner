@@ -28,7 +28,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from app.catalog.annotate import ANNOTATIONS_FILE, SOURCE_EQUIPMENT, TEXT_ITEMS
+from app.catalog.annotate import ANNOTATIONS_FILE, MACHINE_ITEMS, SOURCE_EQUIPMENT, TEXT_ITEMS
 from app.catalog.schema import Catalog, CatalogExercise, Equipment, Provenance
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -72,6 +72,8 @@ def imported_entries(annotations: dict) -> dict[str, dict]:
 
 
 def _named_in(item: Equipment, text: str) -> bool:
+    if item in MACHINE_ITEMS:  # #50: the specific machines have their own word list
+        return re.search(MACHINE_ITEMS[item], text, re.I) is not None
     return any(i == item and re.search(pat, text, re.I) for i, pat in TEXT_ITEMS)
 
 
@@ -96,16 +98,38 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
             problems.append(f"{sid}: source equipment {src.get('equipment')!r} unsupported")
             continue
         required = list(entry["equipment"])
+        text = f"{src['name']}. {' '.join(src.get('instructions') or [])}"
+        if implied == "station":
+            # #50: a cable/machine entry is importable only when reviewed by hand and it requires
+            # exactly one specific machine that its title or instructions name
+            machines = [Equipment(e) for e in required if Equipment(e) in MACHINE_ITEMS]
+            if entry.get("status") != "reviewed":
+                problems.append(f"{sid}: cable/machine entries are imported only when reviewed")
+                continue
+            if len(machines) != 1:
+                problems.append(f"{sid}: a cable/machine entry must require exactly one machine")
+                continue
+            implied = machines[0]
+            if not _named_in(implied, text):
+                problems.append(f"{sid}: requires {implied.value} but the source never names it")
         ez_for_barbell = (
             implied == Equipment.barbell
             and Equipment.ez_curl_bar.value in required
             and re.search(r"\be-?z\b", src["name"], re.I)
         )
-        if isinstance(implied, Equipment) and implied.value not in required and not ez_for_barbell:
+        smith_for_barbell = (  # #50: "Smith …" entries the source labels "barbell"
+            implied == Equipment.barbell
+            and Equipment.smith_machine.value in required
+            and re.search(r"\bsmith\b", src["name"], re.I)
+        )
+        if (
+            isinstance(implied, Equipment)
+            and implied.value not in required
+            and not (ez_for_barbell or smith_for_barbell)
+        ):
             problems.append(f"{sid}: source needs {implied.value} but the annotation omits it")
         # an implement the source does not name may be required only when the title or the
         # instructions name it (pull-up bars, "with bands" variants, a dumbbell in the title)
-        text = f"{src['name']}. {' '.join(src.get('instructions') or [])}"
         for extra in required:
             item = Equipment(extra)
             if item in (Equipment.bench, Equipment.mat) or item == implied:

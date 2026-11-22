@@ -1,0 +1,227 @@
+import { expect, test, type Page } from "@playwright/test";
+import { E2E_SECRET } from "../playwright.config";
+
+/**
+ * Issue #50: upload a photo → (mocked) recognition → correct the suggestions → save the
+ * location → the plan form offers only the compatible exercises. The e2e backend has no
+ * Roboflow key, so the two recognition endpoints are answered by Playwright route mocks; the
+ * location save and the catalog are real.
+ */
+
+// a 2×2 PNG; the mock never looks at it, the sheet only needs a file to upload and preview
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVQIW2NkYGD4z8DAwAAABQAB/9x6NwAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+const INFO = {
+  configured: true,
+  provider: "roboflow",
+  model_id: "gym-equipment-ersfc-ae34r/1",
+  model_url: "https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r",
+  model_license: "CC BY 4.0",
+  mapping_version: 1,
+  confidence_threshold: 0.4,
+  threshold_note: "Provisional",
+  max_upload_bytes: 10485760,
+  accepted_types: ["image/jpeg", "image/png", "image/webp"],
+  privacy_note: "The photo is sent to Roboflow (hosted inference) to detect gym machines.",
+  labels: [],
+};
+
+const box = (x: number) => ({ x, y: 300, width: 260, height: 420 });
+const RESULT = {
+  provider: { name: "roboflow", model_id: INFO.model_id, inference_id: "inf-e2e", latency_ms: 120 },
+  mapping_version: 1,
+  confidence_threshold: 0.4,
+  image: { width: 1024, height: 768 },
+  detections: [
+    { id: 1, label: "Lat Pull Down", confidence: 0.93, box: box(200), kind: "equipment" },
+    { id: 2, label: "smith machine", confidence: 0.81, box: box(520), kind: "equipment" },
+    { id: 3, label: "reg curl machine", confidence: 0.7, box: box(820), kind: "ambiguous" },
+    { id: 4, label: "Lat Pull Down", confidence: 0.55, box: box(260), kind: "equipment" },
+    { id: 5, label: "lateral raises machine", confidence: 0.5, box: box(900), kind: "unsupported" },
+  ],
+  suggestions: [
+    {
+      equipment: "lat_pulldown_machine",
+      confidence: 0.93,
+      detection_ids: [1, 4],
+      labels: ["Lat Pull Down"],
+      note: null,
+    },
+    {
+      equipment: "smith_machine",
+      confidence: 0.81,
+      detection_ids: [2],
+      labels: ["smith machine"],
+      note: null,
+    },
+  ],
+  ambiguous: [
+    {
+      detection_id: 3,
+      label: "reg curl machine",
+      confidence: 0.7,
+      candidates: ["leg_curl_machine", "seated_leg_curl_machine"],
+      question: "Is it a lying (face-down) leg curl or a seated leg curl machine?",
+      note: null,
+    },
+  ],
+  unsupported: [
+    {
+      detection_id: 5,
+      label: "lateral raises machine",
+      confidence: 0.5,
+      reason: "The exercise dataset has no lateral-raise-machine exercise.",
+    },
+  ],
+  unknown: [],
+  below_threshold: 1,
+  notes: ["Suggestions only: nothing is added until you confirm."],
+};
+
+async function mockRecognition(page: Page, recognize: { status: number; body: unknown }) {
+  await page.route("**/api/equipment/recognition", (route) => route.fulfill({ json: INFO }));
+  await page.route("**/api/equipment/recognize", (route) =>
+    route.fulfill({ status: recognize.status, json: recognize.body }),
+  );
+}
+
+async function signInAndOpenSheet(page: Page, name: string) {
+  await page.goto("/locations");
+  await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(
+    page.getByRole("banner").getByRole("button", { name: "Account menu" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Add a location" }).click();
+  const sheet = page.getByRole("dialog", { name: "Add a location" });
+  await sheet.getByLabel("Name").fill(name);
+  return sheet;
+}
+
+test("photo → mocked recognition → correction → saved location → compatible exercises", async ({
+  page,
+}, testInfo) => {
+  const name = `Photo gym ${testInfo.project.name} ${Date.now()}`;
+  await mockRecognition(page, { status: 200, body: RESULT });
+  const sheet = await signInAndOpenSheet(page, name);
+
+  // a manual pick first: it must survive the photo step untouched
+  await sheet.getByRole("checkbox", { name: /^Dumbbells/ }).check();
+  await expect(sheet.getByRole("button", { name: "Remove Dumbbells" })).toBeVisible();
+
+  await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
+  await expect(sheet.getByText(/sent to Roboflow/)).toBeVisible();
+  await sheet.getByLabel("Equipment photo").setInputFiles({
+    name: "gym.png",
+    mimeType: "image/png",
+    buffer: PNG,
+  });
+
+  // the photo, its boxes and the editable suggestions
+  await expect(sheet.getByRole("img", { name: "Your equipment photo" })).toBeVisible();
+  await expect(sheet.locator(".photo-boxes rect")).toHaveCount(5);
+  const lat = sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ });
+  const smith = sheet.getByRole("checkbox", { name: /^Smith machine/ });
+  await expect(lat).toBeChecked();
+  await expect(smith).toBeChecked();
+  await expect(sheet.getByText("93% · box 1, 4")).toBeVisible(); // duplicates merged
+  await expect(sheet.getByText(/lateral raises machine \(50%\)/)).toBeVisible(); // unsupported
+  // nothing is applied yet: the chips still show only the manual pick
+  await expect(sheet.getByRole("button", { name: "Remove Dumbbells" })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Remove Lat pulldown machine" })).toHaveCount(0);
+
+  // correct the suggestions: drop the Smith machine, answer the leg curl question
+  const add = sheet.getByRole("button", { name: /Add \d to location|Nothing to add/ });
+  await expect(add).toBeDisabled(); // the ambiguity has to be answered first
+  await smith.uncheck();
+  await sheet.getByRole("radio", { name: /^Seated leg curl machine/ }).check();
+  await expect(add).toHaveText(/Add 2 to location/);
+  await add.click();
+
+  // merged into the picked chips; the manual pick is still there
+  for (const chip of ["Dumbbells", "Lat pulldown machine", "Seated leg curl machine"]) {
+    await expect(sheet.getByRole("button", { name: `Remove ${chip}` })).toBeVisible();
+  }
+  await expect(sheet.getByRole("button", { name: "Remove Smith machine" })).toHaveCount(0);
+  // the list is back and the machines are ticked there too (manual entry still works)
+  await expect(sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ })).toBeChecked();
+  await expect(sheet.getByRole("checkbox", { name: /^Smith machine/ })).not.toBeChecked();
+  await sheet.getByRole("checkbox", { name: /^Mat/ }).check();
+
+  await sheet.getByRole("button", { name: "Add location" }).click();
+  const card = page.getByRole("region", { name });
+  await expect(card).toBeVisible();
+  await expect(
+    card.getByText("Dumbbells · Mat · Lat pulldown machine · Seated leg curl machine"),
+  ).toBeVisible();
+
+  // the plan form lists only what is compatible: pulldowns and the seated leg curl, not the
+  // lying leg curl, Smith machine lifts or any other cable/machine exercise
+  await card.getByRole("button", { name: "Plan a workout here" }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+  await page.getByRole("button", { name: "Skip some exercises" }).click();
+  const skip = page.getByRole("dialog", { name: "Skip some exercises" });
+  await skip.getByPlaceholder(/Search/).fill("pulldown");
+  await expect(skip.getByRole("checkbox", { name: "Skip Wide-Grip Lat Pulldown" })).toBeVisible();
+  await skip.getByPlaceholder(/Search/).fill("leg curl");
+  await expect(skip.getByRole("checkbox", { name: "Skip Seated Leg Curl" })).toBeVisible();
+  await expect(skip.getByRole("checkbox", { name: "Skip Lying Leg Curls" })).toHaveCount(0);
+  await skip.getByPlaceholder(/Search/).fill("smith");
+  await expect(skip.getByRole("checkbox")).toHaveCount(0);
+  await skip.getByPlaceholder(/Search/).fill("cable");
+  await expect(skip.getByRole("checkbox", { name: "Skip Seated Cable Rows" })).toHaveCount(0);
+});
+
+test("cancelling the photo step leaves the picked equipment unchanged", async ({
+  page,
+}, testInfo) => {
+  await mockRecognition(page, { status: 200, body: RESULT });
+  const sheet = await signInAndOpenSheet(page, `Cancel ${testInfo.project.name} ${Date.now()}`);
+  await sheet.getByRole("checkbox", { name: /^Bench/ }).check();
+  await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
+  await sheet.getByLabel("Equipment photo").setInputFiles({
+    name: "gym.png",
+    mimeType: "image/png",
+    buffer: PNG,
+  });
+  await expect(sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ })).toBeChecked();
+  await sheet.getByRole("button", { name: "Cancel" }).click();
+  await expect(sheet.getByRole("button", { name: "Remove Bench" })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Remove Lat pulldown machine" })).toHaveCount(0);
+  await expect(sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ })).not.toBeChecked();
+});
+
+test("a provider failure is explained and manual entry keeps working", async ({
+  page,
+}, testInfo) => {
+  await mockRecognition(page, {
+    status: 504,
+    body: {
+      detail:
+        "The recognition service did not answer in time. You can still pick the equipment by hand.",
+    },
+  });
+  const sheet = await signInAndOpenSheet(page, `Timeout ${testInfo.project.name} ${Date.now()}`);
+  await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
+  await sheet.getByLabel("Equipment photo").setInputFiles({
+    name: "gym.png",
+    mimeType: "image/png",
+    buffer: PNG,
+  });
+  await expect(sheet.getByRole("alert")).toContainText("did not answer in time");
+  await sheet.getByRole("button", { name: "Back to the list" }).click();
+  await sheet.getByRole("checkbox", { name: /^Leg press machine/ }).check();
+  await expect(sheet.getByRole("button", { name: "Remove Leg press machine" })).toBeVisible();
+});
+
+test("without a server key the photo button is disabled and says so", async ({
+  page,
+}, testInfo) => {
+  // no route mock: the e2e backend really has no key
+  const sheet = await signInAndOpenSheet(page, `No key ${testInfo.project.name} ${Date.now()}`);
+  await expect(sheet.getByRole("button", { name: "Identify equipment from photo" })).toBeDisabled();
+  await expect(sheet.getByText("Photo recognition is not set up on this server.")).toBeVisible();
+});

@@ -85,10 +85,17 @@ see `docs/catalog-audit.md` §4–5 for every rule):
 
 `Equipment` enum: `bodyweight`, `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands`
 (since #44), `pull_up_bar`, `medicine_ball`, `exercise_ball`, `ez_curl_bar`, `foam_roller` (since
-#46). A location stores the subset of the non-bodyweight items it has, in enum order; `bodyweight`
-is always available and is dropped if submitted. Any other value is rejected with HTTP 422. Not
-modelled, by decision: cable stations and machines (many different machines), dip stations, plyo
-boxes, suspension trainers and strongman implements; exercises that need them are flagged.
+#46), and since #50 thirteen **specific machines** — `lat_pulldown_machine`, `seated_row_machine`,
+`leg_press_machine`, `leg_extension_machine`, `leg_curl_machine` (lying), `seated_leg_curl_machine`,
+`chest_press_machine`, `chest_fly_machine`, `shoulder_press_machine`, `arm_curl_machine`,
+`seated_dip_machine`, `dip_station`, `smith_machine` — one per class the photo recognition can
+detect, each unlocking only the hand-reviewed exercises performed on exactly that machine
+([equipment-recognition.md](equipment-recognition.md) §3). A location stores the subset of the
+non-bodyweight items it has, in enum order; `bodyweight` is always available and is dropped if
+submitted. Any other value is rejected with HTTP 422. Not modelled, by decision: the generic
+"cable station" and "machine" buckets of the source (a station is many different machines; the 107
+cable/machine entries not performed on one of the thirteen machines stay flagged), plyo boxes,
+suspension trainers and strongman implements.
 
 ## Reproducing / updating the catalog
 

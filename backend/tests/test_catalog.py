@@ -104,7 +104,8 @@ def test_annotation_layer_governs_the_catalog() -> None:
             assert sid in ids, f"{sid} is {entry['status']} but not imported"
             assert entry["source"] and entry["pattern"]
     reviewed = [sid for sid, e in entries.items() if e["status"] == "reviewed"]
-    assert len(reviewed) == 95  # the #2 and #44 selections, values copied verbatim
+    # the #2 and #44 selections (95) plus the #50 machine exercises (41), values copied verbatim
+    assert len(reviewed) == 95 + 41
     assert sum(1 for e in entries.values() if e["status"] == "flagged") > 300
     # the equipment convention: implements first, then bench / mat
     for ex in catalog.exercises:
@@ -162,7 +163,7 @@ def _source(entries: list[dict]) -> bytes:
             "equipment": e["equipment"],
             "primaryMuscles": ["chest"],
             "secondaryMuscles": [],
-            "instructions": ["Step one."],
+            "instructions": e.get("instructions", ["Step one."]),
             "category": "strength",
             "mechanic": None,
             "force": None,
@@ -190,8 +191,35 @@ def test_importer_detects_annotation_source_mismatch() -> None:
         build_catalog(_source([{"id": "A", "equipment": "body only"}]), ann)
     with pytest.raises(ImportError_, match="not found"):
         build_catalog(_source([]), ann)
-    with pytest.raises(ImportError_, match="unsupported"):
+    # #50: cable/machine sources are imported only through a reviewed annotation that names
+    # exactly one specific machine the source text also names
+    with pytest.raises(ImportError_, match="only when reviewed"):
         build_catalog(_source([{"id": "A", "equipment": "cable"}]), ann)
+    rev = {"status": "reviewed", "pattern": "core", "tags": []}
+    ann = _annotations({"A": {"equipment": ["bench"], **rev}})
+    with pytest.raises(ImportError_, match="exactly one machine"):
+        build_catalog(_source([{"id": "A", "equipment": "machine"}]), ann)
+    ann = _annotations({"A": {"equipment": ["leg_press_machine"], **rev}})
+    with pytest.raises(ImportError_, match="never names it"):
+        build_catalog(_source([{"id": "A", "equipment": "machine"}]), ann)
+    ann = _annotations({"Leg_Press": {"equipment": ["leg_press_machine"], **rev}})
+    # named in the text: the machine cross-check passes (only the catalog-size rule fires)
+    with pytest.raises(ValidationError, match="at least"):
+        build_catalog(
+            _source(
+                [
+                    {
+                        "id": "Leg_Press",
+                        "equipment": "machine",
+                        "instructions": ["Sit on the leg press machine."],
+                    }
+                ]
+            ),
+            ann,
+        )
+    ann = _annotations({"A": {"equipment": [], **rev}})
+    with pytest.raises(ImportError_, match="unsupported"):
+        build_catalog(_source([{"id": "A", "equipment": "treadmill"}]), ann)
     # #44: the same cross-checks for the other weighted items
     ann = _annotations({"A": {"equipment": ["mat"], "pattern": "core", "tags": []}})
     with pytest.raises(ImportError_, match="needs kettlebells"):
@@ -260,6 +288,20 @@ def test_exercises_endpoint(client: TestClient) -> None:
         "exercise_ball",
         "ez_curl_bar",
         "foam_roller",
+        # #50: the specific machines the photo recognition can suggest
+        "lat_pulldown_machine",
+        "seated_row_machine",
+        "leg_press_machine",
+        "leg_extension_machine",
+        "leg_curl_machine",
+        "seated_leg_curl_machine",
+        "chest_press_machine",
+        "chest_fly_machine",
+        "shoulder_press_machine",
+        "arm_curl_machine",
+        "seated_dip_machine",
+        "dip_station",
+        "smith_machine",
     ]
     assert len(body["exercises"]) >= CATALOG_MIN
     assert body["provenance"]["repository"].endswith("free-exercise-db")
