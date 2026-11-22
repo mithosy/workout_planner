@@ -31,7 +31,7 @@ class Location(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80), unique=True)
     # Comma-separated validated equipment codes, e.g. "bodyweight,dumbbells". Validated in #2.
-    equipment: Mapped[str] = mapped_column(String(255), default="bodyweight")
+    equipment: Mapped[str] = mapped_column(String(1000), default="bodyweight")  # widened in #50
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 

@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "scenarios_file": "evaluation/scenarios.v2.json",
+  "scenarios_version": 2,
+  "scenarios": 42,
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "size": 552
+  },
+  "note": "Second scenario set: locations with the equipment imported in #44 and #46 (kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller), run on the committed expanded catalog only. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and is machine-dependent.",
+  "arms": {
+    "rules": {
+      "plans": 38,
+      "no_plans": 4,
+      "feasible_per_ground_truth": 38,
+      "expected_outcome_match": 42,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 54.6905,
+      "min_eligible": 1,
+      "mean_eligible_share": 0.0991,
+      "scenarios_with_all_five_families": 18,
+      "mean_distinct_patterns": 4.3421,
+      "mean_families_covered": 3.5263,
+      "plans_covering_all_available_families": 26,
+      "plans_within_budget": 38,
+      "mean_budget_utilisation": 0.8862,
+      "variety_mean_consecutive_overlap": 0.1754,
+      "variety_identical_consecutive": 2,
+      "variety_mean_distinct_share": 0.7355,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    },
+    "hybrid_mock": {
+      "plans": 38,
+      "no_plans": 4,
+      "feasible_per_ground_truth": 38,
+      "expected_outcome_match": 42,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 54.6905,
+      "min_eligible": 1,
+      "mean_eligible_share": 0.0991,
+      "scenarios_with_all_five_families": 18,
+      "mean_distinct_patterns": 2.7105,
+      "mean_families_covered": 2.2105,
+      "plans_covering_all_available_families": 0,
+      "plans_within_budget": 38,
+      "mean_budget_utilisation": 0.8772,
+      "variety_mean_consecutive_overlap": 0.9474,
+      "variety_identical_consecutive": 36,
+      "variety_mean_distinct_share": 0.2878,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    }
+  }
+}

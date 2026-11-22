@@ -3,15 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ApiError,
+  MACHINE_EQUIPMENT,
   SELECTABLE_EQUIPMENT,
   type CatalogExercise,
   type Equipment,
   type LocationInput,
+  type RecognitionInfo,
   type UserLevel,
 } from "@/lib/api";
 import { plural } from "@/lib/dashboard";
-import { EQUIPMENT_LABEL, PENDING_EQUIPMENT, countFeasible } from "@/lib/equipment";
-import { CheckIcon, CloseIcon, SearchIcon } from "./icons";
+import {
+  EQUIPMENT_LABEL,
+  PENDING_EQUIPMENT,
+  countFeasible,
+  mergeEquipment,
+} from "@/lib/equipment";
+import { CameraIcon, CheckIcon, CloseIcon, SearchIcon } from "./icons";
+import { PhotoRecognition } from "./photo-recognition";
 
 type Props = {
   open: boolean;
@@ -24,6 +32,8 @@ type Props = {
   catalog: CatalogExercise[];
   level: UserLevel;
   canWrite: boolean;
+  /** Photo recognition status (#50); `null` until loaded or when the endpoint failed. */
+  recognition: RecognitionInfo | null;
   onClose: () => void;
   onSave: (input: LocationInput) => Promise<void>;
   onDelete: () => Promise<void>;
@@ -41,12 +51,15 @@ function describe(err: unknown): string {
  */
 export function LocationSheet(props: Props) {
   const { open, session, mode, initial, workouts, catalog, level, canWrite, onClose } = props;
+  const { recognition } = props;
   const [prevSession, setPrevSession] = useState(session);
   const [name, setName] = useState(initial.name);
   const [picked, setPicked] = useState<Equipment[]>(initial.equipment);
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // photo mode (#50) replaces the search list until the user adds the suggestions or cancels
+  const [photoMode, setPhotoMode] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // A new opening resets the fields (state adjusted during render, not in an effect).
@@ -57,6 +70,7 @@ export function LocationSheet(props: Props) {
     setQuery("");
     setError(null);
     setBusy(false);
+    setPhotoMode(false);
   }
 
   useEffect(() => {
@@ -88,8 +102,11 @@ export function LocationSheet(props: Props) {
       };
     },
   );
+  const kit = known.filter((row) => !MACHINE_EQUIPMENT.includes(row.item));
+  const machines = known.filter((row) => MACHINE_EQUIPMENT.includes(row.item));
   const pending = PENDING_EQUIPMENT.filter(matches);
   const title = mode === "add" ? "Add a location" : "Edit location";
+  const photoReady = recognition?.configured ?? false;
 
   async function run(action: () => Promise<void>) {
     setError(null);
@@ -136,23 +153,47 @@ export function LocationSheet(props: Props) {
             run(() => props.onSave({ name: name.trim(), equipment: picked }));
           }}
         >
-          <div>
-            <label htmlFor="loc-name">Name</label>
-            <input
-              id="loc-name"
-              className="name-input"
-              value={name}
-              placeholder="Home, Gym, Hotel room…"
-              maxLength={80}
-              required
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
+          {/* photo mode borrows the name field's and the footer's room for the photo (#50) */}
+          {!photoMode && (
+            <div>
+              <label htmlFor="loc-name">Name</label>
+              <input
+                id="loc-name"
+                className="name-input"
+                value={name}
+                placeholder="Home, Gym, Hotel room…"
+                maxLength={80}
+                required
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+          )}
 
           <div className="loc-sheet-row">
             <span className="label">What is there?</span>
             <span className="muted">Bodyweight is always in</span>
           </div>
+
+          {!photoMode && (
+            <div className="loc-sheet-row photo-row">
+              <button
+                type="button"
+                className="btn btn-quiet btn-small photo-btn"
+                disabled={!photoReady}
+                onClick={() => setPhotoMode(true)}
+              >
+                <CameraIcon />
+                Identify equipment from photo
+              </button>
+              <span className="muted small">
+                {photoReady
+                  ? "Sends the photo to Roboflow; you confirm what is added."
+                  : recognition
+                    ? "Photo recognition is not set up on this server."
+                    : "Photo recognition is unavailable."}
+              </span>
+            </div>
+          )}
 
           <div className="picked-chips" aria-live="polite">
             {picked.length === 0 ? (
@@ -173,6 +214,21 @@ export function LocationSheet(props: Props) {
             )}
           </div>
 
+          {photoMode ? (
+            <PhotoRecognition
+              info={recognition}
+              picked={picked}
+              catalog={catalog}
+              level={level}
+              onApply={(items) => {
+                // merge, never remove: what was there stays, duplicates are dropped
+                setPicked((p) => mergeEquipment(p, items));
+                setPhotoMode(false);
+              }}
+              onCancel={() => setPhotoMode(false)}
+            />
+          ) : (
+            <>
           <div className="loc-search">
             <SearchIcon />
             <input
@@ -196,8 +252,23 @@ export function LocationSheet(props: Props) {
           </div>
 
           <div className="loc-options">
-            {known.length > 0 && <span className="overline">In the catalog</span>}
-            {known.map(({ item, label, on, gain }) => (
+            {kit.length > 0 && <span className="overline">Free weights and small kit</span>}
+            {kit.map(({ item, label, on, gain }) => (
+              <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
+                <span>
+                  <input
+                    id={`eq-${item}`}
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => toggle(item)}
+                  />
+                  {label}
+                </span>
+                <span className="eq-gain">+{gain} exercises</span>
+              </label>
+            ))}
+            {machines.length > 0 && <span className="overline">Machines</span>}
+            {machines.map(({ item, label, on, gain }) => (
               <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
                 <span>
                   <input
@@ -233,47 +304,53 @@ export function LocationSheet(props: Props) {
               </p>
             )}
           </div>
-
-          <div className="loc-total">
-            <span>The planner can pick from</span>
-            <strong>
-              {total} <span>exercises at your level</span>
-            </strong>
-          </div>
-
-          {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
+            </>
           )}
 
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={!canWrite || busy || !name.trim()}
-          >
-            <CheckIcon />
-            {mode === "add" ? "Add location" : "Save changes"}
-          </button>
+          {!photoMode && (
+            <>
+              <div className="loc-total">
+                <span>The planner can pick from</span>
+                <strong>
+                  {total} <span>exercises at your level</span>
+                </strong>
+              </div>
 
-          {mode === "edit" && (
-            <div className="loc-delete">
+              {error && (
+                <p className="error" role="alert">
+                  {error}
+                </p>
+              )}
+
               <button
-                type="button"
-                className="link-danger"
-                disabled={!canWrite || busy || workouts > 0}
-                onClick={() => {
-                  if (window.confirm(`Delete "${initial.name}"?`)) run(props.onDelete);
-                }}
+                type="submit"
+                className="btn btn-primary"
+                disabled={!canWrite || busy || !name.trim()}
               >
-                Delete this location
+                <CheckIcon />
+                {mode === "add" ? "Add location" : "Save changes"}
               </button>
-              <span>
-                {workouts > 0
-                  ? `${plural(workouts, "workout")} logged here keep it in Progress.`
-                  : "No workouts logged here."}
-              </span>
-            </div>
+
+              {mode === "edit" && (
+                <div className="loc-delete">
+                  <button
+                    type="button"
+                    className="link-danger"
+                    disabled={!canWrite || busy || workouts > 0}
+                    onClick={() => {
+                      if (window.confirm(`Delete "${initial.name}"?`)) run(props.onDelete);
+                    }}
+                  >
+                    Delete this location
+                  </button>
+                  <span>
+                    {workouts > 0
+                      ? `${plural(workouts, "workout")} logged here keep it in Progress.`
+                      : "No workouts logged here."}
+                  </span>
+                </div>
+              )}
+            </>
           )}
         </form>
       </section>

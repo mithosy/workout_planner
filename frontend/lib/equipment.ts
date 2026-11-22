@@ -12,24 +12,45 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   dumbbells: "Dumbbells",
   bench: "Bench",
   mat: "Mat",
+  kettlebells: "Kettlebells",
+  barbell: "Barbell",
+  bands: "Resistance bands",
+  pull_up_bar: "Pull-up bar",
+  medicine_ball: "Medicine ball",
+  exercise_ball: "Exercise ball",
+  ez_curl_bar: "E-Z curl bar",
+  foam_roller: "Foam roller",
+  lat_pulldown_machine: "Lat pulldown machine",
+  seated_row_machine: "Seated cable row machine",
+  leg_press_machine: "Leg press machine",
+  leg_extension_machine: "Leg extension machine",
+  leg_curl_machine: "Lying leg curl machine",
+  seated_leg_curl_machine: "Seated leg curl machine",
+  chest_press_machine: "Chest press machine",
+  chest_fly_machine: "Chest fly (pec deck) machine",
+  shoulder_press_machine: "Shoulder press machine",
+  arm_curl_machine: "Arm curl machine",
+  seated_dip_machine: "Seated dip machine",
+  dip_station: "Dip station (parallel bars)",
+  smith_machine: "Smith machine",
 };
 
 /**
- * Equipment the source dataset names that this build's catalog import does not map yet
- * (backend/app/catalog/importer.py, SOURCE_EQUIPMENT). Shown greyed in the location sheet so
- * the search already covers the list it will grow into; picking one changes nothing.
+ * Equipment the source dataset names that the catalog import does not map, by decision
+ * (backend/app/catalog/annotate.py: a cable crossover station or a generic "machine" is many
+ * different machines; #50 imported the specific ones the photo recognition can see instead).
+ * Shown greyed in the location sheet so the search covers them; picking one changes nothing.
  */
-export const PENDING_EQUIPMENT = [
-  "Barbell",
-  "Kettlebells",
-  "Resistance bands",
-  "Cable station",
-  "Machine",
-  "Medicine ball",
-  "Exercise ball",
-  "E-Z curl bar",
-  "Foam roller",
-] as const;
+export const PENDING_EQUIPMENT = ["Cable crossover station", "Other machines"] as const;
+
+/** Keeps `base` as it is and appends what is new in `items`; bodyweight is never stored. */
+export function mergeEquipment(base: Equipment[], items: Equipment[]): Equipment[] {
+  const out = [...base];
+  for (const item of items) {
+    if (item !== "bodyweight" && !out.includes(item)) out.push(item);
+  }
+  return out;
+}
 
 /** Mirrors backend rules.LEVEL_ALLOWS: expert-tagged exercises are never prescribed. */
 export const LEVEL_ALLOWS: Record<UserLevel, string[]> = {

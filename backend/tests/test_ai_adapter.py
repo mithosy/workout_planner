@@ -38,7 +38,7 @@ def test_prompt_contains_only_feasible_ids_and_non_sensitive_context() -> None:
     req = build_request(cands, inp, rules.MAX_EXERCISES)
     ctx = json.loads(req.user)
     assert {c["id"] for c in ctx["candidates"]} == {c.id for c in cands}
-    assert "Pushups" not in req.user  # excluded id never reaches the model
+    assert '"Pushups"' not in req.user  # excluded id never reaches the model (#46: as an id)
     assert ctx["recent_sessions_exercise_ids"] == [["Plank"]]
     assert ctx["experience_level"] == "intermediate" and ctx["time_budget_minutes"] == 30
     assert set(ctx) == {

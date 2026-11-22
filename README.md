@@ -64,7 +64,8 @@ cd frontend && npm ci
 
 Nothing else is needed: the exercise catalog and its photos are in the repository, the SQLite
 database is created (and the catalog and photos loaded into it) on first start, and no account or
-API key is required to run the app. The app makes no request to any third party while running.
+API key is required to run the app. The app makes no request to any third party while running,
+except the optional, explicitly configured ones below (AI reranking, photo recognition).
 
 ## Configuration
 
@@ -90,6 +91,15 @@ cp frontend/.env.example frontend/.env.local
   is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say
   so. `AWP_AI_PROVIDER=mock` exercises the hybrid code path deterministically without any
   provider (integration check only, not AI quality). Tests and CI never call a live provider.
+- **Photo equipment recognition (optional, paid).** Set `AWP_ROBOFLOW_API_KEY` in `backend/.env`
+  (a private API key from https://app.roboflow.com; `AWP_ROBOFLOW_MODEL_ID` defaults to
+  `gym-equipment-ersfc-ae34r/1`, the plain `ROBOFLOW_API_KEY` / `ROBOFLOW_MODEL_ID` names work
+  too). The Locations sheet then offers "Identify equipment from photo": the photo is downsized,
+  stripped of metadata and sent to Roboflow's hosted model, which recognises thirteen kinds of gym
+  machine; what it finds comes back as suggestions you confirm or correct before saving. Without a
+  key the button is disabled and manual selection is unchanged. Roboflow bills per image; tests
+  and CI never call it. Details, limits and the attribution are in
+  [docs/equipment-recognition.md](docs/equipment-recognition.md).
 
 ## Usage
 
@@ -137,8 +147,14 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   your first workout.
 - **Locations** (`/locations`) — one card per place you train: the equipment there, how many catalog
   exercises the planner can pick at your level, workouts logged there and the last one, with
-  "Plan a workout here". Add or edit in a sheet with a searchable equipment list and a live count; a
-  location with logged workouts cannot be deleted (the API refuses it).
+  "Plan a workout here". Add or edit in a sheet with a searchable equipment list (free weights and
+  small kit, then the thirteen machines) and a live count; a location with logged workouts cannot
+  be deleted (the API refuses it). With a Roboflow key configured, **Identify equipment from
+  photo** shows your photo with numbered boxes around the machines it recognised, pre-ticked
+  suggestions with their confidence and the exercises each would unlock, a question where a label
+  is ambiguous (lying or seated leg curl?), and a list of things seen that unlock nothing; untick,
+  answer, add — nothing changes until you confirm and save, and anything the photo missed can
+  still be ticked by hand.
 
 The planner automatically varies the next plan against your last three completed sessions. On
 the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible
@@ -188,6 +204,16 @@ run `npm run build` first and stop any server on ports 3000/8000):
 cd frontend && npx playwright install chromium && npm run build && npm run test:e2e
 ```
 
+The suite also covers the photo flow (`e2e/photo-recognition.spec.ts`) with the recognition
+endpoints mocked in the browser, so it needs no Roboflow key. The backend tests mock the provider
+boundary the same way (`backend/tests/test_recognition.py`); the harness that evaluates the real
+model against labelled photos is separate and currently **not run**
+(`evaluation/equipment_recognition/README.md`):
+
+```bash
+cd backend && uv run python ../evaluation/equipment_recognition/score.py --replay ../evaluation/equipment_recognition/fixtures/replay.json --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.json
+```
+
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same commands plus a health
 smoke test, the end-to-end journey and a repo-hygiene check on every pull request.
 
@@ -210,17 +236,31 @@ are **not evaluated** yet and are reported as such.
 
 ## Data, models and external services
 
-- **Data.** The exercise catalog (`data/sample/exercises.json`, 57 entries) is a curated subset
-  of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to commit
-  `f00c92c` (Unlicense; metadata only, no images). It is in the repository, so nothing has to be
-  downloaded. Selection rules, licence notes and the regeneration command are in
-  [docs/dataset-and-scope.md](docs/dataset-and-scope.md). There are no large datasets.
+- **Data.** The exercise catalog (`data/sample/exercises.json`, 552 entries) is every suitable
+  exercise of [`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) pinned to
+  commit `f00c92c` (Unlicense): bodyweight, dumbbell, bench, mat, kettlebell, barbell, band,
+  pull-up-bar, medicine-ball, exercise-ball, E-Z-bar and foam-roller exercises, plus 41
+  hand-reviewed exercises on thirteen specific gym machines (#50). Each carries its complete
+  equipment list, a movement pattern and restriction tags from a versioned annotation layer
+  (`data/sample/annotations.v1.json`: 136 hand-reviewed, 416 rule-proposed, 324 flagged and not
+  imported). Its two photos per exercise (`data/sample/images/`, about 60 MB, hashes in
+  `images.manifest.json`) come from the same commit. Everything is in the repository, so nothing
+  has to be downloaded. The audit of the full dataset is [docs/catalog-audit.md](docs/catalog-audit.md);
+  selection rules, licence notes and the regeneration commands are in
+  [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
 - **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
   Claude model through the API; the model id is set by `AWP_AI_MODEL` and recorded in every
-  hybrid response.
-- **Paid services.** None is required to install, run, test or reproduce the evaluation. The only
-  paid service is optional: the Claude API for hybrid mode (see Configuration), billed per call
-  to the key's owner. Hosting the backend online costs about $7.25 per month
+  hybrid response. The optional photo recognition calls the pretrained Roboflow Universe model
+  **Gym Equipment** by Trainers Workspace (`gym-equipment-ersfc-ae34r/1`, RF-DETR, 13 machine
+  classes, CC BY 4.0, https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r)
+  through Roboflow's hosted serverless API; its labels are mapped to the catalog's equipment by
+  the versioned `backend/app/recognition/label_map.v1.json`, and the model id and map version are
+  recorded in every response. Its advertised accuracy has **not** been verified by this project
+  (live evaluation not run; [docs/equipment-recognition.md](docs/equipment-recognition.md)).
+- **Paid services.** None is required to install, run, test or reproduce the evaluation. Two paid
+  services are optional: the Claude API for hybrid mode (see Configuration), billed per call to
+  the key's owner, and Roboflow hosted inference for photo recognition, billed per image in
+  Roboflow credits to the key's owner. Hosting the backend online costs about $7.25 per month
   ([docs/deployment.md](docs/deployment.md)); running locally is free.
 - **Other external services.** "Guide on YouTube" links open a YouTube search in a new tab; the
   app itself never contacts YouTube.
@@ -235,6 +275,8 @@ are **not evaluated** yet and are reported as such.
 | GET | `/api/locations` | — |
 | POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | — (reads the location; uses stored history only for a signed-in caller) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
+| GET | `/api/equipment/recognition` (is photo recognition configured; model, map version, threshold, labels) | — |
+| POST | `/api/equipment/recognize` (multipart `photo` → detections and equipment suggestions; never writes) | signed-in cookie; 20/min per client |
 | GET | `/api/sessions?limit=` (history) · GET `/api/sessions/stats` (progress summary) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
 | POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · PUT `/api/sessions/{id}/exercises/{session_exercise_id}/note` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
 
@@ -259,6 +301,9 @@ channel. The submission checklist is in
 - [Implementation brief](docs/IMPLEMENTATION_BRIEF.md) — the executable engineering contract
 - [Architecture](docs/architecture.md) — diagram and decisions
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
+- [Catalog audit](docs/catalog-audit.md) — the full source dataset, the criteria for "suitable", the annotation rules and their measured quality
+- [Evaluation (baseline v2)](docs/evaluation.md) — 57-exercise vs expanded catalog on the frozen scenarios: violations, coverage, completeness, variety, generation time
+- [Photo equipment recognition](docs/equipment-recognition.md) — the Roboflow model, the versioned label map, the thirteen machines and their reviewed exercises, privacy and cost, the live-evaluation harness (not run)
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [Deployment](docs/deployment.md) — provider options and costs, blueprint, procedures, security checklist, evidence

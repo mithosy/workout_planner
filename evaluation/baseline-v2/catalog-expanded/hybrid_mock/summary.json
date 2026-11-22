@@ -1,0 +1,78 @@
+{
+  "mode": "hybrid",
+  "arm": "hybrid_mock",
+  "scenarios": 40,
+  "hard_rule_compliance": {
+    "passed": 36,
+    "returned_plans": 36,
+    "violations": {},
+    "app_validator_disagreements": []
+  },
+  "generator_reliability": {
+    "defined_outcomes": 40,
+    "total": 40,
+    "unhandled_errors": [],
+    "outcome_counts": {
+      "no_plan": 3,
+      "plan": 36,
+      "rejected_input": 1
+    }
+  },
+  "feasible_case_coverage": {
+    "covered": 36,
+    "feasible": 36,
+    "incorrect_no_plans": [],
+    "label_disagreements": [
+      "EQ-09",
+      "RE-04",
+      "RE-07"
+    ]
+  },
+  "no_plan_appropriateness": {
+    "appropriate": 3,
+    "no_plans": 3,
+    "reasons": {
+      "time_budget_too_small": 3
+    }
+  },
+  "expected_outcome_match": {
+    "matched": 37,
+    "total": 40,
+    "mismatches": [
+      {
+        "id": "EQ-09",
+        "expected": "no_plan",
+        "actual": "plan"
+      },
+      {
+        "id": "RE-04",
+        "expected": "no_plan",
+        "actual": "plan"
+      },
+      {
+        "id": "RE-07",
+        "expected": "no_plan",
+        "actual": "plan"
+      }
+    ]
+  },
+  "ai_arm": {
+    "provider_arm": "hybrid_mock",
+    "quality_evaluated": false,
+    "note": "mock provider: integration and fallback behaviour only \u2014 NOT AI quality",
+    "ai_used": 29,
+    "fallbacks": 10,
+    "fallback_reasons": {
+      "invalid_ids": 1,
+      "malformed_output": 1,
+      "no_key": 1,
+      "provider_error": 1,
+      "timeout": 1,
+      "validation_failed": 5
+    },
+    "injected_failures": 5,
+    "injected_failures_fell_back": 5,
+    "violations_after_ai_order": 0,
+    "ids_dropped_by_rules": 3
+  }
+}

@@ -27,7 +27,34 @@ MIN_MINUTES, MAX_MINUTES = 10, 90
 LEVEL_ALLOWS = {"beginner": {"beginner"}, "intermediate": {"beginner", "intermediate"}}
 USER_LEVELS = set(LEVEL_ALLOWS)
 WARM_UP_PATTERNS = {"mobility", "conditioning"}
-EQUIPMENT = {"bodyweight", "dumbbells", "bench", "mat"}
+EQUIPMENT = {
+    "bodyweight",
+    "dumbbells",
+    "bench",
+    "mat",
+    "kettlebells",
+    "barbell",
+    "bands",
+    "pull_up_bar",
+    "medicine_ball",
+    "exercise_ball",
+    "ez_curl_bar",
+    "foam_roller",
+    # #50: specific machines (photo recognition); each unlocks only its reviewed exercises
+    "lat_pulldown_machine",
+    "seated_row_machine",
+    "leg_press_machine",
+    "leg_extension_machine",
+    "leg_curl_machine",
+    "seated_leg_curl_machine",
+    "chest_press_machine",
+    "chest_fly_machine",
+    "shoulder_press_machine",
+    "arm_curl_machine",
+    "seated_dip_machine",
+    "dip_station",
+    "smith_machine",
+}
 TAGS = {
     "overhead",
     "jump",

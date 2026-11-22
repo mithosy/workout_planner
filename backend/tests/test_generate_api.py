@@ -21,6 +21,22 @@ def test_generate_returns_rule_compliant_plan(client: TestClient) -> None:
     assert body["explanation"]
 
 
+def test_generate_uses_the_imported_equipment(client: TestClient) -> None:
+    """#44: a location with kettlebells (or a barbell, or bands) gets those exercises planned."""
+    for item in ("kettlebells", "barbell", "bands"):
+        loc = _loc(client, [item, "bench", "mat"])
+        res = client.post(
+            "/api/workouts/generate",
+            json={"location_id": loc, "minutes": 45, "level": "intermediate", "seed": 3},
+        )
+        assert res.status_code == 200, res.text
+        body = res.json()
+        assert body["status"] == "plan" and body["validator"]["passed"] is True
+        chosen = body["plan"]["exercises"]
+        assert all(set(e["equipment"]) <= {item, "bench", "mat"} for e in chosen)
+        assert any(item in e["equipment"] for e in chosen), f"no {item} exercise was picked"
+
+
 def test_generate_no_plan_is_explicit(client: TestClient) -> None:
     loc = _loc(client, [])
     res = client.post(

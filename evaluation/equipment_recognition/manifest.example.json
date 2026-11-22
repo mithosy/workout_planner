@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "$comment": "Example labelled manifest for the live equipment-recognition evaluation (#50). Copy to manifest.json next to this file, put the photos under photos/ (git-ignored) and label them. file: path relative to this manifest. sha256: of the ORIGINAL file; leave null and run_live.py fills it in, later runs and score.py verify it. group: one id per PHYSICAL machine (every photo of the same machine, from any angle, shares it) so the tune/eval split never puts one machine on both sides; the manifest is rejected if a group has photos in both splits. split: tune (threshold choice, --threshold-sweep) or eval (reported numbers). equipment: canonical catalog ids (app.catalog.schema.Equipment values) of the SUPPORTED equipment visible in the photo; [] for a negative. unsupported_present: free text for equipment the catalog does not model (treadmill, cable crossover, dumbbell rack, ...), used to report false suggestions on such photos. notes: anything a reviewer should know (angle, lighting, occlusion).",
+  "images": [
+    {
+      "file": "photos/lat_pulldown_01_front.jpg",
+      "sha256": null,
+      "group": "lat-pulldown-gymA-1",
+      "split": "tune",
+      "equipment": ["lat_pulldown_machine"],
+      "unsupported_present": [],
+      "notes": "Front view, 2 m, daylight from the left."
+    },
+    {
+      "file": "photos/lat_pulldown_01_side_dim.jpg",
+      "sha256": null,
+      "group": "lat-pulldown-gymA-1",
+      "split": "tune",
+      "equipment": ["lat_pulldown_machine"],
+      "unsupported_present": ["cable crossover station"],
+      "notes": "Same machine as lat_pulldown_01_front.jpg, side view, dim evening light, crossover station behind."
+    },
+    {
+      "file": "photos/leg_curl_seated_02.jpg",
+      "sha256": null,
+      "group": "seated-leg-curl-gymA-2",
+      "split": "eval",
+      "equipment": ["seated_leg_curl_machine"],
+      "unsupported_present": [],
+      "notes": "Seated unit; the model's 'reg curl machine' label is ambiguous and must be clarified by the user."
+    },
+    {
+      "file": "photos/cardio_row_03.jpg",
+      "sha256": null,
+      "group": "cardio-row-gymA-3",
+      "split": "eval",
+      "equipment": [],
+      "unsupported_present": ["treadmill", "elliptical", "dumbbell rack"],
+      "notes": "Pure negative: nothing the catalog models; any suggestion here is a false suggestion."
+    }
+  ]
+}

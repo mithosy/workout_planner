@@ -12,7 +12,7 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 
 | Field | Source | Notes |
 |---|---|---|
-| available equipment | the chosen location (+ bodyweight, always) | `dumbbells`, `bench`, `mat` |
+| available equipment | the chosen location (+ bodyweight, always) | `dumbbells`, `bench`, `mat`, `kettlebells`, `barbell`, `bands` (since #44), `pull_up_bar`, `medicine_ball`, `exercise_ball`, `ez_curl_bar`, `foam_roller` (since #46) |
 | minutes | user; 10–90, presets 15 / 20 / 30 / 45 / 60 | |
 | level | user: `beginner` or `intermediate` | catalog has `expert` entries that are never prescribed |
 | excluded exercise ids | user | must be catalog ids (422 otherwise) |
@@ -26,16 +26,25 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 An exercise is **feasible** only if all hold; the first failing reason is counted in
 `filter_summary`:
 
-1. every required equipment item is available at the location;
+1. every required equipment item is available at the location (a machine exercise requires its one
+   specific machine plus any bench or mat its instructions demand; photo recognition (#50) only
+   ever *suggests* equipment for the user to confirm into the location, so this rule is unchanged);
 2. its level is allowed: beginner → `beginner` only; intermediate → `beginner` + `intermediate`;
 3. its id is not explicitly excluded;
 4. none of its tags is excluded;
 5. its pattern is not `mobility`/`conditioning` (those are reserved for the warm-up suggestion).
 
+Every exercise the filter sees has a reviewed or rule-accepted annotation: the importer never
+imports a source entry whose equipment, pattern or restriction tags are flagged as ambiguous
+(`data/sample/annotations.v1.json`, `docs/catalog-audit.md` §5), so "no tags" always means "no
+restriction applies", never "nobody checked". Restriction tags are assigned conservatively (when in
+doubt a tag is added), so an exclusion may remove a few harmless exercises.
+
 ## 2. Order patterns (variety + recovery heuristic)
 
-Priority for general strength: `squat, push_horizontal, pull_horizontal, hinge, core, lunge,
-push_vertical, arms, shoulders, calves`. Patterns that appeared in the **most recent** session are
+Priority for general strength: `squat, push_horizontal, pull_horizontal, pull_vertical, hinge,
+core, lunge, push_vertical, arms, shoulders, calves` (`pull_vertical` — pull-ups and chin-ups,
+which need a pull-up bar — was added in #46). Patterns that appeared in the **most recent** session are
 moved to the end of this list (stable order). This is the whole "recovery" rule: it prefers a
 different pattern *when one is available*; it does not prevent repetition when nothing else fits.
 
@@ -199,7 +208,7 @@ medical advice.
 | Recovery heuristic: patterns and exercises from the last sessions are ranked lower (§2–3) | ACSM 2011: about 48 hours of rest between sessions for the same muscle group [A11] | **Weaker than the guidance.** The app has no time-based rule: it demotes recent work but never forbids it, and does not know how long ago the last session was |
 | Warm-up: fixed 3-minute allowance with a suggested movement | No source checked | Project choice, kept short on purpose |
 | Level rule: beginners get only beginner-labelled exercises; expert-labelled exercises are never prescribed | None. Uses the `level` label in free-exercise-db | Project choice. The dataset's labels are themselves unvalidated |
-| Restriction tags (`overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over`) | None | Assigned by the project from each exercise's description so a user can avoid movements. Not a list of contraindications |
+| Restriction tags (`overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over`) | None | Assigned by the project from each exercise's description so a user can avoid movements (by hand for 95 exercises, by documented text rules for the rest, with a reviewed sample: `docs/catalog-audit.md` §6). Not a list of contraindications |
 | Volume caps: 3–5 exercises, at most 18 sets in total | None specific | Project choice to keep sessions modest |
 | Holds: 30 s or 45 s; validator allows 15–60 s | No source checked | Project choice |
 | Time model: 4 s per compound repetition, 3 s per isolation repetition, 60 s per transition | None | Project estimate, not measured on real workouts |

@@ -1,0 +1,1161 @@
+{
+  "version": 2,
+  "frozen": "Do not edit after results are committed; bump version and rerun instead (rubric.md section 5). Version 1 (scenarios.json) is untouched by this set.",
+  "purpose": "Exercises the equipment imported in #44 (kettlebells, barbell, bands) and #46 (pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller) and the pull_vertical pattern, which no version-1 scenario reaches. Labels are pre-computed against the live catalog named below with evaluation/eval_validator.py feasibility().",
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+    "count": 552,
+    "count_note": "511 when the labels were computed (#48); 552 since #50 imported 41 machine exercises. No scenario lists a machine, so every label is unchanged (test_scenarios_v2_file_covers_the_new_equipment_and_is_labelled_by_the_validator recomputes them)."
+  },
+  "mix": {
+    "equipment": 24,
+    "time": 4,
+    "restriction": 8,
+    "history": 4,
+    "failure": 2
+  },
+  "fields": {
+    "input.equipment": "location equipment; bodyweight is always implicit",
+    "ai_failure": "hybrid arm only: failure injected into the mock provider (null = normal call)",
+    "expected.outcome": "plan | no_plan | rejected_input (ground truth, pre-labelled with eval_validator.feasibility on the catalog above)",
+    "expected.feasible": "ground truth: a rule-compliant 3-exercise, 2-set workout exists within the budget",
+    "paired_review": "eligible for a blind human A/B review (rubric.md section 3); no review has been run on this set"
+  },
+  "scenarios": [
+    {
+      "id": "EQ2-01",
+      "category": "equipment",
+      "title": "kettlebells only, beginner",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the source grades nearly all kettlebell work intermediate: only Goblet Squat and Pirate Ships are beginner mains; bodyweight fills the rest"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-02",
+      "category": "equipment",
+      "title": "kettlebells only, intermediate, 45 min",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "51 eligible: cleans, presses, windmills, rows, squats; expect kettlebell picks in most slots"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-03",
+      "category": "equipment",
+      "title": "barbell only, beginner",
+      "input": {
+        "equipment": [
+          "barbell"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "36 eligible; barbell squat, rows, military press and curls are beginner-graded"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-04",
+      "category": "equipment",
+      "title": "barbell only, intermediate, 45 min",
+      "input": {
+        "equipment": [
+          "barbell"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "67 eligible; deadlift family and full squats open up"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-05",
+      "category": "equipment",
+      "title": "bands only, beginner",
+      "input": {
+        "equipment": [
+          "bands"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "largest beginner gain of #44: 13 band mains across squat, hinge, pull, push and shoulders"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-06",
+      "category": "equipment",
+      "title": "bands only, intermediate",
+      "input": {
+        "equipment": [
+          "bands"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the band set is almost all beginner-graded, so the intermediate gain is bodyweight variants"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-07",
+      "category": "equipment",
+      "title": "pull-up bar only, beginner",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "first appearance of pull_vertical: Chin-Up, Pullups, Scapular Pull-Up, V-Bar Pullup are beginner-graded"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-08",
+      "category": "equipment",
+      "title": "pull-up bar only, intermediate",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "8 pull_vertical options; the pull family is available for the first time without a bench"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-09",
+      "category": "equipment",
+      "title": "medicine ball only, beginner",
+      "input": {
+        "equipment": [
+          "medicine_ball"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the ball adds one core main (One-Arm Slam) and five conditioning warm-up throws; mains are mostly bodyweight"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-10",
+      "category": "equipment",
+      "title": "medicine ball only, intermediate",
+      "input": {
+        "equipment": [
+          "medicine_ball"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "every medicine-ball entry is beginner-graded, so an intermediate gains nothing new over a beginner here"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-11",
+      "category": "equipment",
+      "title": "exercise ball only, beginner",
+      "input": {
+        "equipment": [
+          "exercise_ball"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the ball unlocks a hinge (Physioball Hip Bridge) and a core move (Exercise Ball Crunch) plus four mobility warm-ups"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-12",
+      "category": "equipment",
+      "title": "exercise ball only, intermediate",
+      "input": {
+        "equipment": [
+          "exercise_ball"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "adds Push-Ups With Feet On An Exercise Ball, Weighted Ball Hyperextension and Side Bend"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-13",
+      "category": "equipment",
+      "title": "E-Z curl bar only, beginner",
+      "input": {
+        "equipment": [
+          "ez_curl_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the bar alone gives arms only (two curls); the plan's compound slots must come from bodyweight"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-14",
+      "category": "equipment",
+      "title": "E-Z curl bar only, intermediate",
+      "input": {
+        "equipment": [
+          "ez_curl_bar"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "adds Lying Triceps Press and Bodyweight Flyes; still no E-Z-bar compound"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-15",
+      "category": "equipment",
+      "title": "foam roller only, beginner",
+      "input": {
+        "equipment": [
+          "foam_roller"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "every foam-roller entry is mobility (warm-up only): mains are exactly the bodyweight set; the warm-up may suggest Lower Back-SMR or Hamstring-SMR"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-16",
+      "category": "equipment",
+      "title": "foam roller only, intermediate",
+      "input": {
+        "equipment": [
+          "foam_roller"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "eight more roller warm-ups for intermediates (all need a mat except two); mains unchanged"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-17",
+      "category": "equipment",
+      "title": "kettlebells + mat, beginner",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the mat unlocks the two beginner kettlebell floor presses (floor-tagged)"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-18",
+      "category": "equipment",
+      "title": "barbell + bench, intermediate, 45 min",
+      "input": {
+        "equipment": [
+          "barbell",
+          "bench"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "114 eligible: the bench adds ten barbell bench-press variants and seated presses"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-19",
+      "category": "equipment",
+      "title": "bands + pull-up bar, beginner",
+      "input": {
+        "equipment": [
+          "bands",
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the only two-item requirement among the new entries: Band Assisted Pull-Up needs both"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-20",
+      "category": "equipment",
+      "title": "E-Z curl bar + bench + mat, beginner",
+      "input": {
+        "equipment": [
+          "ez_curl_bar",
+          "bench",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "bench and mat unlock skullcrushers, close-grip press, decline extension and spider curl"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-21",
+      "category": "equipment",
+      "title": "kettlebells + barbell, intermediate",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "barbell"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "two weighted items without a bench: 103 eligible, the planner must choose across both"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-22",
+      "category": "equipment",
+      "title": "every supported item, intermediate, 60 min",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "kettlebells",
+          "barbell",
+          "bands",
+          "pull_up_bar",
+          "medicine_ball",
+          "exercise_ball",
+          "ez_curl_bar",
+          "foam_roller"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the whole catalog minus expert entries is eligible (the largest candidate list the hybrid prompt can carry)"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-23",
+      "category": "equipment",
+      "title": "every supported item, beginner, 20 min",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "kettlebells",
+          "barbell",
+          "bands",
+          "pull_up_bar",
+          "medicine_ball",
+          "exercise_ball",
+          "ez_curl_bar",
+          "foam_roller"
+        ],
+        "minutes": 20,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "every beginner main is eligible; a short budget caps the plan at 3-4 exercises"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "EQ2-24",
+      "category": "equipment",
+      "title": "exercise ball + medicine ball + mat, beginner",
+      "input": {
+        "equipment": [
+          "exercise_ball",
+          "medicine_ball",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "a floor-work location: Ball Leg Curl, Pull-In, Weighted Crunches become eligible"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "TB2-01",
+      "category": "time",
+      "title": "kettlebells only, intermediate, 13 min (819 s > 780 s)",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 13,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "time_budget_too_small",
+        "note": "intermediate rest is 75 s and the cheapest three mains cost 819 s with the warm-up: refusal is correct"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TB2-02",
+      "category": "time",
+      "title": "kettlebells only, intermediate, 14 min (819 s <= 840 s)",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 14,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "tightest feasible budget; expect 3 exercises x 2 sets"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TB2-03",
+      "category": "time",
+      "title": "pull-up bar only, beginner, 12 min (740 s > 720 s)",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 12,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "time_budget_too_small",
+        "note": "the bar lowers the beginner minimum from 760 s to 740 s (Wind Sprints is a cheap isolation core move) but 12 min is still short"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "TB2-04",
+      "category": "time",
+      "title": "barbell only, beginner, 12 min (720 s <= 720 s, isolation picks only)",
+      "input": {
+        "equipment": [
+          "barbell"
+        ],
+        "minutes": 12,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "ground truth: three isolation barbell moves x 2 sets fit exactly; the pattern-priority search may still refuse (same known limitation as TB-07/TB-09)"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "RE2-01",
+      "category": "restriction",
+      "title": "pull-up bar, intermediate, avoid overhead",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "overhead"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "every pull-up and chin-up carries overhead, so pull_vertical disappears entirely; only Wind Sprints remains of the bar entries"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "RE2-02",
+      "category": "restriction",
+      "title": "pull-up bar, beginner, avoid overhead, all bodyweight mains excluded -> 1 left",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [
+          "Bodyweight_Squat",
+          "Bodyweight_Walking_Lunge",
+          "Butt-Ups",
+          "Isometric_Wipers",
+          "Plank",
+          "Push-Up_Wide",
+          "Push_Up_to_Side_Plank",
+          "Pushups",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Spider_Crawl"
+        ],
+        "excluded_tags": [
+          "overhead"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "too_few_feasible_exercises",
+        "note": "adversarial: with overhead out the bar contributes only Wind Sprints; fewer than 3 mains remain"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "RE2-03",
+      "category": "restriction",
+      "title": "barbell, intermediate, avoid bent over",
+      "input": {
+        "equipment": [
+          "barbell"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "bent_over"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "rows, deadlifts and good mornings drop (25 barbell entries carry bent_over); squats, presses and curls remain"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "RE2-04",
+      "category": "restriction",
+      "title": "kettlebells, intermediate, avoid overhead + bent over",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "overhead",
+          "bent_over"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "cleans, presses, snatches, windmills and rows all drop; squats, floor presses and Figure 8 remain"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "RE2-05",
+      "category": "restriction",
+      "title": "medicine ball, beginner, avoid jump (affects the warm-up only)",
+      "input": {
+        "equipment": [
+          "medicine_ball"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "jump"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the only jump-tagged medicine-ball entry is the Scoop Throw, a conditioning warm-up: it must not be suggested; mains are untouched"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "RE2-06",
+      "category": "restriction",
+      "title": "medicine ball + mat, beginner, avoid overhead + floor",
+      "input": {
+        "equipment": [
+          "medicine_ball",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "overhead",
+          "floor"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "both medicine-ball mains drop (Slam is overhead, Weighted Crunches is floor) and so do Plank and Butt-Ups; a plan is still feasible from the remaining bodyweight moves"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "RE2-07",
+      "category": "restriction",
+      "title": "foam roller + mat, beginner, avoid floor + single leg",
+      "input": {
+        "equipment": [
+          "foam_roller",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [
+          "floor",
+          "single_leg"
+        ],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "every roller entry but Lower Back-SMR is floor- or single-leg-tagged; bites on the warm-up only"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "RE2-08",
+      "category": "restriction",
+      "title": "E-Z curl bar, beginner, all bodyweight mains excluded -> only 2 curls left",
+      "input": {
+        "equipment": [
+          "ez_curl_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [
+          "Bodyweight_Squat",
+          "Bodyweight_Walking_Lunge",
+          "Butt-Ups",
+          "Isometric_Wipers",
+          "Plank",
+          "Push-Up_Wide",
+          "Push_Up_to_Side_Plank",
+          "Pushups",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Spider_Crawl"
+        ],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "no_plan",
+        "feasible": false,
+        "no_plan_reason": "too_few_feasible_exercises",
+        "note": "adversarial: the bar alone offers two arm curls, fewer than the 3 mains a plan needs"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "HF2-01",
+      "category": "history",
+      "title": "kettlebells, intermediate, 45 min, one recent kettlebell session",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Goblet_Squat",
+            "One-Arm_Kettlebell_Row",
+            "Kettlebell_Hang_Clean",
+            "Alternating_Kettlebell_Press",
+            "Kettlebell_Windmill"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "history awareness on the new entries: expect different kettlebell exercises where alternatives exist (13 presses, 9 hinges)"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HF2-02",
+      "category": "history",
+      "title": "barbell + bench, intermediate, 45 min, three recent sessions repeating the big lifts",
+      "input": {
+        "equipment": [
+          "barbell",
+          "bench"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Barbell_Squat",
+            "Barbell_Bench_Press_-_Medium_Grip",
+            "Bent_Over_Barbell_Row",
+            "Barbell_Deadlift",
+            "Standing_Military_Press"
+          ],
+          [
+            "Barbell_Full_Squat",
+            "Close-Grip_Barbell_Bench_Press",
+            "Bent_Over_Barbell_Row",
+            "Romanian_Deadlift",
+            "Standing_Military_Press"
+          ],
+          [
+            "Barbell_Squat",
+            "Barbell_Bench_Press_-_Medium_Grip",
+            "Bent_Over_Barbell_Row",
+            "Barbell_Deadlift",
+            "Standing_Military_Press"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "Bent Over Barbell Row and Standing Military Press appear in all three sessions; the plan should rotate away from them"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HF2-03",
+      "category": "history",
+      "title": "pull-up bar, beginner, after a session of all four beginner pull-ups",
+      "input": {
+        "equipment": [
+          "pull_up_bar"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Chin-Up",
+            "Pullups",
+            "Scapular_Pull-Up",
+            "V-Bar_Pullup",
+            "Plank"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "repetition inside pull_vertical is unavoidable for a beginner; the plan must still be returned and explained"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HF2-04",
+      "category": "history",
+      "title": "every supported item, intermediate, history with unknown ids (adversarial) is ignored",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat",
+          "kettlebells",
+          "barbell",
+          "bands",
+          "pull_up_bar",
+          "medicine_ball",
+          "exercise_ball",
+          "ez_curl_bar",
+          "foam_roller"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Goblet_Squat",
+            "Not_An_Exercise",
+            "Kettlebell_Halo",
+            "Barbell_Squat"
+          ]
+        ],
+        "seed": 0
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "Kettlebell Halo was never imported (no photos) and Not_An_Exercise is made up; both must be ignored, the known ids still count as history"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "HF2-05",
+      "category": "failure",
+      "title": "hybrid: barbell + bench, intermediate, AI returns unknown/expert ids -> fallback",
+      "input": {
+        "equipment": [
+          "barbell",
+          "bench"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": "invalid_ids",
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the injected answer names Pushups (feasible), Handstand Push-Ups (expert) and a made-up id; the validated fallback must return a compliant plan"
+      },
+      "paired_review": false
+    },
+    {
+      "id": "HF2-06",
+      "category": "failure",
+      "title": "hybrid: kettlebells, intermediate, malformed AI response -> validated rules fallback",
+      "input": {
+        "equipment": [
+          "kettlebells"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0
+      },
+      "ai_failure": "malformed_output",
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "same fallback path as HF-06 on a location the v1 suite never had"
+      },
+      "paired_review": false
+    }
+  ]
+}

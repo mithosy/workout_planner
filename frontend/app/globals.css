@@ -2769,6 +2769,197 @@ input[type="number"] {
   cursor: not-allowed;
 }
 
+/* ---- Identify equipment from photo (issue #50) ---- */
+.photo-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px 10px;
+}
+.photo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.photo-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.photo-panel {
+  /* grows with the photo and its results up to the sheet's own cap, then scrolls */
+  flex: 1 1 auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+.photo-panel > * {
+  flex-shrink: 0; /* the panel scrolls; its photo must not be squeezed to nothing */
+}
+.photo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.photo-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+.photo-head h3 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.photo-panel .small {
+  margin: 0;
+}
+.photo-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-style: dashed;
+}
+.photo-pick svg {
+  width: 20px;
+  height: 20px;
+}
+.photo-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-pick.is-busy {
+  opacity: 0.6;
+}
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+  object-fit: contain;
+}
+.photo-boxes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.photo-boxes rect {
+  fill: rgba(32, 91, 64, 0.12);
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+.photo-boxes text {
+  fill: var(--on-accent);
+  font: 600 16px/1 system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: var(--accent);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.photo-boxes .box-ambiguous rect {
+  stroke-dasharray: 8 6;
+}
+.photo-boxes .box-unsupported rect,
+.photo-boxes .box-unknown rect {
+  fill: transparent;
+  stroke: var(--muted);
+}
+.photo-boxes .box-unsupported text,
+.photo-boxes .box-unknown text {
+  stroke: var(--muted);
+}
+.rec-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rec-row {
+  min-height: 52px;
+  padding: 6px 14px;
+}
+.rec-row > span:first-child {
+  min-width: 0;
+}
+.rec-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rec-text small {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.rec-ambiguous {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 10px 12px 12px;
+  border: 1px dashed var(--accent);
+  border-radius: 14px;
+}
+.rec-ambiguous legend {
+  padding: 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.rec-skip {
+  color: var(--muted);
+  font-weight: 500;
+}
+.rec-note {
+  padding: 0 2px;
+}
+.rec-empty {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  font-weight: 500;
+}
+.rec-notes {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+.rec-notes li + li {
+  margin-top: 2px;
+}
+.rec-actions {
+  display: flex;
+  gap: 8px;
+}
+.rec-actions .btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.rec-actions .btn svg {
+  width: 18px;
+  height: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

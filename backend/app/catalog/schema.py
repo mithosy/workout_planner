@@ -4,7 +4,9 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-CATALOG_MIN, CATALOG_MAX = 30, 60  # brief §3: small validated subset
+# brief §3 suggested 30-60 and #44 raised the cap to 100; #46 removed the upper bound: every
+# suitable source exercise is imported. The minimum only guards against a truncated file.
+CATALOG_MIN = 30
 
 
 class Equipment(StrEnum):
@@ -12,6 +14,32 @@ class Equipment(StrEnum):
     dumbbells = "dumbbells"
     bench = "bench"
     mat = "mat"
+    kettlebells = "kettlebells"  # #44: one or two kettlebells
+    barbell = (
+        "barbell"  # #44: a bar with plates (and a rack where the source starts at the shoulders)
+    )
+    bands = "bands"  # #44: resistance bands (some entries anchor them to a post or bench)
+    pull_up_bar = "pull_up_bar"  # #46: a bar to hang from (doorway bar, rack, playground)
+    medicine_ball = "medicine_ball"  # #46
+    exercise_ball = "exercise_ball"  # #46: stability / swiss ball
+    ez_curl_bar = "ez_curl_bar"  # #46: an E-Z curl bar with plates
+    foam_roller = "foam_roller"  # #46: self-myofascial release (mobility entries only)
+    # #50: specific machines, one per class the photo-recognition model can see. Each unlocks
+    # only the hand-reviewed exercises performed on exactly that machine; the generic "cable"
+    # and "machine" buckets of the source stay unimported (a station is many machines).
+    lat_pulldown_machine = "lat_pulldown_machine"  # seated pulldown station with a knee pad
+    seated_row_machine = "seated_row_machine"  # low-pulley seated row with a foot platform
+    leg_press_machine = "leg_press_machine"
+    leg_extension_machine = "leg_extension_machine"
+    leg_curl_machine = "leg_curl_machine"  # lying (face-down) leg curl
+    seated_leg_curl_machine = "seated_leg_curl_machine"
+    chest_press_machine = "chest_press_machine"  # seated chest press (lever or stack)
+    chest_fly_machine = "chest_fly_machine"  # pec deck
+    shoulder_press_machine = "shoulder_press_machine"
+    arm_curl_machine = "arm_curl_machine"  # biceps curl machine, incl. the preacher type
+    seated_dip_machine = "seated_dip_machine"  # weight-stack dip / triceps press machine
+    dip_station = "dip_station"  # parallel bars, a chin/dip tower or an assisted dip machine
+    smith_machine = "smith_machine"  # a bar on rails; not a free barbell
 
 
 class Level(StrEnum):
@@ -27,6 +55,7 @@ class Pattern(StrEnum):
     push_horizontal = "push_horizontal"
     push_vertical = "push_vertical"
     pull_horizontal = "pull_horizontal"
+    pull_vertical = "pull_vertical"  # #46: pull-ups, chin-ups (needs a pull-up bar)
     core = "core"
     arms = "arms"
     shoulders = "shoulders"
@@ -115,8 +144,8 @@ class Catalog(BaseModel):
             raise ValueError("duplicate exercise ids")
         if ids != sorted(ids):
             raise ValueError("exercises must be sorted by id for reproducible diffs")
-        if not CATALOG_MIN <= len(ids) <= CATALOG_MAX:
-            raise ValueError(f"catalog must contain {CATALOG_MIN}-{CATALOG_MAX} exercises")
+        if len(ids) < CATALOG_MIN:
+            raise ValueError(f"catalog must contain at least {CATALOG_MIN} exercises")
         if self.provenance.count != len(ids):
             raise ValueError("provenance.count does not match")
         return self

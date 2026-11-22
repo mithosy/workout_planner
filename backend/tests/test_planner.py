@@ -1,5 +1,6 @@
 import itertools
 import json
+from pathlib import Path
 
 import pytest
 
@@ -10,7 +11,12 @@ from app.planner.engine import generate, order_patterns
 from app.planner.models import PlannerInput
 from app.planner.validator import validate_plan
 
-CATALOG = load_catalog()
+# The planner is pure; these tests pin its behaviour on the 57-exercise catalog the rules were
+# designed and evaluated with (evaluation/fixtures/catalog-v1.json), so that the catalog growing
+# (#44, #46) cannot change what "only three bodyweight exercises exist" means below. The live
+# catalog is covered by test_live_catalog_bodyweight_beginner_has_alternatives and the API tests.
+V1_CATALOG = Path(__file__).resolve().parents[2] / "evaluation" / "fixtures" / "catalog-v1.json"
+CATALOG = load_catalog(V1_CATALOG)
 BY_ID = CATALOG.by_id()
 BW = {Equipment.bodyweight}
 ALL = {Equipment.bodyweight, Equipment.dumbbells, Equipment.bench, Equipment.mat}
@@ -169,6 +175,26 @@ def test_recovery_heuristic_still_plans_when_no_alternative() -> None:
     second = gen(available_equipment=BW, minutes=20, recent_sessions=[ids])
     assert second.status == "plan"  # only three feasible exercises exist; repeating is allowed
     assert all("lower priority" in e.reason for e in second.plan.exercises)
+
+
+def test_live_catalog_bodyweight_beginner_has_alternatives() -> None:
+    """#46: with the expanded catalog a bodyweight beginner is no longer stuck with three moves;
+    the recovery heuristic can now pick different exercises after a session."""
+    live = load_catalog()
+    first = generate(live, PlannerInput(available_equipment=BW, minutes=30, level=Level.beginner))
+    assert first.status == "plan" and first.filter_summary.feasible >= 8
+    ids = [e.exercise_id for e in first.plan.exercises]
+    second = generate(
+        live,
+        PlannerInput(
+            available_equipment=BW, minutes=30, level=Level.beginner, recent_sessions=[ids]
+        ),
+    )
+    assert second.status == "plan"
+    repeated = set(ids) & {e.exercise_id for e in second.plan.exercises}
+    # pattern coverage still wins over novelty: the only bodyweight squat and lunge may repeat,
+    # but the push and core slots now have alternatives and must change
+    assert len(repeated) <= 2 and repeated <= {"Bodyweight_Squat", "Bodyweight_Walking_Lunge"}
 
 
 def test_pattern_order_moves_recent_patterns_last() -> None:
