@@ -495,11 +495,12 @@ def test_every_machine_exercise_needs_exactly_one_machine_and_each_machine_unloc
     machine_exercises = [
         ex for ex in catalog.exercises if {e.value for e in ex.equipment} & MACHINES
     ]
-    assert len(machine_exercises) == 41
+    assert len(machine_exercises) == 41 + 8  # #53 added eight more entries on the #50 machines
     for ex in machine_exercises:
         items = {e.value for e in ex.equipment}
         assert len(items & MACHINES) == 1, ex.id
-        assert items - MACHINES <= {"bench", "mat"}, ex.id  # support items only
+        # support items only, plus the plate the Smith calf raise stands on (#53)
+        assert items - MACHINES <= {"bench", "mat", "weight_plate"}, ex.id
     for item in MACHINES:
         assert any(item in {e.value for e in ex.equipment} for ex in catalog.exercises), item
 
@@ -515,6 +516,8 @@ def test_confirming_one_machine_unlocks_only_its_reviewed_exercises() -> None:
         "Underhand_Cable_Pulldowns",
         "V-Bar_Pulldown",
         "Wide-Grip_Lat_Pulldown",
+        "Straight-Arm_Pulldown",  # #53: performed at the pulldown machine's top pulley
+        "Wide-Grip_Pulldown_Behind_The_Neck",  # #53
     }
     pulldowns = [ex for ex in load_catalog().exercises if ex.id in lat]
     assert all({e.value for e in ex.equipment} == {"lat_pulldown_machine"} for ex in pulldowns)
@@ -522,7 +525,7 @@ def test_confirming_one_machine_unlocks_only_its_reviewed_exercises() -> None:
         "intermediate", {"bench"}
     )
     assert "Smith_Machine_Squat" in smith and "Barbell_Full_Squat" not in smith
-    assert all(ex.startswith(("Smith", "Decline_Smith")) for ex in smith)
+    assert all(ex.startswith(("Smith", "Decline_Smith", "Lunge_Sprint")) for ex in smith)
     # the ambiguity is real: the two leg curl machines unlock different exercises
     lying = _feasible("beginner", {"leg_curl_machine"}) - _feasible("beginner", set())
     seated = _feasible("beginner", {"seated_leg_curl_machine"}) - _feasible("beginner", set())

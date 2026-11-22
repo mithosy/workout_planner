@@ -80,18 +80,18 @@
             "duration": 0,
             "catalog": 0
           },
-          "mean_eligible": 86.0513,
-          "min_eligible": 7,
-          "mean_eligible_share": 0.1559,
+          "mean_eligible": 91.2564,
+          "min_eligible": 9,
+          "mean_eligible_share": 0.1222,
           "scenarios_with_all_five_families": 20,
-          "mean_distinct_patterns": 4.0556,
-          "mean_families_covered": 3.5833,
-          "plans_covering_all_available_families": 23,
+          "mean_distinct_patterns": 4.2778,
+          "mean_families_covered": 3.5556,
+          "plans_covering_all_available_families": 22,
           "plans_within_budget": 36,
-          "mean_budget_utilisation": 0.865,
-          "variety_mean_consecutive_overlap": 0.2056,
-          "variety_identical_consecutive": 3,
-          "variety_mean_distinct_share": 0.7604
+          "mean_budget_utilisation": 0.8611,
+          "variety_mean_consecutive_overlap": 0.1543,
+          "variety_identical_consecutive": 2,
+          "variety_mean_distinct_share": 0.8003
         },
         "hybrid_mock": {
           "plans": 36,
@@ -107,21 +107,21 @@
             "duration": 0,
             "catalog": 0
           },
-          "mean_eligible": 86.0513,
-          "min_eligible": 7,
-          "mean_eligible_share": 0.1559,
+          "mean_eligible": 91.2564,
+          "min_eligible": 9,
+          "mean_eligible_share": 0.1222,
           "scenarios_with_all_five_families": 20,
-          "mean_distinct_patterns": 2.4167,
-          "mean_families_covered": 1.9444,
-          "plans_covering_all_available_families": 2,
+          "mean_distinct_patterns": 2.4444,
+          "mean_families_covered": 1.9167,
+          "plans_covering_all_available_families": 1,
           "plans_within_budget": 36,
-          "mean_budget_utilisation": 0.8526,
-          "variety_mean_consecutive_overlap": 0.8611,
-          "variety_identical_consecutive": 31,
-          "variety_mean_distinct_share": 0.3528
+          "mean_budget_utilisation": 0.8518,
+          "variety_mean_consecutive_overlap": 0.8395,
+          "variety_identical_consecutive": 30,
+          "variety_mean_distinct_share": 0.3667
         }
       },
-      "catalog_size": 552
+      "catalog_size": 747
     }
   },
   "annotation_review_sample": {

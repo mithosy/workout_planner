@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "scenarios_file": "evaluation/scenarios.v3.json",
+  "scenarios_version": 3,
+  "scenarios": 61,
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "size": 747
+  },
+  "note": "Third scenario set (#53): the version-2 scenarios relabelled on the committed 747-exercise catalog (two labels flip: two bodyweight neck isometrics are beginner mains) plus locations with the #53 gear (cable stations, suspension trainer, strongman and conditioning kit, the new machines, neck work), run on the live catalog. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and is machine-dependent.",
+  "arms": {
+    "rules": {
+      "plans": 59,
+      "no_plans": 2,
+      "feasible_per_ground_truth": 59,
+      "expected_outcome_match": 61,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 52.0164,
+      "min_eligible": 3,
+      "mean_eligible_share": 0.0696,
+      "scenarios_with_all_five_families": 29,
+      "mean_distinct_patterns": 4.339,
+      "mean_families_covered": 3.4746,
+      "plans_covering_all_available_families": 36,
+      "plans_within_budget": 59,
+      "mean_budget_utilisation": 0.8759,
+      "variety_mean_consecutive_overlap": 0.1828,
+      "variety_identical_consecutive": 5,
+      "variety_mean_distinct_share": 0.7407,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    },
+    "hybrid_mock": {
+      "plans": 59,
+      "no_plans": 2,
+      "feasible_per_ground_truth": 59,
+      "expected_outcome_match": 61,
+      "violations_total": 0,
+      "violations_by_rule": {
+        "equipment": 0,
+        "experience": 0,
+        "restrictions": 0,
+        "volume": 0,
+        "duration": 0,
+        "catalog": 0
+      },
+      "mean_eligible": 52.0164,
+      "min_eligible": 3,
+      "mean_eligible_share": 0.0696,
+      "scenarios_with_all_five_families": 29,
+      "mean_distinct_patterns": 2.8644,
+      "mean_families_covered": 2.1525,
+      "plans_covering_all_available_families": 1,
+      "plans_within_budget": 59,
+      "mean_budget_utilisation": 0.8651,
+      "variety_mean_consecutive_overlap": 0.9435,
+      "variety_identical_consecutive": 55,
+      "variety_mean_distinct_share": 0.2874,
+      "expected_outcome_mismatches": [],
+      "label_disagreements": [],
+      "incorrect_no_plans": []
+    }
+  }
+}

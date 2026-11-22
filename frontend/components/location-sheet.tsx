@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ApiError,
+  CONDITIONING_EQUIPMENT,
   MACHINE_EQUIPMENT,
   SELECTABLE_EQUIPMENT,
   type CatalogExercise,
@@ -102,7 +103,10 @@ export function LocationSheet(props: Props) {
       };
     },
   );
-  const kit = known.filter((row) => !MACHINE_EQUIPMENT.includes(row.item));
+  const kit = known.filter(
+    (row) => !MACHINE_EQUIPMENT.includes(row.item) && !CONDITIONING_EQUIPMENT.includes(row.item),
+  );
+  const conditioning = known.filter((row) => CONDITIONING_EQUIPMENT.includes(row.item));
   const machines = known.filter((row) => MACHINE_EQUIPMENT.includes(row.item));
   const pending = PENDING_EQUIPMENT.filter(matches);
   const title = mode === "add" ? "Add a location" : "Edit location";
@@ -267,7 +271,30 @@ export function LocationSheet(props: Props) {
                 <span className="eq-gain">+{gain} exercises</span>
               </label>
             ))}
+            {conditioning.length > 0 && (
+              <span className="overline">Conditioning and strongman kit</span>
+            )}
+            {conditioning.map(({ item, label, on, gain }) => (
+              <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
+                <span>
+                  <input
+                    id={`eq-${item}`}
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => toggle(item)}
+                  />
+                  {label}
+                </span>
+                <span className="eq-gain">+{gain} exercises</span>
+              </label>
+            ))}
             {machines.length > 0 && <span className="overline">Machines</span>}
+            {machines.length > 0 && (
+              <p className="muted small">
+                A cable crossover station has two pulleys; tick &ldquo;Cable station&rdquo; too so
+                the one-pulley exercises count.
+              </p>
+            )}
             {machines.map(({ item, label, on, gain }) => (
               <label key={item} htmlFor={`eq-${item}`} className={`eq-row ${on ? "is-on" : ""}`}>
                 <span>

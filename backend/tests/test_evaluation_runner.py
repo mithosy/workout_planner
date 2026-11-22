@@ -251,6 +251,92 @@ def test_scenarios_v2_file_covers_the_new_equipment_and_is_labelled_by_the_valid
             assert eid in catalog, (x["id"], eid)
 
 
+def test_scenarios_v3_file_relabels_v2_and_covers_the_53_gear() -> None:
+    """#53: version 3 = the version-2 scenarios relabelled on the live catalog plus the new gear;
+    every label is the independent validator's answer on the catalog the file names."""
+    import eval_validator as ev
+
+    v2 = json.loads((ROOT / "evaluation" / "scenarios.v2.json").read_text())
+    doc = json.loads((ROOT / "evaluation" / "scenarios.v3.json").read_text())
+    assert doc["version"] == 3 and doc["catalog"]["file"] == "data/sample/exercises.json"
+    s = doc["scenarios"]
+    assert len({x["id"] for x in s}) == len(s) == len(v2["scenarios"]) + 19
+    carried = {x["id"]: x for x in s if x["id"] in {y["id"] for y in v2["scenarios"]}}
+    assert len(carried) == len(v2["scenarios"])
+    flipped = {
+        y["id"]
+        for y in v2["scenarios"]
+        if carried[y["id"]]["expected"]["outcome"] != y["expected"]["outcome"]
+    }
+    assert flipped == {"TB2-03", "RE2-08"}  # the two bodyweight neck isometrics, docs/evaluation.md
+    for y in v2["scenarios"]:
+        assert carried[y["id"]]["input"] == y["input"], y["id"]  # inputs are never edited
+    gear = {e for x in s for e in x["input"]["equipment"]}
+    assert {
+        "cable_station",
+        "cable_crossover_station",
+        "suspension_trainer",
+        "sled",
+        "plyo_box",
+        "cones",
+        "hack_squat_machine",
+        "glute_ham_developer",
+        "neck_harness",
+        "weight_plate",
+    } <= gear
+    assert doc["mix"] == {
+        c: sum(1 for x in s if x["category"] == c) for c in dict.fromkeys(x["category"] for x in s)
+    }
+    catalog = ev.load_catalog(ROOT / doc["catalog"]["file"])
+    assert len(catalog) == doc["catalog"]["count"] == 747
+    for x in s:
+        truth = ev.feasibility(catalog, x["input"])
+        assert x["expected"]["feasible"] == truth["feasible"], x["id"]
+        assert x["expected"]["outcome"] == ("plan" if truth["feasible"] else "no_plan"), x["id"]
+        assert x["expected"]["note"].strip(), x["id"]
+        for eid in x["input"]["excluded_exercise_ids"]:
+            assert eid in catalog, (x["id"], eid)
+        for session in x["input"]["recent_sessions"]:
+            assert session, x["id"]  # never empty; HF2-04 keeps its made-up ids on purpose
+
+
+def test_scenarios_v3_run_is_deterministic_with_zero_violations_and_one_neck_at_most(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.delenv("AWP_AI_API_KEY", raising=False)
+    mod = _runner()
+    a = mod.run_scenario_set(tmp_path / "a", mod.SCENARIOS_V3_LABEL)
+    mod.run_scenario_set(tmp_path / "b", mod.SCENARIOS_V3_LABEL)
+    assert a["scenarios_version"] == 3 and a["catalog"]["size"] == 747
+    catalog = json.loads((ROOT / "data" / "sample" / "exercises.json").read_text())["exercises"]
+    pattern = {e["id"]: e["pattern"] for e in catalog}
+    for arm in ("rules", "hybrid_mock"):
+        row = a["arms"][arm]
+        assert row["violations_total"] == 0 and row["plans"] + row["no_plans"] == a["scenarios"]
+        assert row["label_disagreements"] == [] and row["incorrect_no_plans"] == []
+        for name in mod.V2_COMPARED_FILES:
+            assert (tmp_path / "a" / arm / name).read_bytes() == (
+                tmp_path / "b" / arm / name
+            ).read_bytes(), name
+    records = json.loads((tmp_path / "a" / "rules" / "per_scenario.json").read_text())
+    by_id = {r["id"]: r for r in records}
+    assert not any(r.get("no_plan_reason") == "internal_validation_failed" for r in records)
+    for r in records:  # at most one neck exercise, and never before the rest
+        if r["outcome"] != "plan":
+            continue
+        ids = [e["exercise_id"] for e in r["plan"]["exercises"]]
+        necks = [i for i in ids if pattern[i] == "neck"]
+        assert len(necks) <= 1, (r["id"], ids)
+        assert not necks or ids[-1] == necks[0], (r["id"], ids)
+    # RE2-08 (relabelled): two curls plus one bodyweight neck isometric, the neck closing the plan
+    ids = [e["exercise_id"] for e in by_id["RE2-08"]["plan"]["exercises"]]
+    assert len(ids) == 3 and pattern[ids[-1]] == "neck" and pattern[ids[0]] == "arms", ids
+    # a location with five other patterns never spends a slot on the neck
+    for sid in ("EQ3-10", "EQ3-11", "HF3-02"):
+        ids = [e["exercise_id"] for e in by_id[sid]["plan"]["exercises"]]
+        assert not any(pattern[i] == "neck" for i in ids), (sid, ids)
+
+
 def test_scenarios_v2_run_is_deterministic_with_zero_violations(
     tmp_path: Path, monkeypatch
 ) -> None:
@@ -258,7 +344,7 @@ def test_scenarios_v2_run_is_deterministic_with_zero_violations(
     mod = _runner()
     a = mod.run_scenarios_v2(tmp_path / "a")
     mod.run_scenarios_v2(tmp_path / "b")
-    assert a["scenarios_version"] == 2 and a["catalog"]["size"] > 400
+    assert a["scenarios_version"] == 2 and a["catalog"]["size"] == 552  # pinned since #53
     n = a["scenarios"]
     for arm in ("rules", "hybrid_mock"):
         row = a["arms"][arm]

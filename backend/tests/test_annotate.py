@@ -81,7 +81,15 @@ def test_equipment_source_value_text_items_and_unsupported_implements() -> None:
     _, _, flags = propose_equipment(
         _ex("Squat with Chains", ["Hang chains from the bar."], equipment="barbell")
     )
-    assert any("Chains" in f for f in flags)
+    assert any("Chains" in f and "reviewed" in f for f in flags)
+    # #53: a known implement that only a reviewed entry may require is flagged, not proposed
+    eq, _, flags = propose_equipment(
+        _ex("Push", ["Push the sled across the turf."], equipment="other")
+    )
+    assert eq == [] and "implement needs a reviewed annotation: sled" in flags
+    # … but a box that a bench already serves is not a plyo box
+    eq, _, flags = propose_equipment(_ex("Box Step-Up", ["Step up onto the box, then down."]))
+    assert eq == [Equipment.bench] and not flags
     _, _, flags = propose_equipment(
         _ex("Cable Row", ["Sit at the cable station."], equipment="cable")
     )
@@ -143,8 +151,10 @@ def test_pattern_rules_resolve_or_flag() -> None:
     assert pattern is None and flags and flags[0].startswith("several patterns match")
     pattern, _, flags = propose_pattern(_ex("Mystery Move", [], primaryMuscles=["glutes"]))
     assert pattern is None and flags == ["no pattern rule matched"]
-    pattern, _, flags = propose_pattern(_ex("Neck Curl", [], primaryMuscles=["neck"]))
-    assert pattern is None and "neck" in flags[0]
+    # #53: neck strength work is its own accessory pattern; a neck stretch stays mobility
+    assert propose_pattern(_ex("Neck Curl", [], primaryMuscles=["neck"]))[0] == Pattern.neck
+    stretch = _ex("Side Neck Stretch", [], primaryMuscles=["neck"], category="stretching")
+    assert propose_pattern(stretch)[0] == Pattern.mobility
 
 
 # ---- tags ----
@@ -258,12 +268,16 @@ def test_rules_reproduce_most_reviewed_entries_on_the_real_source(tmp_path) -> N
     catalog = json.loads(CATALOG_FILE.read_text())["exercises"]
     doc = json.loads(ANNOTATIONS_FILE.read_text())
     # #50: the machine entries are reviewed *because* the rules cannot propose a machine (cable
-    # and machine sources are always flagged), so they are left out of this agreement measure
+    # and machine sources are always flagged), so they are left out of this agreement measure;
+    # so are the #53 entries (source "reviewed:#53"), which the rules flagged by design
     reviewed = {
         sid
         for sid, e in doc["entries"].items()
-        if e["status"] == "reviewed" and not set(e["equipment"]) & {m.value for m in MACHINE_ITEMS}
+        if e["status"] == "reviewed"
+        and e["source"] == "reviewed"
+        and not set(e["equipment"]) & {m.value for m in MACHINE_ITEMS}
     }
+    assert sum(1 for e in doc["entries"].values() if e["source"] == "reviewed:#53") == 195
     source_equipment = {
         "dumbbells": "dumbbell",
         "kettlebells": "kettlebells",

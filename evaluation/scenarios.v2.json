@@ -3,10 +3,10 @@
   "frozen": "Do not edit after results are committed; bump version and rerun instead (rubric.md section 5). Version 1 (scenarios.json) is untouched by this set.",
   "purpose": "Exercises the equipment imported in #44 (kettlebells, barbell, bands) and #46 (pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller) and the pull_vertical pattern, which no version-1 scenario reaches. Labels are pre-computed against the live catalog named below with evaluation/eval_validator.py feasibility().",
   "catalog": {
-    "file": "data/sample/exercises.json",
+    "file": "evaluation/fixtures/catalog-v2.json",
     "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
     "count": 552,
-    "count_note": "511 when the labels were computed (#48); 552 since #50 imported 41 machine exercises. No scenario lists a machine, so every label is unchanged (test_scenarios_v2_file_covers_the_new_equipment_and_is_labelled_by_the_validator recomputes them)."
+    "count_note": "Labels were computed on the 511-exercise catalog (#48) and are unchanged on the 552-exercise one (#50). #53 (747 exercises) flips two labels (TB2-03, RE2-08: two bodyweight neck isometrics are now beginner mains), so per the freeze rule this set is pinned to a frozen copy of the 552-exercise catalog and version 3 (scenarios.v3.json) carries the relabelled set."
   },
   "mix": {
     "equipment": 24,

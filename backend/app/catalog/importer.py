@@ -28,7 +28,13 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from app.catalog.annotate import ANNOTATIONS_FILE, MACHINE_ITEMS, SOURCE_EQUIPMENT, TEXT_ITEMS
+from app.catalog.annotate import (
+    ANNOTATIONS_FILE,
+    MACHINE_ITEMS,
+    REVIEWED_ONLY_ITEMS,
+    SOURCE_EQUIPMENT,
+    TEXT_ITEMS,
+)
 from app.catalog.schema import Catalog, CatalogExercise, Equipment, Provenance
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -74,6 +80,8 @@ def imported_entries(annotations: dict) -> dict[str, dict]:
 def _named_in(item: Equipment, text: str) -> bool:
     if item in MACHINE_ITEMS:  # #50: the specific machines have their own word list
         return re.search(MACHINE_ITEMS[item], text, re.I) is not None
+    if item in REVIEWED_ONLY_ITEMS:  # #53: so do the reviewed-only implements
+        return re.search(REVIEWED_ONLY_ITEMS[item], text, re.I) is not None
     return any(i == item and re.search(pat, text, re.I) for i, pat in TEXT_ITEMS)
 
 
@@ -134,6 +142,8 @@ def build_catalog(source_bytes: bytes, selection: dict) -> Catalog:
             item = Equipment(extra)
             if item in (Equipment.bench, Equipment.mat) or item == implied:
                 continue
+            if item in REVIEWED_ONLY_ITEMS and entry.get("status") != "reviewed":
+                problems.append(f"{sid}: {extra} is imported only through a reviewed annotation")
             if not _named_in(item, text):
                 source_is = "body-only" if implied is None else implied.value
                 problems.append(f"{sid}: annotation requires {extra} but source is {source_is}")

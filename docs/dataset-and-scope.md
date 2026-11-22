@@ -13,7 +13,7 @@
 
 ## What was imported
 
-`data/sample/exercises.json` holds **511 exercises**: every source exercise that the annotation
+`data/sample/exercises.json` holds **747 exercises** (511 after #46, 552 after #50): every source exercise that the annotation
 layer (`data/sample/annotations.v1.json`, see below) marks `reviewed` (95: the 57 hand-picked for
 #2 and the 38 kettlebell, barbell and band entries of #44) or `auto` (416, proposed by the rules
 of `backend/app/catalog/annotate.py`). The brief's 30–60 figure was a suggestion and #44 raised
@@ -24,34 +24,46 @@ quality of the rules — is `docs/catalog-audit.md`.
 
 Selection criteria (the audit's §3): data complete (instructions and both photos at the pinned
 commit); every required item can be stated in the equipment model; no partner; category
-`strength`, `powerlifting`, `plyometrics` or `stretching` (olympic weightlifting, strongman and
-cardio are out); and an unambiguous pattern and tag annotation. 365 source entries fail at least
-one criterion and are listed as `flagged` with their reasons; 21 of them only need a human
-decision and are the review queue.
+`strength`, `powerlifting`, `plyometrics`, `stretching` or, since #53, `strongman` (olympic
+weightlifting and cardio are out; cardio is P1-36); and an unambiguous pattern and tag annotation —
+or a hand-reviewed one (#50, #53). 129 source entries stay `flagged` with their reasons (the audit's
+§5 and §9); there is no open review queue.
 
 | Level | Count |
 |---|---|
-| beginner | 315 |
-| intermediate | 168 |
-| expert | 28 (never prescribed) |
+| beginner | 478 |
+| intermediate | 235 |
+| expert | 34 (never prescribed) |
+
+Required items with at least five exercises (the full table is the audit's §7):
 
 | Required item | Exercises needing it |
 |---|---|
-| none (bodyweight only) | 74 |
-| bench | 150 |
-| dumbbells | 122 |
-| barbell | 112 |
-| mat | 87 |
+| bench | 186 |
+| barbell | 128 |
+| dumbbells | 125 |
+| mat | 107 |
+| none (bodyweight only) | 79 |
 | kettlebells | 52 |
-| bands | 29 |
-| pull_up_bar | 14 |
+| cable_station | 46 |
+| bands | 43 |
+| pull_up_bar | 18 |
+| smith_machine | 18 |
+| cable_crossover_station | 15 |
+| exercise_ball | 14 |
 | foam_roller | 11 |
-| exercise_ball | 11 |
-| ez_curl_bar | 10 |
+| ez_curl_bar | 11 |
+| plyo_box | 11 |
+| weight_plate | 10 |
+| sled | 9 |
 | medicine_ball | 7 |
+| lat_pulldown_machine | 7 |
+| cones | 7 |
+| chains | 6 |
+| suspension_trainer | 6 |
+| seated_row_machine | 5 |
 
-Movement patterns: mobility 92, arms 81, core 53, push_horizontal 50, hinge 49, push_vertical 34,
-shoulders 31, pull_horizontal 31, conditioning 30, squat 28, lunge 15, pull_vertical 10, calves 7.
+Movement patterns: arms 118, mobility 106, push_horizontal 78, core 75, hinge 69, conditioning 57, pull_horizontal 56, squat 43, shoulders 42, push_vertical 41, pull_vertical 26, lunge 20, calves 11, neck 5.
 
 The 95 earlier exercises keep their ids and every curated field (`test_pre_44_exercises_are_unchanged`
 checks the 57 of #2 against the frozen copy in `evaluation/fixtures/catalog-v1.json`).

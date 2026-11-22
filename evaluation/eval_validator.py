@@ -54,7 +54,52 @@ EQUIPMENT = {
     "seated_dip_machine",
     "dip_station",
     "smith_machine",
+    # #53: implements and machines of the hand-reviewed import; each unlocks only its entries
+    "weight_plate",
+    "chains",
+    "trap_bar",
+    "suspension_trainer",
+    "gymnastic_rings",
+    "battle_rope",
+    "climbing_rope",
+    "sled",
+    "plyo_box",
+    "cones",
+    "towel",
+    "ab_roller",
+    "wrist_roller",
+    "balance_board",
+    "heavy_bag",
+    "dip_belt",
+    "neck_harness",
+    "atlas_stone",
+    "axle_bar",
+    "keg",
+    "strongman_log",
+    "sandbag",
+    "tire",
+    "sledgehammer",
+    "yoke",
+    "rickshaw_frame",
+    "cable_station",
+    "cable_crossover_station",
+    "hack_squat_machine",
+    "standing_calf_raise_machine",
+    "seated_calf_raise_machine",
+    "ab_crunch_machine",
+    "triceps_extension_machine",
+    "incline_chest_press_machine",
+    "decline_chest_press_machine",
+    "high_row_machine",
+    "lever_row_machine",
+    "t_bar_row_machine",
+    "rear_delt_fly_machine",
+    "standing_leg_curl_machine",
+    "leverage_shrug_machine",
+    "glute_ham_developer",
+    "back_extension_bench",
 }
+NECK_MAX_PER_PLAN = 1  # #53: neck is an accessory block — one exercise, placed last
 TAGS = {
     "overhead",
     "jump",
@@ -125,10 +170,21 @@ def two_set_seconds(ex: dict, level: str) -> int:
 
 
 def minimum_seconds(feasible: list[dict], level: str) -> int | None:
-    """Cheapest rule-compliant workout: warm-up + the 3 cheapest exercises at 2 sets."""
+    """Cheapest rule-compliant workout: warm-up + the 3 cheapest exercises at 2 sets (at most
+    one of them a neck exercise, docs §12)."""
     if len(feasible) < MIN_EXERCISES:
         return None
-    costs = sorted(two_set_seconds(e, level) for e in feasible)
+    ordered = sorted(feasible, key=lambda e: two_set_seconds(e, level))
+    costs: list[int] = []
+    neck = 0
+    for e in ordered:
+        if e["pattern"] == "neck":
+            if neck >= NECK_MAX_PER_PLAN:
+                continue
+            neck += 1
+        costs.append(two_set_seconds(e, level))
+    if len(costs) < MIN_EXERCISES:
+        return None
     return WARM_UP_SECONDS + sum(costs[:MIN_EXERCISES])
 
 
@@ -221,6 +277,15 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
         total += sum(work_rest_transition(cat, sets, reps, hold, level))
     if total_sets > MAX_TOTAL_SETS:
         v.append(f"volume: {total_sets} total sets > {MAX_TOTAL_SETS}")
+    neck_at = [
+        i
+        for i, ex in enumerate(exercises)
+        if (catalog.get(ex.get("exercise_id")) or {}).get("pattern") == "neck"
+    ]
+    if len(neck_at) > NECK_MAX_PER_PLAN:
+        v.append(f"volume: {len(neck_at)} neck exercises > {NECK_MAX_PER_PLAN}")
+    if neck_at and neck_at[-1] != len(exercises) - 1:
+        v.append("volume: a neck exercise must be the last exercise")
     budget = inp["minutes"] * 60
     if total > budget:
         v.append(f"duration: recomputed {total}s > budget {budget}s")

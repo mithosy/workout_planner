@@ -4,7 +4,7 @@ The validator never trusts the planner's own numbers: it recomputes time from th
 with the same documented time model and checks every hard constraint of brief §4C.
 """
 
-from app.catalog.schema import Catalog, Equipment, Level, Tag
+from app.catalog.schema import Catalog, Equipment, Level, Pattern, Tag
 from app.planner import rules
 from app.planner.models import Plan, PlannedExercise, ValidationResult, Violation
 
@@ -120,6 +120,21 @@ def validate_plan(
                 rule="volume", message=f"{total_sets} total sets exceeds {rules.MAX_TOTAL_SETS}"
             )
         )
+    # #53: neck work is an accessory block — at most one exercise, and never before the rest
+    neck_positions = [
+        i
+        for i, ex in enumerate(plan.exercises)
+        if (c := by_id.get(ex.exercise_id)) is not None and c.pattern == Pattern.neck
+    ]
+    if len(neck_positions) > rules.NECK_MAX_PER_PLAN:
+        v.append(
+            Violation(
+                rule="volume",
+                message=f"{len(neck_positions)} neck exercises; allowed {rules.NECK_MAX_PER_PLAN}",
+            )
+        )
+    if neck_positions and neck_positions[-1] != n - 1:
+        v.append(Violation(rule="volume", message="a neck exercise must close the session"))
     if total > minutes * 60:
         v.append(
             Violation(rule="time", message=f"estimated {total}s exceeds budget {minutes * 60}s")

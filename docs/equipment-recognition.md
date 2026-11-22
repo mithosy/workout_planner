@@ -78,12 +78,12 @@ rope, or a lat pulldown seat, and a location that has one of them does not have 
 pulldown seat. Instead #50 adds **13 specific machine identifiers** to the `Equipment` enum, one
 per thing the detector can actually see, and imports only the source exercises that are performed
 on exactly that machine — **41 exercises, each reviewed by hand** against its instructions
-(`data/sample/annotations.v1.json`, status `reviewed`):
+(`data/sample/annotations.v1.json`, status `reviewed`), **49 since #53** added the eight marked †:
 
 | Equipment | Imported exercises |
 |---|---|
-| `lat_pulldown_machine` | Wide-Grip Lat Pulldown, Close-Grip Front Lat Pulldown, Underhand Cable Pulldowns, V-Bar Pulldown, One Arm Lat Pulldown |
-| `seated_row_machine` | Seated Cable Rows, Seated One-arm Cable Pulley Rows |
+| `lat_pulldown_machine` | Wide-Grip Lat Pulldown, Close-Grip Front Lat Pulldown, Underhand Cable Pulldowns, V-Bar Pulldown, One Arm Lat Pulldown, Straight-Arm Pulldown †, Wide-Grip Pulldown Behind The Neck † |
+| `seated_row_machine` | Seated Cable Rows, Seated One-arm Cable Pulley Rows, Cable Rope Rear-Delt Rows †, Low Cable Triceps Extension †, Low Pulley Row To Neck † |
 | `leg_press_machine` | Leg Press, Narrow Stance Leg Press, Calf Press On The Leg Press Machine |
 | `leg_extension_machine` | Leg Extensions, Single-Leg Leg Extension |
 | `leg_curl_machine` | Lying Leg Curls |
@@ -93,20 +93,40 @@ on exactly that machine — **41 exercises, each reviewed by hand** against its 
 | `shoulder_press_machine` | Leverage Shoulder Press, Machine Shoulder (Military) Press |
 | `arm_curl_machine` | Machine Bicep Curl, Machine Preacher Curls |
 | `seated_dip_machine` | Dip Machine |
-| `dip_station` | Dips – Triceps Version, Dips – Chest Version, Parallel Bar Dip |
-| `smith_machine` (+ `bench` where the text places a bench under the bar) | Smith Machine Squat, Bench Press, Incline Bench Press, Close-Grip Bench Press, Decline Press, Decline Smith Press, Upright Row, One-Arm Upright Row, Bent Over Row, Stiff-Legged Deadlift, Behind the Back Shrug, Overhead Shoulder Press, Hip Raise, Pistol Squat, Smith Single-Leg Split Squat, Smith Incline Shoulder Raise |
+| `dip_station` | Dips – Triceps Version, Dips – Chest Version, Parallel Bar Dip, Knee/Hip Raise On Parallel Bars † |
+| `smith_machine` (+ `bench` where the text places a bench under the bar) | Smith Machine Squat, Bench Press, Incline Bench Press, Close-Grip Bench Press, Decline Press, Decline Smith Press, Upright Row, One-Arm Upright Row, Bent Over Row, Stiff-Legged Deadlift, Behind the Back Shrug, Overhead Shoulder Press, Hip Raise, Pistol Squat, Smith Single-Leg Split Squat, Smith Incline Shoulder Raise, Lunge Sprint †, Smith Machine Calf Raise † (+ `weight_plate` under the toes) |
 
-Left out on purpose (still flagged): pulldown variants that need two high pulleys or go behind the
-neck; the low-pulley row to the neck (needs a rope attachment the model does not represent); the
-standing leg curl, incline/decline chest press and reverse pec-deck fly (different or not
-universally convertible machines); Smith calf raises (need a block or platform); the Smith leg
-press and hang power clean. The 107 remaining `cable`/`machine` source entries stay unimported.
+**#53 (22 Nov 2026)** reviewed the rest of the `cable`/`machine` bucket by hand and gave the model
+two cable items and fifteen more machines, none of which the photo model has a class for (so the
+label map is unchanged): `cable_station` — one adjustable pulley column with its handles, rope and
+straight bar (46 exercises: pushdowns, curls, crunches, face pull, pull-through, wood chops …) —
+and `cable_crossover_station` — two facing columns (15: crossovers, cable presses and deadlifts,
+high curls, the two-pulley pulldown; the Locations sheet asks to tick the cable station too, since
+a crossover is also one); `hack_squat_machine`, `standing_calf_raise_machine`,
+`seated_calf_raise_machine`, `ab_crunch_machine`, `triceps_extension_machine`,
+`incline_chest_press_machine`, `decline_chest_press_machine`, `high_row_machine`,
+`lever_row_machine`, `t_bar_row_machine`, `rear_delt_fly_machine`, `standing_leg_curl_machine`,
+`leverage_shrug_machine`, `glute_ham_developer`, `back_extension_bench` (one or two exercises each;
+the list is `docs/catalog-audit.md` §9). Behind-the-neck pulldowns, rope attachments on the row
+station and the standing leg curl, incline/decline press and reverse pec deck — left out in #50 as
+"different machines" — are in now as *their own* machines or with the attachment counted as part
+of the station.
+
+Still flagged after #53 (17 `cable`/`machine` entries): three seated cable press machines whose
+text never names the machine (Cable Chest Press, Incline Cable Chest Press, Seated Cable Shoulder
+Press), the Chair Squat (a Smith squat that never says Smith), the Calf Press (an unnamed seated
+press), three ankle-cuff exercises (Cable Reverse Crunch, One-Legged Cable Kickback, Cable Hip
+Adduction), the Bosu-ball crunch, the elevated row (a platform on the seat), the hip abductor and
+adductor machines (no movement pattern in the model), the lying squat machine and the reverse
+hyperextension (rare), and the three Smith entries #50 left out (leg press, hang power clean,
+reverse calf raises on a platform). Each carries its reason in `annotations.v1.json`.
 
 The importer enforces the rule mechanically: a `cable`/`machine` source entry is imported only when
 its annotation is `reviewed`, requires **exactly one** machine identifier, and the entry's title or
 instructions name that machine (`MACHINE_ITEMS` in `backend/app/catalog/annotate.py`). Support items
 (`bench`, `mat`) are added as the text demands, so "Smith Machine Bench Press" requires both a Smith
-machine and a bench. The planner filter, the shared validator, `/api/exercises`, the Locations
+machine and a bench; since #53 a reviewed-only implement the text names (a plate under the toes, a
+stability ball under the back) may join the one machine. The planner filter, the shared validator, `/api/exercises`, the Locations
 sheet's live counts (`frontend/lib/equipment.ts`) and the independent evaluation validator all read
 the same requirement lists, so confirming one machine unlocks exactly its exercises
 (`backend/tests/test_recognition.py::test_confirming_one_machine_unlocks_only_its_reviewed_exercises`).
@@ -191,12 +211,13 @@ fixture describe the harness only.
 
 ## 9. Known limitations
 
-- Thirteen machine classes; everything else at a gym is invisible to the model.
+- Thirteen machine classes; everything else at a gym is invisible to the model — including the
+  cable stations and the fifteen machines #53 added, which the user ticks by hand.
 - The label `reg curl machine` is the dataset's own spelling; the ambiguity it carries is real.
 - One photo, one request: a panorama of a whole gym may miss machines; the UI suggests closer shots.
 - The threshold is untuned; the advertised metrics are unverified for real-world phone photos.
 - A detection is a suggestion about *presence*; it says nothing about whether the machine works or
   is free, and a confirmed machine only unlocks the reviewed exercises listed above.
-- Baseline-v2 evaluation files for the expanded catalog were regenerated: only `catalog_size`
-  (511 → 552) and the `eligible_share` ratios changed; no scenario lists a machine, so plans and
-  eligible counts are identical (`docs/evaluation.md`).
+- Baseline-v2 evaluation files for the expanded catalog were regenerated in #50 (only
+  `catalog_size` 511 → 552 and the `eligible_share` ratios changed) and again in #53 (747; the
+  version-3 scenario set reaches the cable stations and the new machines, `docs/evaluation.md`).

@@ -4,10 +4,10 @@
   "scenarios_version": 2,
   "scenarios": 42,
   "catalog": {
-    "file": "data/sample/exercises.json",
+    "file": "evaluation/fixtures/catalog-v2.json",
     "size": 552
   },
-  "note": "Second scenario set: locations with the equipment imported in #44 and #46 (kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller), run on the committed expanded catalog only. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and is machine-dependent.",
+  "note": "Second scenario set: locations with the equipment imported in #44 and #46 (kettlebells, barbell, bands, pull-up bar, medicine ball, exercise ball, E-Z curl bar, foam roller). Since #53 it runs on a frozen copy of the 552-exercise catalog its labels describe (evaluation/fixtures/catalog-v2.json), so these results never move. Expected outcomes were pre-labelled with eval_validator.feasibility on that catalog, so 'expected_outcome_match' is a target here. Generation time is in <arm>/timing.json and is machine-dependent.",
   "arms": {
     "rules": {
       "plans": 38,

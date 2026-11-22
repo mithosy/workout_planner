@@ -26,8 +26,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -59,15 +59,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Pushups",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -85,23 +85,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -113,15 +114,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 4,
-      "patterns_covered_share": 0.8,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -131,35 +132,35 @@
           "Push_Up_to_Side_Plank",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Pushups"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Push-Up_Wide",
-          "Spider_Crawl",
-          "Bodyweight_Walking_Lunge",
-          "Isometric_Wipers"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Pushups_Close_and_Wide_Hand_Positions",
-          "Plank",
-          "Bodyweight_Walking_Lunge",
-          "Push_Up_to_Side_Plank"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
           "Pushups",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Sides"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.4,
       "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 10,
+      "distinct_exercises": 11,
       "slots": 20,
-      "distinct_share": 0.5,
+      "distinct_share": 0.55,
       "identical_consecutive_plans": 0
     }
   },
@@ -190,8 +191,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -242,24 +243,25 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 15,
-      "minimum_seconds": 843
+      "n_feasible": 17,
+      "minimum_seconds": 837
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 15,
-      "eligible_share": 0.0272,
+      "catalog_size": 747,
+      "eligible": 17,
+      "eligible_share": 0.0228,
       "by_pattern": {
         "arms": 1,
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 8,
         "squat": 2
       },
-      "patterns_available": 5,
+      "patterns_available": 6,
       "families_available": 3,
-      "warm_up_options": 58
+      "warm_up_options": 61
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -294,26 +296,26 @@
           "Body-Up",
           "Bodyweight_Squat",
           "Push-Ups_-_Close_Triceps_Position",
-          "Spider_Crawl"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
           "Freehand_Jump_Squat",
-          "Single-Arm_Push-Up",
-          "Plank"
+          "Single-Arm_Push-Up"
         ],
         [
           "Body-Up",
           "Bodyweight_Squat",
           "Push_Up_to_Side_Plank",
-          "Butt-Ups"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.0,
       "max_consecutive_overlap": 0.0,
-      "distinct_exercises": 11,
+      "distinct_exercises": 12,
       "slots": 16,
-      "distinct_share": 0.6875,
+      "distinct_share": 0.75,
       "identical_consecutive_plans": 0
     }
   },
@@ -346,8 +348,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -405,24 +407,25 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 33,
+      "n_feasible": 35,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 33,
-      "eligible_share": 0.0598,
+      "catalog_size": 747,
+      "eligible": 35,
+      "eligible_share": 0.0469,
       "by_pattern": {
         "core": 22,
         "hinge": 4,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 5,
+      "patterns_available": 6,
       "families_available": 4,
-      "warm_up_options": 76
+      "warm_up_options": 81
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -459,28 +462,28 @@
           "Pushups",
           "Glute_Kickback",
           "Cross-Body_Crunch",
-          "Bodyweight_Walking_Lunge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Bodyweight_Walking_Lunge",
           "Bodyweight_Squat",
           "Push-Up_Wide",
           "Butt_Lift_Bridge",
-          "Flutter_Kicks",
-          "Bodyweight_Walking_Lunge"
+          "Flutter_Kicks"
         ],
         [
           "Bodyweight_Squat",
           "Isometric_Wipers",
           "Superman",
           "Bottoms_Up",
-          "Bodyweight_Walking_Lunge"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
-      "mean_consecutive_overlap": 0.4,
-      "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 13,
+      "mean_consecutive_overlap": 0.2,
+      "max_consecutive_overlap": 0.2,
+      "distinct_exercises": 15,
       "slots": 20,
-      "distinct_share": 0.65,
+      "distinct_share": 0.75,
       "identical_consecutive_plans": 0
     }
   },
@@ -513,8 +516,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -572,25 +575,26 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 21,
-      "minimum_seconds": 732
+      "n_feasible": 27,
+      "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 21,
-      "eligible_share": 0.038,
+      "catalog_size": 747,
+      "eligible": 27,
+      "eligible_share": 0.0361,
       "by_pattern": {
         "core": 8,
         "hinge": 1,
         "lunge": 2,
-        "push_horizontal": 8,
+        "neck": 2,
+        "push_horizontal": 12,
         "push_vertical": 1,
         "squat": 1
       },
-      "patterns_available": 6,
+      "patterns_available": 7,
       "families_available": 4,
-      "warm_up_options": 63
+      "warm_up_options": 66
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -627,21 +631,21 @@
           "Bodyweight_Squat",
           "Decline_Push-Up",
           "Leg_Lift",
-          "Decline_Reverse_Crunch"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Decline_Reverse_Crunch",
           "Step-up_with_Knee_Raise",
           "Bodyweight_Squat",
-          "Pushups",
-          "Leg_Lift",
-          "Seated_Flat_Bench_Leg_Pull-In"
+          "Incline_Push-Up_Close-Grip",
+          "Leg_Lift"
         ],
         [
           "Bench_Dips",
           "Bodyweight_Squat",
-          "Push-Up_Wide",
+          "Incline_Push-Up_Wide",
           "Leg_Lift",
-          "Butt-Ups"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.4,
@@ -681,8 +685,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -740,28 +744,29 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 44,
+      "n_feasible": 47,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 44,
-      "eligible_share": 0.0797,
+      "catalog_size": 747,
+      "eligible": 47,
+      "eligible_share": 0.0629,
       "by_pattern": {
         "arms": 11,
         "core": 5,
         "hinge": 1,
         "lunge": 3,
+        "neck": 2,
         "pull_horizontal": 4,
         "push_horizontal": 5,
         "push_vertical": 2,
-        "shoulders": 10,
+        "shoulders": 11,
         "squat": 3
       },
-      "patterns_available": 9,
+      "patterns_available": 10,
       "families_available": 5,
-      "warm_up_options": 54
+      "warm_up_options": 57
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -798,28 +803,28 @@
           "Standing_Dumbbell_Press",
           "Tricep_Dumbbell_Kickback",
           "Standing_Dumbbell_Upright_Row",
-          "Dumbbell_Squat"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Dumbbell_Squat",
           "Pushups",
           "Bent_Over_Two-Dumbbell_Row",
           "Stiff-Legged_Dumbbell_Deadlift",
-          "Spider_Crawl",
-          "Bodyweight_Squat"
+          "Spider_Crawl"
         ],
         [
           "Split_Squat_with_Dumbbells",
           "Standing_Alternating_Dumbbell_Press",
           "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
           "Dumbbell_Raise",
-          "Plie_Dumbbell_Squat"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.0,
       "max_consecutive_overlap": 0.0,
-      "distinct_exercises": 18,
+      "distinct_exercises": 19,
       "slots": 20,
-      "distinct_share": 0.9,
+      "distinct_share": 0.95,
       "identical_consecutive_plans": 0
     }
   },
@@ -853,8 +858,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -912,29 +917,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 145,
+      "n_feasible": 153,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 145,
-      "eligible_share": 0.2627,
+      "catalog_size": 747,
+      "eligible": 153,
+      "eligible_share": 0.2048,
       "by_pattern": {
         "arms": 47,
         "calves": 3,
         "core": 11,
         "hinge": 4,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 25,
+        "push_horizontal": 30,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 72
+      "warm_up_options": 76
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1027,8 +1033,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1086,29 +1092,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 128,
+      "n_feasible": 135,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 128,
-      "eligible_share": 0.2319,
+      "catalog_size": 747,
+      "eligible": 135,
+      "eligible_share": 0.1807,
       "by_pattern": {
         "arms": 36,
         "calves": 1,
         "core": 30,
         "hinge": 6,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 7,
-        "push_horizontal": 20,
+        "push_horizontal": 24,
         "push_vertical": 5,
-        "shoulders": 16,
+        "shoulders": 17,
         "squat": 3
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 87
+      "warm_up_options": 92
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1201,8 +1208,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1253,29 +1260,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1364,8 +1372,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1397,15 +1405,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Isometric_Wipers",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -1423,22 +1431,23 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 7,
-      "minimum_seconds": 780
+      "n_feasible": 9,
+      "minimum_seconds": 760
     },
     "label_agrees": false,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 7,
-      "eligible_share": 0.0127,
+      "catalog_size": 747,
+      "eligible": 9,
+      "eligible_share": 0.012,
       "by_pattern": {
         "core": 2,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 4
       },
-      "patterns_available": 3,
+      "patterns_available": 4,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1450,15 +1459,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 3,
-      "patterns_covered_share": 0.6,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -1468,35 +1477,35 @@
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
           "Push-Up_Wide",
-          "Isometric_Wipers"
-        ],
-        [
-          "Pushups_Close_and_Wide_Hand_Positions",
-          "Spider_Crawl",
-          "Bodyweight_Walking_Lunge",
-          "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Isometric_Wipers",
-          "Butt-Ups",
-          "Bodyweight_Walking_Lunge",
-          "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
-        ],
-        [
-          "Pushups_Close_and_Wide_Hand_Positions",
           "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Isometric_Neck_Exercise_-_Sides"
+        ],
+        [
           "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Isometric_Wipers",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
-      "mean_consecutive_overlap": 0.6,
-      "max_consecutive_overlap": 0.6,
-      "distinct_exercises": 7,
+      "mean_consecutive_overlap": 0.2,
+      "max_consecutive_overlap": 0.2,
+      "distinct_exercises": 9,
       "slots": 20,
-      "distinct_share": 0.35,
+      "distinct_share": 0.45,
       "identical_consecutive_plans": 0
     }
   },
@@ -1530,8 +1539,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1582,26 +1591,27 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 54,
+      "n_feasible": 60,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 54,
-      "eligible_share": 0.0978,
+      "catalog_size": 747,
+      "eligible": 60,
+      "eligible_share": 0.0803,
       "by_pattern": {
         "arms": 1,
         "core": 31,
         "hinge": 6,
         "lunge": 2,
-        "push_horizontal": 11,
+        "neck": 2,
+        "push_horizontal": 15,
         "push_vertical": 1,
         "squat": 2
       },
-      "patterns_available": 7,
+      "patterns_available": 8,
       "families_available": 4,
-      "warm_up_options": 98
+      "warm_up_options": 103
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1636,26 +1646,26 @@
           "Bodyweight_Walking_Lunge",
           "Bench_Dips",
           "Body-Up",
-          "Bodyweight_Squat"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Bodyweight_Squat",
           "Push-Ups_-_Close_Triceps_Position",
           "Superman",
-          "Decline_Oblique_Crunch",
-          "Freehand_Jump_Squat"
+          "Decline_Oblique_Crunch"
         ],
         [
           "Step-up_with_Knee_Raise",
           "Bench_Dips",
           "Body-Up",
-          "Bodyweight_Squat"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.0,
       "max_consecutive_overlap": 0.0,
-      "distinct_exercises": 12,
+      "distinct_exercises": 14,
       "slots": 16,
-      "distinct_share": 0.75,
+      "distinct_share": 0.875,
       "identical_consecutive_plans": 0
     }
   },
@@ -1700,23 +1710,24 @@
     "ground_truth": {
       "feasible": false,
       "reason": "time_budget_too_small",
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": null,
     "completeness": null,
@@ -1763,23 +1774,24 @@
     "ground_truth": {
       "feasible": false,
       "reason": "time_budget_too_small",
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": null,
     "completeness": null,
@@ -1812,8 +1824,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1831,15 +1843,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Bodyweight_Walking_Lunge",
-          "pattern": "lunge",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 2,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 12.7,
-      "total_seconds": 760
+      "estimated_minutes": 12.3,
+      "total_seconds": 740
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -1857,23 +1869,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -1887,13 +1900,13 @@
       "exercises": 3,
       "distinct_patterns": 3,
       "patterns_covered_share": 1.0,
-      "families_covered": 3,
-      "families_covered_of_available": 1.0,
+      "families_covered": 2,
+      "families_covered_of_available": 0.6667,
       "warm_up_named": true,
-      "total_seconds": 760,
+      "total_seconds": 740,
       "budget_seconds": 780,
       "within_budget": true,
-      "budget_utilisation": 0.9744
+      "budget_utilisation": 0.9487
     },
     "variety": {
       "sessions": 4,
@@ -1901,30 +1914,30 @@
         [
           "Plank",
           "Push_Up_to_Side_Plank",
-          "Bodyweight_Walking_Lunge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
-          "Plank",
-          "Push_Up_to_Side_Plank",
-          "Bodyweight_Walking_Lunge"
+          "Bodyweight_Squat",
+          "Bodyweight_Walking_Lunge",
+          "Pushups"
         ],
         [
-          "Plank",
-          "Push_Up_to_Side_Plank",
-          "Bodyweight_Walking_Lunge"
+          "Butt-Ups",
+          "Bodyweight_Squat",
+          "Isometric_Neck_Exercise_-_Sides"
         ],
         [
-          "Plank",
-          "Push_Up_to_Side_Plank",
-          "Bodyweight_Walking_Lunge"
+          "Push-Up_Wide",
+          "Bodyweight_Walking_Lunge",
+          "Bodyweight_Squat"
         ]
       ],
-      "mean_consecutive_overlap": 1.0,
-      "max_consecutive_overlap": 1.0,
-      "distinct_exercises": 3,
+      "mean_consecutive_overlap": 0.2222,
+      "max_consecutive_overlap": 0.3333,
+      "distinct_exercises": 9,
       "slots": 12,
-      "distinct_share": 0.25,
-      "identical_consecutive_plans": 3
+      "distinct_share": 0.75,
+      "identical_consecutive_plans": 0
     }
   },
   {
@@ -1954,8 +1967,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -1999,23 +2012,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2048,17 +2062,17 @@
         [
           "Bodyweight_Walking_Lunge",
           "Bodyweight_Squat",
-          "Pushups"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Pushups",
           "Spider_Crawl",
-          "Bodyweight_Squat",
-          "Push-Up_Wide"
+          "Bodyweight_Squat"
         ],
         [
           "Bodyweight_Walking_Lunge",
           "Bodyweight_Squat",
-          "Isometric_Wipers"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.3333,
@@ -2100,8 +2114,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -2159,29 +2173,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 128,
+      "n_feasible": 135,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 128,
-      "eligible_share": 0.2319,
+      "catalog_size": 747,
+      "eligible": 135,
+      "eligible_share": 0.1807,
       "by_pattern": {
         "arms": 36,
         "calves": 1,
         "core": 30,
         "hinge": 6,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 7,
-        "push_horizontal": 20,
+        "push_horizontal": 24,
         "push_vertical": 5,
-        "shoulders": 16,
+        "shoulders": 17,
         "squat": 3
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 87
+      "warm_up_options": 92
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2274,8 +2289,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -2319,29 +2334,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2426,8 +2442,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -2471,29 +2487,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2592,29 +2609,30 @@
     "ground_truth": {
       "feasible": false,
       "reason": "time_budget_too_small",
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": null,
     "completeness": null,
@@ -2649,8 +2667,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -2668,11 +2686,11 @@
           "hold_seconds": 30
         },
         {
-          "exercise_id": "Single_Leg_Glute_Bridge",
-          "pattern": "hinge",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 2,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
       "estimated_minutes": 12.0,
@@ -2694,24 +2712,25 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 33,
+      "n_feasible": 35,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 33,
-      "eligible_share": 0.0598,
+      "catalog_size": 747,
+      "eligible": 35,
+      "eligible_share": 0.0469,
       "by_pattern": {
         "core": 22,
         "hinge": 4,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 5,
+      "patterns_available": 6,
       "families_available": 4,
-      "warm_up_options": 76
+      "warm_up_options": 81
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2723,8 +2742,8 @@
     },
     "completeness": {
       "exercises": 3,
-      "distinct_patterns": 1,
-      "patterns_covered_share": 0.3333,
+      "distinct_patterns": 2,
+      "patterns_covered_share": 0.6667,
       "families_covered": 1,
       "families_covered_of_available": 0.25,
       "warm_up_named": true,
@@ -2739,22 +2758,22 @@
         [
           "Butt_Lift_Bridge",
           "Superman",
-          "Single_Leg_Glute_Bridge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Butt_Lift_Bridge",
           "Superman",
-          "Single_Leg_Glute_Bridge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Butt_Lift_Bridge",
           "Superman",
-          "Single_Leg_Glute_Bridge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Butt_Lift_Bridge",
           "Superman",
-          "Single_Leg_Glute_Bridge"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ]
       ],
       "mean_consecutive_overlap": 1.0,
@@ -2794,8 +2813,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -2853,29 +2872,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 63,
+      "n_feasible": 67,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 63,
-      "eligible_share": 0.1141,
+      "catalog_size": 747,
+      "eligible": 67,
+      "eligible_share": 0.0897,
       "by_pattern": {
         "arms": 16,
         "calves": 2,
         "core": 5,
         "hinge": 2,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 4,
-        "push_horizontal": 8,
+        "push_horizontal": 9,
         "push_vertical": 5,
-        "shoulders": 13,
+        "shoulders": 14,
         "squat": 4
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 59
+      "warm_up_options": 63
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -2971,8 +2991,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3030,29 +3050,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 107,
+      "n_feasible": 114,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 107,
-      "eligible_share": 0.1938,
+      "catalog_size": 747,
+      "eligible": 114,
+      "eligible_share": 0.1526,
       "by_pattern": {
         "arms": 28,
         "calves": 1,
         "core": 27,
         "hinge": 5,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 2,
-        "push_horizontal": 20,
+        "push_horizontal": 24,
         "push_vertical": 1,
-        "shoulders": 16,
+        "shoulders": 17,
         "squat": 3
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 79
+      "warm_up_options": 84
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3147,8 +3168,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3199,29 +3220,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 145,
+      "n_feasible": 153,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 145,
-      "eligible_share": 0.2627,
+      "catalog_size": 747,
+      "eligible": 153,
+      "eligible_share": 0.2048,
       "by_pattern": {
         "arms": 47,
         "calves": 3,
         "core": 11,
         "hinge": 4,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 25,
+        "push_horizontal": 30,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 72
+      "warm_up_options": 76
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3309,8 +3331,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Arm Circles plus light movement",
-        "exercise_id": "Arm_Circles"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3342,15 +3364,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Push-Up_Wide",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -3368,22 +3390,23 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 9,
-      "minimum_seconds": 760
+      "n_feasible": 11,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 9,
-      "eligible_share": 0.0163,
+      "catalog_size": 747,
+      "eligible": 11,
+      "eligible_share": 0.0147,
       "by_pattern": {
         "core": 3,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 3,
+      "patterns_available": 4,
       "families_available": 3,
-      "warm_up_options": 33
+      "warm_up_options": 35
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3395,15 +3418,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 3,
-      "patterns_covered_share": 0.6,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -3413,35 +3436,35 @@
           "Push_Up_to_Side_Plank",
           "Butt-Ups",
           "Pushups",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
-          "Isometric_Wipers",
+          "Push-Up_Wide",
           "Spider_Crawl",
-          "Pushups_Close_and_Wide_Hand_Positions",
-          "Plank"
+          "Isometric_Wipers",
+          "Isometric_Neck_Exercise_-_Sides"
         ],
         [
           "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Plank",
           "Push_Up_to_Side_Plank",
-          "Butt-Ups",
-          "Pushups",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
-          "Isometric_Wipers",
-          "Spider_Crawl",
-          "Pushups_Close_and_Wide_Hand_Positions",
-          "Push_Up_to_Side_Plank"
+          "Pushups",
+          "Butt-Ups",
+          "Push-Up_Wide",
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
-      "mean_consecutive_overlap": 0.2667,
-      "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 9,
+      "mean_consecutive_overlap": 0.2,
+      "max_consecutive_overlap": 0.2,
+      "distinct_exercises": 11,
       "slots": 20,
-      "distinct_share": 0.45,
+      "distinct_share": 0.55,
       "identical_consecutive_plans": 0
     }
   },
@@ -3474,8 +3497,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3507,15 +3530,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Push-Up_Wide",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -3533,23 +3556,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 9,
-      "minimum_seconds": 760
+      "n_feasible": 11,
+      "minimum_seconds": 740
     },
     "label_agrees": false,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 9,
-      "eligible_share": 0.0163,
+      "catalog_size": 747,
+      "eligible": 11,
+      "eligible_share": 0.0147,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 4,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3561,15 +3585,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 4,
-      "patterns_covered_share": 0.8,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -3579,35 +3603,35 @@
           "Push_Up_to_Side_Plank",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
-          "Isometric_Wipers",
+          "Push-Up_Wide",
           "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
-          "Pushups_Close_and_Wide_Hand_Positions"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Push_Up_to_Side_Plank",
-          "Plank",
-          "Bodyweight_Walking_Lunge",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Sides"
         ],
         [
           "Bodyweight_Squat",
           "Isometric_Wipers",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Pushups_Close_and_Wide_Hand_Positions"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.4,
       "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 9,
+      "distinct_exercises": 11,
       "slots": 20,
-      "distinct_share": 0.45,
+      "distinct_share": 0.55,
       "identical_consecutive_plans": 0
     }
   },
@@ -3642,8 +3666,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3675,15 +3699,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Push-Up_Wide",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -3701,23 +3725,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 9,
-      "minimum_seconds": 760
+      "n_feasible": 11,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 9,
-      "eligible_share": 0.0163,
+      "catalog_size": 747,
+      "eligible": 11,
+      "eligible_share": 0.0147,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 4,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 49
+      "warm_up_options": 52
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3729,15 +3754,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 4,
-      "patterns_covered_share": 0.8,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -3747,35 +3772,35 @@
           "Pushups",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
-          "Isometric_Wipers",
+          "Push-Up_Wide",
           "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
-          "Pushups_Close_and_Wide_Hand_Positions"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Pushups",
-          "Plank",
-          "Bodyweight_Walking_Lunge",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Sides"
         ],
         [
           "Bodyweight_Squat",
           "Isometric_Wipers",
+          "Plank",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups_Close_and_Wide_Hand_Positions",
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
-          "Pushups_Close_and_Wide_Hand_Positions"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.4,
       "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 9,
+      "distinct_exercises": 11,
       "slots": 20,
-      "distinct_share": 0.45,
+      "distinct_share": 0.55,
       "identical_consecutive_plans": 0
     }
   },
@@ -3812,8 +3837,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -3871,25 +3896,26 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 29,
+      "n_feasible": 32,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 29,
-      "eligible_share": 0.0525,
+      "catalog_size": 747,
+      "eligible": 32,
+      "eligible_share": 0.0428,
       "by_pattern": {
         "arms": 5,
         "core": 5,
+        "neck": 2,
         "pull_horizontal": 1,
         "push_horizontal": 5,
-        "shoulders": 10,
+        "shoulders": 11,
         "squat": 3
       },
-      "patterns_available": 6,
+      "patterns_available": 7,
       "families_available": 4,
-      "warm_up_options": 35
+      "warm_up_options": 38
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -3926,21 +3952,21 @@
           "Dumbbell_Squat",
           "Pushups",
           "Dumbbell_Shrug",
-          "Spider_Crawl"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
+          "Spider_Crawl",
           "Cross_Body_Hammer_Curl",
           "Bodyweight_Squat",
           "Push-Up_Wide",
-          "Dumbbell_Shrug",
-          "Spell_Caster"
+          "Dumbbell_Shrug"
         ],
         [
           "Dumbbell_Raise",
           "Plie_Dumbbell_Squat",
           "Isometric_Wipers",
           "Dumbbell_Shrug",
-          "Plank"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.2,
@@ -3986,8 +4012,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4019,15 +4045,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Isometric_Wipers",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -4045,22 +4071,23 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 7,
-      "minimum_seconds": 780
+      "n_feasible": 9,
+      "minimum_seconds": 760
     },
     "label_agrees": false,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 7,
-      "eligible_share": 0.0127,
+      "catalog_size": 747,
+      "eligible": 9,
+      "eligible_share": 0.012,
       "by_pattern": {
         "core": 2,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 4
       },
-      "patterns_available": 3,
+      "patterns_available": 4,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -4072,15 +4099,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 3,
-      "patterns_covered_share": 0.6,
+      "distinct_patterns": 4,
+      "patterns_covered_share": 0.8,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -4090,35 +4117,35 @@
           "Butt-Ups",
           "Bodyweight_Walking_Lunge",
           "Push-Up_Wide",
-          "Isometric_Wipers"
-        ],
-        [
-          "Pushups_Close_and_Wide_Hand_Positions",
-          "Spider_Crawl",
-          "Bodyweight_Walking_Lunge",
-          "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Isometric_Wipers",
-          "Butt-Ups",
-          "Bodyweight_Walking_Lunge",
-          "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
-        ],
-        [
-          "Pushups_Close_and_Wide_Hand_Positions",
           "Spider_Crawl",
           "Bodyweight_Walking_Lunge",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Isometric_Neck_Exercise_-_Sides"
+        ],
+        [
           "Push_Up_to_Side_Plank",
-          "Push-Up_Wide"
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Isometric_Wipers",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Pushups_Close_and_Wide_Hand_Positions",
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
-      "mean_consecutive_overlap": 0.6,
-      "max_consecutive_overlap": 0.6,
-      "distinct_exercises": 7,
+      "mean_consecutive_overlap": 0.2,
+      "max_consecutive_overlap": 0.2,
+      "distinct_exercises": 9,
       "slots": 20,
-      "distinct_share": 0.35,
+      "distinct_share": 0.45,
       "identical_consecutive_plans": 0
     }
   },
@@ -4162,8 +4189,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Arm Circles plus light movement",
-        "exercise_id": "Arm_Circles"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4214,27 +4241,28 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 96,
+      "n_feasible": 104,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 96,
-      "eligible_share": 0.1739,
+      "catalog_size": 747,
+      "eligible": 104,
+      "eligible_share": 0.1392,
       "by_pattern": {
         "arms": 37,
         "calves": 2,
         "core": 5,
+        "neck": 2,
         "pull_horizontal": 7,
-        "push_horizontal": 22,
+        "push_horizontal": 27,
         "push_vertical": 1,
-        "shoulders": 18,
+        "shoulders": 19,
         "squat": 4
       },
-      "patterns_available": 8,
+      "patterns_available": 9,
       "families_available": 4,
-      "warm_up_options": 31
+      "warm_up_options": 34
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -4322,8 +4350,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4367,25 +4395,26 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 45,
+      "n_feasible": 51,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 45,
-      "eligible_share": 0.0815,
+      "catalog_size": 747,
+      "eligible": 51,
+      "eligible_share": 0.0683,
       "by_pattern": {
         "core": 28,
         "hinge": 5,
         "lunge": 2,
-        "push_horizontal": 8,
+        "neck": 2,
+        "push_horizontal": 12,
         "push_vertical": 1,
         "squat": 1
       },
-      "patterns_available": 6,
+      "patterns_available": 7,
       "families_available": 4,
-      "warm_up_options": 86
+      "warm_up_options": 91
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -4482,7 +4511,7 @@
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
+      "catalog_size": 747,
       "eligible": 0,
       "eligible_share": 0.0,
       "by_pattern": {},
@@ -4525,8 +4554,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4584,29 +4613,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -4707,8 +4737,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4766,29 +4796,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -4899,8 +4930,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -4958,29 +4989,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5075,8 +5107,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Star Jump plus light movement",
-        "exercise_id": "Star_Jump"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5108,15 +5140,15 @@
           "hold_seconds": null
         },
         {
-          "exercise_id": "Push-Up_Wide",
-          "pattern": "push_horizontal",
+          "exercise_id": "Isometric_Neck_Exercise_-_Front_And_Back",
+          "pattern": "neck",
           "sets": 3,
-          "reps": 10,
-          "hold_seconds": null
+          "reps": null,
+          "hold_seconds": 30
         }
       ],
-      "estimated_minutes": 28.4,
-      "total_seconds": 1704
+      "estimated_minutes": 27.9,
+      "total_seconds": 1674
     },
     "app_validator_passed": true,
     "independent_violations": [],
@@ -5134,23 +5166,24 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 10,
-      "minimum_seconds": 760
+      "n_feasible": 12,
+      "minimum_seconds": 740
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 10,
-      "eligible_share": 0.0181,
+      "catalog_size": 747,
+      "eligible": 12,
+      "eligible_share": 0.0161,
       "by_pattern": {
         "core": 3,
         "lunge": 1,
+        "neck": 2,
         "push_horizontal": 5,
         "squat": 1
       },
-      "patterns_available": 4,
+      "patterns_available": 5,
       "families_available": 3,
-      "warm_up_options": 53
+      "warm_up_options": 56
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5162,15 +5195,15 @@
     },
     "completeness": {
       "exercises": 5,
-      "distinct_patterns": 4,
-      "patterns_covered_share": 0.8,
+      "distinct_patterns": 5,
+      "patterns_covered_share": 1.0,
       "families_covered": 3,
       "families_covered_of_available": 1.0,
       "warm_up_named": true,
-      "total_seconds": 1704,
+      "total_seconds": 1674,
       "budget_seconds": 1800,
       "within_budget": true,
-      "budget_utilisation": 0.9467
+      "budget_utilisation": 0.93
     },
     "variety": {
       "sessions": 4,
@@ -5180,35 +5213,35 @@
           "Bodyweight_Squat",
           "Push_Up_to_Side_Plank",
           "Butt-Ups",
-          "Push-Up_Wide"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Isometric_Wipers",
-          "Spider_Crawl",
-          "Bodyweight_Walking_Lunge",
-          "Pushups_Close_and_Wide_Hand_Positions"
-        ],
-        [
-          "Bodyweight_Squat",
-          "Push_Up_to_Side_Plank",
-          "Butt-Ups",
-          "Bodyweight_Walking_Lunge",
-          "Pushups"
+          "Isometric_Neck_Exercise_-_Front_And_Back"
         ],
         [
           "Bodyweight_Squat",
           "Push-Up_Wide",
+          "Spider_Crawl",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Sides"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Isometric_Wipers",
+          "Butt-Ups",
+          "Bodyweight_Walking_Lunge",
+          "Isometric_Neck_Exercise_-_Front_And_Back"
+        ],
+        [
+          "Bodyweight_Squat",
+          "Pushups",
           "Plank",
           "Bodyweight_Walking_Lunge",
-          "Isometric_Wipers"
+          "Isometric_Neck_Exercise_-_Sides"
         ]
       ],
       "mean_consecutive_overlap": 0.4,
       "max_consecutive_overlap": 0.4,
-      "distinct_exercises": 10,
+      "distinct_exercises": 11,
       "slots": 20,
-      "distinct_share": 0.5,
+      "distinct_share": 0.55,
       "identical_consecutive_plans": 0
     }
   },
@@ -5249,8 +5282,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5308,29 +5341,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 128,
+      "n_feasible": 135,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 128,
-      "eligible_share": 0.2319,
+      "catalog_size": 747,
+      "eligible": 135,
+      "eligible_share": 0.1807,
       "by_pattern": {
         "arms": 36,
         "calves": 1,
         "core": 30,
         "hinge": 6,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 7,
-        "push_horizontal": 20,
+        "push_horizontal": 24,
         "push_vertical": 5,
-        "shoulders": 16,
+        "shoulders": 17,
         "squat": 3
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 87
+      "warm_up_options": 92
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5423,8 +5457,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5475,29 +5509,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5586,8 +5621,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5638,29 +5673,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5749,8 +5785,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5801,29 +5837,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -5914,8 +5951,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -5973,29 +6010,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 127,
+      "n_feasible": 134,
       "minimum_seconds": 720
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 127,
-      "eligible_share": 0.2301,
+      "catalog_size": 747,
+      "eligible": 134,
+      "eligible_share": 0.1794,
       "by_pattern": {
         "arms": 36,
         "calves": 1,
         "core": 30,
         "hinge": 6,
         "lunge": 4,
+        "neck": 2,
         "pull_horizontal": 7,
-        "push_horizontal": 19,
+        "push_horizontal": 23,
         "push_vertical": 5,
-        "shoulders": 16,
+        "shoulders": 17,
         "squat": 3
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 87
+      "warm_up_options": 92
     },
     "violations_by_rule": {
       "equipment": 0,
@@ -6088,8 +6126,8 @@
     "plan": {
       "warm_up": {
         "minutes": 3,
-        "suggestion": "3 min easy: Chair Lower Back Stretch plus light movement",
-        "exercise_id": "Chair_Lower_Back_Stretch"
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement",
+        "exercise_id": "Standing_Biceps_Stretch"
       },
       "exercises": [
         {
@@ -6140,29 +6178,30 @@
     "ground_truth": {
       "feasible": true,
       "reason": null,
-      "n_feasible": 174,
+      "n_feasible": 182,
       "minimum_seconds": 801
     },
     "label_agrees": true,
     "coverage": {
-      "catalog_size": 552,
-      "eligible": 174,
-      "eligible_share": 0.3152,
+      "catalog_size": 747,
+      "eligible": 182,
+      "eligible_share": 0.2436,
       "by_pattern": {
         "arms": 49,
         "calves": 3,
         "core": 33,
         "hinge": 8,
         "lunge": 6,
+        "neck": 2,
         "pull_horizontal": 14,
-        "push_horizontal": 26,
+        "push_horizontal": 31,
         "push_vertical": 10,
-        "shoulders": 20,
+        "shoulders": 21,
         "squat": 5
       },
-      "patterns_available": 10,
+      "patterns_available": 11,
       "families_available": 5,
-      "warm_up_options": 100
+      "warm_up_options": 106
     },
     "violations_by_rule": {
       "equipment": 0,

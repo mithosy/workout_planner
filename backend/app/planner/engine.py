@@ -64,6 +64,13 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
     return Filtered(main=main, warm_up=warm, summary=summary)
 
 
+def usable_count(candidates: list[CatalogExercise]) -> int:
+    """How many of the feasible exercises a plan could hold: every non-neck one, plus at most
+    NECK_MAX_PER_PLAN neck exercises (#53)."""
+    neck = sum(1 for ex in candidates if ex.pattern == Pattern.neck)
+    return len(candidates) - neck + min(neck, rules.NECK_MAX_PER_PLAN)
+
+
 def _tiebreak(seed: int, exercise_id: str) -> str:
     return hashlib.sha256(f"{seed}:{exercise_id}".encode()).hexdigest()
 
@@ -112,6 +119,7 @@ def select(
     )
     chosen: list[tuple[CatalogExercise, list[str]]] = []
     used: set[str] = set()
+    neck = 0
     for p in order_patterns(last_patterns):  # one exercise per pattern, best first
         if len(chosen) == n:
             break
@@ -119,14 +127,19 @@ def select(
             if ex.pattern == p and ex.id not in used:
                 chosen.append((ex, scored[ex.id][1]))
                 used.add(ex.id)
+                neck += ex.pattern == Pattern.neck
                 break
     for ex in ranked:  # second pass: allow a second exercise of an already covered pattern
         if len(chosen) == n:
             break
+        if ex.pattern == Pattern.neck and neck >= rules.NECK_MAX_PER_PLAN:
+            continue  # #53: never a second neck exercise
         if ex.id not in used:
             chosen.append((ex, scored[ex.id][1] + ["adds volume to a pattern already covered"]))
             used.add(ex.id)
-    return chosen
+            neck += ex.pattern == Pattern.neck
+    # #53: accessory patterns close the session whatever the recovery reordering did
+    return sorted(chosen, key=lambda pair: pair[0].pattern in rules.ACCESSORY_PATTERNS)
 
 
 def prescribe(ex: CatalogExercise, level: Level, sets: int) -> PlannedExercise:
@@ -261,11 +274,12 @@ def generate(
             "no_feasible_exercises",
             "No exercise in the catalog fits the selected equipment, level and exclusions.",
         )
-    if len(f.main) < rules.MIN_EXERCISES:
+    # #53: a plan may hold at most one neck exercise, so a second one cannot make up the numbers
+    usable = usable_count(f.main)
+    if usable < rules.MIN_EXERCISES:
         return no_plan(
             "too_few_feasible_exercises",
-            f"Only {len(f.main)} feasible exercise(s); a session needs at least "
-            f"{rules.MIN_EXERCISES}.",
+            f"Only {usable} feasible exercise(s); a session needs at least {rules.MIN_EXERCISES}.",
         )
 
     last_patterns = (
@@ -338,7 +352,7 @@ def generate(
 
     minimum_needed: int | None = None
     for sets in (rules.DEFAULT_SETS, rules.REDUCED_SETS):
-        for n in range(min(rules.MAX_EXERCISES, len(f.main)), rules.MIN_EXERCISES - 1, -1):
+        for n in range(min(rules.MAX_EXERCISES, usable), rules.MIN_EXERCISES - 1, -1):
             plan = build_plan(select(f.main, inp, last_patterns, n), inp, sets, warm_up)
             minimum_needed = (
                 plan.time.total_seconds
@@ -391,10 +405,21 @@ def generate(
         return pe.estimated_seconds, _tiebreak(inp.seed, ex.id), ex.id
 
     cheapest = sorted(f.main, key=cost)
+    # #53: the cap on neck exercises holds here too (they are cheap, being short holds)
+    kept: list[CatalogExercise] = []
+    neck = 0
+    for ex in cheapest:
+        if ex.pattern == Pattern.neck:
+            if neck >= rules.NECK_MAX_PER_PLAN:
+                continue
+            neck += 1
+        kept.append(ex)
+    cheapest = kept
     for n in range(min(rules.MAX_EXERCISES, len(cheapest)), rules.MIN_EXERCISES - 1, -1):
-        chosen = [
-            (ex, ["cheapest rule-compliant option for a tight budget"]) for ex in cheapest[:n]
-        ]
+        chosen = sorted(
+            ((ex, ["cheapest rule-compliant option for a tight budget"]) for ex in cheapest[:n]),
+            key=lambda pair: pair[0].pattern in rules.ACCESSORY_PATTERNS,
+        )
         plan = build_plan(chosen, inp, rules.REDUCED_SETS, warm_up)
         minimum_needed = min(minimum_needed or plan.time.total_seconds, plan.time.total_seconds)
         result = _fits_and_validates(plan, catalog, inp)
