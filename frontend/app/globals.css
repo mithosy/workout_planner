@@ -2568,6 +2568,16 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* #62: with the photo strip the fixed parts can outgrow 85vh on a phone; the form then
+     scrolls as a whole so Save stays reachable (the list keeps its own scroll when room allows) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.loc-sheet form > * {
+  flex-shrink: 0;
+}
+.loc-sheet form > .loc-options {
+  flex-shrink: 1;
 }
 .loc-sheet label {
   margin: 0 0 4px;
@@ -2957,5 +2967,311 @@ input[type="number"] {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+/* ---- Location photos (issue #62): cover, strip in the sheet, viewer ---- */
+.loc-cover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+  overflow: hidden;
+}
+.loc-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loc-head {
+  align-items: center;
+}
+.loc-head .loc-cover {
+  margin-right: 4px;
+}
+.loc-head .loc-title {
+  flex: 1;
+  min-width: 0;
+}
+.loc-head .loc-photos {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+}
+.loc-card .loc-cover {
+  border-radius: 12px;
+  margin-top: 0;
+}
+.rec .loc-cover {
+  float: left;
+  margin: 2px 14px 6px 0;
+  border-radius: 14px;
+}
+.rec::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.photo-strip-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.photo-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.photo-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: var(--soft);
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-thumb.is-cover {
+  border-color: var(--accent);
+}
+.photo-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--card);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.photo-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-badge svg {
+  width: 12px;
+  height: 12px;
+}
+.photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px dashed var(--border);
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.photo-add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-add svg {
+  width: 18px;
+  height: 18px;
+}
+.photo-hint {
+  margin: 0;
+}
+.rec-keep {
+  border-style: dashed;
+}
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--deep);
+  color: var(--deep-fg);
+}
+.viewer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 0;
+}
+.viewer-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.viewer-title span {
+  font-size: 0.75rem;
+  color: var(--deep-muted);
+}
+.viewer-spacer,
+.viewer-btn {
+  width: 44px;
+  height: 44px;
+}
+.viewer-btn {
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--deep-fg);
+}
+.viewer-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.viewer-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  min-height: 0;
+}
+.viewer-frame {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+.viewer-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 300px);
+  width: auto;
+  height: auto;
+}
+.viewer-frame .photo-boxes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.viewer-prev,
+.viewer-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.viewer-prev {
+  left: 12px;
+}
+.viewer-next {
+  right: 12px;
+}
+.viewer-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px 24px;
+}
+.viewer-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.viewer-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.viewer-dots span.on {
+  background: var(--deep-fg);
+}
+.viewer-when {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--deep-muted);
+}
+.viewer-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.viewer-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--deep-muted);
+  color: var(--deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.viewer-chip.is-quiet {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--deep-fg);
+  font-weight: 500;
+}
+.viewer-boxes {
+  font-size: 0.8rem;
+  color: var(--deep-muted);
+}
+.viewer-actions {
+  display: flex;
+  gap: 10px;
+}
+.viewer-act {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  background: transparent;
+  color: var(--deep-fg);
+  border: 1.5px solid rgba(237, 246, 235, 0.35);
+}
+.viewer-act:disabled {
+  opacity: 0.55;
+}
+.viewer-act.is-danger {
+  color: #ffb4ab;
+  border-color: rgba(255, 180, 171, 0.45);
+}
+.viewer-act svg {
+  width: 16px;
+  height: 16px;
+}
+.viewer-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--deep-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-thumb {
+    transition: border-color 0.15s ease;
   }
 }

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_SECRET } from "../playwright.config";
 
@@ -8,11 +10,14 @@ import { E2E_SECRET } from "../playwright.config";
  * location save and the catalog are real.
  */
 
-// a 2×2 PNG; the mock never looks at it, the sheet only needs a file to upload and preview
-const PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVQIW2NkYGD4z8DAwAAABQAB/9x6NwAAAABJRU5ErkJggg==",
-  "base64",
-);
+// a 96×72 synthetic JPEG; the recognition mock never looks at it, but since #62 the real backend
+// stores it in the location's gallery when "Keep this photo" stays ticked, so it must be a
+// readable photo of at least 64 px
+const PHOTO = {
+  name: "room.jpg",
+  mimeType: "image/jpeg",
+  buffer: readFileSync(join(__dirname, "fixtures", "room.jpg")),
+};
 
 const INFO = {
   configured: true,
@@ -114,11 +119,7 @@ test("photo → mocked recognition → correction → saved location → compati
 
   await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
   await expect(sheet.getByText(/sent to Roboflow/)).toBeVisible();
-  await sheet.getByLabel("Equipment photo").setInputFiles({
-    name: "gym.png",
-    mimeType: "image/png",
-    buffer: PNG,
-  });
+  await sheet.getByLabel("Equipment photo").setInputFiles(PHOTO);
 
   // the photo, its boxes and the editable suggestions
   await expect(sheet.getByRole("img", { name: "Your equipment photo" })).toBeVisible();
@@ -151,12 +152,24 @@ test("photo → mocked recognition → correction → saved location → compati
   await expect(sheet.getByRole("checkbox", { name: /^Smith machine/ })).not.toBeChecked();
   await sheet.getByRole("checkbox", { name: /^Mat/ }).check();
 
+  // #62: the photo waits in the strip, captioned with what was added, until the location is saved
+  await expect(
+    sheet.getByRole("listitem", {
+      name: "Photo 1 of 1: Lat pulldown machine, Seated leg curl machine, cover, not saved yet",
+    }),
+  ).toBeVisible();
+
   await sheet.getByRole("button", { name: "Add location" }).click();
   const card = page.getByRole("region", { name });
   await expect(card).toBeVisible();
   await expect(
     card.getByText("Dumbbells · Mat · Lat pulldown machine · Seated leg curl machine"),
   ).toBeVisible();
+  // the kept photo became the cover and is served by the API
+  const cover = card.getByRole("img", { name: `Photo of ${name}` });
+  await expect(cover).toBeVisible();
+  await expect(cover).toHaveJSProperty("naturalWidth", 256);
+  await expect(card.getByText("1 photo")).toBeVisible();
 
   // the plan form lists only what is compatible: pulldowns and the seated leg curl, not the
   // lying leg curl, Smith machine lifts or any other cable/machine exercise
@@ -182,14 +195,12 @@ test("cancelling the photo step leaves the picked equipment unchanged", async ({
   const sheet = await signInAndOpenSheet(page, `Cancel ${testInfo.project.name} ${Date.now()}`);
   await sheet.getByRole("checkbox", { name: /^Bench/ }).check();
   await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
-  await sheet.getByLabel("Equipment photo").setInputFiles({
-    name: "gym.png",
-    mimeType: "image/png",
-    buffer: PNG,
-  });
+  await sheet.getByLabel("Equipment photo").setInputFiles(PHOTO);
   await expect(sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ })).toBeChecked();
+  await expect(sheet.getByRole("checkbox", { name: /^Keep this photo/ })).toBeChecked();
   await sheet.getByRole("button", { name: "Cancel" }).click();
   await expect(sheet.getByRole("button", { name: "Remove Bench" })).toBeVisible();
+  await expect(sheet.getByText("None yet")).toBeVisible(); // #62: no photo kept on cancel
   await expect(sheet.getByRole("button", { name: "Remove Lat pulldown machine" })).toHaveCount(0);
   await expect(sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ })).not.toBeChecked();
 });
@@ -206,11 +217,7 @@ test("a provider failure is explained and manual entry keeps working", async ({
   });
   const sheet = await signInAndOpenSheet(page, `Timeout ${testInfo.project.name} ${Date.now()}`);
   await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
-  await sheet.getByLabel("Equipment photo").setInputFiles({
-    name: "gym.png",
-    mimeType: "image/png",
-    buffer: PNG,
-  });
+  await sheet.getByLabel("Equipment photo").setInputFiles(PHOTO);
   await expect(sheet.getByRole("alert")).toContainText("did not answer in time");
   await sheet.getByRole("button", { name: "Back to the list" }).click();
   await sheet.getByRole("checkbox", { name: /^Leg press machine/ }).check();

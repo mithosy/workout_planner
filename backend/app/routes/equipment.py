@@ -35,8 +35,10 @@ router = APIRouter(prefix="/api/equipment", tags=["equipment"])
 
 PRIVACY_NOTE = (
     "The photo is sent to Roboflow (hosted inference, model {model}) to detect gym machines. "
-    "It is resized and stripped of metadata first, is not stored by this app and is not shown "
-    "to anyone else. Nothing changes on your location until you confirm."
+    'It is resized and stripped of metadata first. If you leave "Keep this photo" ticked it '
+    "is saved in this location's gallery on this server when you save the location (#62); "
+    "untick to keep nothing. It is not shown to anyone else, and nothing changes on your "
+    "location until you confirm."
 )
 
 _CALLS: dict[str, list[float]] = defaultdict(list)

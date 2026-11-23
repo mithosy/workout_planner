@@ -33,6 +33,41 @@ class Location(Base):
     # Comma-separated validated equipment codes, e.g. "bodyweight,dumbbells". Validated in #2.
     equipment: Mapped[str] = mapped_column(Text, default="bodyweight")  # widened in #50, #53
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    # #62: the photo shown for this location on cards; nullable so init_db can add it. Plain
+    # integer, not a foreign key, so SQLite can add the column to an existing table.
+    cover_photo_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    photos: Mapped[list["LocationPhoto"]] = relationship(
+        back_populates="location", cascade="all, delete-orphan", order_by="LocationPhoto.id"
+    )
+
+
+class LocationPhoto(Base):
+    """A photo of a location (#62): added by hand or kept from "Identify equipment from photo".
+
+    Stored as the recognition pipeline's downsized, metadata-free JPEG plus a square thumbnail;
+    never the original upload. The blobs are deferred so listing photos does not load them.
+    """
+
+    __tablename__ = "location_photos"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"))
+    source: Mapped[str] = mapped_column(String(12), default="upload")  # upload | recognition
+    # csv of equipment codes the photo was captioned with (what recognition found and the user
+    # kept); empty for a plain upload
+    caption_items: Mapped[str] = mapped_column(Text, default="")
+    # JSON list of the saved detection boxes, in the stored image's frame, for the viewer
+    detections: Mapped[str] = mapped_column(Text, default="[]")
+    width: Mapped[int] = mapped_column(Integer)
+    height: Mapped[int] = mapped_column(Integer)
+    content_type: Mapped[str] = mapped_column(String(40), default="image/jpeg")
+    sha256: Mapped[str] = mapped_column(String(64))
+    data: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
+    thumb: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    location: Mapped[Location] = relationship(back_populates="photos")
 
 
 class Exercise(Base):

@@ -118,7 +118,14 @@ export const CONDITIONING_EQUIPMENT: readonly Equipment[] = [
 
 export type AuthStatus = { gate_enabled: boolean; authenticated: boolean };
 
-export type Location = { id: number; name: string; equipment: Equipment[] };
+export type Location = {
+  id: number;
+  name: string;
+  equipment: Equipment[];
+  /** #62: the photo shown on cards (null until one is added) and how many the gallery holds. */
+  cover_photo_id: number | null;
+  photo_count: number;
+};
 export type LocationInput = { name: string; equipment: Equipment[] };
 
 export type CatalogExercise = {
@@ -245,10 +252,8 @@ export type RecognizeResponse = {
 };
 export const getRecognitionInfo = () => request<RecognitionInfo>("/api/equipment/recognition");
 /** Multipart upload: the browser sets the boundary, so no JSON content type here. */
-export async function recognizeEquipment(photo: File): Promise<RecognizeResponse> {
-  const form = new FormData();
-  form.append("photo", photo, photo.name || "photo.jpg");
-  const res = await fetch(`${API_BASE_URL}/api/equipment/recognize`, {
+async function postForm<T>(path: string, form: FormData): Promise<T> {
+  const res = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
     body: form,
     credentials: "include",
@@ -264,8 +269,71 @@ export async function recognizeEquipment(photo: File): Promise<RecognizeResponse
     }
     throw new ApiError(res.status, detail);
   }
-  return (await res.json()) as RecognizeResponse;
+  return (await res.json()) as T;
 }
+
+export function recognizeEquipment(photo: File): Promise<RecognizeResponse> {
+  const form = new FormData();
+  form.append("photo", photo, photo.name || "photo.jpg");
+  return postForm<RecognizeResponse>("/api/equipment/recognize", form);
+}
+
+// ---- location photos (issue #62): a cover per location, a gallery fed by recognition ----
+
+/** A detection kept with a recognition photo, in the stored image's frame (centre-based). */
+export type SavedBox = {
+  id: number;
+  label: string;
+  kind: string;
+  confidence: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+export type PhotoSource = "upload" | "recognition";
+export type LocationPhoto = {
+  id: number;
+  location_id: number;
+  source: PhotoSource;
+  caption_items: Equipment[];
+  detections: SavedBox[];
+  width: number;
+  height: number;
+  is_cover: boolean;
+  created_at: string;
+};
+export type PhotoMeta = {
+  source?: PhotoSource;
+  caption_items?: Equipment[];
+  detections?: SavedBox[];
+};
+export const MAX_LOCATION_PHOTOS = 20;
+
+export const listLocationPhotos = (locationId: number) =>
+  request<LocationPhoto[]>(`/api/locations/${locationId}/photos`);
+export function uploadLocationPhoto(
+  locationId: number,
+  photo: File,
+  meta: PhotoMeta = {},
+): Promise<LocationPhoto> {
+  const form = new FormData();
+  form.append("photo", photo, photo.name || "photo.jpg");
+  form.append("source", meta.source ?? "upload");
+  if (meta.caption_items?.length) form.append("caption_items", meta.caption_items.join(","));
+  if (meta.detections?.length) form.append("detections", JSON.stringify(meta.detections));
+  return postForm<LocationPhoto>(`/api/locations/${locationId}/photos`, form);
+}
+export const deleteLocationPhoto = (locationId: number, photoId: number) =>
+  request<void>(`/api/locations/${locationId}/photos/${photoId}`, { method: "DELETE" });
+export const setLocationCover = (locationId: number, photoId: number | null) =>
+  request<{ id: number; cover_photo_id: number | null }>(`/api/locations/${locationId}/cover`, {
+    method: "PUT",
+    body: JSON.stringify({ photo_id: photoId }),
+  });
+/** The image itself; the browser sends the sign-in cookie with it like any other request. */
+export const locationPhotoUrl = (locationId: number, photoId: number, size: "full" | "thumb") =>
+  `${API_BASE_URL}/api/locations/${locationId}/photos/${photoId}/image?size=${size}`;
 
 // ---- workout generation (issue #3) ----
 export const TIME_PRESETS = [15, 20, 30, 45, 60] as const;

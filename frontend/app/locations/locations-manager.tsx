@@ -4,22 +4,28 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { canRead, useAuth } from "@/components/auth-context";
 import { PlayIcon, PlusIcon } from "@/components/icons";
-import { LocationSheet } from "@/components/location-sheet";
+import { LocationCover } from "@/components/location-cover";
+import { LocationSheet, type SaveExtras } from "@/components/location-sheet";
 import {
   ApiError,
   createLocation,
   deleteLocation,
+  deleteLocationPhoto,
   getCatalog,
   getRecognitionInfo,
   listHistory,
+  listLocationPhotos,
   listLocations,
   SELECTABLE_EQUIPMENT,
+  setLocationCover,
   updateLocation,
+  uploadLocationPhoto,
   type CatalogExercise,
   type Equipment,
   type HistoryItem,
   type Location,
   type LocationInput,
+  type LocationPhoto,
   type RecognitionInfo,
   type UserLevel,
 } from "@/lib/api";
@@ -148,6 +154,8 @@ export function LocationsManager() {
   const [sheet, setSheet] = useState<Sheet>({ mode: "add" });
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetSession, setSheetSession] = useState(0);
+  // the gallery of the location being edited (#62); empty in add mode or when it cannot be read
+  const [photos, setPhotos] = useState<LocationPhoto[]>([]);
 
   useEffect(() => {
     const to = new Date();
@@ -173,18 +181,46 @@ export function LocationsManager() {
   const canWrite = auth?.authenticated ?? false;
   const level: UserLevel = profile.level;
 
+  async function loadPhotos(locationId: number) {
+    setPhotos(allowed ? await listLocationPhotos(locationId).catch(() => []) : []);
+  }
   function openSheet(next: Sheet) {
     setSheet(next);
     setSheetOpen(true);
     setSheetSession((s) => s + 1);
+    setPhotos([]);
+    if (next.mode === "edit") void loadPhotos(next.location.id);
   }
   async function refresh() {
     setLocations(await listLocations());
   }
-  async function save(input: LocationInput) {
-    if (sheet.mode === "edit") await updateLocation(sheet.location.id, input);
-    else await createLocation(input);
+  async function save(input: LocationInput, extras: SaveExtras) {
+    const saved =
+      sheet.mode === "edit"
+        ? await updateLocation(sheet.location.id, input)
+        : await createLocation(input);
+    // the staged photos go up one by one once the location exists (#62)
+    let failed: string | null = null;
+    for (const s of extras.staged) {
+      try {
+        const photo = await uploadLocationPhoto(saved.id, s.file, {
+          source: s.source,
+          caption_items: s.captionItems,
+          detections: s.detections,
+        });
+        if (extras.stagedCoverKey === s.key) await setLocationCover(saved.id, photo.id);
+      } catch (err) {
+        failed = describe(err);
+        break;
+      }
+    }
     await refresh();
+    if (failed) {
+      // the location itself is saved; keep the sheet open on it so the user sees what happened
+      setSheet({ mode: "edit", location: (await listLocations()).find((l) => l.id === saved.id)! });
+      await loadPhotos(saved.id);
+      throw new Error(`The location was saved, but a photo could not be added: ${failed}`);
+    }
     setSheetOpen(false);
   }
   async function remove() {
@@ -192,6 +228,16 @@ export function LocationsManager() {
     await deleteLocation(sheet.location.id);
     await refresh();
     setSheetOpen(false);
+  }
+  async function setCover(photoId: number) {
+    if (sheet.mode !== "edit") return;
+    await setLocationCover(sheet.location.id, photoId);
+    await Promise.all([loadPhotos(sheet.location.id), refresh()]);
+  }
+  async function removePhoto(photoId: number) {
+    if (sheet.mode !== "edit") return;
+    await deleteLocationPhoto(sheet.location.id, photoId);
+    await Promise.all([loadPhotos(sheet.location.id), refresh()]);
   }
   function planHere(loc: Location) {
     writePlanPrefs({ ...readPlanPrefs(), locationId: loc.id });
@@ -233,10 +279,26 @@ export function LocationsManager() {
             return (
               <section key={loc.id} className="loc" aria-labelledby={`loc-${loc.id}`}>
                 <div className="loc-head">
-                  <div>
+                  <LocationCover location={loc} />
+                  <div className="loc-title">
                     {suggested && <span className="loc-badge">Suggested next</span>}
                     <h2 id={`loc-${loc.id}`}>{loc.name}</h2>
                     <p className="muted">{gearWords(loc.equipment)}</p>
+                    <p className="muted loc-photos">
+                      {loc.photo_count > 0 ? (
+                        plural(loc.photo_count, "photo")
+                      ) : canWrite ? (
+                        <button
+                          type="button"
+                          className="link-button"
+                          onClick={() => openSheet({ mode: "edit", location: loc })}
+                        >
+                          Add a photo
+                        </button>
+                      ) : (
+                        "No photo yet"
+                      )}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -312,9 +374,13 @@ export function LocationsManager() {
         level={level}
         canWrite={canWrite}
         recognition={recognition}
+        locationId={sheet.mode === "edit" ? sheet.location.id : null}
+        photos={sheet.mode === "edit" ? photos : []}
         onClose={() => setSheetOpen(false)}
         onSave={save}
         onDelete={remove}
+        onSetCover={setCover}
+        onDeletePhoto={removePhoto}
       />
     </>
   );

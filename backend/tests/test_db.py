@@ -6,6 +6,7 @@ from app.db import database_ready, init_db, make_engine
 
 EXPECTED_TABLES = {
     "locations",
+    "location_photos",
     "exercises",
     "exercise_images",
     "sessions",

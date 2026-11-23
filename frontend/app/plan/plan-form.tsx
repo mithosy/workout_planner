@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { canRead, useAuth } from "@/components/auth-context";
 import { ExcludeSheet } from "@/components/exclude-sheet";
 import { CloseIcon } from "@/components/icons";
+import { LocationCover } from "@/components/location-cover";
 import {
   ApiError,
   generateWorkout,
@@ -184,6 +185,7 @@ export function PlanForm() {
                   checked={locationId === l.id}
                   onChange={() => setLocationId(l.id)}
                 />
+                <LocationCover location={l} size={48} />
                 <span>
                   <strong>{l.name}</strong>
                   <span className="muted">

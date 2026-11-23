@@ -11,7 +11,15 @@ from app import __version__, auth
 from app.catalog.loader import sync_catalog_to_db, sync_images_to_db
 from app.config import get_settings
 from app.db import get_engine, init_db
-from app.routes import equipment, exercises, health, locations, sessions, workouts
+from app.routes import (
+    equipment,
+    exercises,
+    health,
+    location_photos,
+    locations,
+    sessions,
+    workouts,
+)
 
 
 @asynccontextmanager
@@ -37,6 +45,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(exercises.router)
     app.include_router(locations.router)
+    app.include_router(location_photos.router)
     app.include_router(equipment.router)
     app.include_router(workouts.router)
     app.include_router(sessions.router)
