@@ -25,7 +25,7 @@ flowchart TB
         ST["Sessions and progress stats"]
     end
 
-    DB[("SQLite file on a durable disk<br/>locations, exercises, sessions,<br/>session_exercises, set_logs")]
+    DB[("SQLite file on a durable disk<br/>locations, location_photos, exercises,<br/>sessions, session_exercises, set_logs")]
     CAT["Pinned exercise catalog<br/>57 entries from free-exercise-db"]
     LLM["Claude API<br/>optional, paid"]
     EV["Evaluation suite<br/>40 scenarios, independent validator"]
@@ -70,7 +70,7 @@ Text version:
                 ▼
  ┌─────────────────────────────┐
  │ SQLite file                 │  AWP_DATABASE_URL → durable mounted volume in production (#7)
- │  locations · exercises      │
+ │  locations · location_photos (#62) · exercises · exercise_images
  │  sessions · session_exercises · set_logs
  └─────────────────────────────┘
 ```

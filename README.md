@@ -96,7 +96,8 @@ cp frontend/.env.example frontend/.env.local
   `gym-equipment-ersfc-ae34r/1`, the plain `ROBOFLOW_API_KEY` / `ROBOFLOW_MODEL_ID` names work
   too). The Locations sheet then offers "Identify equipment from photo": the photo is downsized,
   stripped of metadata and sent to Roboflow's hosted model, which recognises thirteen kinds of gym
-  machine; what it finds comes back as suggestions you confirm or correct before saving. Without a
+  machine; what it finds comes back as suggestions you confirm or correct before saving. The photo
+  is kept in that location's gallery unless you untick "Keep this photo" (#62). Without a
   key the button is disabled and manual selection is unchanged. Roboflow bills per image; tests
   and CI never call it. Details, limits and the attribution are in
   [docs/equipment-recognition.md](docs/equipment-recognition.md).
@@ -154,7 +155,13 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   suggestions with their confidence and the exercises each would unlock, a question where a label
   is ambiguous (lying or seated leg curl?), and a list of things seen that unlock nothing; untick,
   answer, add — nothing changes until you confirm and save, and anything the photo missed can
-  still be ticked by hand.
+  still be ticked by hand. **Photos** (#62): every location can carry up to 20 photos; one is the
+  cover shown on its card, on the plan form's location choice and on Today's suggested location.
+  Add them from the sheet's Photos strip, or keep the ones you identify equipment from (ticked by
+  default, captioned with what was recognised). Tap a thumbnail for the full-screen viewer with the
+  saved detection boxes, "Set as cover" and "Delete"; deleting a photo never changes the
+  equipment, and deleting a location removes its photos. Photos are stored downsized (long side
+  1024 px) and without metadata, never the original, and are served only to the signed-in user.
 
 The planner automatically varies the next plan against your last three completed sessions. On
 the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible
@@ -282,6 +289,9 @@ are **not evaluated** yet and are reported as such.
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
 | GET | `/api/equipment/recognition` (is photo recognition configured; model, map version, threshold, labels) | — |
 | POST | `/api/equipment/recognize` (multipart `photo` → detections and equipment suggestions; never writes) | signed-in cookie; 20/min per client |
+| GET / POST | `/api/locations/{id}/photos` (the gallery; multipart `photo` + `source`, `caption_items`, `detections` → stored downsized, 20 per location) | signed-in cookie |
+| DELETE | `/api/locations/{id}/photos/{pid}` · PUT `/api/locations/{id}/cover` | signed-in cookie |
+| GET | `/api/locations/{id}/photos/{pid}/image?size=full\|thumb` (the bytes; private cache) | signed-in cookie |
 | GET | `/api/sessions?limit=` (history) · GET `/api/sessions/stats` (progress summary) · GET `/api/sessions/{id}` | signed-in cookie (personal data) |
 | POST | `/api/sessions` · POST `/api/sessions/{id}/exercises/{session_exercise_id}/sets` · PUT `/api/sessions/{id}/exercises/{session_exercise_id}/note` · POST `/api/sessions/{id}/complete` · DELETE `/api/sessions/{id}` (started only) | signed-in cookie |
 

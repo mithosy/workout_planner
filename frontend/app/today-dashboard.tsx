@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { canRead, useAuth } from "@/components/auth-context";
 import { ChevronRightIcon, FlameIcon, PlayIcon } from "@/components/icons";
+import { LocationCover } from "@/components/location-cover";
 import {
   ApiError,
   listHistory,
@@ -115,6 +116,7 @@ export function TodayDashboard() {
         <span className="overline">Suggested next location</span>
         {rec ? (
           <>
+            <LocationCover location={rec.location} size={56} />
             <h2 id="rec-heading">{rec.location.name}</h2>
             <p>{rec.reason}</p>
           </>

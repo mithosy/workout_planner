@@ -8,6 +8,7 @@ import {
   type Equipment,
   type RecognitionInfo,
   type RecognizeResponse,
+  type SavedBox,
   type UserLevel,
 } from "@/lib/api";
 import { EQUIPMENT_LABEL, countFeasible } from "@/lib/equipment";
@@ -20,9 +21,23 @@ type Props = {
   picked: Equipment[];
   catalog: CatalogExercise[];
   level: UserLevel;
-  /** The user confirmed these; the sheet merges them (never removes anything). */
-  onApply: (items: Equipment[]) => void;
+  /** Name of the location, for the "keep this photo" row (#62); empty while unnamed. */
+  locationName: string;
+  /**
+   * The user confirmed these; the sheet merges them (never removes anything). `keep` is the
+   * photo to file in the location's gallery (#62), or null when the tick was removed.
+   */
+  onApply: (items: Equipment[], keep: KeptPhoto | null) => void;
   onCancel: () => void;
+};
+
+/** What the sheet stages for the gallery when the user keeps a recognised photo (#62). */
+export type KeptPhoto = {
+  file: File;
+  width: number;
+  height: number;
+  detections: SavedBox[];
+  captionItems: Equipment[];
 };
 
 type Status =
@@ -46,12 +61,16 @@ function describe(err: unknown): string {
  * the sheet, which still needs its own Save. Direct matches are pre-ticked but can be removed;
  * ambiguous labels ask a question; unsupported and unknown labels are listed and add nothing.
  */
-export function PhotoRecognition({ info, picked, catalog, level, onApply, onCancel }: Props) {
+export function PhotoRecognition(props: Props) {
+  const { info, picked, catalog, level, locationName, onApply, onCancel } = props;
   const [preview, setPreview] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [result, setResult] = useState<RecognizeResponse | null>(null);
   const [ticked, setTicked] = useState<Equipment[]>([]);
   const [answers, setAnswers] = useState<Record<number, Equipment | "skip">>({});
+  // #62: the photo is kept in the location's gallery unless the user unticks it
+  const [keep, setKeep] = useState(true);
+  const fileRef = useRef<File | null>(null);
   // the object URL of the chosen file: released when replaced (in `choose`) or on unmount. Kept
   // in a ref rather than an effect keyed on the URL, which StrictMode would revoke on mount.
   const urlRef = useRef<string | null>(null);
@@ -66,6 +85,7 @@ export function PhotoRecognition({ info, picked, catalog, level, onApply, onCanc
 
   async function choose(file: File | undefined) {
     if (!file) return;
+    fileRef.current = file;
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     urlRef.current = URL.createObjectURL(file);
     setPreview(urlRef.current);
@@ -95,6 +115,25 @@ export function PhotoRecognition({ info, picked, catalog, level, onApply, onCanc
   const pending = result
     ? result.ambiguous.filter((a) => answers[a.detection_id] === undefined).length
     : 0;
+  const kept = (): KeptPhoto | null => {
+    if (!keep || !result || !fileRef.current) return null;
+    return {
+      file: fileRef.current,
+      width: result.image.width,
+      height: result.image.height,
+      detections: result.detections.map((d) => ({
+        id: d.id,
+        label: d.label,
+        kind: d.kind,
+        confidence: d.confidence,
+        x: d.box.x,
+        y: d.box.y,
+        width: d.box.width,
+        height: d.box.height,
+      })),
+      captionItems: chosen,
+    };
+  };
 
   return (
     <section className="photo-panel" aria-labelledby="photo-title">
@@ -279,6 +318,25 @@ export function PhotoRecognition({ info, picked, catalog, level, onApply, onCanc
             <p className="rec-empty">No machine recognised in this photo.</p>
           )}
 
+          <label className="eq-row rec-row rec-keep" htmlFor="rec-keep">
+            <span>
+              <input
+                id="rec-keep"
+                type="checkbox"
+                checked={keep}
+                onChange={(e) => setKeep(e.target.checked)}
+              />
+              <span className="rec-text">
+                Keep this photo in {locationName.trim() ? `${locationName.trim()}’s` : "the"}{" "}
+                gallery
+                <small className="muted">
+                  Saved with the location, captioned with what you add here. The first photo
+                  becomes the cover. Untick to keep nothing.
+                </small>
+              </span>
+            </span>
+          </label>
+
           <ul className="muted small rec-notes">
             {result.notes.map((n) => (
               <li key={n}>{n}</li>
@@ -293,11 +351,15 @@ export function PhotoRecognition({ info, picked, catalog, level, onApply, onCanc
             <button
               type="button"
               className="btn btn-primary"
-              disabled={chosen.length === 0 || pending > 0}
-              onClick={() => onApply(chosen)}
+              disabled={(chosen.length === 0 && !keep) || pending > 0}
+              onClick={() => onApply(chosen, kept())}
             >
               <CheckIcon />
-              {chosen.length === 0 ? "Nothing to add" : `Add ${chosen.length} to location`}
+              {chosen.length === 0
+                ? keep
+                  ? "Keep the photo only"
+                  : "Nothing to add"
+                : `Add ${chosen.length} to location`}
             </button>
             <button type="button" className="btn btn-quiet" onClick={onCancel}>
               Cancel
@@ -307,7 +369,8 @@ export function PhotoRecognition({ info, picked, catalog, level, onApply, onCanc
             <p className="muted small">Answer the question{pending > 1 ? "s" : ""} above first.</p>
           )}
           <p className="muted small">
-            Anything the photo missed can still be ticked by hand after you go back to the list.
+            Cancel keeps nothing: no equipment and no photo. Anything the photo missed can still
+            be ticked by hand after you go back to the list.
           </p>
         </div>
       )}

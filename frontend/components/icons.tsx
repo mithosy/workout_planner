@@ -150,3 +150,20 @@ export const CameraIcon = (p: Props) => (
     <circle cx="12" cy="13" r="3.5" />
   </svg>
 );
+export const StarIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M12 3.5l2.6 5.4 5.9.9-4.3 4.2 1 5.9L12 17.1l-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z" />
+  </svg>
+);
+export const TrashIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5" />
+  </svg>
+);
+export const ImageIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="5" width="16" height="14" rx="2" />
+    <path d="M4 15.5l5-4.5 4 3.5 3-2.5 4 3.5" />
+    <circle cx="15.5" cy="9.5" r="1.5" />
+  </svg>
+);

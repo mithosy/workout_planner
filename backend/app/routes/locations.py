@@ -1,11 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.auth import require_access
 from app.catalog.schema import Equipment
 from app.db import get_session
-from app.models import Location, WorkoutSession
+from app.models import Location, LocationPhoto, WorkoutSession
 
 router = APIRouter(prefix="/api/locations", tags=["locations"])
 
@@ -36,11 +37,27 @@ class LocationOut(BaseModel):
     id: int
     name: str
     equipment: list[Equipment]
+    # #62: the photo shown on cards (None until one is added) and how many the gallery holds
+    cover_photo_id: int | None = None
+    photo_count: int = 0
 
 
-def _out(row: Location) -> LocationOut:
+def _photo_counts(session: Session) -> dict[int, int]:
+    rows = session.execute(
+        select(LocationPhoto.location_id, func.count()).group_by(LocationPhoto.location_id)
+    ).all()
+    return {location_id: n for location_id, n in rows}
+
+
+def _out(row: Location, photo_count: int = 0) -> LocationOut:
     items = [Equipment(e) for e in row.equipment.split(",") if e and e != "bodyweight"]
-    return LocationOut(id=row.id, name=row.name, equipment=items)
+    return LocationOut(
+        id=row.id,
+        name=row.name,
+        equipment=items,
+        cover_photo_id=row.cover_photo_id,
+        photo_count=photo_count,
+    )
 
 
 def _store(items: list[Equipment]) -> str:
@@ -49,7 +66,9 @@ def _store(items: list[Equipment]) -> str:
 
 @router.get("", response_model=list[LocationOut])
 def list_locations(session: Session = Depends(get_session)) -> list[LocationOut]:
-    return [_out(r) for r in session.query(Location).order_by(Location.id).all()]
+    counts = _photo_counts(session)
+    rows = session.query(Location).order_by(Location.id).all()
+    return [_out(r, counts.get(r.id, 0)) for r in rows]
 
 
 @router.post(
@@ -80,7 +99,7 @@ def update_location(
     row.name, row.equipment = body.name, _store(body.equipment)
     session.commit()
     session.refresh(row)
-    return _out(row)
+    return _out(row, _photo_counts(session).get(row.id, 0))
 
 
 @router.delete("/{location_id}", status_code=204, dependencies=[Depends(require_access)])

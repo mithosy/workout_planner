@@ -30,7 +30,8 @@ balls or bars, so a photo can never confirm or deny those: *not detected* never 
 
 ```text
 Locations sheet ─ "Identify equipment from photo"
-   │  file input (camera on phones); consent line: photo goes to Roboflow, not stored
+   │  file input (camera on phones); consent line: photo goes to Roboflow; kept in the
+   │  location's gallery unless "Keep this photo" is unticked (#62)
    ▼
 POST /api/equipment/recognize  (multipart photo; signed-in cookie; ≤ 20/min per client)
    │  validate type/size/pixels → EXIF orientation → downsize to 1024 px → JPEG without metadata
@@ -143,8 +144,13 @@ split is scored. High confidence never skips confirmation; the user always ticks
 - The key lives only in the backend environment (`AWP_ROBOFLOW_API_KEY` or `ROBOFLOW_API_KEY`); it
   is sent in the `Authorization` header, never in a URL, never logged, never returned.
 - The photo is re-encoded before upload: orientation applied, long side ≤ 1024 px, JPEG quality 85,
-  **no EXIF** (no GPS, device or timestamp metadata leaves the server). Nothing is written to disk
-  or the database; image bytes are never logged.
+  **no EXIF** (no GPS, device or timestamp metadata leaves the server). The recognition endpoint
+  itself writes nothing to disk or the database and never logs image bytes. Since #62 the sheet
+  keeps the photo in the location's gallery by default: when the user saves the location the
+  frontend uploads the same file to `POST /api/locations/{id}/photos`, which stores the
+  re-encoded 1024 px JPEG and a 256 px thumbnail (never the original) with the recognised items
+  as caption and the detection boxes for the viewer. Unticking "Keep this photo", or cancelling,
+  stores nothing.
 - The endpoint needs the signed-in cookie, allows 20 photos per minute per client address, refuses
   files over `AWP_RECOGNITION_MAX_UPLOAD_MB` (default 10) or over 50 million pixels, and accepts
   JPEG, PNG and WebP (HEIC is not decoded; phones convert when picking from the camera roll).
@@ -154,7 +160,8 @@ split is scored. High confidence never skips confirmation; the user always ticks
   images for object-detection sizes listed on its pricing page; the exact rate for this model's
   architecture is not shown). Failed requests with status 402/408/409/423/429/5xx are not billed;
   401/403/404 are. Every live call spends the owner's credits; CI and tests make none.
-- The UI states before upload that the photo is sent to Roboflow and is not stored.
+- The UI states before upload that the photo is sent to Roboflow and, with the tick on, kept in
+  this location's gallery on this server (deletable from the viewer at any time).
 
 ## 6. Configuration
 
