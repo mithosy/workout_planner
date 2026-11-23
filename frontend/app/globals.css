@@ -2085,12 +2085,6 @@ input[type="number"] {
   margin: 6px 0 0;
   font-style: italic;
 }
-.about > summary {
-  font-weight: 600;
-}
-.about h2 {
-  margin-top: 14px;
-}
 .tiles {
   grid-template-columns: repeat(3, 1fr);
 }

@@ -116,14 +116,6 @@ export const CONDITIONING_EQUIPMENT: readonly Equipment[] = [
   ...EQUIPMENT.slice(EQUIPMENT.indexOf("atlas_stone"), EQUIPMENT.indexOf("cable_station")),
 ];
 
-export type HealthResponse = {
-  status: "ok" | "degraded";
-  app: string;
-  version: string;
-  environment: string;
-  database_ready: boolean;
-};
-
 export type AuthStatus = { gate_enabled: boolean; authenticated: boolean };
 
 export type Location = { id: number; name: string; equipment: Equipment[] };
@@ -179,8 +171,6 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
 }
 
-export const fetchHealth = (signal?: AbortSignal) =>
-  request<HealthResponse>("/api/health", { signal });
 export const getAuthStatus = () => request<AuthStatus>("/api/auth/status");
 export const login = (secret: string) =>
   request<AuthStatus>("/api/auth/login", { method: "POST", body: JSON.stringify({ secret }) });
