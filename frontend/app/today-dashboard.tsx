@@ -26,8 +26,6 @@ import {
   wholeMinutes,
 } from "@/lib/dashboard";
 import { useProfile } from "@/lib/profile";
-import { BackendStatus } from "./backend-status";
-import { CatalogSummary } from "./catalog-summary";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const shortDate = (d: Date) => d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
@@ -139,14 +137,6 @@ export function TodayDashboard() {
         <PlayIcon />
         Start workout
       </Link>
-
-      <details className="card about">
-        <summary>About this build</summary>
-        <h2 id="catalog-heading">Exercise catalog</h2>
-        <CatalogSummary />
-        <h2 id="backend-heading">Backend</h2>
-        <BackendStatus />
-      </details>
     </>
   );
 }
