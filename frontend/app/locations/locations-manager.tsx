@@ -301,14 +301,6 @@ export function LocationsManager() {
       {!canWrite && auth?.gate_enabled && (
         <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
       )}
-      <p className="muted loc-note">
-        The catalog knows free weights and small kit (dumbbells, bench, mat, kettlebells, barbell,
-        bands, pull-up bar, balls, E-Z bar, foam roller, weight plates, chains, a trap bar and the
-        like), conditioning and strongman kit (sled, ropes, rings, plyo box, cones, the event
-        implements), cable stations and thirty specific machines (thirteen of which a photo can
-        identify), and cardio: a stationary bike, treadmill, elliptical, rower, stair climber, jump
-        rope, a bicycle or skates with room outdoors. Anything else counts as bodyweight.
-      </p>
 
       <LocationSheet
         open={sheetOpen}
