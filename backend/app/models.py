@@ -48,6 +48,22 @@ class User(Base):
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+class Profile(Base):
+    """The user's own settings (#72, PR 2), replacing the browser's local storage: goal, default
+    level, the AI toggle and a small square JPEG avatar. The display name lives on `users`."""
+
+    __tablename__ = "profiles"
+
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True)  # one row per user
+    goal: Mapped[str] = mapped_column(String(20), default="fitness")
+    level: Mapped[str] = mapped_column(String(20), default="beginner")
+    ai: Mapped[bool] = mapped_column(Boolean, default=True)
+    avatar: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)  # 128 px JPEG
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+
 class AppMeta(Base):
     """Small server-side key/value store: today only the cookie signing key, generated on first
     start so no extra secret has to be configured (#72)."""

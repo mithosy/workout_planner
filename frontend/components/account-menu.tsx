@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, logout, type AuthStatus } from "@/lib/api";
 import { GOALS, useProfile } from "@/lib/profile";
 import { Avatar } from "./avatar";
-import { CloseIcon, LogOutIcon, PencilIcon } from "./icons";
+import { CloseIcon, LogOutIcon, PencilIcon, UserIcon } from "./icons";
 
 type Props = { auth: AuthStatus; onAuthChange: (next: AuthStatus) => void };
 
@@ -87,6 +87,12 @@ export function AccountMenu({ auth, onAuthChange }: Props) {
             <PencilIcon />
             Edit profile
           </Link>
+          {auth.user?.role === "admin" && (
+            <Link href="/admin" className="drawer-item" onClick={() => setOpen(false)}>
+              <UserIcon />
+              Manage users
+            </Link>
+          )}
           {canSignOut && (
             <button
               type="button"
@@ -116,9 +122,9 @@ export function AccountMenu({ auth, onAuthChange }: Props) {
           </p>
         )}
         <p className="muted drawer-note">
-          {profile.name
-            ? "Your profile is stored in this browser."
-            : "Add your name and photo under Edit profile."}
+          {profile.photo
+            ? "Your profile is saved to your account."
+            : "Add a photo under Edit profile; it follows you between devices."}
         </p>
       </aside>
     </>

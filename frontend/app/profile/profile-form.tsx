@@ -1,31 +1,21 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Avatar } from "@/components/avatar";
-import { LEVELS } from "@/lib/api";
+import { ApiError, LEVELS } from "@/lib/api";
 import {
   GOALS,
   NAME_MAX,
   photoFromFile,
-  useProfile,
+  useProfileState,
   writeProfile,
   type Goal,
   type Profile,
 } from "@/lib/profile";
 
-const noop = () => () => {};
-/** True once the component runs in the browser (the stored profile is only readable there). */
-const useHydrated = () =>
-  useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
-
 export function ProfileForm() {
-  const hydrated = useHydrated();
-  const profile = useProfile();
-  if (!hydrated) return <p className="muted">Loading your profile…</p>;
+  const { profile, loaded } = useProfileState();
+  if (!loaded) return <p className="muted">Loading your profile…</p>;
   return <Fields key="loaded" initial={profile} />;
 }
 
@@ -36,16 +26,33 @@ function Fields({ initial }: { initial: Profile }) {
   const [photo, setPhoto] = useState<string | null>(initial.photo);
   const [ai, setAi] = useState(initial.ai);
   const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview: Profile = { name, goal, level, photo, ai };
 
   return (
     <form
       className="card"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        writeProfile({ name: name.trim().replace(/\s+/g, " "), goal, level, photo, ai });
-        setSaved(true);
+        setBusy(true);
+        setError(null);
+        try {
+          const kept = await writeProfile({
+            name: name.trim().replace(/\s+/g, " "),
+            goal,
+            level,
+            photo,
+            ai,
+          });
+          setName(kept.name);
+          setPhoto(kept.photo); // the server re-encodes the photo
+          setSaved(true);
+        } catch (err) {
+          setError(err instanceof ApiError ? err.message : "Could not save your profile");
+        } finally {
+          setBusy(false);
+        }
       }}
     >
       <div className="profile-photo">
@@ -160,8 +167,8 @@ function Fields({ initial }: { initial: Profile }) {
         </p>
       )}
       <div className="row">
-        <button type="submit" className="btn">
-          Save profile
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? "Saving…" : "Save profile"}
         </button>
         {saved && (
           <span className="saved" role="status">

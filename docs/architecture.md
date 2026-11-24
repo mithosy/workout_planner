@@ -17,15 +17,15 @@ flowchart TB
     end
 
     subgraph BE["Backend: FastAPI, Python 3.12 (Docker on the VPS)"]
-        R["Routes: health, auth, locations,<br/>exercises, workouts, sessions, stats"]
-        G["Access gate<br/>signed cookie"]
+        R["Routes: health, auth, profile, admin, locations,<br/>exercises, workouts, sessions, stats"]
+        G["Accounts (#72)<br/>argon2id passwords, signed cookie,<br/>every row owned by a user"]
         PL["Rules planner<br/>filter, order, select, prescribe, estimate"]
         AI["AI adapter (optional)<br/>orders feasible ids only"]
         V["Shared validator<br/>equipment, level, restrictions, volume, time"]
         ST["Sessions and progress stats"]
     end
 
-    DB[("SQLite file on a durable disk<br/>locations, location_photos, exercises,<br/>sessions, session_exercises, set_logs")]
+    DB[("SQLite file on a durable disk<br/>users, profiles, locations, location_photos,<br/>exercises, sessions, session_exercises, set_logs")]
     CAT["Pinned exercise catalog<br/>57 entries from free-exercise-db"]
     LLM["Claude or OpenAI API<br/>optional, paid, one selected"]
     EV["Evaluation suite<br/>40 scenarios, independent validator"]
@@ -70,8 +70,8 @@ Text version:
                 ▼
  ┌─────────────────────────────┐
  │ SQLite file                 │  AWP_DATABASE_URL → bind mount on the VPS disk (#7, #64)
- │  locations · location_photos (#62) · exercises · exercise_images
- │  sessions · session_exercises · set_logs
+ │  users · profiles · app_meta (#72) · locations (user_id) · location_photos (#62)
+ │  exercises · exercise_images · sessions · session_exercises · set_logs
  └─────────────────────────────┘
 ```
 
@@ -87,7 +87,8 @@ Text version:
 | CORS | Exact origin allow-list from `AWP_CORS_ORIGINS` | Brief §3 "restrictive CORS" |
 | Errors | Unhandled exceptions return a generic 500 JSON body | Safe error responses; no stack traces or config leaks |
 | Entities | `Location`, `Exercise`, `WorkoutSession`, `SessionExercise`, `SetLog`; equipment as a validated comma-separated list of codes | Minimal entity set from brief §3; validation added in #2 |
-| Access gate (#2) | One shared `AWP_ACCESS_SECRET`; login sets an HttpOnly, SameSite=Lax (Secure in production) cookie holding an HMAC-SHA256-signed expiry token; writes depend on `require_access`; 5 failed logins/min/IP → 429; production without a secret fails closed (503) | Brief §3 "minimal single-user access gate … no full account system" |
+| Access gate (#2, retired by #72) | One shared `AWP_ACCESS_SECRET`; login set an HttpOnly, SameSite=Lax (Secure in production) cookie holding an HMAC-SHA256-signed expiry token; writes depended on `require_access`; 5 failed logins/min/IP → 429 | Brief §3 "minimal single-user access gate … no full account system" — until the owner asked for several people with their own data (#72) |
+| Accounts and ownership (#72) | `users` (username unique and lower-cased, display name, argon2id hash via `argon2-cffi`, role `admin \| member`, active flag, `must_change_password`, `session_version`); the first admin from `AWP_ADMIN_USERNAME` / `AWP_ADMIN_PASSWORD` while the table is empty, every later account created by an admin with a temporary password shown once; `POST /api/auth/login` with username + password, the cookie an HMAC-SHA256 token of user id + session version + expiry signed with a key generated on first start (`app_meta`), checked against the user row on every request so deactivation or a password change ends older sessions; unknown usernames verify a dummy hash; the rate limit stays; `locations.user_id` (nullable, added by `init_db`; names unique per owner) and photos, sessions, history, progression hints and stats follow through the location, each route taking the user explicitly and answering 404 for a foreign id; `profiles` (goal, level, AI toggle, 128 px JPEG avatar) behind `GET/PUT /api/profile`, imported once from the browser; `/api/admin/*` for the admin role only (404 otherwise; no self-deactivation or self-demotion); `python -m app.accounts backfill` hands pre-#72 rows to the admin and rebuilds `locations` without the global unique name | Owner decision of 24 Nov 2026 (several users, admin-managed, no self-signup, email, OAuth or sharing); isolation tests (`tests/test_isolation.py`) are the acceptance gate because a missed filter would leak another person's data |
 | Catalog (#2) | Curated 57-exercise subset of free-exercise-db pinned by commit + SHA-256, validated by Pydantic, mirrored into `exercises` at startup (idempotent upsert) | Brief §3; reproducible inputs for the planner and evaluation |
 | AI adapter (#4, #66) | `app/ai/`: `Provider` protocol with `ClaudeProvider` (official `anthropic` SDK, structured JSON output under a schema, `effort: low`, bounded timeout, no retries), `OpenAIProvider` (official `openai` SDK, Responses API, the same schema in strict mode, `reasoning.effort: low`, same timeout and error mapping) and `MockProvider`; `factory.py` selects by `AWP_AI_PROVIDER` (`claude | openai | mock | none`) with one key variable; `reranker.py` builds the prompt from feasible ids only, parses strictly and drops invalid ids; the engine prescribes and validates the AI order with the rules code and falls back with an explicit reason; `actual_mode` ∈ {rules, hybrid, rules_fallback}; `ai` block in every response (provider, model, prompt version, fallback reason, latency, dropped ids, rationale — never the key) | Brief §4B; the model can never add an exercise or bypass a rule; CI uses the mock only |
 | Logging/history (#5) | `POST /api/sessions` copies the generated plan into `sessions` + `session_exercises` (one of `planned_reps`/`planned_hold_seconds`); sets are upserted by `(session_exercise_id, set_number)` with bounded reps/seconds/weight/effort; `started → completed` is the only transition and completed sessions are immutable; `GET /api/sessions` returns only the list fields; the whole router sits behind `require_access`; the generate endpoint loads the last 3 completed sessions only for a signed-in caller (`history_sessions_used` in the response) | Brief §2 step 4, §3 (minimal entities, personal data behind the gate); keeps the planner pure — history is an input, not a query inside it |

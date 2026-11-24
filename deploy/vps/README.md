@@ -49,9 +49,10 @@ lists the apps (`edge/landing/index.html`).
    `systemctl reload ssh`; `ssh -o PreferredAuthentications=password root@HOST` must now say
    `Permission denied (publickey)`.
 4. **Secrets, on the server only** (`umask 027`):
-   `cd /opt/anywhere && sed "s/^AWP_ACCESS_SECRET=$/AWP_ACCESS_SECRET=$(openssl rand -hex 32)/" .env.example > .env && chown root:deploy .env && chmod 660 .env` (group-writable so `deploy.sh` can record the running tag).
-   Read the sign-in secret later with `sudo grep ACCESS_SECRET /opt/anywhere/.env`; never paste
-   it into a chat, issue or commit. Optional keys (`AWP_AI_API_KEY`, `AWP_ROBOFLOW_API_KEY`) go
+   `cd /opt/anywhere && sed "s/^AWP_ADMIN_USERNAME=$/AWP_ADMIN_USERNAME=nayef/; s/^AWP_ADMIN_PASSWORD=$/AWP_ADMIN_PASSWORD=$(openssl rand -base64 18)/" .env.example > .env && chown root:deploy .env && chmod 660 .env` (group-writable so `deploy.sh` can record the running tag).
+   The backend creates that admin on its first start (#72) and ignores the two variables once a
+   user exists. Read the password later with `sudo grep ADMIN_PASSWORD /opt/anywhere/.env`; never
+   paste it into a chat, issue or commit. Every further account is created on `/admin`. Optional keys (`AWP_AI_API_KEY`, `AWP_ROBOFLOW_API_KEY`) go
    in the same file; the stack is restarted with `docker compose up -d` to pick them up.
 5. **GitHub Actions secrets** (`gh secret set`, values never printed):
    `VPS_HOST` = the IP, `VPS_USER` = `deploy`, and
@@ -79,7 +80,9 @@ lists the apps (`edge/landing/index.html`).
 | Backup now | `/opt/anywhere/backup.sh` → `backups/awp-YYYYMMDD.db`, integrity-checked |
 | Timer state | `systemctl list-timers awp-backup.timer` · `journalctl -u awp-backup.service` |
 | Firewall / bans | `ufw status verbose` · `fail2ban-client status sshd` |
-| Rotate the sign-in secret | edit `AWP_ACCESS_SECRET` in `/opt/anywhere/.env`, `docker compose up -d backend`; every cookie becomes invalid |
+| Manage users | https://anywhere.nayef.cloud/admin as an admin (create, deactivate, reset password, promote); a reset ends that user's sessions |
+| Hand existing rows to the admin (once, after #72) | `cd /opt/anywhere && docker compose exec backend python -m app.accounts backfill` — steps in [docs/deployment.md §4](../../docs/deployment.md#4-procedures) |
+| End every session at once | delete the `cookie_signing_key` row from `app_meta` and `docker compose restart backend` (command in docs/deployment.md §4); a new key is generated on start |
 
 ## 4. Deploy pipeline (`.github/workflows/deploy-vps.yml`)
 
@@ -139,5 +142,6 @@ until the owner names a destination.
 - [x] unattended security upgrades with automatic reboot at 04:30 UTC
 - [x] every container runs as a dedicated non-root uid; app containers publish no ports
 - [x] secrets only in `/opt/anywhere/.env` (660 root:deploy, unreadable to others) and GitHub Actions secrets
+- [x] sign-in per user (#72): argon2id password hashes, HttpOnly signed cookie tied to the user's session version, 5 failed logins/min/IP → 429, admin API 404 for members
 - [x] Caddy: HSTS, nosniff, DENY framing, strict referrer, 12 MB request-body cap on the app
 - [x] `deploy` key restricted to one script; the workflow pins the server's host key
