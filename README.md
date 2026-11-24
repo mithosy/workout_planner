@@ -10,10 +10,11 @@ bypass the rules), log what you did, and see recent history.
 > rules fallback, session logging with history feeding the planner, and the reproducible
 > 40-scenario evaluation. Two P1 items restore parts of the original plan: a progress summary
 > (#15) and navigation, a home quick start, a "how it felt" note, YouTube guide links and
-> 15/60-minute presets (#17). Issue #7 (online deployment): the frontend is live at
-> https://awp-frontend-orcin.vercel.app; the backend is **not yet provisioned** (owner's Render
-> step, see [docs/deployment.md](docs/deployment.md)). No live AI call has been run yet: the owner
-> has not authorised a provider key or cost, so the AI-quality metrics are `not evaluated`.
+> 15/60-minute presets (#17). Online deployment (#7, #64): the whole app is live at
+> **https://anywhere.nayef.cloud** on the owner's VPS, frontend and API on one origin, deployed by
+> GitHub Actions on every push to `main` ([docs/deployment.md](docs/deployment.md)). No live AI
+> call has been run yet: the owner has not authorised a provider key or cost, so the AI-quality
+> metrics are `not evaluated`.
 
 ## Team members and contributions
 
@@ -34,8 +35,8 @@ frontend/    Next.js App Router app, end-to-end test (e2e/), npm-locked dependen
 data/sample/ pinned exercise catalog subset and its selection file (small sample inputs)
 evaluation/  frozen 40-scenario suite, rubric, independent validator, runner, results, comparison
 docs/        architecture, planner rules, dataset notes, deployment, report outline, tracking
-.github/     CI workflow, PR and issue templates
-render.yaml  backend hosting blueprint
+deploy/vps/  the server: Dockerfiles, Caddy edge, compose files, bootstrap/deploy/backup scripts, runbook
+.github/     CI and deploy workflows, PR and issue templates
 ```
 
 ## Prerequisites (tested versions)
@@ -299,12 +300,15 @@ Interactive docs: http://localhost:8000/docs
 
 ## Deployment and grader access
 
-Plan, configuration (`render.yaml`), costs, procedures and the security checklist are in
-[docs/deployment.md](docs/deployment.md). **Status:** the frontend is deployed at
-https://awp-frontend-orcin.vercel.app (Vercel Hobby, free for non-commercial use); the backend
-on Render (Starter with a 1 GB durable disk, about $7.25 per month) is authorised by the owner
-but **not yet created**, so the hosted page cannot generate or save until it is. Running locally
-needs neither.
+The app runs on the owner's Hostinger VPS at **https://anywhere.nayef.cloud**: one Caddy edge
+with automatic HTTPS, the FastAPI backend and the Next.js frontend as two non-root containers on
+one origin (`/api/*` → backend), the SQLite file on the server disk with a nightly backup, Uptime
+Kuma at https://status.nayef.cloud. Every push to `main` builds both images in GitHub Actions
+and the server pulls them (`.github/workflows/deploy-vps.yml`). Decision, layout, procedures,
+security checklist and the persistence evidence are in [docs/deployment.md](docs/deployment.md);
+the hands-on runbook, also for adding the owner's next app as a subdomain, is
+[deploy/vps/README.md](deploy/vps/README.md). The server has no AI or Roboflow key unless the
+owner adds one. Running locally needs none of this.
 
 Grader access: the repository is private; the owner invites graders as read-only collaborators
 or makes it public at submission time, and shares the demo access secret through the course
@@ -321,7 +325,7 @@ channel. The submission checklist is in
 - [Photo equipment recognition](docs/equipment-recognition.md) — the Roboflow model, the versioned label map, the thirteen machines and their reviewed exercises, privacy and cost, the live-evaluation harness (not run)
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
-- [Deployment](docs/deployment.md) — provider options and costs, blueprint, procedures, security checklist, evidence
+- [Deployment](docs/deployment.md) — the VPS decision and layout, one-origin configuration, procedures, security checklist, persistence evidence; [server runbook](deploy/vps/README.md)
 - [Final report outline](docs/final-report-outline.md) — the course's required five-section structure, page budget, formatting and submission checklists
 - [GitHub tracking](docs/project-links.md) — repo, Project, issues, workflow
 - [Environment check](docs/connection-check.md)
