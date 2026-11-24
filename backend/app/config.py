@@ -31,17 +31,27 @@ class Settings(BaseSettings):
     access_token_ttl_days: int = Field(default=30, ge=1, le=365)
 
     # --- optional AI reranking (#4). CI and tests never call a live provider. ---
-    ai_provider: Literal["claude", "mock", "none"] = Field(
+    ai_provider: Literal["claude", "openai", "mock", "none"] = Field(
         default="claude",
         description=(
-            "claude = live Claude API (needs AWP_AI_API_KEY; without it hybrid requests fall "
-            "back to rules with reason no_key); mock = deterministic stand-in for integration "
-            "checks only; none = hybrid always falls back."
+            "claude = live Claude API, openai = live OpenAI API (both need AWP_AI_API_KEY; "
+            "without it hybrid requests fall back to rules with reason no_key); mock = "
+            "deterministic stand-in for integration checks only; none = hybrid always falls back."
         ),
     )
-    ai_api_key: str | None = Field(default=None, description="Never committed, logged or returned.")
+    ai_api_key: str | None = Field(
+        default=None,
+        description=(
+            "The selected provider's API key (Claude or OpenAI). Never committed, logged or "
+            "returned."
+        ),
+    )
     ai_model: str = Field(
-        default="claude-opus-5-5", description="Recorded in every hybrid response."
+        default="claude-opus-5-5",
+        description=(
+            "Model id of the selected provider, recorded in every hybrid response. Set a GPT "
+            "model when AWP_AI_PROVIDER=openai."
+        ),
     )
     ai_timeout_seconds: float = Field(default=15.0, ge=1.0, le=60.0)
 

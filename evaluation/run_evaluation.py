@@ -52,7 +52,8 @@ import eval_validator as ev  # noqa: E402
 import metrics_v2 as m2  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
-from app.ai.provider import ClaudeProvider, MockProvider, ProviderError  # noqa: E402
+from app.ai.factory import live_provider_from_settings  # noqa: E402
+from app.ai.provider import MockProvider, ProviderError  # noqa: E402
 from app.ai.reranker import PROMPT_VERSION, make_reranker  # noqa: E402
 from app.catalog.loader import load_catalog  # noqa: E402
 from app.catalog.schema import Equipment, Level  # noqa: E402
@@ -109,14 +110,10 @@ def _provider_for(scenario: dict, live: bool, settings) -> tuple[object | None, 
     if live:
         if not settings.ai_api_key:
             raise SystemExit("--live needs AWP_AI_API_KEY in backend/.env (owner authorisation).")
-        return (
-            ClaudeProvider(
-                api_key=settings.ai_api_key,
-                model=settings.ai_model,
-                timeout_seconds=settings.ai_timeout_seconds,
-            ),
-            "",
-        )
+        try:
+            return live_provider_from_settings(settings), ""  # claude or openai (#66)
+        except ValueError as exc:
+            raise SystemExit(f"--live: {exc}") from exc
     return MockProvider(), ""
 
 
@@ -404,7 +401,7 @@ def run(
         "python": platform.python_version(),
         "platform": platform.platform(),
         "ai": {
-            "provider": "claude" if live else ("mock" if mode == "hybrid" else None),
+            "provider": settings.ai_provider if live else ("mock" if mode == "hybrid" else None),
             "model": settings.ai_model
             if live
             else ("mock-reverse-order" if mode == "hybrid" else None),

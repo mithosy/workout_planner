@@ -1,4 +1,5 @@
-"""Provider adapter. One small interface, two implementations: Claude (live) and a mock.
+"""Provider adapter. One small interface, three implementations: Claude and OpenAI (live) and a
+mock.
 
 The adapter returns the model's raw JSON text; parsing and validation happen in `reranker.py`
 so that every failure mode maps to one explicit fallback reason. No retries: a failed call
@@ -129,6 +130,108 @@ class ClaudeProvider:
         if getattr(response, "stop_reason", None) == "refusal":
             raise ProviderError("refusal")
         text = next((b.text for b in response.content if getattr(b, "type", "") == "text"), "")
+        if not text:
+            raise ProviderError("provider_error", "empty response")
+        return text
+
+
+# The Responses API counts reasoning tokens against max_output_tokens; the reranker's budget is
+# sized for the JSON answer alone, so the OpenAI call gets fixed headroom for low-effort reasoning.
+OPENAI_REASONING_HEADROOM = 1000
+
+
+def strict_schema(schema: dict) -> dict:
+    """Copy of a JSON schema that satisfies OpenAI strict mode: every property listed in
+    `required` and optional properties made nullable. Nothing else changes, so the answer still
+    fits the reranker's parser (a null `loads` block is read as "no loads")."""
+    import copy
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object" and isinstance(node.get("properties"), dict):
+                required = list(node.get("required", []))
+                for key, prop in node["properties"].items():
+                    if key not in required:
+                        required.append(key)
+                        if isinstance(prop, dict) and isinstance(prop.get("type"), str):
+                            prop["type"] = [prop["type"], "null"]
+                node["required"] = required
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    out = copy.deepcopy(schema)
+    walk(out)
+    return out
+
+
+class OpenAIProvider:
+    """OpenAI Responses API via the official SDK, structured JSON output, bounded timeout.
+
+    Same contract as `ClaudeProvider`: the key is read once from settings and only ever handed to
+    the SDK client; one call, no retries; timeout, HTTP and connection failures map to
+    `ProviderError` codes so the reranker's fallback path is identical for both providers.
+    """
+
+    name = "openai"
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str,
+        timeout_seconds: float,
+        client: object | None = None,
+    ) -> None:
+        import openai
+
+        self.model = model
+        self._client = client or openai.OpenAI(
+            api_key=api_key, timeout=timeout_seconds, max_retries=0
+        )
+
+    def select(self, request: SelectionRequest) -> str:
+        import openai
+
+        try:
+            response = self._client.responses.create(  # type: ignore[attr-defined]
+                model=self.model,
+                instructions=request.system,
+                input=request.user,
+                max_output_tokens=request.max_output_tokens + OPENAI_REASONING_HEADROOM,
+                reasoning={"effort": "low"},  # a short ordering task; keeps latency and cost small
+                text={
+                    "format": {
+                        "type": "json_schema",
+                        "name": "exercise_selection",
+                        "schema": strict_schema(request.schema),
+                        "strict": True,
+                    }
+                },
+                store=False,
+            )
+        except openai.APITimeoutError as exc:
+            log.warning("ai provider timeout")
+            raise ProviderError("timeout") from exc
+        except openai.APIStatusError as exc:
+            log.warning("ai provider http error status=%s", exc.status_code)
+            raise ProviderError("provider_error", f"http {exc.status_code}") from exc
+        except openai.APIConnectionError as exc:
+            log.warning("ai provider connection error")
+            raise ProviderError("provider_error", "connection") from exc
+        text = ""
+        for item in getattr(response, "output", None) or []:
+            if getattr(item, "type", "") != "message":
+                continue
+            for part in getattr(item, "content", None) or []:
+                kind = getattr(part, "type", "")
+                if kind == "refusal":
+                    raise ProviderError("refusal")
+                if kind == "output_text":
+                    text += part.text
+        if getattr(response, "status", "completed") == "incomplete":
+            log.warning("ai provider response incomplete")
         if not text:
             raise ProviderError("provider_error", "empty response")
         return text
