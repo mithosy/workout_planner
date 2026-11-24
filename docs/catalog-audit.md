@@ -144,8 +144,11 @@ Each exercise carries its **complete** requirement list; the rules that fill it:
 | `null_equipment_as_bodyweight` | a null source value is body only |
 | barbell → rack | as in #44, a gym with a barbell has a rack; "set the bar on a rack / pins" does not add an item |
 
-Still not modelled, by decision: cable station and machine (the Locations sheet lists them as
-"Not imported yet"), dip station, plyo box, suspension trainer and the strongman implements.
+Still not modelled, by decision (at the time of #46): cable station and machine, dip station,
+plyo box, suspension trainer and the strongman implements. Most became real items in #50, #53
+and #54; what remains out are three rare machines with one entry each (donkey calf raise, lying
+squat, reverse hyperextension), recorded as flagged in the annotation file and no longer shown
+in the Locations sheet (#70).
 
 **Update (#50, 21 Nov 2026).** Photo recognition sees thirteen *specific* machines, so the model
 gained one identifier per machine (`lat_pulldown_machine`, `seated_row_machine`,
