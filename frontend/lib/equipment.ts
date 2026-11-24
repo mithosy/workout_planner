@@ -87,15 +87,6 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   outdoors: "Outdoors (room to run, ride or skate)",
 };
 
-/**
- * Equipment the source dataset names that the catalog import does not map, by decision
- * (backend/app/catalog/annotate.py; docs/catalog-audit.md §5 lists the entries and why). #53
- * made the cable stations and most machines real items and #54 the cardio machines; what is
- * left is rare or a one-off setup.
- * Shown greyed in the location sheet so the search covers them; picking one changes nothing.
- */
-export const PENDING_EQUIPMENT = ["Other machines (donkey calf, reverse hyper, lying squat)"] as const;
-
 /** Keeps `base` as it is and appends what is new in `items`; bodyweight is never stored. */
 export function mergeEquipment(base: Equipment[], items: Equipment[]): Equipment[] {
   const out = [...base];

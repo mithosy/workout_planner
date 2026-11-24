@@ -20,7 +20,6 @@ import {
 import { plural } from "@/lib/dashboard";
 import {
   EQUIPMENT_LABEL,
-  PENDING_EQUIPMENT,
   countFeasible,
   mergeEquipment,
 } from "@/lib/equipment";
@@ -164,7 +163,6 @@ export function LocationSheet(props: Props) {
   const conditioning = known.filter((row) => CONDITIONING_EQUIPMENT.includes(row.item));
   const machines = known.filter((row) => MACHINE_EQUIPMENT.includes(row.item));
   const cardio = known.filter((row) => CARDIO_EQUIPMENT.includes(row.item));
-  const pending = PENDING_EQUIPMENT.filter(matches);
   const title = mode === "add" ? "Add a location" : "Edit location";
   const photoReady = recognition?.configured ?? false;
 
@@ -497,22 +495,7 @@ export function LocationSheet(props: Props) {
                     <span className="eq-gain">+{gain} exercises</span>
                   </label>
                 ))}
-                {pending.length > 0 && (
-                  <>
-                    <span className="overline">Not imported yet</span>
-                    <p className="muted small">
-                      In the source dataset, not in this build&rsquo;s catalog. Picking one would
-                      change nothing until the import grows.
-                    </p>
-                    {pending.map((label) => (
-                      <div key={label} className="eq-row eq-pending">
-                        <span>{label}</span>
-                        <span>0 exercises</span>
-                      </div>
-                    ))}
-                  </>
-                )}
-                {known.length === 0 && pending.length === 0 && (
+                {known.length === 0 && (
                   <p className="muted">
                     No equipment matches &ldquo;{query.trim()}&rdquo;. Clear the search to see the
                     whole list.

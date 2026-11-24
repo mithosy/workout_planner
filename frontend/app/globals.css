@@ -2708,17 +2708,6 @@ input[type="number"] {
   font-weight: 600;
   color: var(--accent);
 }
-.eq-row.eq-pending {
-  min-height: 44px;
-  border-style: dashed;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-  cursor: default;
-}
-.eq-pending span:last-child {
-  font-size: 0.78rem;
-}
 .loc-total {
   display: flex;
   align-items: baseline;
