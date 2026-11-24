@@ -74,6 +74,25 @@ def create_member(
         return user.id
 
 
+@pytest.fixture(autouse=True)
+def _purge_test_databases(tmp_path: Path) -> Iterator[None]:
+    """Delete the SQLite files a test leaves in its tmp_path once it is over.
+
+    Every app database carries the catalog photos (~90 MB after `sync_images_to_db`), and
+    pytest keeps the session's temp directories until the next run: a full run left ~15 GB
+    behind, enough to fill a CI runner's disk and kill the job without a log (#72). Autouse
+    fixtures tear down last, so the engine is already disposed by the time this runs."""
+    yield
+    from app import db
+
+    db.reset_engine_for_tests()
+    for path in tmp_path.rglob("*.db*"):
+        try:
+            path.unlink()
+        except OSError:  # pragma: no cover - a locked handle; the next run's cleanup gets it
+            pass
+
+
 @pytest.fixture
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     """The seeded admin, signed in: the ordinary fixture for every personal endpoint."""
