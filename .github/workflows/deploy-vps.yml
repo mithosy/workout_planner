@@ -38,7 +38,7 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Backend image (context: repository root, carries data/sample)
+      - name: "Backend image (context: repository root, carries data/sample)"
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -49,7 +49,7 @@ jobs:
             ${{ env.BACKEND_IMAGE }}:latest
           cache-from: type=gha,scope=backend
           cache-to: type=gha,scope=backend,mode=max
-      - name: Frontend image (one origin: NEXT_PUBLIC_API_URL is empty)
+      - name: "Frontend image (one origin: NEXT_PUBLIC_API_URL is empty)"
         uses: docker/build-push-action@v6
         with:
           context: frontend
