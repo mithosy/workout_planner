@@ -121,7 +121,7 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
 | Status page | https://status.nayef.cloud (Uptime Kuma; admin account to be created by the owner) |
 | Landing | https://nayef.cloud |
 | Persistence after restart | **done 2026-11-24 15:31:38Z**: journey through the API (location `VPS check 2026-11-24` → 30-min rules plan, 5 exercises → session 1 → set 1 (10 × 12 kg) → completed 15:31:04Z); `docker compose restart` at 15:31:38Z; `GET /api/sessions` at 15:31:51Z still lists session 1 with 1 set |
-| Persistence after redeploy | _PENDING_REDEPLOY_ |
+| Persistence after redeploy | **done 2026-11-24 15:35:52Z**: *Deploy to VPS* run 45427122691 built and deployed tag `b4054a11…` (both containers recreated, backend healthy); `GET /api/sessions` at 15:36:13Z still lists session 1 with 1 set; an earlier run (45426645719) failed before touching the stack because `.env` was not writable by the deploy user — fixed (660) |
 | First backup | `backups/awp-20261124.db` (86 MB, `PRAGMA integrity_check` = ok) at 15:31Z; timer next 2026-11-25 03:21Z |
 | Fresh-clone reproducibility | **done 2026-11-07** at `8c0de1e` on macOS 27.2 / Python 3.12.14 / Node 26.5.0: `uv sync --locked`, `ruff check`, catalog check, `pytest` → 330 passed, `run_evaluation.py --check` → byte-identical, `npm ci`, lint, typecheck, `next build` → all pass using only README commands |
 

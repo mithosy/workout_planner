@@ -4,7 +4,7 @@ name: Deploy to VPS
 # restart (deploy/vps/README.md). Rollback: run it by hand with an earlier commit SHA as `tag`.
 on:
   push:
-    branches: [main, feat/40-vps-deploy]  # TEMP: branch added for the first deploy, removed before merge
+    branches: [main]
   workflow_dispatch:
     inputs:
       tag:
