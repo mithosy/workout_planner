@@ -13,6 +13,7 @@ dependencies = [
     "httpx>=0.28,<1",  # #50: Roboflow hosted inference (one POST)
     "pillow>=13,<14",  # #50: validate, orient and downsize the uploaded photo
     "python-multipart>=0.0.34,<1",  # #50: multipart upload parsing for FastAPI
+    "openai>=3,<4",  # #66: OpenAI provider for hybrid reranking (Responses API)
 ]
 
 [dependency-groups]

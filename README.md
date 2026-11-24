@@ -86,11 +86,15 @@ cp frontend/.env.example frontend/.env.local
   backend; the app then shows a sign-in screen before any tab, and saving requires the signed-in
   cookie. Without it, writes are open in development only. In production the backend refuses
   writes until the secret is set.
-- **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` (a Claude API key from
-  https://platform.claude.com; `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5`
-  is the cheaper option). Without a key, hybrid requests fall back to the rules planner and say
-  so. `AWP_AI_PROVIDER=mock` exercises the hybrid code path deterministically without any
-  provider (integration check only, not AI quality). Tests and CI never call a live provider.
+- **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` to the key of the
+  provider chosen by `AWP_AI_PROVIDER`: `claude` (default; a key from https://platform.claude.com;
+  `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5` is the cheaper option) or
+  `openai` (a key from https://platform.openai.com; set `AWP_AI_MODEL` to a GPT model such as
+  `gpt-6-luna`, the small option as of Nov 2026). Both providers get the same prompt, the same
+  JSON schema, one bounded call with no retries and the same fallback path. Without a key, hybrid
+  requests fall back to the rules planner and say so. `AWP_AI_PROVIDER=mock` exercises the
+  hybrid code path deterministically without any provider (integration check only, not AI
+  quality). Tests and CI never call a live provider.
 - **Photo equipment recognition (optional, paid).** Set `AWP_ROBOFLOW_API_KEY` in `backend/.env`
   (a private API key from https://app.roboflow.com; `AWP_ROBOFLOW_MODEL_ID` defaults to
   `gym-equipment-ersfc-ae34r/1`, the plain `ROBOFLOW_API_KEY` / `ROBOFLOW_MODEL_ID` names work
@@ -164,9 +168,10 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   1024 px) and without metadata, never the original, and are served only to the signed-in user.
 
 The planner automatically varies the next plan against your last three completed sessions. On
-the Generate page, **AI reranking (hybrid)** asks a Claude model to order the feasible
-exercises; the plan is still prescribed and checked by the same rules, and the page shows
-whether the AI was used or the planner fell back to rules and why.
+the Generate page, **AI reranking (hybrid)** asks a hosted model (Claude or OpenAI, chosen by
+the operator) to order the feasible exercises; the plan is still prescribed and checked by the
+same rules, and the page shows whether the AI was used or the planner fell back to rules and
+why.
 
 To try History and Progress without logging real workouts, load synthetic demo data (12
 back-dated workouts in a location named "Demo gym (synthetic data)"; deterministic; refuses to
@@ -261,8 +266,8 @@ are **not evaluated** yet and are reported as such.
   selection rules, licence notes and the regeneration commands are in
   [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
 - **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
-  Claude model through the API; the model id is set by `AWP_AI_MODEL` and recorded in every
-  hybrid response. The optional photo recognition calls the pretrained Roboflow Universe model
+  Claude or OpenAI model through the provider's API; the provider is set by `AWP_AI_PROVIDER`, the
+  model id by `AWP_AI_MODEL`, and both are recorded in every hybrid response. The optional photo recognition calls the pretrained Roboflow Universe model
   **Gym Equipment** by Trainers Workspace (`gym-equipment-ersfc-ae34r/1`, RF-DETR, 13 machine
   classes, CC BY 4.0, https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r)
   through Roboflow's hosted serverless API; its labels are mapped to the catalog's equipment by
@@ -270,8 +275,8 @@ are **not evaluated** yet and are reported as such.
   recorded in every response. Its advertised accuracy has **not** been verified by this project
   (live evaluation not run; [docs/equipment-recognition.md](docs/equipment-recognition.md)).
 - **Paid services.** None is required to install, run, test or reproduce the evaluation. Two paid
-  services are optional: the Claude API for hybrid mode (see Configuration), billed per call to
-  the key's owner, and Roboflow hosted inference for photo recognition, billed per image in
+  services are optional: the Claude API or the OpenAI API for hybrid mode (one of them, see
+  Configuration), billed per call to the key's owner, and Roboflow hosted inference for photo recognition, billed per image in
   Roboflow credits to the key's owner. Hosting the backend online costs about $7.25 per month
   ([docs/deployment.md](docs/deployment.md)); running locally is free.
 - **Other external services.** "Guide on YouTube" links open a YouTube search in a new tab; the

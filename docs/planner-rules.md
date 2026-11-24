@@ -152,8 +152,10 @@ rules planner above.
    AI plan reports `actual_mode: "hybrid"`; a plain request reports `"rules"`.
 
 The response always records `ai.provider`, `ai.model`, `ai.prompt_version`, `ai.latency_ms` and
-the model's truncated `rationale` for the evaluation (#6). The API key is read from
-`AWP_AI_API_KEY` only, never logged or returned. There are no retries: one bounded call
+the model's truncated `rationale` for the evaluation (#6). `AWP_AI_PROVIDER` selects the live
+provider, `claude` or `openai` (#66); both receive the same prompt and schema and share every
+rule in this section. The API key is read from `AWP_AI_API_KEY` only (the selected provider's
+key), never logged or returned. There are no retries: one bounded call
 (`AWP_AI_TIMEOUT_SECONDS`, default 15 s) per request. `AWP_AI_PROVIDER=mock` is a deterministic
 stand-in (candidates in reverse order) for integration checks and demos; it proves the
 plumbing, not AI quality.
