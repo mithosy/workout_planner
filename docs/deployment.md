@@ -14,7 +14,7 @@ the procedures and the evidence.
 - One backend instance that **owns the SQLite file on a durable disk** (brief §3). Serverless or
   ephemeral filesystems lose the data on every deploy.
 - Stable HTTPS for frontend and backend; restrictive CORS to the exact frontend origin.
-- Secrets only in host configuration (`AWP_ACCESS_SECRET`, optional provider keys).
+- Secrets only in host configuration (the first admin's password, optional provider keys).
 - Small, cheap, reproducible from the repository; room for the owner's other apps later.
 
 ## 2. Decision: one VPS, one edge, one folder per app
@@ -62,8 +62,9 @@ pinned host key). Adding another app = one folder under `/opt` and one `.caddy` 
 `AWP_ENVIRONMENT=production` (write gate mandatory, generic 500s), `AWP_DATABASE_URL=sqlite:////var/data/awp.db`
 (bind mount `/opt/anywhere/data`), `AWP_CORS_ORIGINS=["https://anywhere.nayef.cloud"]` (the one
 exact origin; same-origin requests need no CORS but the allow-list stays restrictive),
-**`AWP_COOKIE_SAMESITE=lax`** (new in #64), `AWP_ACCESS_SECRET` generated on the server with
-`openssl rand -hex 32` and stored only in `/opt/anywhere/.env` (660, root:deploy), `AWP_AI_API_KEY`
+**`AWP_COOKIE_SAMESITE=lax`** (new in #64), **`AWP_ADMIN_USERNAME` / `AWP_ADMIN_PASSWORD`** (#72:
+read only while the `users` table is empty, generated on the server, stored only in
+`/opt/anywhere/.env`, 660 root:deploy; `AWP_ACCESS_SECRET` is retired), `AWP_AI_API_KEY`
 and `AWP_ROBOFLOW_API_KEY` empty unless the owner places them there (hybrid then falls back to
 rules with reason `no_key`; recognition answers 503).
 
@@ -90,8 +91,36 @@ and restarts (`deploy.sh`), waits for the backend health check and prints the pu
 check. ≈ 4–6 minutes end to end. **Rollback:** run the workflow by hand with an earlier commit SHA
 as `tag`. **Restart without redeploy:** `docker compose restart` in `/opt/anywhere`.
 
-**Secret rotation:** edit `AWP_ACCESS_SECRET` in `/opt/anywhere/.env`, `docker compose up -d backend`;
-every cookie becomes invalid (sign in again). The Actions deploy key: `ssh-keygen` a new pair on
+**Accounts (#72):** users are managed on https://anywhere.nayef.cloud/admin by the admin; a
+password reset there ends that user's sessions. To end **every** session at once, delete the
+signing key: `docker compose exec backend python -c "from sqlalchemy import text; from app.db import get_engine; e=get_engine(); c=e.begin(); c.execute(text(\"DELETE FROM app_meta WHERE key='cookie_signing_key'\")); c.commit()"`
+then `docker compose restart backend` (a new key is generated on start). A forgotten admin
+password: another admin resets it on the admin page; with no other admin, run
+`docker compose exec backend python -m app.accounts backfill --help` for the module, then
+`docker compose exec backend python -c "from sqlalchemy.orm import Session; from app import accounts; from app.db import get_engine; s=Session(get_engine()); u=accounts.get_user_by_username(s,'USERNAME'); accounts.set_password(s,u,'NEW-TEMPORARY-PASSWORD',temporary=True); s.commit()"`
+on the server (the shell history is the only place that password appears; clear it).
+
+**Migration to accounts (#72), after merging PR 73 and PR 2** — run once, on the server as root:
+
+1. `/opt/anywhere/backup.sh` — a copy from before the schema gains `users`, `profiles`, `app_meta`.
+2. `umask 027; cd /opt/anywhere` and add two lines to `.env` (the file keeps its 660 root:deploy
+   mode): `AWP_ADMIN_USERNAME=<your username>` and `AWP_ADMIN_PASSWORD=$(openssl rand -base64 18)`
+   written out, e.g. `printf 'AWP_ADMIN_USERNAME=nayef\nAWP_ADMIN_PASSWORD=%s\n' "$(openssl rand -base64 18)" >> .env`.
+   Read the password back with `sudo grep ADMIN_PASSWORD .env` on the server only; never paste it
+   anywhere. `AWP_ACCESS_SECRET` can be deleted from the file.
+3. Deploy: the merge to `main` runs *Deploy to VPS*; or `docker compose up -d backend` if the new
+   image is already there. On start the backend adds the tables and the `locations.user_id`
+   column and creates the admin (the log says `created the first admin account`).
+4. `docker compose exec backend python -m app.accounts backfill` — the existing location
+   (`VPS check 2026-11-24`), its photos and session 1 become the admin's; the output says how many
+   rows moved and that `locations` was rebuilt without the old global unique name. Idempotent.
+5. Sign in at https://anywhere.nayef.cloud with the new username and password; open Edit profile
+   (the browser's old profile is imported once) and `/admin`. The two variables can stay in
+   `.env` (ignored from now on) or be removed.
+6. Rollback within the window: `docker compose stop backend`, copy the step-1 backup over
+   `data/awp.db`, redeploy the previous tag (§4 rollback). The older code ignores the new tables.
+
+The Actions deploy key: `ssh-keygen` a new pair on
 the server, replace the line in `/home/deploy/.ssh/authorized_keys` (keep the `command=` prefix),
 `gh secret set VPS_SSH_KEY` from the file, shred the file.
 
@@ -106,6 +135,8 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
 - [x] `POST /api/locations` and `POST /api/sessions` without a cookie → 401; `GET /api/sessions` → 401
 - [x] Login with a wrong secret 6× → 429
 - [x] Cookie flags: `HttpOnly; Secure; SameSite=Lax; Path=/`
+- [x] **#72 migration, verified online 2026-11-24 20:2xZ (PR 73 live):** `GET /api/locations` without a cookie → 401; login with a wrong password 6× → 429; `GET /api/admin/users` without the admin role → 404; backfill assigned the existing location (with its photo) to the admin, second run assigned 0
+- [ ] **After PR 2 (#75) is live (owner):** a second account created on `/admin` sees none of the admin's locations; a password change on the profile page signs the other browser out. Verified locally by `tests/test_isolation.py`, `tests/test_admin.py` and `e2e/accounts.spec.ts`; passwords are argon2id hashes (`argon2-cffi`), never logged (test), the sign-in cookie is an HMAC-SHA256 token tied to the user's session version
 - [x] `curl -I` with a foreign `Origin` shows no `Access-Control-Allow-Origin`
 - [x] Valid certificate (Let's Encrypt), HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`
 - [x] Host: `ufw` 22/80/443 only, sshd keys only, fail2ban sshd jail, unattended upgrades, every container non-root, no app port published ([runbook §7](../deploy/vps/README.md#7-security-checklist-state-on-24-nov-2026))
@@ -123,6 +154,7 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
 | Persistence after restart | **done 2026-11-24 15:31:38Z**: journey through the API (location `VPS check 2026-11-24` → 30-min rules plan, 5 exercises → session 1 → set 1 (10 × 12 kg) → completed 15:31:04Z); `docker compose restart` at 15:31:38Z; `GET /api/sessions` at 15:31:51Z still lists session 1 with 1 set |
 | Persistence after redeploy | **done 2026-11-24 15:35:52Z**: *Deploy to VPS* run 45427122691 built and deployed tag `b4054a11…` (both containers recreated, backend healthy); `GET /api/sessions` at 15:36:13Z still lists session 1 with 1 set; an earlier run (45426645719) failed before touching the stack because `.env` was not writable by the deploy user — fixed (660) |
 | First backup | `backups/awp-20261124.db` (86 MB, `PRAGMA integrity_check` = ok) at 15:31Z; timer next 2026-11-25 03:21Z |
+| Accounts migration (#72) | **done 2026-11-24 ≈20:25Z**: `backup.sh` rewrote `backups/awp-20261124.db` from the pre-#72 schema at 20:21Z; `AWP_ADMIN_USERNAME` / `AWP_ADMIN_PASSWORD` appended to `/opt/anywhere/.env` (660 root:deploy) before *Deploy to VPS* run 45479579677 (tag `b28e5bec`) recreated the containers; the backend created the admin on start (`/api/auth/status` → `configured: true`); `python -m app.accounts backfill` → `1 location(s) assigned to 'nayef'; locations table rebuilt`, second run `0`; login as the admin → `role: admin`, `GET /api/locations` lists the one existing location with its cover photo |
 | Fresh-clone reproducibility | **done 2026-11-07** at `8c0de1e` on macOS 27.2 / Python 3.12.14 / Node 26.5.0: `uv sync --locked`, `ruff check`, catalog check, `pytest` → 330 passed, `run_evaluation.py --check` → byte-identical, `npm ci`, lint, typecheck, `next build` → all pass using only README commands |
 
 ## 7. Follow-ups (owner's steps and open items)
@@ -143,9 +175,9 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
 
 The repository is private. Options for the owner to decide: invite graders as read-only
 collaborators (`gh repo add-collaborator`, preferred), or make the repository public at
-submission time. The hosted demo needs the access secret for writes; the owner reads it from
-`/opt/anywhere/.env` on the server and shares it with graders through the course channel, never in
-the repo. Claude changes neither visibility nor collaborators unilaterally.
+submission time. For the hosted demo the owner creates a grader account on
+https://anywhere.nayef.cloud/admin and shares its temporary password through the course channel,
+never in the repo; the grader sees only that account's data and can be deactivated afterwards. Claude changes neither visibility nor collaborators unilaterally.
 
 ## 9. Retired: Vercel and Render
 

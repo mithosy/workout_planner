@@ -129,8 +129,9 @@ Start the frontend in a second terminal:
 cd frontend && npm run dev
 ```
 
-Open http://localhost:3000. The layout is a phone-width column with a bottom navigation bar
-(Today · Progress · Locations), following the design in `docs/design/handoff`:
+Open http://localhost:3000 and sign in as the admin from `backend/.env`. The layout is a
+phone-width column with a bottom navigation bar (Today · Progress · Locations), following the
+design in `docs/design/handoff`:
 
 - **Today** (`/`) — the dashboard: your streak, active workout time today or this week with a
   day-by-day chart (hover, tap or focus a day), your last workout and a suggested next location
@@ -156,6 +157,16 @@ Open http://localhost:3000. The layout is a phone-width column with a bottom nav
   per week for the last eight weeks, sets per movement pattern, most-trained exercises) and the
   completed workouts of one month, chosen with a month selector that covers every month since
   your first workout.
+- **Profile** (avatar, top right → Edit profile) — your name, photo, main goal, default level and
+  the AI toggle, saved to your account (`/api/profile`) so they follow you between devices, plus
+  **Change password**. A profile this browser kept from before #72 is imported once on your
+  first sign-in and then removed from the browser.
+- **Manage users** (`/admin`, admins only; everyone else gets the not-found page and the API
+  answers 404) — create an account (a temporary password is shown once; the person must replace
+  it at their first sign-in), deactivate or reactivate, reset a password, make someone an admin
+  or a member. An admin cannot deactivate or demote themselves, and managing users gives no
+  access to anyone's workouts: every location, photo, session and the progress summary belong to
+  the account that made them. No self-signup, no email, no sharing.
 - **Locations** (`/locations`) — one card per place you train: the equipment there, how many catalog
   exercises the planner can pick at your level, workouts logged there and the last one, with
   "Plan a workout here". Add or edit in a sheet with a searchable equipment list (free weights and
@@ -294,6 +305,9 @@ are **not evaluated** yet and are reported as such.
 |---|---|---|
 | GET | `/api/health` | — |
 | GET | `/api/auth/status` · POST `/api/auth/login` (`username`, `password`) · POST `/api/auth/logout` | — |
+| POST | `/api/auth/change-password` (`current_password`, `new_password`) | signed-in cookie (re-issued) |
+| GET / PUT | `/api/profile` (name, goal, level, AI toggle, avatar as a JPEG data URL) | signed-in cookie |
+| GET / POST | `/api/admin/users` · PATCH `/api/admin/users/{id}` (`is_active`, `role`) · POST `/api/admin/users/{id}/reset-password` | admin role (404 for everyone else) |
 | GET | `/api/exercises` | — |
 | GET | `/api/locations` | signed-in cookie (the caller's own locations, #72) |
 | POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | signed-in cookie (the caller's own location and history) |
@@ -321,8 +335,8 @@ the hands-on runbook, also for adding the owner's next app as a subdomain, is
 owner adds one. Running locally needs none of this.
 
 Grader access: the repository is private; the owner invites graders as read-only collaborators
-or makes it public at submission time, and shares the demo access secret through the course
-channel. The submission checklist is in
+or makes it public at submission time, and creates a grader account on the admin page, handing
+over its temporary password through the course channel. The submission checklist is in
 [docs/final-report-outline.md](docs/final-report-outline.md).
 
 ## Documents

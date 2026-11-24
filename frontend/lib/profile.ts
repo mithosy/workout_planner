@@ -1,11 +1,12 @@
 /**
- * The user's profile: name, main goal, default level and an optional photo.
+ * The user's profile: name, main goal, default level, AI toggle and an optional photo.
  *
- * Stored in this browser only (localStorage). The backend has no profile table yet, so the
- * profile does not sync between devices and the planner does not read the goal; the UI says so.
+ * Since #72 it lives on the server (`GET/PUT /api/profile`) and follows the user between
+ * devices. The copy this browser kept before #72 (`awp.profile` in localStorage) is imported
+ * once, the first time a user without a saved server profile signs in, and then removed.
  */
 import { useSyncExternalStore } from "react";
-import type { UserLevel } from "./api";
+import { getProfile, putProfile, type ServerProfile, type UserLevel } from "./api";
 
 export const GOALS = {
   fitness: "General fitness",
@@ -31,16 +32,25 @@ export const DEFAULT_PROFILE: Profile = {
   photo: null,
   ai: true,
 };
+/** The pre-#72 browser copy; read once for the import, then deleted. */
 export const PROFILE_KEY = "awp.profile";
 export const NAME_MAX = 40;
 /** Side of the stored photo in pixels; keeps the data URL around 10 KB. */
 export const PHOTO_SIDE = 128;
 
+type State = { profile: Profile; loaded: boolean };
 const listeners = new Set<() => void>();
-let cached: Profile | null = null;
+let state: State = { profile: DEFAULT_PROFILE, loaded: false };
+const SERVER_STATE: State = state;
+let loadedFor: number | null = null;
 
-function parse(raw: string | null): Profile {
-  if (!raw) return DEFAULT_PROFILE;
+function emit(next: State) {
+  state = next;
+  listeners.forEach((l) => l());
+}
+
+function parseLegacy(raw: string | null): Profile | null {
+  if (!raw) return null;
   try {
     const p = JSON.parse(raw) as Partial<Profile>;
     return {
@@ -51,48 +61,82 @@ function parse(raw: string | null): Profile {
       ai: p.ai !== false,
     };
   } catch {
-    return DEFAULT_PROFILE;
+    return null;
   }
 }
 
-export function readProfile(): Profile {
-  if (cached) return cached;
+function readLegacy(): Profile | null {
   try {
-    cached = parse(window.localStorage.getItem(PROFILE_KEY));
+    return parseLegacy(window.localStorage.getItem(PROFILE_KEY));
   } catch {
-    cached = DEFAULT_PROFILE; // private mode or blocked storage
+    return null; // private mode or blocked storage
   }
-  return cached;
 }
 
-export function writeProfile(next: Profile): void {
-  cached = next;
+function clearLegacy(): void {
   try {
-    window.localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
+    window.localStorage.removeItem(PROFILE_KEY);
   } catch {
-    /* a convenience only: the in-memory copy still updates this page */
+    /* nothing to clear */
   }
-  listeners.forEach((l) => l());
+}
+
+function fromServer(p: ServerProfile): Profile {
+  return {
+    name: p.display_name.slice(0, NAME_MAX),
+    goal: p.goal,
+    level: p.level,
+    photo: p.photo,
+    ai: p.ai,
+  };
+}
+
+function toServer(p: Profile) {
+  return { display_name: p.name, goal: p.goal, level: p.level, ai: p.ai, photo: p.photo };
+}
+
+/**
+ * Load the signed-in user's profile (called by the auth provider), importing the browser copy
+ * the first time this user signs in without a saved profile. `null` = signed out: back to the
+ * defaults.
+ */
+export async function syncProfile(userId: number | null): Promise<void> {
+  if (userId === null) {
+    loadedFor = null;
+    if (state.loaded) emit({ profile: DEFAULT_PROFILE, loaded: false });
+    return;
+  }
+  if (loadedFor === userId) return;
+  let server = await getProfile();
+  const legacy = readLegacy();
+  if (!server.saved && legacy) server = await putProfile(toServer(legacy));
+  clearLegacy();
+  loadedFor = userId;
+  emit({ profile: fromServer(server), loaded: true });
+}
+
+/** Save the profile to the account; resolves to what the server kept. */
+export async function writeProfile(next: Profile): Promise<Profile> {
+  const saved = fromServer(await putProfile(toServer(next)));
+  emit({ profile: saved, loaded: true });
+  return saved;
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === PROFILE_KEY) {
-      cached = null;
-      listener();
-    }
-  };
-  window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
   };
 }
 
-/** The current profile; the default during server rendering and before hydration. */
+/** The current profile; the defaults during server rendering and until it has loaded. */
 export function useProfile(): Profile {
-  return useSyncExternalStore(subscribe, readProfile, () => DEFAULT_PROFILE);
+  return useSyncExternalStore(subscribe, () => state, () => SERVER_STATE).profile;
+}
+
+/** The profile plus whether it has been loaded from the server yet (the form waits for it). */
+export function useProfileState(): State {
+  return useSyncExternalStore(subscribe, () => state, () => SERVER_STATE);
 }
 
 /** "Nayef Al Baloushi" → "NA"; "" → "". */
