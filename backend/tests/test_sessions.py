@@ -168,6 +168,7 @@ def test_exercise_finish_requires_login_when_gated(gated_client: TestClient) -> 
 
 def test_warm_up_is_a_timed_block_outside_the_history(client: TestClient) -> None:
     """Issue #42: the warm-up joins the session as one block and never skews variety."""
+    from sqlalchemy import select
     from sqlalchemy.orm import Session
 
     from app.db import get_engine
@@ -205,8 +206,12 @@ def test_warm_up_is_a_timed_block_outside_the_history(client: TestClient) -> Non
     assert client.post(f"/api/sessions/{s['id']}/complete").status_code == 200
     again = client.get(f"/api/sessions/{s['id']}").json()
     assert again["exercises"][0]["role"] == "warm_up"
+    from app.models import User
+
     with Session(get_engine()) as db:
-        recent = recent_exercise_ids(db)
+        admin = db.scalar(select(User).where(User.role == "admin"))
+        assert admin is not None
+        recent = recent_exercise_ids(db, admin)
     assert recent and first_main["exercise_id"] in recent[0]
     assert warm["exercise_id"] not in recent[0]
 
@@ -275,7 +280,7 @@ def test_discard_started_session(client: TestClient) -> None:
 
 def test_sets_survive_backend_restart(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     db_path = tmp_path / "restart.db"
-    with make_client(db_path, monkeypatch) as c:
+    with make_client(db_path, monkeypatch, authed=True) as c:
         s = _start(c)
         ex = s["exercises"][0]
         unit = (
@@ -285,7 +290,7 @@ def test_sets_survive_backend_restart(tmp_path: Path, monkeypatch: pytest.Monkey
             f"/api/sessions/{s['id']}/exercises/{ex['id']}/sets",
             json={"set_number": 1, **unit, "weight_kg": 8},
         )
-    with make_client(db_path, monkeypatch) as c:  # new engine + app on the same file
+    with make_client(db_path, monkeypatch, authed=True) as c:  # new engine + app, same file
         again = c.get(f"/api/sessions/{s['id']}")
         assert again.status_code == 200
         logs = again.json()["exercises"][0]["set_logs"]

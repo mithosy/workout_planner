@@ -2,7 +2,8 @@
 
 Journey: start a session from a generated plan → log sets per exercise → complete. Completed
 sessions are immutable and feed the planner's recovery heuristic (see `recent_exercise_ids`).
-Every endpoint here is personal data, so the whole router depends on the access gate.
+Every endpoint here is personal data: it needs a signed-in user and only sees sessions whose
+location belongs to that user (#72); another user's session id answers 404.
 """
 
 from datetime import UTC, datetime
@@ -13,11 +14,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.auth import require_access
+from app.auth import require_user
 from app.catalog.loader import load_catalog
 from app.catalog.schema import Level
 from app.db import get_session
-from app.models import Location, SessionExercise, SetLog, WorkoutSession
+from app.models import Location, SessionExercise, SetLog, User, WorkoutSession
 from app.planner import rules
 from app.planner.models import ActualMode, Mode
 from app.planner.progression import (
@@ -27,11 +28,10 @@ from app.planner.progression import (
     PastSet,
     hint_from,
 )
+from app.routes.locations import owned_location
 from app.stats import StatsOut, compute_stats
 
-router = APIRouter(
-    prefix="/api/sessions", tags=["sessions"], dependencies=[Depends(require_access)]
-)
+router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 
 # --- server-side bounds (brief §3: reject negative, zero-where-not-allowed, absurd values) ---
 MAX_EXERCISES_PER_SESSION = 8
@@ -280,10 +280,12 @@ def _session_out(row: WorkoutSession) -> SessionOut:
     )
 
 
-def _load(db: Session, session_id: int) -> WorkoutSession:
+def _load(db: Session, user: User, session_id: int) -> WorkoutSession:
+    """The user's session with this id, or 404 (ownership follows the location, #72)."""
     row = db.scalar(
         select(WorkoutSession)
-        .where(WorkoutSession.id == session_id)
+        .join(WorkoutSession.location)
+        .where(WorkoutSession.id == session_id, Location.user_id == user.id)
         .options(
             selectinload(WorkoutSession.location),
             selectinload(WorkoutSession.exercises).selectinload(SessionExercise.exercise),
@@ -302,11 +304,16 @@ def _naive_utc(dt: datetime) -> datetime:
 
 def _completed_sessions(
     db: Session,
+    user: User,
     limit: int | None,
     since: datetime | None = None,
     until: datetime | None = None,
 ) -> list[WorkoutSession]:
-    query = select(WorkoutSession).where(WorkoutSession.status == "completed")
+    query = (
+        select(WorkoutSession)
+        .join(WorkoutSession.location)
+        .where(WorkoutSession.status == "completed", Location.user_id == user.id)
+    )
     if since is not None:
         query = query.where(WorkoutSession.completed_at >= _naive_utc(since))
     if until is not None:
@@ -328,11 +335,11 @@ LOAD_HISTORY_SESSIONS = 20  # how far back the progression rule looks for an exe
 
 
 def last_performances(
-    db: Session, limit: int = LOAD_HISTORY_SESSIONS
+    db: Session, user: User, limit: int = LOAD_HISTORY_SESSIONS
 ) -> dict[str, LastPerformance]:
     """Per exercise id, the sets of the most recent completed session that logged a weight."""
     out: dict[str, LastPerformance] = {}
-    for s in _completed_sessions(db, limit):
+    for s in _completed_sessions(db, user, limit):
         for se in s.exercises:
             if se.exercise_id in out or not any(log.weight_kg for log in se.set_logs):
                 continue
@@ -351,29 +358,32 @@ def last_performances(
     return out
 
 
-def load_hints_from_history(db: Session) -> dict[str, LoadHint]:
+def load_hints_from_history(db: Session, user: User) -> dict[str, LoadHint]:
     """The progression rule's answer for every exercise with a weighted history (#39)."""
     hints: dict[str, LoadHint] = {}
-    for eid, last in last_performances(db).items():
+    for eid, last in last_performances(db, user).items():
         hint = hint_from(last)
         if hint is not None:
             hints[eid] = hint
     return hints
 
 
-def recent_exercise_ids(db: Session, limit: int = rules.HISTORY_WINDOW) -> list[list[str]]:
+def recent_exercise_ids(
+    db: Session, user: User, limit: int = rules.HISTORY_WINDOW
+) -> list[list[str]]:
     """Exercise ids actually performed (≥ 1 logged set) in the last completed sessions, most
     recent first. This is the planner's `recent_sessions` input (docs/planner-rules.md §2)."""
     return [
         [se.exercise_id for se in s.exercises if se.set_logs and se.role != "warm_up"]
-        for s in _completed_sessions(db, limit)
+        for s in _completed_sessions(db, user, limit)
     ]
 
 
 @router.post("", response_model=SessionOut, status_code=201)
-def start_session(body: SessionStart, db: Session = Depends(get_session)) -> SessionOut:
-    if db.get(Location, body.location_id) is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+def start_session(
+    body: SessionStart, db: Session = Depends(get_session), user: User = Depends(require_user)
+) -> SessionOut:
+    owned_location(db, user, body.location_id)
     known = load_catalog().by_id()
     unknown = [e.exercise_id for e in body.exercises if e.exercise_id not in known]
     if unknown:
@@ -407,7 +417,7 @@ def start_session(body: SessionStart, db: Session = Depends(get_session)) -> Ses
         )
     db.add(row)
     db.commit()
-    return _session_out(_load(db, row.id))
+    return _session_out(_load(db, user, row.id))
 
 
 @router.get("", response_model=list[HistoryItem])
@@ -416,6 +426,7 @@ def list_history(
     since: datetime | None = Query(default=None, alias="from"),
     until: datetime | None = Query(default=None, alias="to"),
     db: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> list[HistoryItem]:
     """Most recent completed sessions first. Started-but-unfinished sessions are not listed.
 
@@ -434,7 +445,7 @@ def list_history(
     if limit > cap:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"limit must be at most {cap}")
     items: list[HistoryItem] = []
-    for s in _completed_sessions(db, limit, since, until):
+    for s in _completed_sessions(db, user, limit, since, until):
         assert s.completed_at is not None
         exercises = [
             HistoryExercise(
@@ -461,23 +472,31 @@ def list_history(
 
 
 @router.get("/stats", response_model=StatsOut)
-def progress_stats(db: Session = Depends(get_session)) -> StatsOut:
-    """Progress summary over all completed sessions (issue #15). Declared before
-    `/{session_id}` so the literal path wins."""
-    return compute_stats(_completed_sessions(db, None))
+def progress_stats(
+    db: Session = Depends(get_session), user: User = Depends(require_user)
+) -> StatsOut:
+    """Progress summary over the user's completed sessions (issue #15, per user since #72).
+    Declared before `/{session_id}` so the literal path wins."""
+    return compute_stats(_completed_sessions(db, user, None))
 
 
 @router.get("/{session_id}", response_model=SessionOut)
-def get_workout_session(session_id: int, db: Session = Depends(get_session)) -> SessionOut:
-    return _session_out(_load(db, session_id))
+def get_workout_session(
+    session_id: int, db: Session = Depends(get_session), user: User = Depends(require_user)
+) -> SessionOut:
+    return _session_out(_load(db, user, session_id))
 
 
 @router.post("/{session_id}/exercises/{session_exercise_id}/sets", response_model=SetOut)
 def log_set(
-    session_id: int, session_exercise_id: int, body: SetIn, db: Session = Depends(get_session)
+    session_id: int,
+    session_exercise_id: int,
+    body: SetIn,
+    db: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> SetOut:
     """Create or overwrite one set (same set_number) while the session is still started."""
-    row = _load(db, session_id)
+    row = _load(db, user, session_id)
     if row.status != "started":
         raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
     se = next((x for x in row.exercises if x.id == session_exercise_id), None)
@@ -521,10 +540,13 @@ def log_set(
 
 @router.post("/{session_id}/exercises/{session_exercise_id}/finish", response_model=FinishOut)
 def finish_exercise(
-    session_id: int, session_exercise_id: int, db: Session = Depends(get_session)
+    session_id: int,
+    session_exercise_id: int,
+    db: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> FinishOut:
     """Mark an exercise finished (#37). Idempotent; needs at least one logged set."""
-    row = _load(db, session_id)
+    row = _load(db, user, session_id)
     if row.status != "started":
         raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
     se = next((x for x in row.exercises if x.id == session_exercise_id), None)
@@ -542,10 +564,14 @@ def finish_exercise(
 
 @router.put("/{session_id}/exercises/{session_exercise_id}/note", response_model=NoteOut)
 def set_exercise_note(
-    session_id: int, session_exercise_id: int, body: NoteIn, db: Session = Depends(get_session)
+    session_id: int,
+    session_exercise_id: int,
+    body: NoteIn,
+    db: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> NoteOut:
     """Save, change or clear the "how it felt" note while the session is still started."""
-    row = _load(db, session_id)
+    row = _load(db, user, session_id)
     if row.status != "started":
         raise HTTPException(status.HTTP_409_CONFLICT, "Session is completed and cannot change")
     se = next((x for x in row.exercises if x.id == session_exercise_id), None)
@@ -557,8 +583,10 @@ def set_exercise_note(
 
 
 @router.post("/{session_id}/complete", response_model=SessionOut)
-def complete_session(session_id: int, db: Session = Depends(get_session)) -> SessionOut:
-    row = _load(db, session_id)
+def complete_session(
+    session_id: int, db: Session = Depends(get_session), user: User = Depends(require_user)
+) -> SessionOut:
+    row = _load(db, user, session_id)
     if row.status == "completed":
         raise HTTPException(status.HTTP_409_CONFLICT, "Session is already completed")
     if not any(se.set_logs for se in row.exercises):
@@ -567,13 +595,15 @@ def complete_session(session_id: int, db: Session = Depends(get_session)) -> Ses
         )
     row.status, row.completed_at = "completed", datetime.now(UTC)
     db.commit()
-    return _session_out(_load(db, session_id))
+    return _session_out(_load(db, user, session_id))
 
 
 @router.delete("/{session_id}", status_code=204)
-def discard_session(session_id: int, db: Session = Depends(get_session)) -> None:
+def discard_session(
+    session_id: int, db: Session = Depends(get_session), user: User = Depends(require_user)
+) -> None:
     """Discard an unfinished session. Completed sessions are immutable (409)."""
-    row = _load(db, session_id)
+    row = _load(db, user, session_id)
     if row.status == "completed":
         raise HTTPException(status.HTTP_409_CONFLICT, "Completed sessions cannot be deleted")
     db.delete(row)

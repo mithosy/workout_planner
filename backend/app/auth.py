@@ -1,8 +1,9 @@
-"""Minimal single-user access gate (brief §3).
+"""Sign-in with username and password (#72), replacing the single shared secret of brief §3.
 
-One shared secret from the environment; a successful login sets an HttpOnly cookie holding an
-HMAC-signed expiry token. Write endpoints (and later, personal history) depend on
-`require_access`. There are no accounts, roles or registration.
+A successful login sets an HttpOnly cookie holding an HMAC-signed token with the user id, the
+user's session version and an expiry. Every personal endpoint depends on `require_user`, which
+re-reads the user on each request: a deactivated account or a bumped session version (password
+change) ends the session on the next request. Failed logins are rate limited per address.
 """
 
 import hmac
@@ -10,39 +11,53 @@ import secrets
 import time
 from collections import defaultdict
 from hashlib import sha256
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
 
+from app import accounts
 from app.config import Settings, get_settings
+from app.db import get_session
+from app.models import User
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 _FAILS: dict[str, list[float]] = defaultdict(list)
 _MAX_FAILS, _WINDOW_S = 5, 60.0
+TOKEN_VERSION = "v2"
 
 
 def _sign(secret: str, payload: str) -> str:
     return hmac.new(secret.encode(), payload.encode(), sha256).hexdigest()
 
 
-def make_token(secret: str, ttl_seconds: int, now: float | None = None) -> str:
+def make_token(
+    secret: str, user_id: int, session_version: int, ttl_seconds: int, now: float | None = None
+) -> str:
     exp = int((now or time.time()) + ttl_seconds)
-    payload = f"v1.{exp}.{secrets.token_hex(8)}"
+    payload = f"{TOKEN_VERSION}.{user_id}.{session_version}.{exp}.{secrets.token_hex(8)}"
     return f"{payload}.{_sign(secret, payload)}"
 
 
-def verify_token(secret: str, token: str | None, now: float | None = None) -> bool:
+def parse_token(secret: str, token: str | None, now: float | None = None) -> tuple[int, int] | None:
+    """(user_id, session_version) for a well-signed, unexpired token; None otherwise."""
     if not token:
-        return False
+        return None
     try:
-        version, exp, nonce, sig = token.split(".")
+        version, uid, sver, exp, nonce, sig = token.split(".")
     except ValueError:
-        return False
-    payload = f"{version}.{exp}.{nonce}"
-    if version != "v1" or not hmac.compare_digest(sig, _sign(secret, payload)):
-        return False
-    return int(exp) > (now or time.time())
+        return None
+    payload = f"{version}.{uid}.{sver}.{exp}.{nonce}"
+    if version != TOKEN_VERSION or not hmac.compare_digest(sig, _sign(secret, payload)):
+        return None
+    try:
+        if int(exp) <= (now or time.time()):
+            return None
+        return int(uid), int(sver)
+    except ValueError:
+        return None
 
 
 def _too_many_failures(ip: str, now: float) -> bool:
@@ -55,62 +70,77 @@ def reset_rate_limit() -> None:
     _FAILS.clear()
 
 
-def has_access(request: Request, settings: Settings) -> bool:
-    """True when the caller may read personal data: gate disabled, or a valid cookie."""
-    if not settings.gate_enabled:
-        return True
-    if not settings.access_secret:
-        return False
-    return verify_token(settings.access_secret, request.cookies.get(settings.cookie_name))
+def current_user(
+    request: Request,
+    db: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> User | None:
+    """The signed-in, active user whose cookie matches their current session version, or None."""
+    parsed = parse_token(accounts.signing_key(db), request.cookies.get(settings.cookie_name))
+    if parsed is None:
+        return None
+    user = db.get(User, parsed[0])
+    if user is None or not user.is_active or user.session_version != parsed[1]:
+        return None
+    return user
 
 
-def require_access(request: Request, settings: Settings = Depends(get_settings)) -> None:
-    if not settings.gate_enabled:
-        return
-    if not settings.access_secret:  # production without a secret: fail closed
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Access gate not configured")
-    if not verify_token(settings.access_secret, request.cookies.get(settings.cookie_name)):
+def require_user(user: User | None = Depends(current_user)) -> User:
+    if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in required")
+    return user
+
+
+def require_admin(user: User = Depends(require_user)) -> User:
+    """Admin-only endpoints answer 404 to everyone else: the admin surface is not discoverable."""
+    if user.role != "admin":
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found")
+    return user
 
 
 class LoginIn(BaseModel):
-    secret: str = Field(min_length=1, max_length=256)
+    username: str = Field(min_length=1, max_length=accounts.USERNAME_MAX)
+    password: str = Field(min_length=1, max_length=accounts.PASSWORD_MAX)
+
+
+class UserOut(BaseModel):
+    id: int
+    username: str
+    display_name: str
+    role: Literal["admin", "member"]
+    must_change_password: bool
 
 
 class AuthStatus(BaseModel):
-    gate_enabled: bool
     authenticated: bool
+    # False while no account exists (the first admin has not been configured yet)
+    configured: bool
+    user: UserOut | None = None
 
 
-@router.get("/status", response_model=AuthStatus)
-def auth_status(request: Request, settings: Settings = Depends(get_settings)) -> AuthStatus:
-    if not settings.gate_enabled:
-        return AuthStatus(gate_enabled=False, authenticated=True)
-    ok = bool(settings.access_secret) and verify_token(
-        settings.access_secret or "", request.cookies.get(settings.cookie_name)
+def user_out(user: User) -> UserOut:
+    return UserOut(
+        id=user.id,
+        username=user.username,
+        display_name=user.display_name,
+        role=user.role,  # type: ignore[arg-type]
+        must_change_password=user.must_change_password,
     )
-    return AuthStatus(gate_enabled=True, authenticated=ok)
 
 
-@router.post("/login", response_model=AuthStatus)
-def login(
-    body: LoginIn, request: Request, response: Response, settings: Settings = Depends(get_settings)
-) -> AuthStatus:
-    if not settings.gate_enabled:
-        return AuthStatus(gate_enabled=False, authenticated=True)
-    if not settings.access_secret:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Access gate not configured")
-    ip = request.client.host if request.client else "unknown"
-    now = time.time()
-    if _too_many_failures(ip, now):
-        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many attempts; wait a minute")
-    if not hmac.compare_digest(body.secret.encode(), settings.access_secret.encode()):
-        _FAILS[ip].append(now)
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid secret")
+def _status(db: Session, user: User | None) -> AuthStatus:
+    return AuthStatus(
+        authenticated=user is not None,
+        configured=accounts.count_users(db) > 0,
+        user=user_out(user) if user else None,
+    )
+
+
+def set_session_cookie(response: Response, settings: Settings, db: Session, user: User) -> None:
     ttl = settings.access_token_ttl_days * 86400
     response.set_cookie(
         settings.cookie_name,
-        make_token(settings.access_secret, ttl),
+        make_token(accounts.signing_key(db), user.id, user.session_version, ttl),
         max_age=ttl,
         httponly=True,
         # one origin for frontend and API (the VPS, deploy/vps) → Lax; two sites (the retired
@@ -119,10 +149,50 @@ def login(
         secure=settings.cookie_secure,
         path="/",
     )
-    return AuthStatus(gate_enabled=True, authenticated=True)
+
+
+@router.get("/status", response_model=AuthStatus)
+def auth_status(
+    db: Session = Depends(get_session), user: User | None = Depends(current_user)
+) -> AuthStatus:
+    return _status(db, user)
+
+
+@router.post("/login", response_model=AuthStatus)
+def login(
+    body: LoginIn,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> AuthStatus:
+    if accounts.count_users(db) == 0:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "No accounts configured: set AWP_ADMIN_USERNAME and AWP_ADMIN_PASSWORD",
+        )
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    if _too_many_failures(ip, now):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many attempts; wait a minute")
+    user = accounts.authenticate(db, body.username, body.password)
+    if user is None:
+        _FAILS[ip].append(now)
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid username or password")
+    if not user.is_active:
+        _FAILS[ip].append(now)
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "This account has been deactivated")
+    accounts.record_login(db, user)
+    db.commit()
+    set_session_cookie(response, settings, db, user)
+    return _status(db, user)
 
 
 @router.post("/logout", response_model=AuthStatus)
-def logout(response: Response, settings: Settings = Depends(get_settings)) -> AuthStatus:
+def logout(
+    response: Response,
+    db: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> AuthStatus:
     response.delete_cookie(settings.cookie_name, path="/")
-    return AuthStatus(gate_enabled=settings.gate_enabled, authenticated=not settings.gate_enabled)
+    return _status(db, None)

@@ -19,7 +19,8 @@ export function AccountMenu({ auth, onAuthChange }: Props) {
   const [error, setError] = useState<string | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const canSignOut = auth.gate_enabled && auth.authenticated;
+  const canSignOut = auth.authenticated;
+  const who = profile.name || auth.user?.display_name || "Your profile";
 
   // Close when the route changes (state adjusted during render, per the React docs).
   const [seenPath, setSeenPath] = useState(pathname);
@@ -71,8 +72,9 @@ export function AccountMenu({ auth, onAuthChange }: Props) {
         <div className="drawer-head">
           <Avatar profile={profile} size={52} />
           <div className="drawer-who">
-            <strong>{profile.name || "Your profile"}</strong>
+            <strong>{who}</strong>
             <span className="muted">
+              {auth.user ? `@${auth.user.username} · ` : ""}
               {GOALS[profile.goal]} · {profile.level}
             </span>
           </div>

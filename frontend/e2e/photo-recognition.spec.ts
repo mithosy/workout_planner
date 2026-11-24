@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { E2E_SECRET } from "../playwright.config";
+import { E2E_ADMIN } from "../playwright.config";
 
 /**
  * Issue #50: upload a photo → (mocked) recognition → correct the suggestions → save the
@@ -95,7 +95,8 @@ async function mockRecognition(page: Page, recognize: { status: number; body: un
 
 async function signInAndOpenSheet(page: Page, name: string) {
   await page.goto("/locations");
-  await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
+  await page.getByLabel("Username").fill(E2E_ADMIN.username);
+  await page.getByLabel("Password").fill(E2E_ADMIN.password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(
     page.getByRole("banner").getByRole("button", { name: "Account menu" }),

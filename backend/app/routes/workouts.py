@@ -1,17 +1,18 @@
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.ai.factory import reranker_from_settings
-from app.auth import has_access
+from app.auth import require_user
 from app.catalog.loader import load_catalog
 from app.catalog.schema import Equipment, Level
 from app.config import Settings, get_settings
 from app.db import get_session
-from app.models import Location
+from app.models import Location, User
 from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput
 from app.planner.progression import LoadHint, suggest
+from app.routes.locations import owned_location
 from app.routes.sessions import load_hints_from_history, recent_exercise_ids
 
 router = APIRouter(prefix="/api/workouts", tags=["workouts"])
@@ -24,13 +25,11 @@ def location_equipment(row: Location) -> set[Equipment]:
 @router.post("/generate", response_model=GenerateResponse)
 def generate_workout(
     body: GenerateRequest,
-    request: Request,
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
+    user: User = Depends(require_user),
 ) -> GenerateResponse:
-    location = session.get(Location, body.location_id)
-    if location is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+    location = owned_location(session, user, body.location_id)  # #72: the caller's own
     catalog = load_catalog()
     known = catalog.by_id()
     unknown = [i for i in body.excluded_exercise_ids if i not in known]
@@ -38,17 +37,17 @@ def generate_workout(
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown exercise id(s): {unknown[:5]}"
         )
-    # Recent history: explicit in the request (evaluation, tests) or, for a signed-in caller,
-    # the last completed sessions from the database (#5). Anonymous callers never see history.
+    # Recent history: explicit in the request (evaluation, tests) or the caller's own last
+    # completed sessions from the database (#5, per user since #72).
     recent = [s.exercise_ids for s in body.recent_sessions]
     history_used = 0
     hints: dict[str, LoadHint] = {}
-    personal = body.use_history and has_access(request, settings)
+    personal = body.use_history
     if not recent and personal:
-        recent = recent_exercise_ids(session, rules.HISTORY_WINDOW)
+        recent = recent_exercise_ids(session, user, rules.HISTORY_WINDOW)
         history_used = len(recent)
     if personal:
-        hints = load_hints_from_history(session)  # the progression rule per exercise (#39)
+        hints = load_hints_from_history(session, user)  # the progression rule per exercise (#39)
     inp = PlannerInput(
         available_equipment=location_equipment(location),
         minutes=body.minutes,

@@ -11,7 +11,7 @@ from app.db import add_missing_columns, init_db
 from app.planner import rules
 from app.routes.sessions import NOTE_MAX
 from app.stats import MAX_SESSION_MINUTES, compute_stats
-from tests.conftest import TEST_SECRET, make_client
+from tests.conftest import TEST_ADMIN, make_client, sign_in
 from tests.test_sessions import _location, _plan, _start_body
 
 
@@ -68,7 +68,7 @@ def test_note_requires_login_when_gated(gated_client: TestClient) -> None:
     assert (
         gated_client.put("/api/sessions/1/exercises/1/note", json={"note": "x"}).status_code == 401
     )
-    gated_client.post("/api/auth/login", json={"secret": TEST_SECRET})
+    sign_in(gated_client, **TEST_ADMIN)
     assert (
         gated_client.put("/api/sessions/1/exercises/1/note", json={"note": "x"}).status_code == 404
     )
@@ -156,7 +156,7 @@ def test_existing_database_gains_new_nullable_column(
 ) -> None:
     db_path = tmp_path / "old.db"
     # 1. a database created by the current code, with a real started session in it
-    with make_client(db_path, monkeypatch) as c:
+    with make_client(db_path, monkeypatch, authed=True) as c:
         s = _started(c)
         sid, seid = s["id"], s["exercises"][0]["id"]
     from app import db as app_db
@@ -176,7 +176,7 @@ def test_existing_database_gains_new_nullable_column(
     assert "note" in {c["name"] for c in inspect(engine).get_columns("session_exercises")}
     engine.dispose()
     # 4. the app starts on the old file and the old data is intact and usable
-    with make_client(db_path, monkeypatch) as c:
+    with make_client(db_path, monkeypatch, authed=True) as c:
         again = c.get(f"/api/sessions/{sid}")
         assert again.status_code == 200 and again.json()["exercises"][0]["note"] is None
         url = f"/api/sessions/{sid}/exercises/{seid}/note"

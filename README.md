@@ -63,10 +63,11 @@ cd backend && uv sync --locked
 cd frontend && npm ci
 ```
 
-Nothing else is needed: the exercise catalog and its photos are in the repository, the SQLite
-database is created (and the catalog and photos loaded into it) on first start, and no account or
-API key is required to run the app. The app makes no request to any third party while running,
-except the optional, explicitly configured ones below (AI reranking, photo recognition).
+Nothing else is needed except the first admin account (two variables, below): the exercise
+catalog and its photos are in the repository, the SQLite database is created (and the catalog
+and photos loaded into it) on first start, and no API key is required to run the app. The app
+makes no request to any third party while running, except the optional, explicitly configured
+ones below (AI reranking, photo recognition).
 
 ## Configuration
 
@@ -83,10 +84,14 @@ cp .env.example backend/.env
 cp frontend/.env.example frontend/.env.local
 ```
 
-- **Sign-in gate.** Set `AWP_ACCESS_SECRET` in `backend/.env` (any string) and restart the
-  backend; the app then shows a sign-in screen before any tab, and saving requires the signed-in
-  cookie. Without it, writes are open in development only. In production the backend refuses
-  writes until the secret is set.
+- **Accounts (#72).** Set `AWP_ADMIN_USERNAME` and `AWP_ADMIN_PASSWORD` (at least 10 characters)
+  in `backend/.env` before the first start: the backend creates that admin while the users table
+  is empty and ignores the variables afterwards. Every location, photo, workout and the progress
+  summary belong to the signed-in user and are invisible to everyone else; there is no account
+  without these variables and no self-signup. The sign-in cookie is HttpOnly and signed with a
+  key the backend generates on first start; a password change signs that user out everywhere.
+  Existing data from before #72 is handed to the admin with
+  `cd backend && uv run python -m app.accounts backfill`.
 - **AI reranking (optional, paid).** Set `AWP_AI_API_KEY` in `backend/.env` to the key of the
   provider chosen by `AWP_AI_PROVIDER`: `claude` (default; a key from https://platform.claude.com;
   `AWP_AI_MODEL` defaults to `claude-opus-5-5`, `claude-sonnet-5-5` is the cheaper option) or
@@ -210,7 +215,7 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 ```
 
 End-to-end journey smoke (Playwright, desktop and 375 px mobile viewport; starts its own backend
-with a test-only secret and a fresh `backend/data/e2e.db`, and serves the production build, so
+with a test-only admin account and a fresh `backend/data/e2e.db`, and serves the production build, so
 run `npm run build` first and stop any server on ports 3000/8000):
 
 ```bash
@@ -288,10 +293,10 @@ are **not evaluated** yet and are reported as such.
 | Method | Path | Gate |
 |---|---|---|
 | GET | `/api/health` | — |
-| GET | `/api/auth/status` · POST `/api/auth/login` · POST `/api/auth/logout` | — |
+| GET | `/api/auth/status` · POST `/api/auth/login` (`username`, `password`) · POST `/api/auth/logout` | — |
 | GET | `/api/exercises` | — |
-| GET | `/api/locations` | — |
-| POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | — (reads the location; uses stored history only for a signed-in caller) |
+| GET | `/api/locations` | signed-in cookie (the caller's own locations, #72) |
+| POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | signed-in cookie (the caller's own location and history) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
 | GET | `/api/equipment/recognition` (is photo recognition configured; model, map version, threshold, labels) | — |
 | POST | `/api/equipment/recognize` (multipart `photo` → detections and equipment suggestions; never writes) | signed-in cookie; 20/min per client |

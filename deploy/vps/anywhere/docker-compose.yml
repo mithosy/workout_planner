@@ -8,7 +8,7 @@ services:
     image: ghcr.io/mithosy/awp-backend:${AWP_IMAGE_TAG:-latest}
     container_name: anywhere-backend
     restart: unless-stopped
-    env_file: .env                 # AWP_ACCESS_SECRET and the optional provider keys live here
+    env_file: .env                 # the first admin's credentials and the optional provider keys
     environment:
       AWP_ENVIRONMENT: production
       AWP_DATABASE_URL: sqlite:////var/data/awp.db

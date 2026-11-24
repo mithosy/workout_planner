@@ -52,7 +52,8 @@ export function TodayDashboard() {
   useEffect(() => {
     if (auth === null) return; // wait for the sign-in state from the header
     let active = true;
-    Promise.all([listLocations(), allowed ? listHistory(HISTORY_LIMIT) : Promise.resolve(null)])
+    if (!allowed) return; // #72: locations and history are personal; RequireSignIn shows the form
+    Promise.all([listLocations(), listHistory(HISTORY_LIMIT)])
       .then(([locs, history]) => {
         if (!active) return;
         setNow(new Date()); // client-only: the server render has no "today"
@@ -87,16 +88,6 @@ export function TodayDashboard() {
         <p className="error" role="alert">
           {error ?? authError}
         </p>
-      )}
-
-      {auth?.gate_enabled && !auth.authenticated && (
-        <section className="card" aria-labelledby="gate-heading">
-          <h2 id="gate-heading">Sign in to see your week</h2>
-          <p className="muted">
-            Use Sign in at the top right. Your workouts are personal: planning works without
-            signing in, saving needs it.
-          </p>
-        </section>
       )}
 
       {allowed && items && now && <WeekSummary items={items} now={now} period={period} onPeriod={setPeriod} day={day} onDay={setDay} />}

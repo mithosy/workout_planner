@@ -175,8 +175,8 @@ export function SessionLogger({ id }: { id: number }) {
 
   const reload = async () => setSession(await getSession(id));
 
-  if (auth?.gate_enabled && !auth.authenticated) {
-    return <p className="muted">This workout is personal: sign in (top right) to log it.</p>;
+  if (auth && !auth.authenticated) {
+    return <p className="muted">This workout is personal: sign in to log it.</p>;
   }
   if (error && !session) {
     return (

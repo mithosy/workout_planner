@@ -1,11 +1,13 @@
 """Minimal ORM entities (brief §3).
 
-Schema baseline from #1; logging/history behaviour and the hold-seconds columns were added in #5.
+Schema baseline from #1; logging/history behaviour and the hold-seconds columns were added in #5;
+user accounts and ownership in #72.
 """
 
 from datetime import UTC, datetime
 
 from sqlalchemy import (
+    Boolean,
     DateTime,
     ForeignKey,
     Integer,
@@ -25,11 +27,49 @@ class Base(DeclarativeBase):
     pass
 
 
-class Location(Base):
-    __tablename__ = "locations"
+class User(Base):
+    """An account (#72). The first admin comes from the environment; every other user is created
+    by an admin. `session_version` is embedded in the sign-in cookie, so bumping it (password
+    change, reset) signs that user out of every browser."""
+
+    __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(80), unique=True)
+    username: Mapped[str] = mapped_column(String(40), unique=True)  # lower-cased
+    display_name: Mapped[str] = mapped_column(String(80))
+    password_hash: Mapped[str] = mapped_column(String(255))  # argon2id (app/accounts.py)
+    role: Mapped[str] = mapped_column(String(10), default="member")  # admin | member
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # set when an admin created the account or reset its password: the temporary password
+    # must be replaced at the next sign-in
+    must_change_password: Mapped[bool] = mapped_column(Boolean, default=False)
+    session_version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AppMeta(Base):
+    """Small server-side key/value store: today only the cookie signing key, generated on first
+    start so no extra secret has to be configured (#72)."""
+
+    __tablename__ = "app_meta"
+
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value: Mapped[str] = mapped_column(Text)
+
+
+class Location(Base):
+    __tablename__ = "locations"
+    # #72: a name is unique per owner, not globally (the pre-#72 global UNIQUE(name) is dropped
+    # by `python -m app.accounts backfill`)
+    __table_args__ = (UniqueConstraint("user_id", "name", name="uq_location_user_name"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+    # #72: the owner. Nullable so init_db can add the column to an existing file; the backfill
+    # command assigns the pre-#72 rows to the admin. Plain integer, not a foreign key, for the
+    # same reason as cover_photo_id. Photos and sessions belong to the location's owner.
+    user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # Comma-separated validated equipment codes, e.g. "bodyweight,dumbbells". Validated in #2.
     equipment: Mapped[str] = mapped_column(Text, default="bodyweight")  # widened in #50, #53
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

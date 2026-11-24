@@ -60,9 +60,9 @@ def test_duplicate_name_conflict_and_not_found(client: TestClient) -> None:
 
 def test_locations_persist_across_backend_restart(tmp_path: Path, monkeypatch) -> None:
     db = tmp_path / "persist.db"
-    with make_client(db, monkeypatch) as first:
+    with make_client(db, monkeypatch, authed=True) as first:
         first.post("/api/locations", json={"name": "Home", "equipment": ["dumbbells", "mat"]})
-    with make_client(db, monkeypatch) as second:  # fresh app process, same file
+    with make_client(db, monkeypatch, authed=True) as second:  # fresh app process, same file
         locs = second.get("/api/locations").json()
     assert [(loc["name"], loc["equipment"]) for loc in locs] == [("Home", ["dumbbells", "mat"])]
 

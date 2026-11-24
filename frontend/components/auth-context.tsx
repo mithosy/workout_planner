@@ -42,6 +42,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export const useAuth = () => useContext(AuthContext);
 
-/** Personal data may be read: the gate is off, or the user is signed in. False while unknown. */
-export const canRead = (auth: AuthStatus | null): boolean =>
-  auth !== null && (!auth.gate_enabled || auth.authenticated);
+/** Personal data may be read: someone is signed in (#72). False while unknown. */
+export const canRead = (auth: AuthStatus | null): boolean => auth?.authenticated ?? false;
