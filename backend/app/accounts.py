@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
-from sqlalchemy import Engine, func, inspect, select, text
+from sqlalchemy import Engine, MetaData, func, inspect, select, text
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -228,17 +228,21 @@ def _has_global_name_constraint(engine: Engine) -> bool:
 
 def _rebuild_locations(engine: Engine) -> None:
     """SQLite cannot drop a constraint, so recreate `locations` from the model and copy the rows
-    (same ids). Foreign keys in other tables refer to the table name, which is unchanged."""
+    (same ids). Order matters: build `locations__new`, copy, drop the old table, then rename.
+    Renaming the *old* table first would make SQLite rewrite the `REFERENCES locations` in
+    location_photos and sessions to the renamed name (https://sqlite.org/lang_altertable.html),
+    leaving them pointing at a dropped table; renaming the new table touches nothing else."""
     cols = [c.name for c in Location.__table__.columns]
     with engine.begin() as conn:
         existing = {c["name"] for c in inspect(conn).get_columns("locations")}
         copied = ", ".join(f'"{c}"' for c in cols if c in existing)
-        conn.execute(text('ALTER TABLE "locations" RENAME TO "locations__old"'))
-        Location.__table__.create(conn)
+        new_table = Location.__table__.to_metadata(MetaData(), name="locations__new")
+        new_table.create(conn)
         conn.execute(
-            text(f'INSERT INTO "locations" ({copied}) SELECT {copied} FROM "locations__old"')
+            text(f'INSERT INTO "locations__new" ({copied}) SELECT {copied} FROM "locations"')
         )
-        conn.execute(text('DROP TABLE "locations__old"'))
+        conn.execute(text('DROP TABLE "locations"'))
+        conn.execute(text('ALTER TABLE "locations__new" RENAME TO "locations"'))
 
 
 def backfill(db: Session, *, to_username: str | None = None) -> dict[str, int | str]:

@@ -118,6 +118,14 @@ def test_old_file_starts_and_backfill_hands_rows_to_the_admin(
 
         # the global unique name is gone: a second user may also have a "Home"
         assert not _unique_name_constraint(db_path)
+        # and the child tables still reference `locations`, not a renamed/dropped table
+        with Session(_engine()) as db:
+            ddl = db.execute(text("SELECT name, sql FROM sqlite_master WHERE type='table'")).all()
+        by_name = dict(ddl)
+        assert "locations__old" not in by_name and "locations__new" not in by_name
+        for child in ("location_photos", "sessions"):
+            assert "REFERENCES locations (id)" in by_name[child].replace('"', ""), by_name[child]
+        assert "UNIQUE (user_id, name)" in by_name["locations"]
         create_member()
         member = TestClient(c.app)
         sign_in(member, **TEST_MEMBER)
