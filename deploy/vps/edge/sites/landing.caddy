@@ -1,0 +1,9 @@
+# One static page listing the apps on this server (deploy/vps/edge/landing/index.html).
+nayef.cloud {
+	import common
+	root * /srv/landing
+	file_server
+}
+www.nayef.cloud {
+	redir https://nayef.cloud{uri} permanent
+}

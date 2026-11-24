@@ -1,0 +1,15 @@
+# AI Workout Planner — one origin: /api/* to the FastAPI backend, the rest to Next.js.
+# Containers are reached by their aliases on the `edge` network (deploy/vps/anywhere).
+anywhere.nayef.cloud {
+	import common
+	header Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+	request_body {
+		max_size 12MB    # photo uploads are capped at 10 MB by the backend; multipart overhead
+	}
+	handle /api/* {
+		reverse_proxy anywhere-backend:8000
+	}
+	handle {
+		reverse_proxy anywhere-frontend:3000
+	}
+}

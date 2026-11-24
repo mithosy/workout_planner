@@ -29,6 +29,14 @@ class Settings(BaseSettings):
     )
     cookie_name: str = "awp_access"
     access_token_ttl_days: int = Field(default=30, ge=1, le=365)
+    cookie_samesite: Literal["auto", "lax", "strict", "none"] = Field(
+        default="auto",
+        description=(
+            "SameSite attribute of the access cookie. auto = none in production (frontend and "
+            "API on different sites, as on Vercel + Render) and lax otherwise. Set lax when both "
+            "are served from one origin, as on the VPS (deploy/vps). none always implies Secure."
+        ),
+    )
 
     # --- optional AI reranking (#4). CI and tests never call a live provider. ---
     ai_provider: Literal["claude", "openai", "mock", "none"] = Field(
@@ -96,6 +104,17 @@ class Settings(BaseSettings):
     @property
     def gate_enabled(self) -> bool:
         return self.is_production or bool(self.access_secret)
+
+    @property
+    def effective_cookie_samesite(self) -> Literal["lax", "strict", "none"]:
+        if self.cookie_samesite == "auto":
+            return "none" if self.is_production else "lax"
+        return self.cookie_samesite
+
+    @property
+    def cookie_secure(self) -> bool:
+        """Secure in production and whenever SameSite=None (browsers require it)."""
+        return self.is_production or self.effective_cookie_samesite == "none"
 
 
 @lru_cache

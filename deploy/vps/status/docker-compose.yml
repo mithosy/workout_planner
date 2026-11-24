@@ -1,0 +1,25 @@
+# /opt/status — Uptime Kuma at https://status.nayef.cloud (issue #64). The owner creates the
+# admin account on first visit and adds the monitors (deploy/vps/README.md §7).
+name: status
+services:
+  kuma:
+    image: louislam/uptime-kuma:2
+    container_name: status-kuma
+    restart: unless-stopped
+    user: "10003:10003"
+    volumes:
+      - ./data:/app/data           # SQLite with monitors and history (owned by uid 10003)
+    networks:
+      edge:
+        aliases: [status-kuma]
+    healthcheck:
+      test: ["CMD", "extra/healthcheck"]
+      interval: 60s
+      timeout: 30s
+      retries: 5
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+networks:
+  edge:
+    external: true

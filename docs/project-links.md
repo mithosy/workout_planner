@@ -12,6 +12,11 @@ Verified on 2026-11-07 via the GitHub CLI (`gh` 2.102.1), authenticated as **`mi
 | Project fields | `Status`: Backlog, Ready, In Progress, In Review, Blocked, Done · `Priority`: P0 Required, P1 Later, P2 Stretch · `Rank`: number (delivery order 1–7) |
 | Labels | `priority:P0`, `priority:P1`, `priority:P2`, `type:feature`, `type:chore`, `type:test`, `type:docs`, `blocked`, `needs-review` |
 | Note | The brief suggested the repository name `ai-workout-planner`; the owner supplied the existing empty private repository `workout_planner`, which is reused instead. |
+| Live app | https://anywhere.nayef.cloud (frontend + `/api`, owner's VPS; #64) · health: https://anywhere.nayef.cloud/api/health |
+| Monitoring | https://status.nayef.cloud (Uptime Kuma) · landing page https://nayef.cloud |
+| Deploy workflow | https://github.com/mithosy/workout_planner/actions/workflows/deploy-vps.yml (push to `main`; manual run with a commit SHA = rollback) |
+| Container images | `ghcr.io/mithosy/awp-backend`, `ghcr.io/mithosy/awp-frontend` (private packages of this repository) |
+| Retired | https://awp-frontend-orcin.vercel.app (Vercel, 2026-11-07; owner to delete) · Render blueprint removed in #64 |
 
 ## The seven P0 implementation issues
 
@@ -23,7 +28,7 @@ Verified on 2026-11-07 via the GitHub CLI (`gh` 2.102.1), authenticated as **`mi
 | 4 | [#4 Optional AI reranking, post-validation and fallback](https://github.com/mithosy/workout_planner/issues/4) | #3 | Done |
 | 5 | [#5 Minimal workout completion and recent history](https://github.com/mithosy/workout_planner/issues/5) | #3 | Done |
 | 6 | [#6 Evaluation suite and baseline-vs-hybrid results](https://github.com/mithosy/workout_planner/issues/6) | #3, #4, #5 | Done |
-| 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | Blocked |
+| 7 | [#7 Online deployment, grader docs and submission evidence](https://github.com/mithosy/workout_planner/issues/7) | #5, #6 | In Progress (hosting delivered by [#64](https://github.com/mithosy/workout_planner/issues/64)) |
 | 8 | [#15 Progress summary on History and synthetic seed data](https://github.com/mithosy/workout_planner/issues/15) (P1 Later) | #5, #6 | Done |
 | 9 | [#17 Presentation gaps: navigation and home quick start, feeling note, YouTube link, presets, total minutes](https://github.com/mithosy/workout_planner/issues/17) (P1 Later) | #5, #15 | In Progress |
 

@@ -113,10 +113,10 @@ def login(
         make_token(settings.access_secret, ttl),
         max_age=ttl,
         httponly=True,
-        # production serves the frontend from another site (Vercel) than the API (Render), so the
-        # cookie must be SameSite=None + Secure there; locally both are "localhost" → Lax
-        samesite="none" if settings.is_production else "lax",
-        secure=settings.is_production,
+        # one origin for frontend and API (the VPS, deploy/vps) → Lax; two sites (the retired
+        # Vercel + Render layout) → None + Secure. AWP_COOKIE_SAMESITE decides, see config.py.
+        samesite=settings.effective_cookie_samesite,
+        secure=settings.cookie_secure,
         path="/",
     )
     return AuthStatus(gate_enabled=True, authenticated=True)

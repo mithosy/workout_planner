@@ -185,7 +185,7 @@ The Universe page's snippet uses the official `inference-sdk`. Its wire format (
 endpoint's OpenAPI description) is one `POST {api_url}/{project}/{version}?confidence=…` with the
 image as a base64 body and `Authorization: Bearer`. The project speaks that format directly with
 `httpx` (locked) rather than adding `inference-sdk`, which pulls OpenCV, NumPy and `supervision`
-(hundreds of megabytes) for a single HTTP call on a small Render instance. The request shape is
+(hundreds of megabytes) for a single HTTP call on a small server. The request shape is
 pinned by `backend/tests/test_recognition.py::test_client_sends_the_documented_request_and_parses_the_response`,
 so a wire-format change would fail the suite.
 

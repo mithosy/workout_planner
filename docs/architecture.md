@@ -11,12 +11,12 @@ Figure source for the report (GitHub renders it; export it as an image for the P
 flowchart TB
     U["Browser<br/>laptop or phone"]
 
-    subgraph FE["Frontend: Next.js 16, TypeScript (Vercel)"]
+    subgraph FE["Frontend: Next.js 16, TypeScript (Docker on the VPS)"]
         P["Pages: Today dashboard, Generate, Log workout, Progress, Locations"]
         C["API client<br/>lib/api.ts"]
     end
 
-    subgraph BE["Backend: FastAPI, Python 3.12 (Render)"]
+    subgraph BE["Backend: FastAPI, Python 3.12 (Docker on the VPS)"]
         R["Routes: health, auth, locations,<br/>exercises, workouts, sessions, stats"]
         G["Access gate<br/>signed cookie"]
         PL["Rules planner<br/>filter, order, select, prescribe, estimate"]
@@ -30,7 +30,7 @@ flowchart TB
     LLM["Claude or OpenAI API<br/>optional, paid, one selected"]
     EV["Evaluation suite<br/>40 scenarios, independent validator"]
 
-    U -->|HTTPS| P
+    U -->|"HTTPS via Caddy, one origin"| P
     P --> C
     C -->|"JSON over HTTPS, exact-origin CORS"| R
     R --> G
@@ -55,7 +55,7 @@ Text version:
             ▼
  ┌─────────────────────────────┐
  │ Next.js 16 (App Router, TS) │  frontend/   static pages + client components
- │  lib/api.ts → fetch()       │              NEXT_PUBLIC_API_URL (public config)
+ │  lib/api.ts → fetch()       │              NEXT_PUBLIC_API_URL (public config; "" = same origin)
  └──────────────┬──────────────┘
                 │  JSON over HTTPS, restrictive CORS (exact origins)
                 ▼
@@ -69,7 +69,7 @@ Text version:
                 │  SQLAlchemy 2.x ORM
                 ▼
  ┌─────────────────────────────┐
- │ SQLite file                 │  AWP_DATABASE_URL → durable mounted volume in production (#7)
+ │ SQLite file                 │  AWP_DATABASE_URL → bind mount on the VPS disk (#7, #64)
  │  locations · location_photos (#62) · exercises · exercise_images
  │  sessions · session_exercises · set_logs
  └─────────────────────────────┘
@@ -98,10 +98,11 @@ Text version:
 | Planner (#3) | Pure `generate(catalog, PlannerInput)`: filter → pattern order (recent patterns last) → score (compound, level match, recency penalties) → prescribe → estimate; shared `validate_plan` recomputes every hard rule; explicit `no_plan` codes | Brief §4; deterministic, explainable, testable without a database |
 | Photo equipment recognition (#50, P1) | `app/recognition/`: `RoboflowClient` speaks the hosted serverless API directly over locked `httpx` (base64 body, key in the `Authorization` header, bounded timeout, strict response validation); `service.prepare_image` (Pillow) checks type/size/pixels, applies EXIF orientation, downsizes to 1024 px and re-encodes without metadata; `label_map.v1.json` maps every one of the model's 13 classes explicitly to `equipment` / `ambiguous` / `unsupported`; `POST /api/equipment/recognize` (gated, 20/min/IP, never persists the photo) returns detections and suggestions only — the sheet merges what the user confirms and saves through the ordinary location endpoints. Thirteen specific machine `Equipment` items with 41 hand-reviewed exercises replace the never-imported "cable"/"machine" buckets | Suggest → confirm → save keeps brief §4 intact (the planner only sees the saved location); credentials and photos never leave the backend except the one provider call; one specific machine unlocks only its exercises ([docs/equipment-recognition.md](equipment-recognition.md)) |
 | Config | `pydantic-settings`, prefix `AWP_`, documented in `.env.example` | Secrets only via environment; never committed |
+| Deployment (#7, #64) | One Hostinger VPS: Caddy in Docker (`/opt/edge`) is the only listener on 80/443 and imports one site file per app; the app (`/opt/anywhere`) is two non-root containers on one origin (`/api/*` → uvicorn, else Next.js standalone) with the SQLite file bind-mounted on the server disk and a nightly online backup; images are built by GitHub Actions on push to `main`, pushed to GHCR and pulled by the server with the workflow's short-lived token; `AWP_COOKIE_SAMESITE=lax` because frontend and API share the origin | Brief §3 (one instance owning the file on a durable disk, exact CORS, secrets in host config); the owner's server hosts later apps as subdomains ([deployment.md](deployment.md), [deploy/vps/README.md](../deploy/vps/README.md)) |
 | CI | GitHub Actions: backend ruff + pytest, frontend lint + typecheck + build, health smoke, Playwright journey (desktop + mobile), hygiene (no env/db files, secret patterns) | Brief §9 |
 
 ## Out of scope for this skeleton
 
 Access gate (#2), planner and validator (#3), AI adapter (#4), logging/history (#5), evaluation
-runner (#6), deployment (#7) — #2, #3, #4 and #5 are described above once merged. See [`project-links.md`](project-links.md) for issue links and
+runner (#6) — #2, #3, #4, #5 and the deployment (#7, #64) are described above once merged. See [`project-links.md`](project-links.md) for issue links and
 [`IMPLEMENTATION_BRIEF.md`](IMPLEMENTATION_BRIEF.md) for the full contract.
