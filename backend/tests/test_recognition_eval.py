@@ -133,7 +133,8 @@ def test_latency_median_and_p95_are_nearest_rank(tmp_path: Path) -> None:
     score = _module("score")
     rep = _score_replay(tmp_path, "r.json")
     # recorded: 412, 388, 455, 1210, 377, 402 (the timed-out image is excluded)
-    assert rep["latency_ms"] == {"n": 6, "median": 402, "p95": 1210, "min": 377, "max": 1210}
+    expected = {"n": 6, "median": 402, "p95": 1210, "min": 377, "max": 1210}
+    assert rep["latency_ms"] == {"roboflow": expected, "end_to_end": expected}  # one provider
     assert score.nearest_rank([4, 1, 3, 2], 50) == 2
     assert score.nearest_rank(list(range(1, 21)), 95) == 19
     assert score.nearest_rank([], 50) is None
@@ -337,4 +338,318 @@ def test_run_live_records_provider_output_and_errors_without_the_key(
     rep = json.loads((tmp_path / "report.json").read_text())
     assert rep["status"] == "live"
     assert rep["micro"]["tp"] == 1 and rep["micro"]["fp"] == 0 and rep["micro"]["fn"] == 0
-    assert rep["images"]["not_evaluated"][0]["reason"] == "error in run: unavailable, HTTP 503"
+    assert (
+        rep["images"]["not_evaluated"][0]["reason"]
+        == "error in run: roboflow: unavailable, HTTP 503"
+    )
+
+
+# --- harness v2 (#77): both providers recorded, scored per mode ---------------------------------
+
+VISION_REPLAY = HARNESS / "fixtures" / "replay.vision.json"
+VISION_MANIFEST = HARNESS / "fixtures" / "manifest.replay.vision.json"
+
+
+def _score_vision_replay(tmp_path: Path, mode: str, *extra: str) -> dict:
+    score = _module("score")
+    out = tmp_path / f"report-{mode}.json"
+    rc = score.main(
+        [
+            "--replay",
+            str(VISION_REPLAY),
+            "--manifest",
+            str(VISION_MANIFEST),
+            "--mode",
+            mode,
+            "--threshold",
+            "0.4",
+            "--out",
+            str(out),
+            *extra,
+        ]
+    )
+    assert rc == 0
+    return json.loads(out.read_text())
+
+
+def test_vision_replay_scores_every_mode_from_one_run(tmp_path: Path) -> None:
+    rf = _score_vision_replay(tmp_path, "roboflow")
+    vi = _score_vision_replay(tmp_path, "vision")
+    both = _score_vision_replay(tmp_path, "both")
+    # the detector alone: misses the owner's biceps curl machine, the free weights, the treadmill
+    assert (rf["micro"]["tp"], rf["micro"]["fp"], rf["micro"]["fn"]) == (3, 1, 5)
+    assert rf["images"]["scored"] == 8 and rf["per_class"]["arm_curl_machine"]["fn"] == 1
+    assert rf["per_class"]["chest_press_machine"]["fp"] == 1  # the pec deck called a chest press
+    assert rf["labels"]["suggestions_by_source"] == {"roboflow": 3}
+    assert rf["usage"] is None and set(rf["latency_ms"]) == {"roboflow", "end_to_end"}
+    # the vision model alone: the timed-out image is not evaluated, one invented id dropped
+    assert (vi["micro"]["tp"], vi["micro"]["fp"], vi["micro"]["fn"]) == (7, 1, 0)
+    assert vi["images"]["scored"] == 7
+    [skipped] = vi["images"]["not_evaluated"]
+    assert skipped["file"].endswith("smith_dark.jpg") and "vision: timeout" in skipped["reason"]
+    assert vi["per_class"]["incline_chest_press_machine"] == {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "labelled_images": 0,
+        "precision": 0.0,
+        "recall": "n/a",
+    }
+    assert vi["labels"]["vision_ids_outside_vocabulary_dropped"] == 1
+    assert vi["labels"]["below_threshold_detections"] == 1
+    assert len(vi["class_coverage"]["supported_equipment"]) == 76  # the whole vocabulary
+    assert vi["threshold_below_provider_request"] is False  # no detector floor applies
+    # both: the detector label under the vision box is dropped, the conflict becomes a question
+    # the user answers correctly, the detector's ambiguity is resolved, the timeout is survived
+    assert (both["micro"]["tp"], both["micro"]["fp"], both["micro"]["fn"]) == (8, 1, 0)
+    assert both["images"]["scored"] == 8
+    assert both["images"]["provider_failures_on_scored_images"] == {"roboflow": 0, "vision": 1}
+    assert both["labels"]["detector_labels_superseded_by_vision"] == 1
+    assert both["labels"]["ambiguous_labels_needing_clarification"] == 1
+    assert both["labels"]["ambiguous_clarified_correct"] == 1
+    assert both["labels"]["suggestions_by_source"] == {"vision": 5, "both": 2, "roboflow": 1}
+    per = {s["file"].rsplit("/", 1)[1]: s for s in both["per_image"]}
+    assert per["arm_curl_front.jpg"]["tp"] == ["arm_curl_machine"]
+    assert per["arm_curl_front.jpg"]["superseded_detector_labels"] == 1
+    assert per["arm_curl_front.jpg"]["unsupported_labels"] == []
+    assert per["pec_deck_conflict.jpg"]["clarified_correct"] == ["chest_fly_machine"]
+    assert per["pec_deck_conflict.jpg"]["suggested"] == []
+    assert per["smith_dark.jpg"]["provider_failed"] == ["vision"]
+    assert per["leg_curl_lying.jpg"]["suggestion_sources"] == {"both": 1}
+    assert per["lateral_raise_only.jpg"]["unsupported_labels"] == ["lateral raises machine"]
+    for rep in (rf, vi, both):
+        assert rep["negatives"]["false_suggestions_on_pure_negatives"] == 0
+        assert rep["status"] == "replay-synthetic" and rep["harness_version"] == 2
+
+
+def test_vision_replay_latency_and_cost(tmp_path: Path) -> None:
+    both = _score_vision_replay(tmp_path, "both")
+    lat = both["latency_ms"]
+    assert lat["roboflow"]["n"] == 8 and lat["vision"]["n"] == 7
+    assert lat["vision"]["median"] == 2100 and lat["vision"]["p95"] == 2800
+    assert lat["end_to_end"]["n"] == 8 and lat["end_to_end"]["p95"] == 2800 + 455
+    usage = both["usage"]
+    assert usage["model"] == "claude-sonnet-5-5" and usage["photos_with_usage"] == 7
+    assert usage["pricing_usd_per_1m_tokens"]["input"] == 2.0
+    # 17000 input and 515 output tokens over seven photos at $2 / $10 per million
+    assert usage["input_tokens_total"] == 17000 and usage["output_tokens_total"] == 515
+    assert usage["cost_usd_total"] == round(17000 / 1e6 * 2 + 515 / 1e6 * 10, 6)
+    assert usage["cost_usd_per_photo_mean"] == round(usage["cost_usd_total"] / 7, 6)
+    assert usage["cost_note"] is None
+
+
+def test_unknown_model_price_is_reported_not_guessed() -> None:
+    common = _module("common")
+    pricing = {"claude-sonnet-5-5": {"input": 2.0, "output": 10.0}, "mystery": None}
+    assert common.cost_usd(pricing, "claude-sonnet-5-5", 1_000_000, 100_000) == 3.0
+    assert common.cost_usd(pricing, "mystery", 10, 10) is None
+    assert common.cost_usd(pricing, "never-heard-of", 10, 10) is None
+    assert common.cost_usd(pricing, "claude-sonnet-5-5", None, 10) is None
+    recorded = common.load_pricing()
+    assert recorded["claude-opus-5-5"]["input"] == 4.0 and recorded["gpt-6-luna"]["output"] == 0.5
+
+
+def test_mode_all_writes_three_reports_and_a_comparison(tmp_path: Path, capsys) -> None:
+    score = _module("score")
+    rc = score.main(
+        [
+            "--replay",
+            str(VISION_REPLAY),
+            "--manifest",
+            str(VISION_MANIFEST),
+            "--mode",
+            "all",
+            "--threshold",
+            "0.4",
+            "--out",
+            str(tmp_path),
+            "--threshold-sweep",
+        ]
+    )
+    assert rc == 0
+    for mode in ("roboflow", "vision", "both"):
+        rep = json.loads((tmp_path / f"report.{mode}.json").read_text())
+        assert rep["mode"] == mode and len(rep["threshold_sweep_tune"]) == 9
+    comparison = (tmp_path / "comparison.md").read_text()
+    assert "| roboflow | 8 | 3 | 1 | 5 |" in comparison
+    assert "| vision | 7 | 7 | 1 | 0 |" in comparison
+    assert "| both | 8 | 8 | 1 | 0 |" in comparison
+    assert "SYNTHETIC REPLAY" in capsys.readouterr().out
+    # a v1 run (detector only) cannot be scored as vision
+    rc = score.main(
+        ["--replay", str(REPLAY), "--manifest", str(REPLAY_MANIFEST), "--mode", "vision"]
+    )
+    assert rc == 1 and "no answers for mode(s) ['vision']" in capsys.readouterr().err
+
+
+def test_vision_replay_is_byte_identical_twice(tmp_path: Path) -> None:
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    _score_vision_replay(tmp_path / "a", "both")
+    _score_vision_replay(tmp_path / "b", "both")
+    assert (tmp_path / "a" / "report-both.json").read_bytes() == (
+        tmp_path / "b" / "report-both.json"
+    ).read_bytes()
+
+
+def test_run_live_refuses_the_vision_arm_without_an_ai_key(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys
+) -> None:
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    monkeypatch.delenv("AWP_AI_API_KEY", raising=False)
+    get_settings.cache_clear()
+    run_live = _module("run_live")
+    for provider in ("vision", "both"):
+        rc = run_live.main(
+            [
+                "--manifest",
+                str(VISION_MANIFEST),
+                "--provider",
+                provider,
+                "--out",
+                str(tmp_path / "run"),
+            ],
+            transport=_refusing_transport(),
+        )
+        out = capsys.readouterr().out
+        assert rc == 2 and out.startswith("NOT RUN:") and "no vision model" in out
+    assert not (tmp_path / "run").exists()
+
+
+def test_run_live_records_both_providers_in_the_v2_shape(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys
+) -> None:
+    from app.recognition.client import ProviderError
+    from app.recognition.vision import MockVisionClient, VisionReply, VisionUsage
+
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    get_settings.cache_clear()
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    (photos / "a.jpg").write_bytes(_jpeg(1600, 1200, (120, 120, 120)))
+    (photos / "b.jpg").write_bytes(_jpeg(300, 400, (30, 60, 90)))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "images": [
+                    {
+                        "file": "photos/a.jpg",
+                        "sha256": None,
+                        "group": "a",
+                        "split": "eval",
+                        "equipment": ["arm_curl_machine"],
+                    },
+                    {
+                        "file": "photos/b.jpg",
+                        "sha256": None,
+                        "group": "b",
+                        "split": "eval",
+                        "equipment": ["treadmill"],
+                    },
+                ],
+            }
+        )
+    )
+
+    class _Vision(MockVisionClient):
+        def describe(self, jpeg, system, user, schema):
+            self.calls.append({"jpeg_bytes": len(jpeg), "system": system, "user": user})
+            if len(self.calls) == 2:
+                raise ProviderError("timeout", "The vision model did not answer in time")
+            return VisionReply(
+                text=json.dumps(
+                    {
+                        "items": [
+                            {
+                                "equipment_id": "arm_curl_machine",
+                                "confidence": 0.9,
+                                "box": {"x": 0.2, "y": 0.1, "width": 0.6, "height": 0.8},
+                                "note": "curl pad",
+                            }
+                        ],
+                        "none_visible": False,
+                    }
+                ),
+                latency_ms=1234,
+                response_id="resp-a",
+                usage=VisionUsage(input_tokens=2000, output_tokens=40),
+            )
+
+    vision = _Vision("", name="openai", model="gpt-6-luna")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "predictions": [
+                    {
+                        "x": 512.0,
+                        "y": 384.0,
+                        "width": 400.0,
+                        "height": 500.0,
+                        "confidence": 0.41,
+                        "class": "lateral raises machine",
+                        "class_id": 5,
+                    }
+                ],
+                "image": {"width": 1024, "height": 768},
+                "time": 0.2,
+                "inference_id": "inf-1",
+            },
+        )
+
+    run_live = _module("run_live")
+    out_dir = tmp_path / "run"
+    rc = run_live.main(
+        ["--manifest", str(manifest), "--out", str(out_dir), "--provider", "both"],
+        transport=httpx.MockTransport(handler),
+        vision_client=vision,
+    )
+    assert rc == 0 and len(vision.calls) == 2
+    assert "- arm_curl_machine: Arm curl machine" in vision.calls[0]["user"]
+    text = (out_dir / "raw.json").read_text()
+    assert TEST_KEY not in text and TEST_KEY not in capsys.readouterr().out
+    raw = json.loads(text)
+    assert raw["harness_version"] == 2 and raw["mode"] == "both"
+    assert raw["vision"] == {
+        "provider": "openai",
+        "model": "gpt-6-luna",
+        "prompt_version": "v1",
+        "timeout_seconds": 30.0,
+    }
+    assert raw["roboflow"]["model_id"] == "gym-equipment-ersfc-ae34r/1"
+    a, b = raw["images"]
+    assert a["providers"]["vision"]["usage"] == {"input_tokens": 2000, "output_tokens": 40}
+    assert a["providers"]["vision"]["response_id"] == "resp-a"
+    assert a["providers"]["roboflow"]["body"]["predictions"][0]["class"] == "lateral raises machine"
+    assert a["provider"] == a["providers"]["roboflow"]["body"]  # legacy keys mirror the detector
+    assert b["providers"]["vision"]["error"]["kind"] == "timeout"
+    assert b["providers"]["vision"]["text"] is None and b["providers"]["roboflow"]["error"] is None
+    # ...and the three modes read back from that one run
+    score = _module("score")
+    rc = score.main(
+        [
+            "--raw",
+            str(out_dir / "raw.json"),
+            "--manifest",
+            str(manifest),
+            "--mode",
+            "all",
+            "--threshold",
+            "0.4",
+            "--out",
+            str(tmp_path / "reports"),
+        ]
+    )
+    assert rc == 0
+    both = json.loads((tmp_path / "reports" / "report.both.json").read_text())
+    assert both["status"] == "live" and both["images"]["scored"] == 2
+    assert (
+        both["micro"]["tp"] == 1 and both["micro"]["fn"] == 1
+    )  # the treadmill image lost its vision answer
+    assert both["labels"]["detector_labels_superseded_by_vision"] == 1
+    assert both["usage"]["cost_usd_per_photo_mean"] == round((2000 * 0.1 + 40 * 0.5) / 1e6, 6)
+    vision_only = json.loads((tmp_path / "reports" / "report.vision.json").read_text())
+    assert vision_only["images"]["scored"] == 1 and vision_only["micro"]["tp"] == 1

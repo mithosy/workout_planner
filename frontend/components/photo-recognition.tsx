@@ -6,6 +6,7 @@ import {
   recognizeEquipment,
   type CatalogExercise,
   type Equipment,
+  type ProviderRun,
   type RecognitionInfo,
   type RecognizeResponse,
   type SavedBox,
@@ -44,6 +45,34 @@ type Status =
   { kind: "idle" } | { kind: "loading" } | { kind: "done" } | { kind: "error"; message: string };
 
 const pct = (c: number) => `${Math.round(c * 100)}%`;
+
+const VENDOR: Record<string, string> = {
+  claude: "Anthropic",
+  openai: "OpenAI",
+  roboflow: "Roboflow",
+};
+const vendor = (name: string) => VENDOR[name] ?? name;
+
+/** "OpenAI (vision model gpt-6-luna) and Roboflow" — who the photo goes to, from the status (#77). */
+export function recognitionParties(info: RecognitionInfo): string {
+  const parties: string[] = [];
+  if (info.vision && (info.mode === "vision" || info.mode === "both"))
+    parties.push(`${info.vision.vendor} (vision model ${info.vision.model_id})`);
+  if (info.roboflow && (info.mode === "roboflow" || info.mode === "both"))
+    parties.push("Roboflow");
+  return parties.join(" and ") || "the configured provider";
+}
+
+/** The notes line: "OpenAI gpt-6-luna (vision) + Roboflow detector", failures named as such. */
+function describeProviders(runs: ProviderRun[]): string {
+  return runs
+    .map((p) => {
+      const role = p.name === "roboflow" ? "detector" : "vision";
+      const who = `${vendor(p.name)} ${p.model_id} (${role})`;
+      return p.failed ? `${who}: no answer` : who;
+    })
+    .join(" + ");
+}
 
 function describe(err: unknown): string {
   if (err instanceof ApiError) {
@@ -115,22 +144,32 @@ export function PhotoRecognition(props: Props) {
   const pending = result
     ? result.ambiguous.filter((a) => answers[a.detection_id] === undefined).length
     : 0;
+  // detection ids that have a box on the photo (the vision model may name an item without one)
+  const placed = (ids: number[]) =>
+    ids.filter((id) => result?.detections.some((d) => d.id === id && d.box));
   const kept = (): KeptPhoto | null => {
     if (!keep || !result || !fileRef.current) return null;
     return {
       file: fileRef.current,
       width: result.image.width,
       height: result.image.height,
-      detections: result.detections.map((d) => ({
-        id: d.id,
-        label: d.label,
-        kind: d.kind,
-        confidence: d.confidence,
-        x: d.box.x,
-        y: d.box.y,
-        width: d.box.width,
-        height: d.box.height,
-      })),
+      // only placed items are kept as boxes; the vision model may name one without a place
+      detections: result.detections.flatMap((d) =>
+        d.box
+          ? [
+              {
+                id: d.id,
+                label: d.label,
+                kind: d.kind,
+                confidence: d.confidence,
+                x: d.box.x,
+                y: d.box.y,
+                width: d.box.width,
+                height: d.box.height,
+              },
+            ]
+          : [],
+      ),
       captionItems: chosen,
     };
   };
@@ -150,7 +189,7 @@ export function PhotoRecognition(props: Props) {
       {!configured ? (
         <p className="muted small">
           {info
-            ? "Photo recognition is not set up on this server (no Roboflow key). Pick the equipment by hand from the list."
+            ? "Photo recognition is not set up on this server (no AI or Roboflow key). Pick the equipment by hand from the list."
             : "Photo recognition is unavailable right now. Pick the equipment by hand from the list."}
         </p>
       ) : (
@@ -188,27 +227,35 @@ export function PhotoRecognition(props: Props) {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              {result.detections.map((d) => (
-                <g key={d.id} className={`box box-${d.kind}`}>
-                  <rect
-                    x={d.box.x - d.box.width / 2}
-                    y={d.box.y - d.box.height / 2}
-                    width={d.box.width}
-                    height={d.box.height}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <text x={d.box.x - d.box.width / 2 + 6} y={d.box.y - d.box.height / 2 + 22}>
-                    {d.id}
-                  </text>
-                </g>
-              ))}
+              {/* boxes are optional since #77: an item named without a place has none */}
+              {result.detections.flatMap((d) =>
+                d.box
+                  ? [
+                      <g key={d.id} className={`box box-${d.kind}`}>
+                        <rect
+                          x={d.box.x - d.box.width / 2}
+                          y={d.box.y - d.box.height / 2}
+                          width={d.box.width}
+                          height={d.box.height}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        <text
+                          x={d.box.x - d.box.width / 2 + 6}
+                          y={d.box.y - d.box.height / 2 + 22}
+                        >
+                          {d.id}
+                        </text>
+                      </g>,
+                    ]
+                  : [],
+              )}
             </svg>
           )}
         </div>
       )}
 
       <div aria-live="polite">
-        {status.kind === "loading" && <p className="muted small">Looking for machines…</p>}
+        {status.kind === "loading" && <p className="muted small">Looking for equipment…</p>}
         {status.kind === "error" && (
           <p className="error" role="alert">
             {status.message}
@@ -241,8 +288,10 @@ export function PhotoRecognition(props: Props) {
                       <span className="rec-text">
                         {EQUIPMENT_LABEL[s.equipment]}
                         <small className="muted">
-                          {s.labels.join(", ")} · {pct(s.confidence)} · box{" "}
-                          {s.detection_ids.join(", ")}
+                          {s.labels.join(", ")} · {pct(s.confidence)}
+                          {placed(s.detection_ids).length > 0 &&
+                            ` · box ${placed(s.detection_ids).join(", ")}`}
+                          {s.source === "roboflow" && result.mode === "both" && " · detector only"}
                         </small>
                       </span>
                     </span>
@@ -315,7 +364,7 @@ export function PhotoRecognition(props: Props) {
           )}
 
           {result.detections.length === 0 && (
-            <p className="rec-empty">No machine recognised in this photo.</p>
+            <p className="rec-empty">No equipment recognised in this photo.</p>
           )}
 
           <label className="eq-row rec-row rec-keep" htmlFor="rec-keep">
@@ -342,8 +391,8 @@ export function PhotoRecognition(props: Props) {
               <li key={n}>{n}</li>
             ))}
             <li>
-              Model {result.provider.model_id} · map v{result.mapping_version} · shows detections
-              above {pct(result.confidence_threshold)} (provisional).
+              Recognised by {describeProviders(result.providers)} · map v{result.mapping_version}{" "}
+              · shows answers above {pct(result.confidence_threshold)} (provisional).
             </li>
           </ul>
 

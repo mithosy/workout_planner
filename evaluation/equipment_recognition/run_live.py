@@ -1,21 +1,25 @@
 #!/usr/bin/env python
-"""Live inference over the labelled photos of a manifest (issue #50). Costs Roboflow credits.
+"""Live inference over the labelled photos of a manifest (issues #50, #77). Costs provider money.
 
     cd backend
     uv run python ../evaluation/equipment_recognition/run_live.py \
-        --manifest ../evaluation/equipment_recognition/manifest.json
+        --manifest ../evaluation/equipment_recognition/manifest.json [--provider both]
 
-Refuses to run (exit code 2, "NOT RUN: ...") when no API key is configured, when a listed photo is
-missing, or when a photo's sha256 differs from the manifest (the labels would then describe a
-different picture). A manifest entry whose sha256 is null is filled in from the file before the run.
+`--provider` is roboflow, vision or both (default: what the settings resolve to,
+`Settings.effective_recognition_provider`). Refuses to run (exit code 2, "NOT RUN: ...") when
+the chosen provider's key is missing, when a listed photo is missing, or when a photo's sha256
+differs from the manifest (the labels would then describe a different picture). A manifest entry
+whose sha256 is null is filled in from the file before the run.
 
 Per image the ORIGINAL file is hashed, the photo is prepared exactly as the API does
 (`app.recognition.service.prepare_image`: EXIF orientation, long side 1024 px, JPEG without
-metadata) and the downsized JPEG is sent once with a LOW provider confidence (default 0.05) so that
-the production threshold can be chosen offline by score.py. The result goes to
-`runs/<UTC timestamp>/raw.json`: the actual provider body per image, latency, image sizes, hashes,
-and any ProviderError (kind + status; the run continues with the next image). The API key is never
-printed or written. Scoring is a separate, offline step: score.py.
+metadata) and the downsized JPEG is sent once per provider. The Roboflow detector is asked at a
+LOW confidence (default 0.05) and the vision model is asked exactly as the API asks it, so the
+production threshold can be chosen offline by score.py. Nothing is mapped here: the result goes
+to `runs/<UTC timestamp>/raw.json` as the providers' actual answers (the detector's JSON body;
+the vision model's JSON text, token usage and response id), latency, image sizes, hashes, and any
+ProviderError (kind + status; the run continues with the next image). Keys are never printed or
+written. Scoring is a separate, offline step: score.py.
 """
 
 from __future__ import annotations
@@ -33,10 +37,19 @@ sys.path.insert(0, str(HERE))
 import common  # noqa: E402  (also puts backend/ on sys.path)
 from common import HARNESS_VERSION, STATUS_LIVE, dump_json, load_manifest, sha256_file  # noqa: E402
 
-from app.config import get_settings  # noqa: E402
+from app.config import get_settings, resolve_recognition_mode  # noqa: E402
 from app.recognition.client import ProviderError, RoboflowClient  # noqa: E402
 from app.recognition.mapping import load_label_map  # noqa: E402
 from app.recognition.service import MAX_SIDE, ImageProblem, prepare_image  # noqa: E402
+from app.recognition.vision import (  # noqa: E402
+    OUTPUT_SCHEMA,
+    PROMPT_VERSION,
+    SYSTEM_PROMPT,
+    ClaudeVisionClient,
+    OpenAIVisionClient,
+    VisionClient,
+    user_prompt,
+)
 
 DEFAULT_MANIFEST = common.HARNESS_DIR / "manifest.json"
 RUNS_DIR = common.HARNESS_DIR / "runs"
@@ -80,11 +93,23 @@ def _fill_hashes(manifest_path: Path, digests: dict[str, str]) -> int:
     return filled
 
 
-def main(argv: list[str] | None = None, transport=None) -> int:
+def _error(exc: ProviderError) -> dict:
+    return {"kind": exc.kind, "status": exc.status, "message": exc.message}
+
+
+def main(
+    argv: list[str] | None = None, transport=None, vision_client: VisionClient | None = None
+) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    ap.add_argument(
+        "--provider",
+        choices=["roboflow", "vision", "both"],
+        default=None,
+        help="Which recogniser(s) to call (default: what the settings resolve to).",
+    )
     ap.add_argument(
         "--out",
         type=Path,
@@ -96,7 +121,7 @@ def main(argv: list[str] | None = None, transport=None) -> int:
         type=float,
         default=PROVIDER_CONFIDENCE_FLOOR,
         help=(
-            "Confidence requested FROM THE PROVIDER (default %(default)s, deliberately low). The "
+            "Confidence requested FROM THE DETECTOR (default %(default)s, deliberately low). The "
             "production threshold (settings.recognition_confidence) is recorded alongside and "
             "applied offline by score.py, so one paid run serves every threshold."
         ),
@@ -105,11 +130,25 @@ def main(argv: list[str] | None = None, transport=None) -> int:
     args = ap.parse_args(argv)
 
     settings = get_settings()  # read at call time: tests clear the cache and unset the key
-    if not settings.roboflow_api_key:
+    has_vision = settings.vision_configured or vision_client is not None
+    has_roboflow = bool(settings.roboflow_api_key)
+    mode = args.provider or settings.effective_recognition_provider
+    if mode == "none":
+        return _not_run(
+            "no recogniser configured (set AWP_AI_API_KEY for the vision model and/or "
+            "AWP_ROBOFLOW_API_KEY for the detector); nothing was sent"
+        )
+    if mode in ("vision", "both") and not has_vision:
+        return _not_run(
+            "no vision model configured (AWP_AI_PROVIDER=claude|openai with AWP_AI_API_KEY); "
+            "nothing was sent"
+        )
+    if mode in ("roboflow", "both") and not has_roboflow:
         return _not_run(
             "no Roboflow API key configured (set AWP_ROBOFLOW_API_KEY or ROBOFLOW_API_KEY); "
             "nothing was sent"
         )
+    assert resolve_recognition_mode(mode, has_vision, has_roboflow) == mode
     if not args.manifest.is_file():
         return _not_run(f"manifest not found: {args.manifest}")
     try:
@@ -130,13 +169,26 @@ def main(argv: list[str] | None = None, transport=None) -> int:
     if filled:
         print(f"filled sha256 for {filled} manifest entr{'y' if filled == 1 else 'ies'}")
     label_map = load_label_map()
-    client = RoboflowClient(
-        api_url=settings.roboflow_api_url,
-        api_key=settings.roboflow_api_key,
-        model_id=settings.roboflow_model_id,
-        timeout_seconds=settings.roboflow_timeout_seconds,
-        transport=transport,
-    )
+    roboflow: RoboflowClient | None = None
+    vision: VisionClient | None = None
+    if mode in ("roboflow", "both"):
+        roboflow = RoboflowClient(
+            api_url=settings.roboflow_api_url,
+            api_key=settings.roboflow_api_key or "",
+            model_id=settings.roboflow_model_id,
+            timeout_seconds=settings.roboflow_timeout_seconds,
+            transport=transport,
+        )
+    if mode in ("vision", "both"):
+        if vision_client is not None:
+            vision = vision_client
+        else:
+            cls = {"claude": ClaudeVisionClient, "openai": OpenAIVisionClient}[settings.ai_provider]
+            vision = cls(
+                api_key=settings.ai_api_key or "",
+                model=settings.recognition_vision_model_id,
+                timeout_seconds=settings.recognition_vision_timeout_seconds,
+            )
     started = datetime.now(UTC)
     out_dir = args.out or RUNS_DIR / started.strftime("%Y-%m-%dT%H-%M-%SZ")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -144,11 +196,14 @@ def main(argv: list[str] | None = None, transport=None) -> int:
     todo = list(zip(manifest.images, entries, strict=True))[: args.limit]
     records: list[dict] = []
     errors = 0
+    prompt = user_prompt()
     for img, (path, digest) in todo:
         rec: dict = {
             "file": img.file,
             "sha256": digest,
             "prepared": None,
+            "providers": {},
+            # legacy (harness v1) keys, the detector's, so older readers still work
             "latency_ms": None,
             "provider": None,
             "inference_id": None,
@@ -171,34 +226,105 @@ def main(argv: list[str] | None = None, transport=None) -> int:
             "original_format": prepared.original_format,
             "jpeg_bytes": len(prepared.jpeg),
         }
-        t0 = time.perf_counter()
-        try:
-            result = client.detect(prepared.jpeg, confidence=args.confidence)
-        except ProviderError as exc:
-            rec["latency_ms"] = int((time.perf_counter() - t0) * 1000)
-            rec["error"] = {"kind": exc.kind, "status": exc.status, "message": exc.message}
-            errors += 1
-            print(f"  {img.file}: provider error {exc.kind} (HTTP {exc.status})")
-        else:
-            rec["latency_ms"] = int((time.perf_counter() - t0) * 1000)
-            rec["provider"] = result.raw
-            rec["inference_id"] = result.inference_id
-            rec["provider_time_s"] = result.provider_time_s
-            print(f"  {img.file}: {len(result.detections)} detection(s), {rec['latency_ms']} ms")
+        summary: list[str] = []
+        if vision is not None:
+            v: dict = {
+                "name": vision.name,
+                "model": vision.model,
+                "latency_ms": None,
+                "response_id": None,
+                "usage": None,
+                "text": None,
+                "error": None,
+            }
+            t0 = time.perf_counter()
+            try:
+                reply = vision.describe(prepared.jpeg, SYSTEM_PROMPT, prompt, OUTPUT_SCHEMA)
+            except ProviderError as exc:
+                v["latency_ms"] = int((time.perf_counter() - t0) * 1000)
+                v["error"] = _error(exc)
+                errors += 1
+                summary.append(f"vision error {exc.kind} (HTTP {exc.status})")
+            else:
+                v["latency_ms"] = reply.latency_ms
+                v["response_id"] = reply.response_id
+                v["usage"] = {
+                    "input_tokens": reply.usage.input_tokens,
+                    "output_tokens": reply.usage.output_tokens,
+                }
+                v["text"] = reply.text
+                summary.append(f"vision {len(reply.text)} chars, {reply.latency_ms} ms")
+            rec["providers"]["vision"] = v
+        if roboflow is not None:
+            r: dict = {
+                "name": "roboflow",
+                "model": roboflow.model_id,
+                "latency_ms": None,
+                "inference_id": None,
+                "provider_time_s": None,
+                "body": None,
+                "error": None,
+            }
+            t0 = time.perf_counter()
+            try:
+                result = roboflow.detect(prepared.jpeg, confidence=args.confidence)
+            except ProviderError as exc:
+                r["latency_ms"] = int((time.perf_counter() - t0) * 1000)
+                r["error"] = _error(exc)
+                errors += 1
+                summary.append(f"detector error {exc.kind} (HTTP {exc.status})")
+            else:
+                r["latency_ms"] = int((time.perf_counter() - t0) * 1000)
+                r["inference_id"] = result.inference_id
+                r["provider_time_s"] = result.provider_time_s
+                r["body"] = result.raw
+                summary.append(
+                    f"detector {len(result.detections)} detection(s), {r['latency_ms']} ms"
+                )
+            rec["providers"]["roboflow"] = r
+            rec["latency_ms"] = r["latency_ms"]
+            rec["provider"] = r["body"]
+            rec["inference_id"] = r["inference_id"]
+            rec["provider_time_s"] = r["provider_time_s"]
+            rec["error"] = r["error"]
         records.append(rec)
+        print(f"  {img.file}: {'; '.join(summary)}")
 
     raw = {
         "status": STATUS_LIVE,
         "harness_version": HARNESS_VERSION,
+        "mode": mode,
         "run_started_utc": started.isoformat(timespec="seconds"),
         "run_finished_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-        "model_id": settings.roboflow_model_id,
+        # legacy keys: the primary model of the mode (the vision model when it ran)
+        "model_id": vision.model if vision is not None else settings.roboflow_model_id,
         "api_url": settings.roboflow_api_url,
+        "roboflow": (
+            {
+                "model_id": settings.roboflow_model_id,
+                "api_url": settings.roboflow_api_url,
+                "timeout_seconds": settings.roboflow_timeout_seconds,
+                "requested_confidence": args.confidence,
+            }
+            if roboflow is not None
+            else None
+        ),
+        "vision": (
+            {
+                "provider": vision.name,
+                "model": vision.model,
+                "prompt_version": PROMPT_VERSION,
+                "timeout_seconds": settings.recognition_vision_timeout_seconds,
+            }
+            if vision is not None
+            else None
+        ),
         "mapping_version": label_map.version,
         "requested_provider_confidence": args.confidence,
         "settings": {
             "recognition_confidence": settings.recognition_confidence,
             "roboflow_timeout_seconds": settings.roboflow_timeout_seconds,
+            "recognition_vision_timeout_seconds": settings.recognition_vision_timeout_seconds,
             "prepare_max_side_px": MAX_SIDE,
         },
         "manifest": {
@@ -211,8 +337,8 @@ def main(argv: list[str] | None = None, transport=None) -> int:
     }
     (out_dir / "raw.json").write_text(dump_json(raw))
     print(
-        f"wrote {out_dir / 'raw.json'}: {len(records)} image(s), {errors} error(s); "
-        f"score with score.py --raw {out_dir / 'raw.json'} --manifest {args.manifest}"
+        f"wrote {out_dir / 'raw.json'}: {len(records)} image(s), {errors} error(s), mode {mode}; "
+        f"score with score.py --raw {out_dir / 'raw.json'} --manifest {args.manifest} --mode all"
     )
     return 0
 

@@ -111,7 +111,7 @@ class Detection(BaseModel):
     id: int
     label: str
     confidence: float = Field(ge=0.0, le=1.0)
-    box: Box
+    box: Box | None = None  # the vision model may name an item without placing it (#77)
     kind: Literal["equipment", "ambiguous", "unsupported", "unknown"]
 
 
@@ -123,6 +123,8 @@ class Suggestion(BaseModel):
     detection_ids: list[int]
     labels: list[str]
     note: str | None = None
+    # which provider named it (#77): the detector's label map, the vision model, or both
+    source: Literal["roboflow", "vision", "both"] = "roboflow"
 
 
 class Ambiguity(BaseModel):
@@ -154,6 +156,10 @@ class Mapped(BaseModel):
     unsupported: list[Unsupported]
     unknown: list[UnknownLabel]
     below_threshold: int
+    # #77: answers of the vision model that named an id outside the vocabulary (dropped), and
+    # detector labels dropped because the vision model explained the same box (mode `both`)
+    dropped_unknown_ids: int = 0
+    superseded: int = 0
 
 
 class RawDetection(BaseModel):

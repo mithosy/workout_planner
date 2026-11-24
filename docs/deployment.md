@@ -66,7 +66,13 @@ exact origin; same-origin requests need no CORS but the allow-list stays restric
 read only while the `users` table is empty, generated on the server, stored only in
 `/opt/anywhere/.env`, 660 root:deploy; `AWP_ACCESS_SECRET` is retired), `AWP_AI_API_KEY`
 and `AWP_ROBOFLOW_API_KEY` empty unless the owner places them there (hybrid then falls back to
-rules with reason `no_key`; recognition answers 503).
+rules with reason `no_key`; recognition answers 503). **Photo recognition (#77):**
+`AWP_RECOGNITION_PROVIDER` (`vision` | `roboflow` | `both`; unset = `vision` whenever
+`AWP_AI_API_KEY` is set, so the live server, which runs OpenAI `gpt-6-luna`, switches from the
+Roboflow detector to the vision model on the first deploy after #77 without any change to
+`.env`; set `both` to keep the detector alongside, `roboflow` to keep the old behaviour) and
+`AWP_RECOGNITION_VISION_MODEL` (optional; defaults to `AWP_AI_MODEL`). The vision call costs a
+fraction of a cent per photo at `gpt-6-luna` prices (`docs/equipment-recognition.md` §6).
 
 **Frontend image:** built with `NEXT_PUBLIC_API_URL=""`, so `API_BASE_URL` is the empty string and
 every request goes to `/api/...` on the page's own origin (`frontend/lib/api.ts`). `next.config.ts`
@@ -169,7 +175,9 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
    hash with `caddy hash-password`); a favicon for the frontend (`/favicon.ico` is 404 today, as
    it was on Vercel).
 5. **Provider keys:** `AWP_AI_API_KEY` / `AWP_ROBOFLOW_API_KEY` in `/opt/anywhere/.env` when the
-   owner authorises the cost, then `docker compose up -d backend`.
+   owner authorises the cost, then `docker compose up -d backend`. Since #77 the AI key also
+   powers photo recognition (`AWP_RECOGNITION_PROVIDER`, default `vision`); to pin a mode, add
+   the line to `.env` and restart the backend the same way.
 
 ## 8. Grader access
 

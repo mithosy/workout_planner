@@ -5,16 +5,19 @@
     uv run python ../evaluation/equipment_recognition/score.py \
         --raw ../evaluation/equipment_recognition/runs/<stamp>/raw.json \
         --manifest ../evaluation/equipment_recognition/manifest.json \
-        [--threshold 0.4] [--split eval] [--threshold-sweep]
+        [--mode roboflow|vision|both|auto|all] [--threshold 0.4] [--split eval] [--threshold-sweep]
     uv run python ../evaluation/equipment_recognition/score.py \
-        --replay ../evaluation/equipment_recognition/fixtures/replay.json \
-        --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.json
+        --replay ../evaluation/equipment_recognition/fixtures/replay.vision.json \
+        --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.vision.json \
+        --mode all
 
-No network. The recorded provider predictions go through the SAME code path as the API
-(`app.recognition.mapping.map_detections` with the chosen threshold and the versioned label map),
-so what is scored is what a user would have been shown. Writes report.json (sorted keys, no
-timestamps of its own) next to the raw.json and prints a Markdown summary. The scoring rules are
-spelled out in RULES below and copied into every report.
+No network. The recorded answers go through the SAME code path as the API: the detector's
+predictions through `map_detections` with the versioned label map, the vision model's JSON text
+through `vision.map_text` with the equipment vocabulary, and, for mode `both`, the two through
+`combine.combine` — so what is scored is what a user would have been shown. One recorded `both`
+run therefore scores all three modes (`--mode all`). Writes report.json (sorted keys, no
+timestamps of its own) and prints a Markdown summary. The scoring rules are spelled out in RULES
+below and copied into every report.
 """
 
 from __future__ import annotations
@@ -31,18 +34,32 @@ sys.path.insert(0, str(HERE))
 from common import (  # noqa: E402  (also puts backend/ on sys.path)
     HARNESS_DIR,
     HARNESS_VERSION,
+    MODES,
     STATUS_REPLAY,
     Manifest,
     ManifestImage,
+    cost_usd,
     dump_json,
     load_manifest,
+    load_pricing,
 )
 
 from app.catalog.loader import load_catalog  # noqa: E402
 from app.catalog.schema import Equipment, Level  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.planner.rules import LEVEL_ALLOWS  # noqa: E402
-from app.recognition.mapping import Box, LabelMap, RawDetection, load_label_map, map_detections  # noqa: E402
+from app.recognition.client import ProviderError  # noqa: E402
+from app.recognition.combine import combine  # noqa: E402
+from app.recognition.mapping import (  # noqa: E402
+    Box,
+    LabelMap,
+    Mapped,
+    RawDetection,
+    load_label_map,
+    map_detections,
+)
+from app.recognition.vision import map_text  # noqa: E402
+from app.recognition.vocabulary import VOCABULARY  # noqa: E402
 
 DEFAULT_MANIFEST = HARNESS_DIR / "manifest.json"
 SWEEP_THRESHOLDS = [round(i / 10, 1) for i in range(1, 10)]  # 0.1 .. 0.9
@@ -52,22 +69,31 @@ NA = "n/a"
 RULES = {
     "unit": (
         "Image-level set matching per equipment class. Duplicate detections of one class in one "
-        "image collapse to a single presence (map_detections merges them). This is NOT mAP: no "
-        "box overlap, no ranking, no per-class AP is computed."
+        "image collapse to a single presence (the mappers merge them). This is NOT mAP: no box "
+        "overlap, no ranking, no per-class AP is computed."
+    ),
+    "modes": (
+        "roboflow = the detector's predictions through label_map.v1.json; vision = the vision "
+        "model's JSON answer through the equipment vocabulary (ids outside it are dropped and "
+        "counted); both = the two merged exactly as the API merges them (vision first, detector "
+        "labels under a vision box dropped, conflicts become an ambiguity question). One recorded "
+        "run that holds both providers' answers is scored in every mode from the same bytes."
     ),
     "tp": "equipment id suggested AND labelled present in the image",
     "fp": "equipment id suggested but NOT labelled present",
     "fn": "equipment id labelled present but NOT suggested",
     "suggested_set": (
-        "the equipment of map_detections(...).suggestions at the threshold; unsupported and "
-        "unknown labels never become suggestions and are only counted"
+        "the equipment of the mapped suggestions at the threshold; unsupported and unknown "
+        "detector labels and vocabulary-foreign vision ids never become suggestions and are only "
+        "counted"
     ),
     "ambiguous": (
-        "a label with several candidate ids (e.g. 'reg curl machine') is counted as 'needs "
-        "clarification'. It is scored as correct when ANY candidate is labelled present: every "
-        "candidate that is present is added to the suggested set as a TP (the user would pick "
-        "it). When no candidate is present it is one false suggestion in the micro totals "
-        "(micro.fp_unattributed_ambiguous) but cannot be attributed to a per-class row."
+        "a question with several candidate ids (the detector's 'reg curl machine', or a "
+        "vision/detector conflict in mode both) is counted as 'needs clarification'. It is scored "
+        "as correct when ANY candidate is labelled present: every candidate that is present is "
+        "added to the suggested set as a TP (the user would pick it). When no candidate is "
+        "present it is one false suggestion in the micro totals (micro.fp_unattributed_ambiguous) "
+        "but cannot be attributed to a per-class row."
     ),
     "precision_recall": (
         "precision = tp / (tp + fp), recall = tp / (tp + fn); written as 'n/a' when the "
@@ -77,16 +103,26 @@ RULES = {
         "pure negative = image whose labels list no supported equipment; false suggestions on "
         "them are reported separately, as are those on images listing unsupported_present"
     ),
-    "latency": "median = nearest-rank p50 and p95 of the recorded latency_ms of successful calls",
+    "latency": (
+        "median = nearest-rank p50 and p95 of the recorded latency_ms per provider; end_to_end "
+        "= their sum per image, since the API calls the providers one after the other"
+    ),
+    "cost": (
+        "the vision model's recorded input and output tokens times the prices in pricing.json "
+        "(USD per 1M tokens, dated); 'n/a' when the model has no recorded price. The detector "
+        "is billed per image in Roboflow credits and has no token price."
+    ),
     "end_to_end": (
         "catalog exercises feasible (every required item in the set, bodyweight implicit, level "
         "allowed) with (a) the labelled equipment, (b) the confirmed correct suggestions (TP), "
         "and (c) the number WRONGLY unlocked: feasible with TP∪FP but not with the labelled set"
     ),
     "not_evaluated": (
-        "an image is 'not evaluated' when the run recorded a provider or image error for it, when "
-        "it is missing from the run (e.g. --limit), or when its sha256 in the run differs from "
-        "the manifest; it is listed, never silently dropped or counted as 0"
+        "an image is 'not evaluated' when the run recorded an image error, when every provider "
+        "the mode needs failed or is missing from the record (in mode both one surviving "
+        "provider is enough, as in the API, and the failure is listed under provider_failures), "
+        "when it is missing from the run (e.g. --limit), or when its sha256 in the run differs "
+        "from the manifest; it is listed, never silently dropped or counted as 0"
     ),
     "sweep": "--threshold-sweep uses the TUNE split only; the eval split is never used to tune",
 }
@@ -104,6 +140,16 @@ def nearest_rank(values: list[int], pct: float) -> int | None:
     return ordered[rank - 1]
 
 
+def _latency_summary(values: list[int]) -> dict:
+    return {
+        "n": len(values),
+        "median": nearest_rank(values, 50),
+        "p95": nearest_rank(values, 95),
+        "min": min(values) if values else None,
+        "max": max(values) if values else None,
+    }
+
+
 # --- end-to-end feasibility -------------------------------------------------------------------
 
 
@@ -119,24 +165,101 @@ class Feasibility:
         return {i for i, need, lvl in self.exercises if need <= available and lvl in allowed}
 
 
-# --- per image ---------------------------------------------------------------------------------
+# --- a record → the Mapped the user would have seen --------------------------------------------
 
 
-def _raw_detections(provider: dict) -> list[RawDetection]:
+def provider_records(rec: dict) -> dict[str, dict]:
+    """Harness v2 records carry `providers`; v1 records hold the detector's answer at the top."""
+    if "providers" in rec:
+        return rec["providers"]
+    return {
+        "roboflow": {
+            "body": rec.get("provider"),
+            "latency_ms": rec.get("latency_ms"),
+            "inference_id": rec.get("inference_id"),
+            "error": rec.get("error"),
+        }
+    }
+
+
+def _raw_detections(body: dict) -> list[RawDetection]:
     return [
         RawDetection(
             label=p["class"],
             confidence=p["confidence"],
             box=Box(x=p["x"], y=p["y"], width=p["width"], height=p["height"]),
         )
-        for p in provider["predictions"]
+        for p in body["predictions"]
     ]
 
 
-def score_image(
-    provider: dict, img: ManifestImage, threshold: float, label_map: LabelMap, feas: Feasibility
-) -> dict:
-    mapped = map_detections(_raw_detections(provider), threshold, label_map)
+def _frame(rec: dict, body: dict | None) -> tuple[int, int]:
+    prepared = rec.get("prepared") or {}
+    if prepared.get("width") and prepared.get("height"):
+        return int(prepared["width"]), int(prepared["height"])
+    if body and body.get("image"):
+        image = body["image"][0] if isinstance(body["image"], list) else body["image"]
+        return int(image["width"]), int(image["height"])
+    return 1024, 1024
+
+
+class NotEvaluated(Exception):
+    pass
+
+
+def mapped_for(rec: dict, mode: str, threshold: float, label_map: LabelMap) -> tuple[Mapped, dict]:
+    """The mapping the API would have produced for this record in this mode, plus per-provider
+    status (`latency_ms`, `error`) for the report. Raises NotEvaluated with the reason."""
+    if rec.get("error") and str(rec["error"].get("kind", "")).startswith("image_"):
+        raise NotEvaluated(f"error in run: {rec['error']['kind']}")
+    provs = provider_records(rec)
+    status: dict[str, dict] = {}
+    roboflow_mapped: Mapped | None = None
+    vision_mapped: Mapped | None = None
+    if mode in ("roboflow", "both"):
+        r = provs.get("roboflow")
+        if r is None:
+            status["roboflow"] = {"latency_ms": None, "error": "no detector record in the run"}
+        elif r.get("error"):
+            err = r["error"]
+            http = f", HTTP {err['status']}" if err.get("status") is not None else ""
+            status["roboflow"] = {
+                "latency_ms": r.get("latency_ms"),
+                "error": f"{err['kind']}{http}",
+            }
+        elif r.get("body") is None:
+            status["roboflow"] = {"latency_ms": r.get("latency_ms"), "error": "no body recorded"}
+        else:
+            roboflow_mapped = map_detections(_raw_detections(r["body"]), threshold, label_map)
+            status["roboflow"] = {"latency_ms": r.get("latency_ms"), "error": None}
+    if mode in ("vision", "both"):
+        v = provs.get("vision")
+        if v is None:
+            status["vision"] = {"latency_ms": None, "error": "no vision record in the run"}
+        elif v.get("error"):
+            err = v["error"]
+            http = f", HTTP {err['status']}" if err.get("status") is not None else ""
+            status["vision"] = {"latency_ms": v.get("latency_ms"), "error": f"{err['kind']}{http}"}
+        elif v.get("text") is None:
+            status["vision"] = {"latency_ms": v.get("latency_ms"), "error": "no answer recorded"}
+        else:
+            width, height = _frame(rec, (provs.get("roboflow") or {}).get("body"))
+            try:
+                vision_mapped = map_text(v["text"], width, height, threshold)
+            except ProviderError as exc:
+                status["vision"] = {"latency_ms": v.get("latency_ms"), "error": exc.kind}
+            else:
+                status["vision"] = {"latency_ms": v.get("latency_ms"), "error": None}
+    if roboflow_mapped is None and vision_mapped is None:
+        reasons = "; ".join(f"{k}: {s['error']}" for k, s in status.items())
+        raise NotEvaluated(f"error in run: {reasons}")
+    return combine(vision_mapped, roboflow_mapped), status
+
+
+# --- per image ---------------------------------------------------------------------------------
+
+
+def score_image(mapped: Mapped, img: ManifestImage, feas: Feasibility) -> dict:
     gt = set(img.equipment)
     suggested = {s.equipment for s in mapped.suggestions}
     clarified: set[Equipment] = set()
@@ -163,6 +286,9 @@ def score_image(
             "feasible_with_confirmed_tp": len(with_tp),
             "wrongly_unlocked_by_fp": len(wrongly),
         }
+    sources: dict[str, int] = {}
+    for s in mapped.suggestions:
+        sources[s.source] = sources.get(s.source, 0) + 1
     return {
         "file": img.file,
         "group": img.group,
@@ -170,13 +296,16 @@ def score_image(
         "labelled": sorted(e.value for e in gt),
         "unsupported_present": list(img.unsupported_present),
         "suggested": sorted(e.value for e in suggested),
+        "suggestion_sources": sources,
         "clarified_correct": sorted(e.value for e in clarified),
         "ambiguous_labels": sorted(seen_labels),
         "ambiguous_wrong": sorted(ambiguous_wrong),
         "unsupported_labels": sorted({u.label for u in mapped.unsupported}),
         "unknown_labels": sorted({u.label for u in mapped.unknown}),
-        "detections_recorded": len(provider["predictions"]),
+        "detections": len(mapped.detections),
         "below_threshold": mapped.below_threshold,
+        "dropped_unknown_ids": mapped.dropped_unknown_ids,
+        "superseded_detector_labels": mapped.superseded,
         "tp": sorted(e.value for e in tp),
         "fp": sorted(e.value for e in fp),
         "fn": sorted(e.value for e in fn),
@@ -187,7 +316,9 @@ def score_image(
 # --- the report ---------------------------------------------------------------------------------
 
 
-def _supported_equipment(label_map: LabelMap) -> set[Equipment]:
+def _supported_equipment(label_map: LabelMap, mode: str) -> set[Equipment]:
+    if mode in ("vision", "both"):
+        return {v.id for v in VOCABULARY}
     out: set[Equipment] = set()
     for rule in label_map.labels.values():
         if rule.kind == "equipment":
@@ -197,6 +328,47 @@ def _supported_equipment(label_map: LabelMap) -> set[Equipment]:
     return out
 
 
+def _usage(raw: dict, recorded: dict[str, dict], scored_files: list[str], pricing: dict) -> dict:
+    vision_cfg = raw.get("vision") or {}
+    model = vision_cfg.get("model")
+    rows = []
+    for file in scored_files:
+        v = provider_records(recorded[file]).get("vision") or {}
+        usage = v.get("usage") or {}
+        if usage.get("input_tokens") is None:
+            continue
+        rows.append(
+            (
+                usage["input_tokens"],
+                usage.get("output_tokens") or 0,
+                cost_usd(pricing, model or "", usage["input_tokens"], usage.get("output_tokens")),
+            )
+        )
+    n = len(rows)
+    total_in = sum(r[0] for r in rows)
+    total_out = sum(r[1] for r in rows)
+    costs = [r[2] for r in rows if r[2] is not None]
+    price = pricing.get(model) if model else None
+    return {
+        "model": model,
+        "pricing_usd_per_1m_tokens": price,
+        "photos_with_usage": n,
+        "input_tokens_total": total_in,
+        "output_tokens_total": total_out,
+        "input_tokens_mean": NA if n == 0 else round(total_in / n, 1),
+        "output_tokens_mean": NA if n == 0 else round(total_out / n, 1),
+        "cost_usd_total": round(sum(costs), 6) if costs else NA,
+        "cost_usd_per_photo_mean": round(sum(costs) / len(costs), 6) if costs else NA,
+        "cost_note": (
+            "no price recorded for this model in pricing.json"
+            if model and price is None
+            else "no vision model in this run"
+            if not model
+            else None
+        ),
+    }
+
+
 def score(
     raw: dict,
     manifest: Manifest,
@@ -204,13 +376,17 @@ def score(
     split: str,
     label_map: LabelMap,
     feas: Feasibility,
+    mode: str,
+    pricing: dict | None = None,
 ) -> dict:
+    pricing = pricing if pricing is not None else load_pricing()
     by_file = manifest.by_file()
     recorded = {r["file"]: r for r in raw["images"]}
     selected = [i for i in manifest.images if split == "all" or i.split == split]
     not_evaluated: list[dict] = []
     scored: list[dict] = []
-    latencies: list[int] = []
+    latencies: dict[str, list[int]] = {"roboflow": [], "vision": [], "end_to_end": []}
+    provider_failures: dict[str, int] = {"roboflow": 0, "vision": 0}
     hashes: dict[str, str] = {}
     for img in selected:
         rec = recorded.get(img.file)
@@ -225,19 +401,22 @@ def score(
                 {"file": img.file, "reason": "sha256 differs between manifest and run"}
             )
             continue
-        if rec.get("error") is not None:
-            err = rec["error"]
-            status = f", HTTP {err['status']}" if err.get("status") is not None else ""
-            not_evaluated.append(
-                {"file": img.file, "reason": f"error in run: {err['kind']}{status}"}
-            )
+        try:
+            mapped, status = mapped_for(rec, mode, threshold, label_map)
+        except NotEvaluated as exc:
+            not_evaluated.append({"file": img.file, "reason": str(exc)})
             continue
-        if rec.get("provider") is None:
-            not_evaluated.append({"file": img.file, "reason": "no provider output recorded"})
-            continue
-        if rec.get("latency_ms") is not None:
-            latencies.append(int(rec["latency_ms"]))
-        scored.append(score_image(rec["provider"], img, threshold, label_map, feas))
+        total = 0
+        for name, st in status.items():
+            if st["error"] is not None:
+                provider_failures[name] += 1
+            elif st["latency_ms"] is not None:
+                latencies[name].append(int(st["latency_ms"]))
+                total += int(st["latency_ms"])
+        latencies["end_to_end"].append(total)
+        row = score_image(mapped, img, feas)
+        row["provider_failed"] = sorted(k for k, s in status.items() if s["error"] is not None)
+        scored.append(row)
     for file in sorted(set(recorded) - set(by_file)):
         not_evaluated.append(
             {"file": file, "reason": "in the run but not in the manifest (unlabelled)"}
@@ -292,22 +471,33 @@ def score(
     for img in selected:
         per_group[img.group] = per_group.get(img.group, 0) + 1
         per_split[img.split] += 1
-    supported = sorted(e.value for e in _supported_equipment(label_map))
+    supported = sorted(e.value for e in _supported_equipment(label_map, mode))
     unknown_labels = sorted({u for s in scored for u in s["unknown_labels"]})
+    sources: dict[str, int] = {}
+    for s in scored:
+        for k, v in s["suggestion_sources"].items():
+            sources[k] = sources.get(k, 0) + v
+    used = [k for k in ("roboflow", "vision") if k in latencies and (mode == k or mode == "both")]
     return {
         "status": raw["status"],
         "harness_version": HARNESS_VERSION,
         "scoring_rules": RULES,
+        "mode": mode,
         "source": {
             "run_started_utc": raw.get("run_started_utc"),
+            "mode_recorded": raw.get("mode", "roboflow"),
             "model_id": raw["model_id"],
             "api_url": raw["api_url"],
+            "roboflow": raw.get("roboflow"),
+            "vision": raw.get("vision"),
             "mapping_version": raw["mapping_version"],
             "requested_provider_confidence": raw["requested_provider_confidence"],
             "settings_at_run": raw.get("settings"),
         },
         "threshold": threshold,
-        "threshold_below_provider_request": threshold < raw["requested_provider_confidence"],
+        "threshold_below_provider_request": (
+            mode != "vision" and threshold < raw["requested_provider_confidence"]
+        ),
         "split": split,
         "images": {
             "listed_in_manifest": len(manifest.images),
@@ -316,6 +506,7 @@ def score(
             "per_split": per_split,
             "per_group": per_group,
             "not_evaluated": not_evaluated,
+            "provider_failures_on_scored_images": {k: provider_failures[k] for k in used},
         },
         "class_coverage": {
             "labelled_images_per_equipment": labelled_count,
@@ -352,27 +543,31 @@ def score(
             "unknown_detections_images": sum(1 for s in scored if s["unknown_labels"]),
             "unknown_labels": unknown_labels,
             "below_threshold_detections": sum(s["below_threshold"] for s in scored),
+            "vision_ids_outside_vocabulary_dropped": sum(s["dropped_unknown_ids"] for s in scored),
+            "detector_labels_superseded_by_vision": sum(
+                s["superseded_detector_labels"] for s in scored
+            ),
+            "suggestions_by_source": sources,
         },
         "latency_ms": {
-            "n": len(latencies),
-            "median": nearest_rank(latencies, 50),
-            "p95": nearest_rank(latencies, 95),
-            "min": min(latencies) if latencies else None,
-            "max": max(latencies) if latencies else None,
+            **{k: _latency_summary(latencies[k]) for k in used},
+            "end_to_end": _latency_summary(latencies["end_to_end"]),
         },
+        "usage": _usage(raw, recorded, [s["file"] for s in scored], pricing)
+        if mode in ("vision", "both")
+        else None,
         "end_to_end": e2e,
-        "image_hashes": hashes,
         "per_image": scored,
+        "image_hashes": hashes,
     }
 
 
 def threshold_sweep(
-    raw: dict, manifest: Manifest, label_map: LabelMap, feas: Feasibility
+    raw: dict, manifest: Manifest, label_map: LabelMap, feas: Feasibility, mode: str
 ) -> list[dict]:
-    """Micro precision/recall on the TUNE split only, one row per threshold."""
     rows = []
     for t in SWEEP_THRESHOLDS:
-        rep = score(raw, manifest, t, "tune", label_map, feas)
+        rep = score(raw, manifest, t, "tune", label_map, feas, mode, pricing={})
         m = rep["micro"]
         rows.append(
             {
@@ -389,7 +584,7 @@ def threshold_sweep(
     return rows
 
 
-# --- Markdown ------------------------------------------------------------------------------------
+# --- Markdown -------------------------------------------------------------------------------------
 
 
 def _fmt(v: float | str | None, nd: int = 3) -> str:
@@ -401,25 +596,32 @@ def _fmt(v: float | str | None, nd: int = 3) -> str:
 def render_markdown(report: dict, sweep: list[dict] | None) -> str:
     out: list[str] = []
     status = report["status"]
-    out.append("# Equipment recognition — image-level scoring")
+    out.append(f"# Equipment recognition — image-level scoring, mode **{report['mode']}**")
     if status == STATUS_REPLAY:
         out.append(
-            "\n> **SYNTHETIC REPLAY.** The predictions below are hand-written stand-ins, not "
-            "provider output. These numbers say nothing about the model; they only show the "
+            "\n> **SYNTHETIC REPLAY.** The answers below are hand-written stand-ins, not "
+            "provider output. These numbers say nothing about any model; they only show the "
             "harness works."
         )
     else:
         out.append(f"\n> Status: **{status}**")
     src = report["source"]
+    providers = []
+    if src.get("roboflow") and report["mode"] in ("roboflow", "both"):
+        providers.append(f"detector `{src['roboflow']['model_id']}`")
+    if src.get("vision") and report["mode"] in ("vision", "both"):
+        providers.append(f"vision `{src['vision']['provider']}` / `{src['vision']['model']}`")
+    if not providers:
+        providers.append(f"model `{src['model_id']}`")
     out.append(
-        f"\nModel `{src['model_id']}`, label map v{src['mapping_version']}, run started "
-        f"{src['run_started_utc']}; provider asked at confidence "
-        f"{src['requested_provider_confidence']}, scored at threshold **{report['threshold']}**, "
-        f"split **{report['split']}**."
+        f"\n{', '.join(providers)}, label map v{src['mapping_version']}, run started "
+        f"{src['run_started_utc']} (recorded mode {src['mode_recorded']}); detector asked at "
+        f"confidence {src['requested_provider_confidence']}, scored at threshold "
+        f"**{report['threshold']}**, split **{report['split']}**."
     )
     if report["threshold_below_provider_request"]:
         out.append(
-            "\n**Warning:** the threshold is below the confidence the provider was asked for, so "
+            "\n**Warning:** the threshold is below the confidence the detector was asked for, so "
             "detections between the two were never recorded: this threshold is not evaluated."
         )
     im = report["images"]
@@ -428,6 +630,12 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
         f"({im['listed_in_manifest']} in the manifest); tune {im['per_split']['tune']}, eval "
         f"{im['per_split']['eval']}; {len(im['per_group'])} group(s) (physical machines)."
     )
+    fails = im["provider_failures_on_scored_images"]
+    if any(fails.values()):
+        out.append(
+            "\nProvider failures on scored images (the other provider answered): "
+            + ", ".join(f"{k} {v}" for k, v in fails.items())
+        )
     if im["not_evaluated"]:
         out.append("\nNot evaluated:")
         out.extend(f"- `{x['file']}`: {x['reason']}" for x in im["not_evaluated"])
@@ -438,7 +646,10 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
     missing = cov["supported_equipment_without_labelled_photo"]
     if missing:
         out.append(
-            f"\nSupported equipment with no labelled photo (not evaluated): {', '.join(missing)}"
+            f"\nSupported equipment with no labelled photo (not evaluated): {len(missing)} of "
+            f"{len(cov['supported_equipment'])} ids ({', '.join(missing[:12])}"
+            + (", …" if len(missing) > 12 else "")
+            + ")"
         )
     out.append("\n## Per-class precision / recall (image level; not mAP)\n")
     out.append("| equipment | TP | FP | FN | precision | recall |\n|---|---|---|---|---|---|")
@@ -472,13 +683,36 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
         f"detections: {lab['unsupported_detections_images']}; images with unknown labels: "
         f"{lab['unknown_detections_images']}"
         + (f" ({', '.join(lab['unknown_labels'])})" if lab["unknown_labels"] else "")
-        + f"; detections below threshold: {lab['below_threshold_detections']}."
+        + f"; answers below threshold: {lab['below_threshold_detections']}; vision ids outside "
+        f"the vocabulary dropped: {lab['vision_ids_outside_vocabulary_dropped']}; detector labels "
+        f"superseded by the vision model: {lab['detector_labels_superseded_by_vision']}; "
+        f"suggestions by source: {lab['suggestions_by_source'] or '–'}."
     )
-    lat = report["latency_ms"]
-    out.append(
-        f"\n## Latency (recorded, ms)\n\nn = {lat['n']}, median {_fmt(lat['median'])}, "
-        f"p95 {_fmt(lat['p95'])}, min {_fmt(lat['min'])}, max {_fmt(lat['max'])} (nearest-rank)."
-    )
+    out.append("\n## Latency (recorded, ms, nearest-rank)\n")
+    out.append("| provider | n | median | p95 | min | max |\n|---|---|---|---|---|---|")
+    for name, lat in report["latency_ms"].items():
+        out.append(
+            f"| {name} | {lat['n']} | {_fmt(lat['median'])} | {_fmt(lat['p95'])} | "
+            f"{_fmt(lat['min'])} | {_fmt(lat['max'])} |"
+        )
+    usage = report.get("usage")
+    if usage:
+        price = usage["pricing_usd_per_1m_tokens"]
+        price_txt = (
+            f"${price['input']} in / ${price['output']} out per 1M tokens (checked "
+            f"{price.get('checked', '?')})"
+            if price
+            else "no price recorded"
+        )
+        out.append(
+            f"\n## Vision model usage and cost\n\nModel `{usage['model']}`, {price_txt}; "
+            f"{usage['photos_with_usage']} photo(s) with recorded usage; mean "
+            f"{_fmt(usage['input_tokens_mean'], 1)} input / {_fmt(usage['output_tokens_mean'], 1)} "
+            f"output tokens per photo; cost per photo "
+            f"**{_fmt(usage['cost_usd_per_photo_mean'], 6)} USD** "
+            f"(total {_fmt(usage['cost_usd_total'], 6)})."
+            + (f" Note: {usage['cost_note']}." if usage.get("cost_note") else "")
+        )
     out.append("\n## End-to-end compatibility (catalog exercises feasible)\n")
     out.append(
         "| level | Σ with labelled | Σ with confirmed TP | share | Σ wrongly unlocked by FP | "
@@ -500,7 +734,7 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
             "|---|---|---|---|---|---|---|"
         )
         for r in sweep:
-            note = " (below provider request: not evaluated)" if r["below_provider_request"] else ""
+            note = " (below detector request: not evaluated)" if r["below_provider_request"] else ""
             out.append(
                 f"| {r['threshold']} | {r['images_scored']} | {r['tp']} | {r['fp']} | {r['fn']} | "
                 f"{_fmt(r['precision'])} | {_fmt(r['recall'])} |{note}"
@@ -508,7 +742,42 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
     return "\n".join(out) + "\n"
 
 
+def render_comparison(reports: dict[str, dict]) -> str:
+    out = ["# Equipment recognition — modes side by side\n"]
+    any_replay = any(r["status"] == STATUS_REPLAY for r in reports.values())
+    if any_replay:
+        out.append("> **SYNTHETIC REPLAY**: harness check only, not model quality.\n")
+    out.append(
+        "| mode | scored | TP | FP | FN | precision | recall | false on negatives | "
+        "latency p50 / p95 (end to end) | cost per photo (USD) |\n"
+        "|---|---|---|---|---|---|---|---|---|---|"
+    )
+    for mode, r in reports.items():
+        m, lat = r["micro"], r["latency_ms"]["end_to_end"]
+        usage = r.get("usage") or {}
+        out.append(
+            f"| {mode} | {r['images']['scored']} | {m['tp']} | {m['fp']} | {m['fn']} | "
+            f"{_fmt(m['precision'])} | {_fmt(m['recall'])} | "
+            f"{r['negatives']['false_suggestions_on_pure_negatives']} | "
+            f"{_fmt(lat['median'])} / {_fmt(lat['p95'])} | "
+            f"{_fmt(usage.get('cost_usd_per_photo_mean', NA), 6)} |"
+        )
+    return "\n".join(out) + "\n"
+
+
 # --- CLI ------------------------------------------------------------------------------------------
+
+
+def _modes_available(raw: dict) -> list[str]:
+    have = {"roboflow": False, "vision": False}
+    for rec in raw["images"]:
+        for name in provider_records(rec):
+            if name in have:
+                have[name] = True
+    modes = [m for m in ("roboflow", "vision") if have[m]]
+    if len(modes) == 2:
+        modes.append("both")
+    return modes
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -520,14 +789,29 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--replay", type=Path, help="a recorded or synthetic raw.json (same format)")
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     ap.add_argument(
+        "--mode",
+        choices=[*MODES, "auto", "all"],
+        default="auto",
+        help=(
+            "Which recogniser's answers to score (default auto = the mode the run recorded; all "
+            "= every mode the run holds, one report each plus a comparison table)."
+        ),
+    )
+    ap.add_argument(
         "--threshold",
         type=float,
         default=None,
-        help="Applied offline to the recorded predictions (default: recognition_confidence).",
+        help="Applied offline to the recorded answers (default: recognition_confidence).",
     )
     ap.add_argument("--split", choices=["tune", "eval", "all"], default="all")
     ap.add_argument(
-        "--out", type=Path, default=None, help="report.json (default: next to the raw.json)"
+        "--out",
+        type=Path,
+        default=None,
+        help=(
+            "report.json (default: next to the raw.json). With --mode all: a directory that "
+            "receives report.<mode>.json and comparison.md."
+        ),
     )
     ap.add_argument(
         "--threshold-sweep",
@@ -549,14 +833,43 @@ def main(argv: list[str] | None = None) -> int:
     manifest = load_manifest(args.manifest)
     label_map = load_label_map()
     feas = Feasibility(load_catalog())
-    report = score(raw, manifest, threshold, args.split, label_map, feas)
-    sweep = threshold_sweep(raw, manifest, label_map, feas) if args.threshold_sweep else None
-    if sweep is not None:
-        report["threshold_sweep_tune"] = sweep
-    out = args.out or raw_path.with_name("report.json")
-    out.write_text(dump_json(report))
-    sys.stdout.write(render_markdown(report, sweep))
-    print(f"\nreport: {out}")
+    available = _modes_available(raw)
+    if args.mode == "all":
+        modes = available
+    elif args.mode == "auto":
+        modes = [raw.get("mode", "roboflow")]
+    else:
+        modes = [args.mode]
+    missing = [m for m in modes if m not in available]
+    if missing:
+        print(
+            f"the run holds no answers for mode(s) {missing}; available: {available}",
+            file=sys.stderr,
+        )
+        return 1
+    reports: dict[str, dict] = {}
+    for mode in modes:
+        report = score(raw, manifest, threshold, args.split, label_map, feas, mode)
+        sweep = (
+            threshold_sweep(raw, manifest, label_map, feas, mode) if args.threshold_sweep else None
+        )
+        if sweep is not None:
+            report["threshold_sweep_tune"] = sweep
+        if args.mode == "all":
+            out_dir = args.out or raw_path.parent
+            out_dir.mkdir(parents=True, exist_ok=True)
+            out = out_dir / f"report.{mode}.json"
+        else:
+            out = args.out or raw_path.with_name("report.json")
+        out.write_text(dump_json(report))
+        sys.stdout.write(render_markdown(report, sweep))
+        print(f"\nreport: {out}\n")
+        reports[mode] = report
+    if args.mode == "all":
+        comparison = render_comparison(reports)
+        out_dir = args.out or raw_path.parent
+        (out_dir / "comparison.md").write_text(comparison)
+        sys.stdout.write(comparison)
     return 0
 
 

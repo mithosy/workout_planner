@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "$comment": "The owner's labelled gym photos (#77). The files live in the git-ignored photos/owner/ folder (copied from the live gallery: photos/owner/gym_photo_01.jpg is location photo id 1 on anywhere.nayef.cloud, stored at 768×1024 without metadata); only the labels and hashes are committed. Add a photo: copy it into photos/owner/, append an entry with sha256 null (run_live.py fills it in), one group per physical machine, and keep every photo of one machine on one side of the tune/eval split. The chest press from the 25 Nov 2026 test was not kept in the gallery, so it is not here yet.",
+  "images": [
+    {
+      "file": "photos/owner/gym_photo_01.jpg",
+      "sha256": "f911838ae0024ab23568bc0cbd0e8a05f6e40c89f3ff967866232fc77e84ebf6",
+      "group": "owner-gym-biceps-curl",
+      "split": "eval",
+      "equipment": [
+        "arm_curl_machine"
+      ],
+      "unsupported_present": [],
+      "notes": "Selectorised Life Fitness biceps curl machine, front-left view, indoor gym lighting; plate-loaded machines in the background. The Roboflow detector labelled it 'lateral raises machine' at 41 % on 24 Nov 2026 (the owner's gym test)."
+    }
+  ]
+}

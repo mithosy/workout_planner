@@ -3,8 +3,29 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AliasChoices, Field, SecretStr
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+RecognitionMode = Literal["roboflow", "vision", "both", "none"]
+
+
+def resolve_recognition_mode(
+    wanted: Literal["roboflow", "vision", "both"] | None, has_vision: bool, has_roboflow: bool
+) -> RecognitionMode:
+    """Which recogniser(s) run (#77), from the setting and what is actually configured.
+
+    Pure, so the route can apply it to the injected clients and the settings to the keys."""
+    if wanted == "vision":
+        has_roboflow = False
+    elif wanted == "roboflow":
+        has_vision = False
+    if has_vision and has_roboflow:
+        return "both" if wanted == "both" else "vision"
+    if has_vision:
+        return "vision"
+    if has_roboflow:
+        return "roboflow"
+    return "none"
 
 
 class Settings(BaseSettings):
@@ -94,9 +115,47 @@ class Settings(BaseSettings):
     recognition_max_upload_mb: int = Field(default=10, ge=1, le=20)
     recognition_rate_limit_per_minute: int = Field(default=20, ge=1, le=600)
 
+    # --- #77: which recogniser answers "Identify equipment from photo". The vision model is the
+    # configured AI provider (AWP_AI_PROVIDER + AWP_AI_API_KEY) asked to name items from the app's
+    # own equipment vocabulary; the Roboflow detector stays available on its own or alongside.
+    recognition_provider: Literal["roboflow", "vision", "both"] | None = Field(
+        default=None,
+        description=(
+            "roboflow | vision | both. Unset (default) = vision when an AI key exists, else "
+            "roboflow when its key exists, else recognition is off. A chosen provider without "
+            "its key is skipped, so `both` with one key behaves like that one."
+        ),
+    )
+    recognition_vision_model: str | None = Field(
+        default=None,
+        description="Vision-capable model of the AI provider; defaults to AWP_AI_MODEL.",
+    )
+    recognition_vision_timeout_seconds: float = Field(default=30.0, ge=1.0, le=120.0)
+
+    @field_validator("recognition_provider", mode="before")
+    @classmethod
+    def _blank_is_auto(cls, value: object) -> object:
+        if isinstance(value, str) and value.strip().lower() in ("", "auto"):
+            return None
+        return value
+
+    @property
+    def vision_configured(self) -> bool:
+        return self.ai_provider in ("claude", "openai") and bool(self.ai_api_key)
+
+    @property
+    def recognition_vision_model_id(self) -> str:
+        return self.recognition_vision_model or self.ai_model
+
+    @property
+    def effective_recognition_provider(self) -> RecognitionMode:
+        return resolve_recognition_mode(
+            self.recognition_provider, self.vision_configured, bool(self.roboflow_api_key)
+        )
+
     @property
     def recognition_configured(self) -> bool:
-        return bool(self.roboflow_api_key)
+        return self.effective_recognition_provider != "none"
 
     @property
     def is_production(self) -> bool:

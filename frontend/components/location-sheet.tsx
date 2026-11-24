@@ -25,7 +25,7 @@ import {
 } from "@/lib/equipment";
 import { CameraIcon, CheckIcon, CloseIcon, SearchIcon } from "./icons";
 import { PhotoStrip, PhotoViewer, type GalleryItem } from "./location-photos";
-import { PhotoRecognition, type KeptPhoto } from "./photo-recognition";
+import { PhotoRecognition, recognitionParties, type KeptPhoto } from "./photo-recognition";
 
 /** A photo waiting in the sheet; uploaded when the location is saved (#62). */
 export type StagedPhoto = {
@@ -337,8 +337,8 @@ export function LocationSheet(props: Props) {
                 Identify equipment from photo
               </button>
               <span className="muted small">
-                {photoReady
-                  ? "Sends the photo to Roboflow, then keeps it in this location’s gallery. You confirm what is added."
+                {recognition?.configured
+                  ? `Sends the photo to ${recognitionParties(recognition)}, then keeps it in this location’s gallery. You confirm what is added.`
                   : recognition
                     ? "Photo recognition is not set up on this server."
                     : "Photo recognition is unavailable."}

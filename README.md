@@ -101,15 +101,19 @@ cp frontend/.env.example frontend/.env.local
   requests fall back to the rules planner and say so. `AWP_AI_PROVIDER=mock` exercises the
   hybrid code path deterministically without any provider (integration check only, not AI
   quality). Tests and CI never call a live provider.
-- **Photo equipment recognition (optional, paid).** Set `AWP_ROBOFLOW_API_KEY` in `backend/.env`
-  (a private API key from https://app.roboflow.com; `AWP_ROBOFLOW_MODEL_ID` defaults to
-  `gym-equipment-ersfc-ae34r/1`, the plain `ROBOFLOW_API_KEY` / `ROBOFLOW_MODEL_ID` names work
-  too). The Locations sheet then offers "Identify equipment from photo": the photo is downsized,
-  stripped of metadata and sent to Roboflow's hosted model, which recognises thirteen kinds of gym
-  machine; what it finds comes back as suggestions you confirm or correct before saving. The photo
-  is kept in that location's gallery unless you untick "Keep this photo" (#62). Without a
-  key the button is disabled and manual selection is unchanged. Roboflow bills per image; tests
-  and CI never call it. Details, limits and the attribution are in
+- **Photo equipment recognition (optional, paid).** With the AI key above in place, the
+  Locations sheet offers "Identify equipment from photo": the photo is downsized, stripped of
+  metadata and shown to the same provider's **vision model** (`gpt-6-luna` for OpenAI, the
+  Claude model for Claude) together with the app's own list of 76 equipment kinds; the model may
+  only answer with ids from that list, and what it names comes back as suggestions you confirm
+  or correct before saving (#77). The older Roboflow detector (#50, thirteen machine classes,
+  `AWP_ROBOFLOW_API_KEY`) is still available: `AWP_RECOGNITION_PROVIDER=roboflow` uses it alone,
+  `both` merges the two (vision first; a detector label under something the vision model named
+  is dropped, a disagreement about one spot becomes a question). Unset, the vision model is used
+  whenever an AI key exists, else the detector when its key exists, else the button is disabled
+  and manual selection is unchanged. The photo is kept in that location's gallery unless you
+  untick "Keep this photo" (#62). One vision call costs a fraction of a cent at `gpt-6-luna`
+  prices; tests and CI call neither provider. Details, the prompt, privacy and limits:
   [docs/equipment-recognition.md](docs/equipment-recognition.md).
 
 ## Usage
@@ -171,8 +175,9 @@ design in `docs/design/handoff`:
   exercises the planner can pick at your level, workouts logged there and the last one, with
   "Plan a workout here". Add or edit in a sheet with a searchable equipment list (free weights and
   small kit, conditioning and strongman kit, then the machines) and a live count; a location with logged workouts cannot
-  be deleted (the API refuses it). With a Roboflow key configured, **Identify equipment from
-  photo** shows your photo with numbered boxes around the machines it recognised, pre-ticked
+  be deleted (the API refuses it). With an AI or Roboflow key configured, **Identify equipment from
+  photo** shows your photo with numbered boxes around the equipment it recognised (where the
+  recogniser placed it), pre-ticked
   suggestions with their confidence and the exercises each would unlock, a question where a label
   is ambiguous (lying or seated leg curl?), and a list of things seen that unlock nothing; untick,
   answer, add — nothing changes until you confirm and save, and anything the photo missed can
@@ -234,13 +239,17 @@ cd frontend && npx playwright install chromium && npm run build && npm run test:
 ```
 
 The suite also covers the photo flow (`e2e/photo-recognition.spec.ts`) with the recognition
-endpoints mocked in the browser, so it needs no Roboflow key. The backend tests mock the provider
-boundary the same way (`backend/tests/test_recognition.py`); the harness that evaluates the real
+endpoints mocked in the browser, so it needs no AI or Roboflow key. The backend tests fake both
+SDK clients and the detector transport (`backend/tests/test_recognition.py`,
+`test_recognition_vision.py`); the harness that evaluates the real
 model against labelled photos is separate and currently **not run**
 (`evaluation/equipment_recognition/README.md`):
 
 ```bash
 cd backend && uv run python ../evaluation/equipment_recognition/score.py --replay ../evaluation/equipment_recognition/fixtures/replay.json --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.json
+cd backend && uv run python ../evaluation/equipment_recognition/score.py --replay ../evaluation/equipment_recognition/fixtures/replay.vision.json --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.vision.json --mode all
+# live, needs AWP_AI_API_KEY (vision) and/or AWP_ROBOFLOW_API_KEY (detector); photos go in the git-ignored photos/ folder
+cd backend && uv run python ../evaluation/equipment_recognition/run_live.py --provider both && uv run python ../evaluation/equipment_recognition/score.py --raw ../evaluation/equipment_recognition/runs/<stamp>/raw.json --mode all
 ```
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same commands plus a health
@@ -284,7 +293,7 @@ are **not evaluated** yet and are reported as such.
   [docs/dataset-and-scope.md](docs/dataset-and-scope.md).
 - **Models.** No model is trained, downloaded or stored. The optional hybrid mode calls a hosted
   Claude or OpenAI model through the provider's API; the provider is set by `AWP_AI_PROVIDER`, the
-  model id by `AWP_AI_MODEL`, and both are recorded in every hybrid response. The optional photo recognition calls the pretrained Roboflow Universe model
+  model id by `AWP_AI_MODEL`, and both are recorded in every hybrid response. The optional photo recognition sends the photo to the same AI provider's vision model with the app's closed equipment vocabulary (#77), or to the pretrained Roboflow Universe model
   **Gym Equipment** by Trainers Workspace (`gym-equipment-ersfc-ae34r/1`, RF-DETR, 13 machine
   classes, CC BY 4.0, https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r)
   through Roboflow's hosted serverless API; its labels are mapped to the catalog's equipment by
@@ -312,7 +321,7 @@ are **not evaluated** yet and are reported as such.
 | GET | `/api/locations` | signed-in cookie (the caller's own locations, #72) |
 | POST | `/api/workouts/generate` (`mode: rules` or `hybrid`) | signed-in cookie (the caller's own location and history) |
 | POST | `/api/locations` · PUT `/api/locations/{id}` · DELETE `/api/locations/{id}` | signed-in cookie |
-| GET | `/api/equipment/recognition` (is photo recognition configured; model, map version, threshold, labels) | — |
+| GET | `/api/equipment/recognition` (is photo recognition configured; mode, providers and models, map version, threshold, labels) | — |
 | POST | `/api/equipment/recognize` (multipart `photo` → detections and equipment suggestions; never writes) | signed-in cookie; 20/min per client |
 | GET / POST | `/api/locations/{id}/photos` (the gallery; multipart `photo` + `source`, `caption_items`, `detections` → stored downsized, 20 per location) | signed-in cookie |
 | DELETE | `/api/locations/{id}/photos/{pid}` · PUT `/api/locations/{id}/cover` | signed-in cookie |
@@ -346,7 +355,7 @@ over its temporary password through the course channel. The submission checklist
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
 - [Catalog audit](docs/catalog-audit.md) — the full source dataset, the criteria for "suitable", the annotation rules and their measured quality
 - [Evaluation (baseline v2)](docs/evaluation.md) — 57-exercise vs expanded catalog on the frozen scenarios: violations, coverage, completeness, variety, generation time
-- [Photo equipment recognition](docs/equipment-recognition.md) — the Roboflow model, the versioned label map, the thirteen machines and their reviewed exercises, privacy and cost, the live-evaluation harness (not run)
+- [Photo equipment recognition](docs/equipment-recognition.md) — the vision model constrained to the equipment vocabulary (#77), the Roboflow detector and its versioned label map, merging, privacy and cost per photo, the evaluation harness (detector measured on the owner's photo; vision arm not run yet)
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [Deployment](docs/deployment.md) — the VPS decision and layout, one-origin configuration, procedures, security checklist, persistence evidence; [server runbook](deploy/vps/README.md)

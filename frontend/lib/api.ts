@@ -276,6 +276,25 @@ export type RecognitionInfo = {
   accepted_types: string[];
   privacy_note: string;
   labels: RecognitionLabel[];
+  /** #77: which recogniser(s) answer, and the providers that are configured (keys present). */
+  mode: RecognitionMode;
+  vision: VisionProviderInfo | null;
+  roboflow: RoboflowProviderInfo | null;
+};
+export type RecognitionMode = "roboflow" | "vision" | "both" | "none";
+export type VisionProviderInfo = {
+  provider: string;
+  vendor: string;
+  model_id: string;
+  prompt_version: string;
+  vocabulary_size: number;
+};
+export type RoboflowProviderInfo = {
+  model_id: string;
+  model_url: string;
+  model_license: string;
+  mapping_version: number;
+  classes: number;
 };
 /** Centre-based box in the frame of `RecognizeResponse.image`. */
 export type DetectionBox = { x: number; y: number; width: number; height: number };
@@ -283,7 +302,8 @@ export type Detection = {
   id: number;
   label: string;
   confidence: number;
-  box: DetectionBox;
+  /** Null when the vision model named the item without placing it (#77). */
+  box: DetectionBox | null;
   kind: "equipment" | "ambiguous" | "unsupported" | "unknown";
 };
 export type Suggestion = {
@@ -291,6 +311,8 @@ export type Suggestion = {
   confidence: number;
   detection_ids: number[];
   labels: string[];
+  /** Which provider named it (#77). */
+  source: "roboflow" | "vision" | "both";
   note: string | null;
 };
 export type Ambiguity = {
@@ -312,7 +334,20 @@ export type RecognizeResponse = {
   unsupported: { detection_id: number; label: string; confidence: number; reason: string }[];
   unknown: { detection_id: number; label: string; confidence: number }[];
   below_threshold: number;
+  /** #77: every provider call of this request, and answers outside the vocabulary. */
+  providers: ProviderRun[];
+  mode: RecognitionMode;
+  dropped_unknown_ids: number;
   notes: string[];
+};
+export type ProviderRun = {
+  name: string;
+  model_id: string;
+  latency_ms: number;
+  inference_id: string | null;
+  input_tokens: number | null;
+  output_tokens: number | null;
+  failed: string | null;
 };
 export const getRecognitionInfo = () => request<RecognitionInfo>("/api/equipment/recognition");
 /** Multipart upload: the browser sets the boundary, so no JSON content type here. */

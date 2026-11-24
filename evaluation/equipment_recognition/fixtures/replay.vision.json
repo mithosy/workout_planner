@@ -1,0 +1,619 @@
+{
+  "$comment": "SYNTHETIC replay fixture (harness v2, #77) for score.py and the tests: both providers' answers per image, hand-written in the recorded shape. None of it is provider output and none of the photos exist. It exercises the vision path (vocabulary id, id outside the vocabulary, below threshold, no box), the detector path, and every rule of the merge (superseded label, agreement, conflict → ambiguity, resolved ambiguity, one provider failing). Numbers computed from it say nothing about any model.",
+  "api_url": "https://serverless.roboflow.com",
+  "harness_version": 2,
+  "images": [
+    {
+      "error": null,
+      "file": "photos/replay-vision/arm_curl_front.jpg",
+      "inference_id": "inf_synth_380",
+      "latency_ms": 380,
+      "prepared": {
+        "height": 1024,
+        "jpeg_bytes": 151000,
+        "original_format": "JPEG",
+        "original_height": 4096,
+        "original_width": 3072,
+        "width": 768
+      },
+      "provider": {
+        "image": {
+          "height": 1024,
+          "width": 768
+        },
+        "inference_id": "inf_synth_380",
+        "predictions": [
+          {
+            "class": "lateral raises machine",
+            "class_id": 0,
+            "confidence": 0.406,
+            "detection_id": "d-lateral raises machine",
+            "height": 525.0,
+            "width": 418.0,
+            "x": 461.0,
+            "y": 464.5
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 1024,
+              "width": 768
+            },
+            "inference_id": "inf_synth_380",
+            "predictions": [
+              {
+                "class": "lateral raises machine",
+                "class_id": 0,
+                "confidence": 0.406,
+                "detection_id": "d-lateral raises machine",
+                "height": 525.0,
+                "width": 418.0,
+                "x": 461.0,
+                "y": 464.5
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_380",
+          "latency_ms": 380,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2100,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_2100",
+          "text": "{\"items\": [{\"equipment_id\": \"arm_curl_machine\", \"confidence\": 0.92, \"box\": {\"x\": 0.25, \"y\": 0.1, \"width\": 0.55, \"height\": 0.8}, \"note\": \"seated curl pad, weight stack\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2450,
+            "output_tokens": 70
+          }
+        }
+      },
+      "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/chest_press_plate.jpg",
+      "inference_id": "inf_synth_410",
+      "latency_ms": 410,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 152000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_410",
+        "predictions": [
+          {
+            "class": "Chest Press machine",
+            "class_id": 0,
+            "confidence": 0.52,
+            "detection_id": "d-Chest Press machine",
+            "height": 520.0,
+            "width": 600.0,
+            "x": 512.0,
+            "y": 384.0
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_410",
+            "predictions": [
+              {
+                "class": "Chest Press machine",
+                "class_id": 0,
+                "confidence": 0.52,
+                "detection_id": "d-Chest Press machine",
+                "height": 520.0,
+                "width": 600.0,
+                "x": 512.0,
+                "y": 384.0
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_410",
+          "latency_ms": 410,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2600,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_2600",
+          "text": "{\"items\": [{\"equipment_id\": \"chest_press_machine\", \"confidence\": 0.88, \"box\": {\"x\": 0.2, \"y\": 0.15, \"width\": 0.6, \"height\": 0.7}, \"note\": \"horizontal handles, plate horns\"}, {\"equipment_id\": \"incline_chest_press_machine\", \"confidence\": 0.45, \"box\": null, \"note\": \"second unit behind\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2500,
+            "output_tokens": 110
+          }
+        }
+      },
+      "sha256": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/pec_deck_conflict.jpg",
+      "inference_id": "inf_synth_350",
+      "latency_ms": 350,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 153000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_350",
+        "predictions": [
+          {
+            "class": "Chest Press machine",
+            "class_id": 0,
+            "confidence": 0.75,
+            "detection_id": "d-Chest Press machine",
+            "height": 450.0,
+            "width": 400.0,
+            "x": 512.0,
+            "y": 384.0
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_350",
+            "predictions": [
+              {
+                "class": "Chest Press machine",
+                "class_id": 0,
+                "confidence": 0.75,
+                "detection_id": "d-Chest Press machine",
+                "height": 450.0,
+                "width": 400.0,
+                "x": 512.0,
+                "y": 384.0
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_350",
+          "latency_ms": 350,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 1900,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_1900",
+          "text": "{\"items\": [{\"equipment_id\": \"chest_fly_machine\", \"confidence\": 0.7, \"box\": {\"x\": 0.3, \"y\": 0.2, \"width\": 0.4, \"height\": 0.6}, \"note\": \"arm pads that close\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2380,
+            "output_tokens": 60
+          }
+        }
+      },
+      "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/dumbbell_rack.jpg",
+      "inference_id": "inf_synth_300",
+      "latency_ms": 300,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 154000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_300",
+        "predictions": [],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_300",
+            "predictions": [],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_300",
+          "latency_ms": 300,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2300,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_2300",
+          "text": "{\"items\": [{\"equipment_id\": \"dumbbells\", \"confidence\": 0.97, \"box\": {\"x\": 0.05, \"y\": 0.3, \"width\": 0.5, \"height\": 0.5}, \"note\": \"two-tier rack\"}, {\"equipment_id\": \"bench\", \"confidence\": 0.8, \"box\": null, \"note\": \"flat bench beside the rack\"}, {\"equipment_id\": \"mat\", \"confidence\": 0.35, \"box\": null, \"note\": \"maybe a mat on the floor\"}, {\"equipment_id\": \"weight_rack\", \"confidence\": 0.9, \"box\": null, \"note\": \"the rack itself\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2420,
+            "output_tokens": 130
+          }
+        }
+      },
+      "sha256": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/treadmill_row.jpg",
+      "inference_id": "inf_synth_320",
+      "latency_ms": 320,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 155000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_320",
+        "predictions": [],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_320",
+            "predictions": [],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_320",
+          "latency_ms": 320,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 1700,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_1700",
+          "text": "{\"items\": [{\"equipment_id\": \"treadmill\", \"confidence\": 0.99, \"box\": {\"x\": 0.0, \"y\": 0.1, \"width\": 1.0, \"height\": 0.8}, \"note\": \"row of treadmills\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2400,
+            "output_tokens": 50
+          }
+        }
+      },
+      "sha256": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/leg_curl_lying.jpg",
+      "inference_id": "inf_synth_455",
+      "latency_ms": 455,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 156000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_455",
+        "predictions": [
+          {
+            "class": "reg curl machine",
+            "class_id": 0,
+            "confidence": 0.66,
+            "detection_id": "d-reg curl machine",
+            "height": 400.0,
+            "width": 600.0,
+            "x": 512.0,
+            "y": 384.0
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_455",
+            "predictions": [
+              {
+                "class": "reg curl machine",
+                "class_id": 0,
+                "confidence": 0.66,
+                "detection_id": "d-reg curl machine",
+                "height": 400.0,
+                "width": 600.0,
+                "x": 512.0,
+                "y": 384.0
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_455",
+          "latency_ms": 455,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2800,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_2800",
+          "text": "{\"items\": [{\"equipment_id\": \"leg_curl_machine\", \"confidence\": 0.8, \"box\": {\"x\": 0.1, \"y\": 0.2, \"width\": 0.8, \"height\": 0.6}, \"note\": \"face-down pad, ankle roller\"}], \"none_visible\": false}",
+          "usage": {
+            "input_tokens": 2460,
+            "output_tokens": 75
+          }
+        }
+      },
+      "sha256": "a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/smith_dark.jpg",
+      "inference_id": "inf_synth_390",
+      "latency_ms": 390,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 157000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_390",
+        "predictions": [
+          {
+            "class": "smith machine",
+            "class_id": 0,
+            "confidence": 0.9,
+            "detection_id": "d-smith machine",
+            "height": 700.0,
+            "width": 500.0,
+            "x": 512.0,
+            "y": 384.0
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_390",
+            "predictions": [
+              {
+                "class": "smith machine",
+                "class_id": 0,
+                "confidence": 0.9,
+                "detection_id": "d-smith machine",
+                "height": 700.0,
+                "width": 500.0,
+                "x": 512.0,
+                "y": 384.0
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_390",
+          "latency_ms": 390,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": {
+            "kind": "timeout",
+            "message": "The vision model did not answer in time",
+            "status": null
+          },
+          "latency_ms": 30000,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": null,
+          "text": null,
+          "usage": null
+        }
+      },
+      "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7"
+    },
+    {
+      "error": null,
+      "file": "photos/replay-vision/lateral_raise_only.jpg",
+      "inference_id": "inf_synth_365",
+      "latency_ms": 365,
+      "prepared": {
+        "height": 768,
+        "jpeg_bytes": 158000,
+        "original_format": "JPEG",
+        "original_height": 3072,
+        "original_width": 4096,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 768,
+          "width": 1024
+        },
+        "inference_id": "inf_synth_365",
+        "predictions": [
+          {
+            "class": "lateral raises machine",
+            "class_id": 0,
+            "confidence": 0.6,
+            "detection_id": "d-lateral raises machine",
+            "height": 600.0,
+            "width": 400.0,
+            "x": 512.0,
+            "y": 384.0
+          }
+        ],
+        "time": 0.2
+      },
+      "provider_time_s": 0.2,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 768,
+              "width": 1024
+            },
+            "inference_id": "inf_synth_365",
+            "predictions": [
+              {
+                "class": "lateral raises machine",
+                "class_id": 0,
+                "confidence": 0.6,
+                "detection_id": "d-lateral raises machine",
+                "height": 600.0,
+                "width": 400.0,
+                "x": 512.0,
+                "y": 384.0
+              }
+            ],
+            "time": 0.2
+          },
+          "error": null,
+          "inference_id": "inf_synth_365",
+          "latency_ms": 365,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.2
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 1600,
+          "model": "claude-sonnet-5-5",
+          "name": "claude",
+          "response_id": "msg_synth_1600",
+          "text": "{\"items\": [], \"none_visible\": true}",
+          "usage": {
+            "input_tokens": 2390,
+            "output_tokens": 20
+          }
+        }
+      },
+      "sha256": "a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8"
+    }
+  ],
+  "manifest": {
+    "images_listed": 8,
+    "limit": null,
+    "path": "manifest.replay.vision.json",
+    "sha256": null
+  },
+  "mapping_version": 1,
+  "mode": "both",
+  "model_id": "claude-sonnet-5-5",
+  "requested_provider_confidence": 0.05,
+  "roboflow": {
+    "api_url": "https://serverless.roboflow.com",
+    "model_id": "gym-equipment-ersfc-ae34r/1",
+    "requested_confidence": 0.05,
+    "timeout_seconds": 20.0
+  },
+  "run_finished_utc": "2026-11-25T00:00:40+00:00",
+  "run_started_utc": "2026-11-25T00:00:00+00:00",
+  "settings": {
+    "prepare_max_side_px": 1024,
+    "recognition_confidence": 0.4,
+    "recognition_vision_timeout_seconds": 30.0,
+    "roboflow_timeout_seconds": 20.0
+  },
+  "status": "replay-synthetic",
+  "vision": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1",
+    "provider": "claude",
+    "timeout_seconds": 30.0
+  }
+}
