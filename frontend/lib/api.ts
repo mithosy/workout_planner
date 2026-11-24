@@ -121,7 +121,16 @@ export const CONDITIONING_EQUIPMENT: readonly Equipment[] = [
   ...EQUIPMENT.slice(EQUIPMENT.indexOf("atlas_stone"), EQUIPMENT.indexOf("cable_station")),
 ];
 
-export type AuthStatus = { gate_enabled: boolean; authenticated: boolean };
+/** The signed-in account (#72). `must_change_password` is set after an admin reset. */
+export type AuthUser = {
+  id: number;
+  username: string;
+  display_name: string;
+  role: "admin" | "member";
+  must_change_password: boolean;
+};
+/** `configured` is false while no account exists (the first admin is not set up yet). */
+export type AuthStatus = { authenticated: boolean; configured: boolean; user: AuthUser | null };
 
 export type Location = {
   id: number;
@@ -184,8 +193,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const getAuthStatus = () => request<AuthStatus>("/api/auth/status");
-export const login = (secret: string) =>
-  request<AuthStatus>("/api/auth/login", { method: "POST", body: JSON.stringify({ secret }) });
+export const login = (username: string, password: string) =>
+  request<AuthStatus>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
 export const logout = () => request<AuthStatus>("/api/auth/logout", { method: "POST" });
 export const listLocations = () => request<Location[]>("/api/locations");
 export const createLocation = (body: LocationInput) =>

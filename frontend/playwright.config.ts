@@ -2,11 +2,12 @@ import { defineConfig } from "@playwright/test";
 import path from "node:path";
 
 /**
- * End-to-end journey smoke (issue #5): backend (gate ON with a test-only secret, fresh SQLite
- * file) + production frontend build. Run `npm run build` first, then `npm run test:e2e`.
+ * End-to-end journey smoke (issue #5): backend (a seeded admin account, fresh SQLite file) +
+ * production frontend build. Run `npm run build` first, then `npm run test:e2e`.
  */
 const backendDir = path.resolve(__dirname, "../backend");
-export const E2E_SECRET = "e2e-test-secret"; // test-only value, never a real credential
+/** The admin the backend seeds from its environment (#72). Test-only values, never real ones. */
+export const E2E_ADMIN = { username: "e2e-admin", password: "e2e-admin-password-1" };
 // Defaults match the README. Override both to run next to your own dev servers, e.g.
 //   NEXT_PUBLIC_API_URL=http://localhost:8001 npm run build
 //   E2E_WEB_PORT=3001 E2E_API_PORT=8001 npm run test:e2e
@@ -50,7 +51,8 @@ export default defineConfig({
         AWP_ENVIRONMENT: "test",
         AWP_DATABASE_URL: "sqlite:///./data/e2e.db",
         AWP_CORS_ORIGINS: `["http://localhost:${WEB_PORT}"]`,
-        AWP_ACCESS_SECRET: E2E_SECRET,
+        AWP_ADMIN_USERNAME: E2E_ADMIN.username,
+        AWP_ADMIN_PASSWORD: E2E_ADMIN.password,
       },
     },
     {

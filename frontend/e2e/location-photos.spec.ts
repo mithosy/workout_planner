@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { E2E_SECRET } from "../playwright.config";
+import { E2E_ADMIN } from "../playwright.config";
 
 /**
  * Issue #62: a location's photos. Add one from the sheet's Add tile → it is staged, saved with
@@ -20,7 +20,8 @@ test("add a photo → cover on the card and plan form → viewer, cover change, 
 }, testInfo) => {
   const name = `Photo room ${testInfo.project.name} ${Date.now()}`;
   await page.goto("/locations");
-  await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
+  await page.getByLabel("Username").fill(E2E_ADMIN.username);
+  await page.getByLabel("Password").fill(E2E_ADMIN.password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(
     page.getByRole("banner").getByRole("button", { name: "Account menu" }),

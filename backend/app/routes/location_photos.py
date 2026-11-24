@@ -7,8 +7,8 @@
     PUT    /api/locations/{id}/cover                — choose the cover
     GET    /api/locations/{id}/photos/{pid}/image   — the bytes, ?size=full|thumb
 
-Everything here is behind the sign-in gate: a photo of someone's home or gym is personal data,
-unlike the equipment list. Uploads go through the recognition pipeline's image checks
+Everything here needs a signed-in user and is scoped to their own locations (#72): a photo of
+someone's home or gym is personal data. Uploads go through the recognition pipeline's image checks
 (JPEG/PNG/WebP, EXIF orientation, long side 1024 px, metadata stripped) and a 256 px square
 thumbnail is derived; the original bytes are never kept. Deleting a photo never changes the
 location's equipment; deleting a location removes its photos.
@@ -29,16 +29,15 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.auth import require_access
+from app.auth import require_user
 from app.catalog.schema import Equipment
 from app.config import Settings, get_settings
 from app.db import get_session
-from app.models import Location, LocationPhoto
+from app.models import Location, LocationPhoto, User
 from app.recognition.service import ImageProblem, prepare_image
+from app.routes.locations import owned_location
 
-router = APIRouter(
-    prefix="/api/locations", tags=["location photos"], dependencies=[Depends(require_access)]
-)
+router = APIRouter(prefix="/api/locations", tags=["location photos"])
 
 MAX_PHOTOS = 20
 THUMB_SIDE = 256
@@ -73,11 +72,9 @@ class CoverIn(BaseModel):
     photo_id: int | None
 
 
-def _location(session: Session, location_id: int) -> Location:
-    row = session.get(Location, location_id)
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
-    return row
+def _location(session: Session, user: User, location_id: int) -> Location:
+    """The caller's location, or 404 (#72: someone else's id is indistinguishable from none)."""
+    return owned_location(session, user, location_id)
 
 
 def _photo(session: Session, location: Location, photo_id: int) -> LocationPhoto:
@@ -146,8 +143,12 @@ def _parse_detections(raw: str | None) -> list[SavedBox]:
 
 
 @router.get("/{location_id}/photos", response_model=list[PhotoOut])
-def list_photos(location_id: int, session: Session = Depends(get_session)) -> list[PhotoOut]:
-    location = _location(session, location_id)
+def list_photos(
+    location_id: int,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
+) -> list[PhotoOut]:
+    location = _location(session, user, location_id)
     rows = session.scalars(
         select(LocationPhoto)
         .where(LocationPhoto.location_id == location_id)
@@ -166,8 +167,9 @@ async def add_photo(
     detections: str | None = Form(default=None),
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
+    user: User = Depends(require_user),
 ) -> PhotoOut:
-    location = _location(session, location_id)
+    location = _location(session, user, location_id)
     count = session.scalar(
         select(func.count())
         .select_from(LocationPhoto)
@@ -231,8 +233,13 @@ async def add_photo(
 
 
 @router.delete("/{location_id}/photos/{photo_id}", status_code=204)
-def delete_photo(location_id: int, photo_id: int, session: Session = Depends(get_session)) -> None:
-    location = _location(session, location_id)
+def delete_photo(
+    location_id: int,
+    photo_id: int,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
+) -> None:
+    location = _location(session, user, location_id)
     row = _photo(session, location, photo_id)
     session.delete(row)
     session.flush()
@@ -253,9 +260,12 @@ class LocationCoverOut(BaseModel):
 
 @router.put("/{location_id}/cover", response_model=LocationCoverOut)
 def set_cover(
-    location_id: int, body: CoverIn, session: Session = Depends(get_session)
+    location_id: int,
+    body: CoverIn,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> LocationCoverOut:
-    location = _location(session, location_id)
+    location = _location(session, user, location_id)
     if body.photo_id is not None:
         _photo(session, location, body.photo_id)
     location.cover_photo_id = body.photo_id
@@ -269,8 +279,9 @@ def photo_image(
     photo_id: int,
     size: Literal["full", "thumb"] = Query(default="full"),
     session: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> Response:
-    location = _location(session, location_id)
+    location = _location(session, user, location_id)
     row = _photo(session, location, photo_id)
     content = row.thumb if size == "thumb" else row.data
     return Response(

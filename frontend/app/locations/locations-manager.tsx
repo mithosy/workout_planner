@@ -360,9 +360,6 @@ export function LocationsManager() {
           Add a location
         </button>
       )}
-      {!canWrite && auth?.gate_enabled && (
-        <p className="muted loc-note">Sign in (top right) to add or change locations.</p>
-      )}
 
       <LocationSheet
         open={sheetOpen}

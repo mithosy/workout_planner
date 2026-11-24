@@ -148,21 +148,21 @@ def test_no_key_and_disabled_provider(tmp_path, monkeypatch) -> None:
 
     monkeypatch.setenv("AWP_AI_PROVIDER", "claude")
     monkeypatch.delenv("AWP_AI_API_KEY", raising=False)
-    with make_client(tmp_path / "a.db", monkeypatch) as c:
+    with make_client(tmp_path / "a.db", monkeypatch, authed=True) as c:
         loc = _loc(c, ["dumbbells"])
         body = _hybrid(c, loc)
         assert body["actual_mode"] == "rules_fallback"
         assert body["ai"]["fallback_reason"] == "no_key" and body["ai"]["provider"] is None
 
     monkeypatch.setenv("AWP_AI_PROVIDER", "none")
-    with make_client(tmp_path / "b.db", monkeypatch) as c:
+    with make_client(tmp_path / "b.db", monkeypatch, authed=True) as c:
         loc = _loc(c, ["dumbbells"])
         body = _hybrid(c, loc)
         assert body["actual_mode"] == "rules_fallback"
         assert body["ai"]["fallback_reason"] == "disabled"
 
     monkeypatch.setenv("AWP_AI_PROVIDER", "mock")
-    with make_client(tmp_path / "c.db", monkeypatch) as c:
+    with make_client(tmp_path / "c.db", monkeypatch, authed=True) as c:
         loc = _loc(c, ["dumbbells", "bench", "mat"])
         body = _hybrid(c, loc)
         assert body["actual_mode"] == "hybrid" and body["ai"]["provider"] == "mock"
@@ -180,7 +180,7 @@ def test_secret_never_appears_in_responses_or_logs(tmp_path, monkeypatch, caplog
     monkeypatch.setenv("AWP_AI_API_KEY", secret)
     # a failing provider that never reaches the network
     factory.set_provider_override(MockProvider(response=ProviderError("provider_error", "x")))
-    with make_client(tmp_path / "s.db", monkeypatch) as c:
+    with make_client(tmp_path / "s.db", monkeypatch, authed=True) as c:
         loc = _loc(c, ["dumbbells"])
         res = c.post(
             "/api/workouts/generate",

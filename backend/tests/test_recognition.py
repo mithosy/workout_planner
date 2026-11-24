@@ -26,7 +26,7 @@ from app.recognition.mapping import Box, RawDetection, load_label_map, map_detec
 from app.recognition.service import MAX_SIDE, ImageProblem, prepare_image
 from app.routes import equipment as equipment_route
 from app.routes.equipment import get_roboflow_client
-from tests.conftest import TEST_SECRET, make_client
+from tests.conftest import make_client
 
 MODEL = "gym-equipment-ersfc-ae34r/1"
 
@@ -87,8 +87,7 @@ def _respond(body: dict | str, status: int = 200):
 def api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Gated app, signed in, rate limit reset; the provider is injected per test."""
     equipment_route.reset_rate_limit()
-    with make_client(tmp_path / "rec.db", monkeypatch, secret=TEST_SECRET) as c:
-        assert c.post("/api/auth/login", json={"secret": TEST_SECRET}).status_code == 200
+    with make_client(tmp_path / "rec.db", monkeypatch, authed=True) as c:
         yield c
     c.app.dependency_overrides.clear()
     from app import db
@@ -310,7 +309,7 @@ def test_recognize_without_a_key_is_a_clear_503_and_never_calls_out(client: Test
 
 
 def test_recognize_requires_sign_in(tmp_path: Path, monkeypatch) -> None:
-    with make_client(tmp_path / "g.db", monkeypatch, secret=TEST_SECRET) as c:
+    with make_client(tmp_path / "g.db", monkeypatch) as c:
         _inject(c, _mock_client(_respond(_provider([_pred("leg press", 0.9)]))))
         assert _upload(c, _photo()).status_code == 401
     c.app.dependency_overrides.clear()
@@ -397,8 +396,7 @@ def test_recognize_rejects_bad_uploads_before_calling_the_provider(
 def test_recognize_refuses_oversized_uploads(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("AWP_RECOGNITION_MAX_UPLOAD_MB", "1")
     equipment_route.reset_rate_limit()
-    with make_client(tmp_path / "big.db", monkeypatch, secret=TEST_SECRET) as c:
-        c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    with make_client(tmp_path / "big.db", monkeypatch, authed=True) as c:
         _inject(c, _mock_client(_respond(_provider([]))))
         res = _upload(c, b"\xff\xd8" + b"\x00" * (1024 * 1024 + 10))
         assert res.status_code == 413 and "1 MB" in res.json()["detail"]
@@ -437,8 +435,7 @@ def test_recognize_provider_timeout_is_a_504(api: TestClient) -> None:
 def test_recognize_rate_limit_per_client(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("AWP_RECOGNITION_RATE_LIMIT_PER_MINUTE", "2")
     equipment_route.reset_rate_limit()
-    with make_client(tmp_path / "rl.db", monkeypatch, secret=TEST_SECRET) as c:
-        c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    with make_client(tmp_path / "rl.db", monkeypatch, authed=True) as c:
         _inject(c, _mock_client(_respond(_provider([]))))
         assert _upload(c, _photo()).status_code == 200
         assert _upload(c, _photo()).status_code == 200

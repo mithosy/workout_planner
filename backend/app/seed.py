@@ -22,11 +22,12 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import accounts
 from app.catalog.loader import load_catalog, sync_catalog_to_db
 from app.catalog.schema import Equipment, Level
 from app.config import get_settings
 from app.db import get_engine, init_db
-from app.models import Location, SessionExercise, SetLog, WorkoutSession
+from app.models import Location, SessionExercise, SetLog, User, WorkoutSession
 from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import PlannerInput
@@ -38,10 +39,27 @@ NOTES = ("Felt strong today", "Last set was tough", "Form felt better", "A bit t
 LEVELS = (Level.beginner, Level.intermediate)
 
 
-def _demo_location(db: Session) -> Location:
-    row = db.scalar(select(Location).where(Location.name == DEMO_LOCATION))
+def _owner(db: Session, user_id: int | None) -> User:
+    """The user the synthetic data belongs to (#72): the given id, else the first admin."""
+    if user_id is not None:
+        user = db.get(User, user_id)
+    else:
+        user = db.scalar(select(User).where(User.role == "admin").order_by(User.id).limit(1))
+    if user is None:
+        raise RuntimeError("no user to own the demo data: create the admin account first")
+    return user
+
+
+def _demo_location(db: Session, owner: User) -> Location:
+    row = db.scalar(
+        select(Location).where(Location.name == DEMO_LOCATION, Location.user_id == owner.id)
+    )
     if row is None:
-        row = Location(name=DEMO_LOCATION, equipment=",".join(e.value for e in DEMO_EQUIPMENT))
+        row = Location(
+            name=DEMO_LOCATION,
+            equipment=",".join(e.value for e in DEMO_EQUIPMENT),
+            user_id=owner.id,
+        )
         db.add(row)
         db.flush()
     return row
@@ -64,8 +82,10 @@ def seed_demo(
     seed: int = 7,
     reset: bool = False,
     now: datetime | None = None,
+    user_id: int | None = None,
 ) -> tuple[int, bool]:
-    """Insert synthetic completed workouts. Returns (workouts present afterwards, created?).
+    """Insert synthetic completed workouts owned by `user_id` (default: the first admin).
+    Returns (workouts present afterwards, created?).
 
     Idempotent: when synthetic workouts already exist and `reset` is false nothing is written.
     """
@@ -74,7 +94,7 @@ def seed_demo(
     now = now or datetime.now(UTC)
     catalog = load_catalog()
     by_id = catalog.by_id()
-    location = _demo_location(db)
+    location = _demo_location(db, _owner(db, user_id))
     existing = _existing(db, location.id)
     if existing and not reset:
         db.commit()
@@ -166,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--days", type=int, default=42, help="spread the workouts over this many days")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--reset", action="store_true", help="delete synthetic workouts, then reseed")
+    ap.add_argument("--user", default=None, help="owner's username (default: the first admin)")
     args = ap.parse_args(argv)
     settings = get_settings()
     if settings.is_production:
@@ -174,9 +195,26 @@ def main(argv: list[str] | None = None) -> int:
     init_db()
     with Session(get_engine()) as db:
         sync_catalog_to_db(db)
-        count, created = seed_demo(
-            db, sessions=args.sessions, days=args.days, seed=args.seed, reset=args.reset
-        )
+        accounts.bootstrap(db)  # #72: the demo data needs an owner
+        user_id = None
+        if args.user:
+            owner = db.scalar(select(User).where(User.username == args.user.strip().lower()))
+            if owner is None:
+                print(f"no user named {args.user!r}", file=sys.stderr)
+                return 2
+            user_id = owner.id
+        try:
+            count, created = seed_demo(
+                db,
+                sessions=args.sessions,
+                days=args.days,
+                seed=args.seed,
+                reset=args.reset,
+                user_id=user_id,
+            )
+        except RuntimeError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
     if created:
         print(f"seeded {count} synthetic workouts into '{DEMO_LOCATION}'")
     else:

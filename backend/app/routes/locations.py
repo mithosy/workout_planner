@@ -1,12 +1,15 @@
+"""Locations (#2), owned per user since #72: every endpoint needs a signed-in user and only ever
+sees that user's rows. Another user's id answers 404, never 403, so ids do not leak."""
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.auth import require_access
+from app.auth import require_user
 from app.catalog.schema import Equipment
 from app.db import get_session
-from app.models import Location, LocationPhoto, WorkoutSession
+from app.models import Location, LocationPhoto, User, WorkoutSession
 
 router = APIRouter(prefix="/api/locations", tags=["locations"])
 
@@ -42,9 +45,21 @@ class LocationOut(BaseModel):
     photo_count: int = 0
 
 
-def _photo_counts(session: Session) -> dict[int, int]:
+def owned_location(session: Session, user: User, location_id: int) -> Location:
+    """The user's location with this id, or 404. The one place ownership of a location is
+    checked; photos, sessions and the generate endpoint go through it."""
+    row = session.get(Location, location_id)
+    if row is None or row.user_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+    return row
+
+
+def _photo_counts(session: Session, user: User) -> dict[int, int]:
     rows = session.execute(
-        select(LocationPhoto.location_id, func.count()).group_by(LocationPhoto.location_id)
+        select(LocationPhoto.location_id, func.count())
+        .join(Location, Location.id == LocationPhoto.location_id)
+        .where(Location.user_id == user.id)
+        .group_by(LocationPhoto.location_id)
     ).all()
     return {location_id: n for location_id, n in rows}
 
@@ -64,51 +79,68 @@ def _store(items: list[Equipment]) -> str:
     return ",".join(e.value for e in items)
 
 
+def _name_taken(session: Session, user: User, name: str, except_id: int | None = None) -> bool:
+    query = select(Location.id).where(Location.user_id == user.id, Location.name == name)
+    if except_id is not None:
+        query = query.where(Location.id != except_id)
+    return session.scalar(query) is not None
+
+
 @router.get("", response_model=list[LocationOut])
-def list_locations(session: Session = Depends(get_session)) -> list[LocationOut]:
-    counts = _photo_counts(session)
-    rows = session.query(Location).order_by(Location.id).all()
+def list_locations(
+    session: Session = Depends(get_session), user: User = Depends(require_user)
+) -> list[LocationOut]:
+    counts = _photo_counts(session, user)
+    rows = session.scalars(
+        select(Location).where(Location.user_id == user.id).order_by(Location.id)
+    ).all()
     return [_out(r, counts.get(r.id, 0)) for r in rows]
 
 
-@router.post(
-    "", response_model=LocationOut, status_code=201, dependencies=[Depends(require_access)]
-)
-def create_location(body: LocationIn, session: Session = Depends(get_session)) -> LocationOut:
-    if session.query(Location).filter(Location.name == body.name).first():
+@router.post("", response_model=LocationOut, status_code=201)
+def create_location(
+    body: LocationIn,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
+) -> LocationOut:
+    if _name_taken(session, user, body.name):
         raise HTTPException(status.HTTP_409_CONFLICT, "A location with this name already exists")
-    row = Location(name=body.name, equipment=_store(body.equipment))
+    row = Location(name=body.name, equipment=_store(body.equipment), user_id=user.id)
     session.add(row)
     session.commit()
     session.refresh(row)
     return _out(row)
 
 
-@router.put("/{location_id}", response_model=LocationOut, dependencies=[Depends(require_access)])
+@router.put("/{location_id}", response_model=LocationOut)
 def update_location(
-    location_id: int, body: LocationIn, session: Session = Depends(get_session)
+    location_id: int,
+    body: LocationIn,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
 ) -> LocationOut:
-    row = session.get(Location, location_id)
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
-    clash = (
-        session.query(Location).filter(Location.name == body.name, Location.id != row.id).first()
-    )
-    if clash:
+    row = owned_location(session, user, location_id)
+    if _name_taken(session, user, body.name, except_id=row.id):
         raise HTTPException(status.HTTP_409_CONFLICT, "A location with this name already exists")
     row.name, row.equipment = body.name, _store(body.equipment)
     session.commit()
     session.refresh(row)
-    return _out(row, _photo_counts(session).get(row.id, 0))
+    return _out(row, _photo_counts(session, user).get(row.id, 0))
 
 
-@router.delete("/{location_id}", status_code=204, dependencies=[Depends(require_access)])
-def delete_location(location_id: int, session: Session = Depends(get_session)) -> None:
-    row = session.get(Location, location_id)
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Location not found")
+@router.delete("/{location_id}", status_code=204)
+def delete_location(
+    location_id: int,
+    session: Session = Depends(get_session),
+    user: User = Depends(require_user),
+) -> None:
+    row = owned_location(session, user, location_id)
     # Issue #43: a location with logged workouts stays, so Progress keeps its name.
-    logged = session.query(WorkoutSession).filter(WorkoutSession.location_id == location_id).count()
+    logged = session.scalar(
+        select(func.count())
+        .select_from(WorkoutSession)
+        .where(WorkoutSession.location_id == location_id)
+    )
     if logged:
         noun = "workout" if logged == 1 else "workouts"
         raise HTTPException(

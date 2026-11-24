@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 from fastapi.testclient import TestClient
 
-from tests.conftest import TEST_SECRET
+from tests.conftest import TEST_ADMIN, sign_in
 from tests.test_sessions import _location, _plan, _start_body
 
 
@@ -96,7 +96,7 @@ def test_history_and_writes_require_login_when_gated(gated_client: TestClient) -
     assert c.post("/api/sessions/1/complete").status_code == 401
     assert c.delete("/api/sessions/1").status_code == 401
 
-    c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    sign_in(c, **TEST_ADMIN)
     loc = _location(c)
     _complete_one(c, loc)
     assert len(c.get("/api/sessions").json()) == 1
@@ -150,14 +150,17 @@ def test_history_window_is_three_sessions(client: TestClient) -> None:
     assert res["history_sessions_used"] == 3
 
 
-def test_anonymous_generate_never_uses_history(gated_client: TestClient) -> None:
+def test_generate_needs_sign_in_and_history_can_be_switched_off(gated_client: TestClient) -> None:
+    """#72: generation reads the caller's own location, so it needs a signed-in user; the
+    `use_history` switch still turns the recovery heuristic off."""
     c = gated_client
-    c.post("/api/auth/login", json={"secret": TEST_SECRET})
+    sign_in(c, **TEST_ADMIN)
     loc = _location(c, ["dumbbells", "bench", "mat"])
     _complete_one(c, loc)
     body = {"location_id": loc, "minutes": 45, "level": "intermediate"}
     assert c.post("/api/workouts/generate", json=body).json()["history_sessions_used"] == 1
+    plain = c.post("/api/workouts/generate", json={**body, "use_history": False}).json()
+    assert plain["history_sessions_used"] == 0
+    assert not any("Recovery heuristic" in line for line in plain["explanation"])
     c.post("/api/auth/logout")
-    anon = c.post("/api/workouts/generate", json=body).json()
-    assert anon["history_sessions_used"] == 0
-    assert not any("Recovery heuristic" in line for line in anon["explanation"])
+    assert c.post("/api/workouts/generate", json=body).status_code == 401

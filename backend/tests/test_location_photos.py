@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from app.routes import location_photos
+from tests.conftest import TEST_ADMIN, sign_in
 
 
 def _photo(fmt: str = "JPEG", size: tuple[int, int] = (320, 240), color=(90, 120, 90)) -> bytes:
@@ -242,6 +243,8 @@ def test_photos_are_behind_the_gate(gated_client: TestClient, authed_client: Tes
     assert (
         gated_client.put(f"/api/locations/{loc}/cover", json={"photo_id": None}).status_code == 401
     )
-    # the location list itself stays readable, cover id included, as before
+    # #72: the location list is personal too; signed in again, the cover id is still there
+    assert gated_client.get("/api/locations").status_code == 401
+    sign_in(gated_client, **TEST_ADMIN)
     out = gated_client.get("/api/locations").json()[0]
     assert out["cover_photo_id"] == pid and out["photo_count"] == 1

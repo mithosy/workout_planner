@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app import seed as seed_mod
 from app.seed import DEMO_LOCATION, seed_demo
 from app.stats import TOP_EXERCISES, WEEKS, compute_stats
-from tests.conftest import TEST_SECRET, make_client
+from tests.conftest import TEST_ADMIN, make_client, sign_in
 from tests.test_history import _complete_one
 from tests.test_sessions import _location, _plan, _start_body
 
@@ -93,7 +93,7 @@ def test_volume_effort_and_best_weight(client: TestClient) -> None:
 
 def test_stats_require_login_when_gated(gated_client: TestClient) -> None:
     assert gated_client.get("/api/sessions/stats").status_code == 401
-    gated_client.post("/api/auth/login", json={"secret": TEST_SECRET})
+    sign_in(gated_client, **TEST_ADMIN)
     assert gated_client.get("/api/sessions/stats").status_code == 200
 
 
@@ -191,7 +191,8 @@ def test_seed_cli_refuses_production(
 
     monkeypatch.setenv("AWP_DATABASE_URL", f"sqlite:///{tmp_path / 'prod.db'}")
     monkeypatch.setenv("AWP_ENVIRONMENT", "production")
-    monkeypatch.setenv("AWP_ACCESS_SECRET", TEST_SECRET)
+    monkeypatch.setenv("AWP_ADMIN_USERNAME", TEST_ADMIN["username"])
+    monkeypatch.setenv("AWP_ADMIN_PASSWORD", TEST_ADMIN["password"])
     app_db.reset_engine_for_tests()
     assert seed_mod.main([]) == 2
     assert "refusing" in capsys.readouterr().err

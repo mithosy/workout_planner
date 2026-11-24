@@ -1,29 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { ApiError, login, logout, type AuthStatus } from "@/lib/api";
+import { ApiError, login, type AuthStatus } from "@/lib/api";
 
 type Props = { status: AuthStatus; onChange: (next: AuthStatus) => void };
 
-/** Minimal single-user sign-in. Shown only when the backend's write gate is enabled. */
+/** Username + password sign-in (#72). Shown by `RequireSignIn` while nobody is signed in. */
 export function AccessGate({ status, onChange }: Props) {
-  const [secret, setSecret] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (!status.gate_enabled) return null;
-
-  if (status.authenticated) {
+  if (!status.configured) {
     return (
-      <p className="gate-row">
-        <span className="status status-ok">signed in</span>
-        <button
-          type="button"
-          className="btn btn-quiet"
-          onClick={async () => onChange(await logout())}
-        >
-          Sign out
-        </button>
+      <p className="muted" role="status">
+        No accounts exist yet. The server admin creates the first one by setting
+        AWP_ADMIN_USERNAME and AWP_ADMIN_PASSWORD before the backend starts.
       </p>
     );
   }
@@ -36,8 +29,8 @@ export function AccessGate({ status, onChange }: Props) {
         setBusy(true);
         setError(null);
         try {
-          onChange(await login(secret));
-          setSecret("");
+          onChange(await login(username, password));
+          setPassword("");
         } catch (err) {
           setError(err instanceof ApiError ? err.message : "Could not sign in");
         } finally {
@@ -45,21 +38,36 @@ export function AccessGate({ status, onChange }: Props) {
         }
       }}
     >
-      <label htmlFor="access-secret">Access secret (required to save changes)</label>
+      <label htmlFor="login-username">Username</label>
+      <input
+        id="login-username"
+        type="text"
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        required
+      />
+      <label htmlFor="login-password">Password</label>
       <div className="row">
         <input
-          id="access-secret"
+          id="login-password"
           type="password"
           autoComplete="current-password"
-          value={secret}
-          onChange={(e) => setSecret(e.target.value)}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button type="submit" className="btn" disabled={busy || !secret}>
-          Sign in
+        <button type="submit" className="btn" disabled={busy || !username || !password}>
+          {busy ? "Signing in…" : "Sign in"}
         </button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

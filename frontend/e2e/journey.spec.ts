@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { E2E_SECRET } from "../playwright.config";
+import { E2E_ADMIN } from "../playwright.config";
 
 /**
  * The single MVP journey (brief §2): configure a location → generate → start → log sets →
@@ -11,7 +11,8 @@ test("configure → generate → log sets → refresh → history", async ({ pag
   // 1. sign in and create a location
   await page.goto("/locations");
   await expect(page.getByRole("heading", { name: "Sign in to continue." })).toBeVisible();
-  await page.getByLabel("Access secret (required to save changes)").fill(E2E_SECRET);
+  await page.getByLabel("Username").fill(E2E_ADMIN.username);
+  await page.getByLabel("Password").fill(E2E_ADMIN.password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("banner").getByRole("button", { name: "Account menu" })).toBeVisible();
   await page.getByRole("button", { name: "Add a location" }).click();

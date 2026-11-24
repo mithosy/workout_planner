@@ -5,6 +5,8 @@ from sqlalchemy import inspect
 from app.db import database_ready, init_db, make_engine
 
 EXPECTED_TABLES = {
+    "users",  # #72
+    "app_meta",  # #72: the cookie signing key
     "locations",
     "location_photos",
     "exercises",

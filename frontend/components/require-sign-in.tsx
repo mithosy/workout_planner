@@ -6,9 +6,8 @@ import { useAuth } from "./auth-context";
 import { ActivityIcon } from "./icons";
 
 /**
- * While the access gate is on and nobody is signed in, every route shows this one screen instead
- * of the app (no header, no tabs, no data). With the gate off (local development without
- * AWP_ACCESS_SECRET) the app renders as before.
+ * While nobody is signed in, every route shows this one screen instead of the app (no header,
+ * no tabs, no data). Since #72 every record belongs to a user, so there is no signed-out mode.
  */
 export function RequireSignIn({ children }: { children: ReactNode }) {
   const { auth, setAuth, error } = useAuth();
@@ -34,7 +33,7 @@ export function RequireSignIn({ children }: { children: ReactNode }) {
       </main>
     );
   }
-  if (auth.gate_enabled && !auth.authenticated) {
+  if (!auth.authenticated) {
     return (
       <main className="signin-screen">
         <span className="brand">
@@ -44,8 +43,8 @@ export function RequireSignIn({ children }: { children: ReactNode }) {
         <span className="overline">Workout Plan Anywhere</span>
         <h1>Sign in to continue.</h1>
         <p className="subtitle">
-          Your workouts, locations and progress are personal. Enter the access secret to open the
-          app.
+          Your workouts, locations and progress are personal. Sign in with the username and
+          password your admin gave you.
         </p>
         <div className="card">
           <AccessGate status={auth} onChange={setAuth} />

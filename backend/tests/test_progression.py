@@ -200,13 +200,12 @@ def test_plan_and_session_carry_the_suggested_load(client: TestClient) -> None:
     assert [e["load"] for e in again["exercises"]] == [e["load"] for e in s["exercises"]]
 
 
-def test_anonymous_generate_has_no_load(gated_client: TestClient) -> None:
+def test_anonymous_generate_is_refused(gated_client: TestClient) -> None:
+    """#72: suggestions come from the caller's own history, so there is no anonymous plan."""
     res = gated_client.post(
         "/api/workouts/generate", json={"location_id": 1, "minutes": 30, "level": "beginner"}
     )
-    assert res.status_code in (200, 404)  # 404 when the gated database has no location yet
-    if res.status_code == 200 and res.json()["plan"]:
-        assert all(e["load"] is None for e in res.json()["plan"]["exercises"])
+    assert res.status_code == 401
 
 
 def test_hybrid_mock_tunes_loads_within_the_band(client: TestClient) -> None:

@@ -84,9 +84,9 @@ def test_hybrid_mode_without_a_key_falls_back_to_rules(client: TestClient) -> No
     assert body["status"] == "plan" and body["validator"]["passed"]
 
 
-def test_generate_is_not_gated_but_reads_location(gated_client: TestClient) -> None:
-    # no location exists and writes are gated; generation itself needs no cookie
+def test_generate_is_gated_since_locations_are_owned(gated_client: TestClient) -> None:
+    # #72: the location belongs to a user, so generation needs the signed-in cookie
     res = gated_client.post(
         "/api/workouts/generate", json={"location_id": 1, "minutes": 30, "level": "beginner"}
     )
-    assert res.status_code == 404
+    assert res.status_code == 401

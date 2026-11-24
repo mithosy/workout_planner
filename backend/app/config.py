@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,12 +20,13 @@ class Settings(BaseSettings):
         default=["http://localhost:3000"],
         description="Exact browser origins allowed to call the API.",
     )
-    access_secret: str | None = Field(
-        default=None,
-        description=(
-            "Single-user write gate secret. Required in production; when unset outside "
-            "production the gate is disabled for local development."
-        ),
+    # --- accounts (#72). The first admin is created from these two variables when the users
+    # table is empty; afterwards users are managed on the admin page and the variables may stay
+    # (they are ignored) or be removed. The password is read from the environment only and
+    # never logged or returned.
+    admin_username: str | None = Field(default=None, description="First admin's username.")
+    admin_password: SecretStr | None = Field(
+        default=None, description="First admin's password (>= 10 characters)."
     )
     cookie_name: str = "awp_access"
     access_token_ttl_days: int = Field(default=30, ge=1, le=365)
@@ -102,8 +103,8 @@ class Settings(BaseSettings):
         return self.environment == "production"
 
     @property
-    def gate_enabled(self) -> bool:
-        return self.is_production or bool(self.access_secret)
+    def admin_configured(self) -> bool:
+        return bool(self.admin_username and self.admin_password)
 
     @property
     def effective_cookie_samesite(self) -> Literal["lax", "strict", "none"]:

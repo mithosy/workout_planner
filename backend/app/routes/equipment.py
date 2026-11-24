@@ -16,7 +16,7 @@ from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel
 
-from app.auth import require_access
+from app.auth import require_user
 from app.catalog.schema import Equipment
 from app.config import Settings, get_settings
 from app.recognition.client import ProviderError, RoboflowClient
@@ -154,7 +154,7 @@ class RecognizeResponse(BaseModel):
     notes: list[str]
 
 
-@router.post("/recognize", response_model=RecognizeResponse, dependencies=[Depends(require_access)])
+@router.post("/recognize", response_model=RecognizeResponse, dependencies=[Depends(require_user)])
 async def recognize(
     request: Request,
     photo: UploadFile,

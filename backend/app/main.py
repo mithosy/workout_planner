@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
-from app import __version__, auth
+from app import __version__, accounts, auth
 from app.catalog.loader import sync_catalog_to_db, sync_images_to_db
 from app.config import get_settings
 from app.db import get_engine, init_db
@@ -28,6 +28,7 @@ async def lifespan(_: FastAPI):
     with Session(get_engine()) as session:
         sync_catalog_to_db(session)  # idempotent upsert of the pinned catalog
         sync_images_to_db(session)  # the committed photos, rewritten only when a hash changes
+        accounts.bootstrap(session)  # #72: cookie signing key, first admin from the environment
     yield
 
 
