@@ -5,7 +5,7 @@
 by GitHub Actions on every push to `main`. Monitoring at https://status.nayef.cloud, landing page
 at https://nayef.cloud. The earlier plan (frontend on Vercel, backend on Render) is **retired**:
 the Render service was never created and the Vercel project (`awp-frontend-orcin.vercel.app`) is
-left as is until the owner deletes it from their Vercel account (§8). Hands-on commands are in
+left as is until the owner deletes it from their Vercel account (§9). Hands-on commands are in
 [deploy/vps/README.md](../deploy/vps/README.md); this document holds the decision, the layout,
 the procedures and the evidence.
 
@@ -63,7 +63,7 @@ pinned host key). Adding another app = one folder under `/opt` and one `.caddy` 
 (bind mount `/opt/anywhere/data`), `AWP_CORS_ORIGINS=["https://anywhere.nayef.cloud"]` (the one
 exact origin; same-origin requests need no CORS but the allow-list stays restrictive),
 **`AWP_COOKIE_SAMESITE=lax`** (new in #64), `AWP_ACCESS_SECRET` generated on the server with
-`openssl rand -hex 32` and stored only in `/opt/anywhere/.env` (640, root:deploy), `AWP_AI_API_KEY`
+`openssl rand -hex 32` and stored only in `/opt/anywhere/.env` (660, root:deploy), `AWP_AI_API_KEY`
 and `AWP_ROBOFLOW_API_KEY` empty unless the owner places them there (hybrid then falls back to
 rules with reason `no_key`; recognition answers 503).
 
@@ -125,7 +125,21 @@ copy = follow-up ([runbook §5](../deploy/vps/README.md#5-backups)).
 | First backup | `backups/awp-20261124.db` (86 MB, `PRAGMA integrity_check` = ok) at 15:31Z; timer next 2026-11-25 03:21Z |
 | Fresh-clone reproducibility | **done 2026-11-07** at `8c0de1e` on macOS 27.2 / Python 3.12.14 / Node 26.5.0: `uv sync --locked`, `ruff check`, catalog check, `pytest` → 330 passed, `run_evaluation.py --check` → byte-identical, `npm ci`, lint, typecheck, `next build` → all pass using only README commands |
 
-## 7. Grader access
+## 7. Follow-ups (owner's steps and open items)
+
+1. **Uptime Kuma admin account:** open https://status.nayef.cloud, keep the embedded SQLite
+   database, create the admin account, add the two monitors (`/api/health` with keyword
+   `"status":"ok"`, and `/`). Claude never sets a password for the owner.
+2. **Vercel:** delete the `awp-frontend` project (or point it at the VPS); see §9.
+3. **Off-server backup copy:** `rsync` of `/opt/anywhere/backups/` to a machine or bucket the
+   owner names; Hostinger snapshots cover the server itself meanwhile.
+4. **Optional:** Dozzle at `logs.nayef.cloud` behind Caddy `basic_auth` (the owner creates the
+   hash with `caddy hash-password`); a favicon for the frontend (`/favicon.ico` is 404 today, as
+   it was on Vercel).
+5. **Provider keys:** `AWP_AI_API_KEY` / `AWP_ROBOFLOW_API_KEY` in `/opt/anywhere/.env` when the
+   owner authorises the cost, then `docker compose up -d backend`.
+
+## 8. Grader access
 
 The repository is private. Options for the owner to decide: invite graders as read-only
 collaborators (`gh repo add-collaborator`, preferred), or make the repository public at
@@ -133,7 +147,7 @@ submission time. The hosted demo needs the access secret for writes; the owner r
 `/opt/anywhere/.env` on the server and shares it with graders through the course channel, never in
 the repo. Claude changes neither visibility nor collaborators unilaterally.
 
-## 8. Retired: Vercel and Render
+## 9. Retired: Vercel and Render
 
 - **Vercel** (`awp-frontend`, https://awp-frontend-orcin.vercel.app): deployed 2026-11-07, never
   had a working backend. It still serves the old build pointing at a Render hostname that does not

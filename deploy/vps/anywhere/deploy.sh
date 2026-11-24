@@ -31,7 +31,7 @@ fi
 
 echo "deploy: tag=$TAG at $(date -u +%FT%TZ)"
 # record the tag so a plain `docker compose up -d` later restarts the same build
-# (rewrite in place: the file keeps its owner and 640 mode, which sed -i would not preserve)
+# (rewrite in place: the file keeps its owner and 660 mode, which sed -i would not preserve)
 tmp="$(mktemp)"
 if grep -q '^AWP_IMAGE_TAG=' .env; then
   sed "s/^AWP_IMAGE_TAG=.*/AWP_IMAGE_TAG=$TAG/" .env > "$tmp"

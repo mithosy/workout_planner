@@ -49,7 +49,7 @@ lists the apps (`edge/landing/index.html`).
    `systemctl reload ssh`; `ssh -o PreferredAuthentications=password root@HOST` must now say
    `Permission denied (publickey)`.
 4. **Secrets, on the server only** (`umask 027`):
-   `cd /opt/anywhere && sed "s/^AWP_ACCESS_SECRET=$/AWP_ACCESS_SECRET=$(openssl rand -hex 32)/" .env.example > .env && chown root:deploy .env && chmod 640 .env`.
+   `cd /opt/anywhere && sed "s/^AWP_ACCESS_SECRET=$/AWP_ACCESS_SECRET=$(openssl rand -hex 32)/" .env.example > .env && chown root:deploy .env && chmod 660 .env` (group-writable so `deploy.sh` can record the running tag).
    Read the sign-in secret later with `sudo grep ACCESS_SECRET /opt/anywhere/.env`; never paste
    it into a chat, issue or commit. Optional keys (`AWP_AI_API_KEY`, `AWP_ROBOFLOW_API_KEY`) go
    in the same file; the stack is restarted with `docker compose up -d` to pick them up.
@@ -138,6 +138,6 @@ until the owner names a destination.
 - [x] `fail2ban` sshd jail (aggressive mode, 5 tries / 10 min → 1 h ban)
 - [x] unattended security upgrades with automatic reboot at 04:30 UTC
 - [x] every container runs as a dedicated non-root uid; app containers publish no ports
-- [x] secrets only in `/opt/anywhere/.env` (640 root:deploy) and GitHub Actions secrets
+- [x] secrets only in `/opt/anywhere/.env` (660 root:deploy, unreadable to others) and GitHub Actions secrets
 - [x] Caddy: HSTS, nosniff, DENY framing, strict referrer, 12 MB request-body cap on the app
 - [x] `deploy` key restricted to one script; the workflow pins the server's host key
