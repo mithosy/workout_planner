@@ -1,0 +1,10 @@
+[Unit]
+Description=Run awp-backup.service every night at 03:15 UTC
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

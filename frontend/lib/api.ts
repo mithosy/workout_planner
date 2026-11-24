@@ -1,7 +1,12 @@
-/** Thin client for the FastAPI backend. The base URL is public configuration, not a secret. */
-
+/**
+ * Thin client for the FastAPI backend. The base URL is public configuration, not a secret.
+ * Baked in at build time. Unset → the local backend; the empty string → relative URLs, i.e. the
+ * API on the same origin as the page (the VPS deployment, deploy/vps, where Caddy routes /api/*).
+ */
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL === undefined
+    ? "http://localhost:8000"
+    : process.env.NEXT_PUBLIC_API_URL.trim().replace(/\/$/, "");
 
 /**
  * Mirrors the backend `Equipment` enum, in its order (#2; kettlebells, barbell, bands from #44;

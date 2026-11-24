@@ -1,0 +1,5 @@
+# Uptime Kuma (deploy/vps/status). WebSockets pass through reverse_proxy unchanged.
+status.nayef.cloud {
+	import common
+	reverse_proxy status-kuma:3001
+}

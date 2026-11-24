@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly SQLite backup of the AI Workout Planner (/opt/anywhere/backup.sh)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/anywhere/backup.sh

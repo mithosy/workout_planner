@@ -1,0 +1,36 @@
+# /opt/edge — the one listener on 80/443 for every app on this server (issue #64).
+# Caddy terminates TLS (automatic certificates per hostname) and proxies to app containers over
+# the shared Docker network `edge` (created once: docker network create edge). One app = one file
+# in sites/; after adding one: docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+name: edge
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: edge-caddy
+    restart: unless-stopped
+    user: "10002:10002"            # non-root; Docker lets containers bind 80/443 unprivileged
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"              # HTTP/3
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      - ./landing:/srv/landing:ro
+      - ./data:/data               # certificates and ACME account (owned by uid 10002)
+      - ./config:/config
+    environment:
+      XDG_DATA_HOME: /data
+      XDG_CONFIG_HOME: /config
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/metrics"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+networks:
+  edge:
+    external: true

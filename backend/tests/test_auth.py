@@ -74,3 +74,20 @@ def test_production_cookie_is_secure(tmp_path: Path, monkeypatch) -> None:
         assert res.status_code == 200
         cookie = res.headers["set-cookie"].lower()
         assert "secure" in cookie and "samesite=none" in cookie  # cross-site frontend (#7)
+
+
+def test_production_cookie_lax_when_one_origin(tmp_path: Path, monkeypatch) -> None:
+    """#64: frontend and API on one origin (the VPS) → SameSite=Lax, still Secure."""
+    monkeypatch.setenv("AWP_COOKIE_SAMESITE", "lax")
+    with make_client(tmp_path / "prod3.db", monkeypatch, secret=TEST_SECRET, env="production") as c:
+        res = c.post("/api/auth/login", json={"secret": TEST_SECRET})
+        assert res.status_code == 200
+        cookie = res.headers["set-cookie"].lower()
+        assert "secure" in cookie and "samesite=lax" in cookie and "samesite=none" not in cookie
+
+
+def test_samesite_none_forces_secure_outside_production(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("AWP_COOKIE_SAMESITE", "none")
+    with make_client(tmp_path / "dev-none.db", monkeypatch, secret=TEST_SECRET) as c:
+        cookie = c.post("/api/auth/login", json={"secret": TEST_SECRET}).headers["set-cookie"]
+        assert "secure" in cookie.lower() and "samesite=none" in cookie.lower()

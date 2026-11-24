@@ -1,0 +1,25 @@
+# Global options, then one site file per app (deploy/vps/edge/sites/*.caddy → /etc/caddy/sites).
+{
+	admin 127.0.0.1:2019
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+# Shared response headers; each site does `import common`.
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+import /etc/caddy/sites/*.caddy

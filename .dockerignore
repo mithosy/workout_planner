@@ -1,0 +1,8 @@
+# Build context for deploy/vps/backend.Dockerfile is the repository root (the backend reads
+# data/sample/ at startup). Allow-list: everything else stays out of the image.
+*
+!backend/app
+!backend/pyproject.toml
+!backend/uv.lock
+!data/sample
+backend/app/**/__pycache__

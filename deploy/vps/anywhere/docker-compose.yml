@@ -1,0 +1,41 @@
+# /opt/anywhere — AI Workout Planner (issue #64): FastAPI backend + Next.js frontend behind the
+# shared Caddy edge (deploy/vps/edge). Images are built by .github/workflows/deploy-vps.yml and
+# pulled by deploy.sh; AWP_IMAGE_TAG in .env records the commit that is running.
+# No ports are published: Caddy reaches the containers by alias on the external `edge` network.
+name: anywhere
+services:
+  backend:
+    image: ghcr.io/mithosy/awp-backend:${AWP_IMAGE_TAG:-latest}
+    container_name: anywhere-backend
+    restart: unless-stopped
+    env_file: .env                 # AWP_ACCESS_SECRET and the optional provider keys live here
+    environment:
+      AWP_ENVIRONMENT: production
+      AWP_DATABASE_URL: sqlite:////var/data/awp.db
+      AWP_CORS_ORIGINS: '["https://anywhere.nayef.cloud"]'
+      AWP_COOKIE_SAMESITE: lax     # frontend and API share this one origin
+    volumes:
+      - ./data:/var/data           # the one SQLite file, on the VPS disk (uid 10001)
+      - ./backups:/backups         # backup.sh writes the nightly copy here
+    networks:
+      edge:
+        aliases: [anywhere-backend]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+  frontend:
+    image: ghcr.io/mithosy/awp-frontend:${AWP_IMAGE_TAG:-latest}
+    container_name: anywhere-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      edge:
+        aliases: [anywhere-frontend]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+networks:
+  edge:
+    external: true
