@@ -111,7 +111,7 @@ test("configure → generate → log sets → refresh → history", async ({ pag
 });
 
 test("every screen is behind the sign-in while the gate is on", async ({ page }) => {
-  for (const path of ["/history", "/plan", "/locations", "/sessions/1", "/profile"]) {
+  for (const path of ["/history", "/plan", "/locations", "/sessions/1", "/profile", "/admin"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Sign in to continue." })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);

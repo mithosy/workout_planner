@@ -3264,3 +3264,55 @@ input[type="number"] {
     transition: border-color 0.15s ease;
   }
 }
+
+/* ---- admin: manage users (#72) ---- */
+/* The app is a phone-width column everywhere, so each account is a stacked block, not a row. */
+.users-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.users-table tr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.users-table td {
+  display: block;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font-variant-numeric: normal;
+}
+.users-table td:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+.users-table td:nth-child(2),
+.users-table td:nth-child(3),
+.users-table td:nth-child(4) {
+  grid-column: 2;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.users-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.temp-password {
+  font-size: 1.05rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--fg);
+  user-select: all;
+  word-break: break-all;
+}

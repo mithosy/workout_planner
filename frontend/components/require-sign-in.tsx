@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { AccessGate } from "./access-gate";
 import { useAuth } from "./auth-context";
+import { ChangePasswordForm } from "./change-password-form";
 import { ActivityIcon } from "./icons";
 
 /**
@@ -48,6 +49,25 @@ export function RequireSignIn({ children }: { children: ReactNode }) {
         </p>
         <div className="card">
           <AccessGate status={auth} onChange={setAuth} />
+        </div>
+      </main>
+    );
+  }
+  if (auth.user?.must_change_password) {
+    return (
+      <main className="signin-screen">
+        <span className="brand">
+          <ActivityIcon />
+          Anywhere
+        </span>
+        <span className="overline">Welcome, {auth.user.display_name}</span>
+        <h1>Set a new password.</h1>
+        <p className="subtitle">
+          The password you signed in with is temporary. Choose your own (at least 10 characters)
+          to open the app.
+        </p>
+        <div className="card">
+          <ChangePasswordForm temporary onChanged={setAuth} />
         </div>
       </main>
     );

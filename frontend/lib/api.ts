@@ -199,6 +199,53 @@ export const login = (username: string, password: string) =>
     body: JSON.stringify({ username, password }),
   });
 export const logout = () => request<AuthStatus>("/api/auth/logout", { method: "POST" });
+/** Replaces the caller's password (#72); older cookies die, this browser gets a fresh one. */
+export const changePassword = (current_password: string, new_password: string) =>
+  request<AuthStatus>("/api/auth/change-password", {
+    method: "POST",
+    body: JSON.stringify({ current_password, new_password }),
+  });
+
+// ---- the user's profile, server-side since #72 (PR 2) ----
+export type ProfileGoal = "fitness" | "strength" | "cardio";
+export type ServerProfile = {
+  display_name: string;
+  goal: ProfileGoal;
+  level: UserLevel;
+  ai: boolean;
+  /** A 128 px square JPEG as a data URL, or null for an initials avatar. */
+  photo: string | null;
+  /** False until the user saved once; the browser copy from before #72 is imported then. */
+  saved: boolean;
+};
+export type ServerProfileInput = Omit<ServerProfile, "saved">;
+export const getProfile = () => request<ServerProfile>("/api/profile");
+export const putProfile = (body: ServerProfileInput) =>
+  request<ServerProfile>("/api/profile", { method: "PUT", body: JSON.stringify(body) });
+
+// ---- user management, admin role only (#72, PR 2); everyone else gets 404 ----
+export type AdminUser = {
+  id: number;
+  username: string;
+  display_name: string;
+  role: "admin" | "member";
+  is_active: boolean;
+  must_change_password: boolean;
+  created_at: string;
+  last_login_at: string | null;
+};
+export const listUsers = () => request<AdminUser[]>("/api/admin/users");
+export const createUser = (body: { username: string; display_name?: string; role?: "admin" | "member" }) =>
+  request<{ user: AdminUser; temporary_password: string }>("/api/admin/users", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+export const updateUser = (id: number, body: { is_active?: boolean; role?: "admin" | "member" }) =>
+  request<AdminUser>(`/api/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+export const resetUserPassword = (id: number) =>
+  request<{ user: AdminUser; temporary_password: string }>(`/api/admin/users/${id}/reset-password`, {
+    method: "POST",
+  });
 export const listLocations = () => request<Location[]>("/api/locations");
 export const createLocation = (body: LocationInput) =>
   request<Location>("/api/locations", { method: "POST", body: JSON.stringify(body) });

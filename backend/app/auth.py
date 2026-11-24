@@ -88,6 +88,9 @@ def current_user(
 def require_user(user: User | None = Depends(current_user)) -> User:
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in required")
+    if user.must_change_password:
+        # a temporary password (admin-created or reset) opens nothing but the change form
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Change your temporary password first")
     return user
 
 
@@ -101,6 +104,11 @@ def require_admin(user: User = Depends(require_user)) -> User:
 class LoginIn(BaseModel):
     username: str = Field(min_length=1, max_length=accounts.USERNAME_MAX)
     password: str = Field(min_length=1, max_length=accounts.PASSWORD_MAX)
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=accounts.PASSWORD_MAX)
+    new_password: str = Field(min_length=1, max_length=accounts.PASSWORD_MAX)
 
 
 class UserOut(BaseModel):
@@ -183,6 +191,33 @@ def login(
         _FAILS[ip].append(now)
         raise HTTPException(status.HTTP_403_FORBIDDEN, "This account has been deactivated")
     accounts.record_login(db, user)
+    db.commit()
+    set_session_cookie(response, settings, db, user)
+    return _status(db, user)
+
+
+@router.post("/change-password", response_model=AuthStatus)
+def change_password(
+    body: ChangePasswordIn,
+    response: Response,
+    db: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    user: User | None = Depends(current_user),
+) -> AuthStatus:
+    """Replace the caller's password (also the way out of a temporary one). Every other cookie
+    dies; this browser gets a fresh one so the user stays signed in."""
+    if user is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in required")
+    if not accounts.verify_password(user.password_hash, body.current_password):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Current password is wrong")
+    if body.new_password == body.current_password:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Choose a password you have not used just now"
+        )
+    try:
+        accounts.set_password(db, user, body.new_password)
+    except accounts.AccountError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
     db.commit()
     set_session_cookie(response, settings, db, user)
     return _status(db, user)

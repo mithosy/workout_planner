@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { getAuthStatus, type AuthStatus } from "@/lib/api";
+import { syncProfile } from "@/lib/profile";
 
 /**
  * One sign-in state for the whole app. The header owns the control; pages read `auth` and
@@ -36,6 +37,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, []);
+
+  // #72: the profile lives on the server now; load it for the signed-in user (a temporary
+  // password opens nothing yet), and drop it on sign-out
+  const ready = auth?.authenticated && auth.user && !auth.user.must_change_password;
+  const userId = ready ? auth.user!.id : null;
+  useEffect(() => {
+    syncProfile(userId).catch(() => {
+      /* the defaults stay; the profile page shows its own error on save */
+    });
+  }, [userId]);
 
   return <AuthContext.Provider value={{ auth, setAuth, error }}>{children}</AuthContext.Provider>;
 }
