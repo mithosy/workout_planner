@@ -25,10 +25,29 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator  # noqa: E402
 from app.catalog.schema import Equipment  # noqa: E402
 
 MANIFEST_VERSION = 1
-HARNESS_VERSION = 1
+HARNESS_VERSION = 2  # v2 (#77): per-provider records (`providers`) next to the v1 detector keys
 Split = Literal["tune", "eval"]
 STATUS_LIVE = "live"
 STATUS_REPLAY = "replay-synthetic"
+PRICING_FILE = HARNESS_DIR / "pricing.json"
+MODES = ("roboflow", "vision", "both")
+
+
+def load_pricing(path: Path = PRICING_FILE) -> dict[str, dict | None]:
+    """Model id → {input, output} in USD per 1M tokens, or None when the price is not recorded."""
+    return json.loads(path.read_text())["models"]
+
+
+def cost_usd(
+    pricing: dict[str, dict | None], model: str, input_tokens: int | None, output_tokens: int | None
+) -> float | None:
+    """None when the model has no recorded price or the usage was not recorded; never a guess."""
+    price = pricing.get(model)
+    if price is None or input_tokens is None or output_tokens is None:
+        return None
+    return round(
+        input_tokens / 1_000_000 * price["input"] + output_tokens / 1_000_000 * price["output"], 6
+    )
 
 
 class ManifestImage(BaseModel):

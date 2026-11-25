@@ -53,7 +53,9 @@ lists the apps (`edge/landing/index.html`).
    The backend creates that admin on its first start (#72) and ignores the two variables once a
    user exists. Read the password later with `sudo grep ADMIN_PASSWORD /opt/anywhere/.env`; never
    paste it into a chat, issue or commit. Every further account is created on `/admin`. Optional keys (`AWP_AI_API_KEY`, `AWP_ROBOFLOW_API_KEY`) go
-   in the same file; the stack is restarted with `docker compose up -d` to pick them up.
+   in the same file; the stack is restarted with `docker compose up -d` to pick them up. With an
+   AI key present, photo recognition uses that provider's vision model by default (#77);
+   `AWP_RECOGNITION_PROVIDER=roboflow|vision|both` in the same file pins the mode.
 5. **GitHub Actions secrets** (`gh secret set`, values never printed):
    `VPS_HOST` = the IP, `VPS_USER` = `deploy`, and
    `ssh root@HOST cat /root/awp-deploy-key | gh secret set VPS_SSH_KEY`, then

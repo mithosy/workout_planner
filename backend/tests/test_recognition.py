@@ -290,7 +290,8 @@ def test_prepare_image_refuses_bad_input(data: bytes, code: str) -> None:
 
 def test_recognition_info_reports_configuration_and_labels(client: TestClient) -> None:
     body = client.get("/api/equipment/recognition").json()
-    assert body["configured"] is False and body["model_id"] == MODEL
+    assert body["configured"] is False and body["mode"] == "none"
+    assert body["model_id"] == MODEL and body["vision"] is None and body["roboflow"] is None
     assert body["mapping_version"] == 1 and body["confidence_threshold"] == 0.4
     assert "Roboflow" in body["privacy_note"] and "Provisional" in body["threshold_note"]
     labels = {x["label"]: x for x in body["labels"]}
@@ -365,7 +366,7 @@ def test_recognize_with_no_detections_says_so(api: TestClient) -> None:
     _inject(api, _mock_client(_respond(_provider([]))))
     body = _upload(api, _photo()).json()
     assert body["detections"] == [] and body["suggestions"] == []
-    assert any("No machine was recognised" in n for n in body["notes"])
+    assert any("No equipment was recognised" in n for n in body["notes"])
 
 
 @pytest.mark.parametrize(

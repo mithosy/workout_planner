@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "$comment": "Labels for the SYNTHETIC vision replay fixture (replay.vision.json, harness v2: both providers recorded). The photos do not exist; the sha256 values are placeholders that match replay.vision.json so the integrity check passes. Designed cases, in order: the owner's biceps curl machine the detector calls 'lateral raises machine' (vision names it; in mode both the detector label under the vision box is dropped); a plate-loaded chest press both providers agree on, plus a vision false positive (incline press); a pec deck where the two providers disagree about the same box (ambiguity question in mode both); a dumbbell rack with a bench the detector cannot see (plus one vision answer outside the vocabulary and one below the threshold); a treadmill (cardio: vision only); a lying leg curl where the detector's ambiguous label is resolved by the vision model; a Smith machine where the vision model timed out (detector only); and a lateral raise machine on its own (unsupported: nothing may be suggested).",
+  "images": [
+    {
+      "file": "photos/replay-vision/arm_curl_front.jpg",
+      "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "group": "rv-arm-curl",
+      "split": "eval",
+      "equipment": ["arm_curl_machine"],
+      "unsupported_present": [],
+      "notes": "Selectorised biceps curl machine, front view (the owner's 25 Nov 2026 case: the detector said 'lateral raises machine' at 41 %)."
+    },
+    {
+      "file": "photos/replay-vision/chest_press_plate.jpg",
+      "sha256": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "group": "rv-chest-press",
+      "split": "eval",
+      "equipment": ["chest_press_machine"],
+      "unsupported_present": [],
+      "notes": "Plate-loaded flat chest press; the synthetic vision answer adds an incline press (FP)."
+    },
+    {
+      "file": "photos/replay-vision/pec_deck_conflict.jpg",
+      "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+      "group": "rv-pec-deck",
+      "split": "tune",
+      "equipment": ["chest_fly_machine"],
+      "unsupported_present": [],
+      "notes": "Pec deck; the detector says chest press on the same box: a conflict in mode both."
+    },
+    {
+      "file": "photos/replay-vision/dumbbell_rack.jpg",
+      "sha256": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+      "group": "rv-dumbbells",
+      "split": "tune",
+      "equipment": ["dumbbells", "bench"],
+      "unsupported_present": [],
+      "notes": "Free weights: invisible to the detector; the vision answer also names an id outside the vocabulary and a mat below the threshold."
+    },
+    {
+      "file": "photos/replay-vision/treadmill_row.jpg",
+      "sha256": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "group": "rv-treadmills",
+      "split": "eval",
+      "equipment": ["treadmill"],
+      "unsupported_present": [],
+      "notes": "Cardio row; a catalog item since #54, never a detector class."
+    },
+    {
+      "file": "photos/replay-vision/leg_curl_lying.jpg",
+      "sha256": "a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6",
+      "group": "rv-leg-curl",
+      "split": "eval",
+      "equipment": ["leg_curl_machine"],
+      "unsupported_present": [],
+      "notes": "Lying leg curl; the detector's ambiguous 'reg curl machine' is resolved by the vision model in mode both."
+    },
+    {
+      "file": "photos/replay-vision/smith_dark.jpg",
+      "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7",
+      "group": "rv-smith",
+      "split": "tune",
+      "equipment": ["smith_machine"],
+      "unsupported_present": [],
+      "notes": "The synthetic run recorded a vision timeout for this image: not evaluated in mode vision, detector-only in mode both."
+    },
+    {
+      "file": "photos/replay-vision/lateral_raise_only.jpg",
+      "sha256": "a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8",
+      "group": "rv-lateral",
+      "split": "tune",
+      "equipment": [],
+      "unsupported_present": ["lateral raise machine"],
+      "notes": "Unsupported by the catalog: nothing may be suggested in any mode."
+    }
+  ]
+}

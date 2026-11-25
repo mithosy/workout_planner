@@ -19,10 +19,14 @@ const PHOTO = {
   buffer: readFileSync(join(__dirname, "fixtures", "room.jpg")),
 };
 
+// #77: the vision model (the configured AI provider) answers first; the Roboflow detector runs
+// alongside in mode `both`, which is what this mocked response shows
+const ROBOFLOW_MODEL = "gym-equipment-ersfc-ae34r/1";
 const INFO = {
   configured: true,
-  provider: "roboflow",
-  model_id: "gym-equipment-ersfc-ae34r/1",
+  mode: "both",
+  provider: "openai",
+  model_id: "gpt-6-luna",
   model_url: "https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r",
   model_license: "CC BY 4.0",
   mapping_version: 1,
@@ -30,19 +34,57 @@ const INFO = {
   threshold_note: "Provisional",
   max_upload_bytes: 10485760,
   accepted_types: ["image/jpeg", "image/png", "image/webp"],
-  privacy_note: "The photo is sent to Roboflow (hosted inference) to detect gym machines.",
+  privacy_note:
+    "The photo is sent to OpenAI (vision model gpt-6-luna) and Roboflow (hosted inference, " +
+    `model ${ROBOFLOW_MODEL}) to recognise gym equipment.`,
   labels: [],
+  vision: {
+    provider: "openai",
+    vendor: "OpenAI",
+    model_id: "gpt-6-luna",
+    prompt_version: "v1",
+    vocabulary_size: 76,
+  },
+  roboflow: {
+    model_id: ROBOFLOW_MODEL,
+    model_url: "https://universe.roboflow.com/trainers-workspace/gym-equipment-ersfc-ae34r",
+    model_license: "CC BY 4.0",
+    mapping_version: 1,
+    classes: 13,
+  },
 };
 
 const box = (x: number) => ({ x, y: 300, width: 260, height: 420 });
 const RESULT = {
-  provider: { name: "roboflow", model_id: INFO.model_id, inference_id: "inf-e2e", latency_ms: 120 },
+  provider: { name: "openai", model_id: "gpt-6-luna", inference_id: "resp-e2e", latency_ms: 2100 },
+  providers: [
+    {
+      name: "openai",
+      model_id: "gpt-6-luna",
+      latency_ms: 2100,
+      inference_id: "resp-e2e",
+      input_tokens: 2400,
+      output_tokens: 90,
+      failed: null,
+    },
+    {
+      name: "roboflow",
+      model_id: ROBOFLOW_MODEL,
+      latency_ms: 120,
+      inference_id: "inf-e2e",
+      input_tokens: null,
+      output_tokens: null,
+      failed: null,
+    },
+  ],
+  mode: "both",
   mapping_version: 1,
   confidence_threshold: 0.4,
   image: { width: 1024, height: 768 },
   detections: [
-    { id: 1, label: "Lat Pull Down", confidence: 0.93, box: box(200), kind: "equipment" },
-    { id: 2, label: "smith machine", confidence: 0.81, box: box(520), kind: "equipment" },
+    { id: 1, label: "Lat pulldown machine", confidence: 0.93, box: box(200), kind: "equipment" },
+    // named by the vision model without a place: no box is drawn for it
+    { id: 2, label: "Smith machine", confidence: 0.81, box: null, kind: "equipment" },
     { id: 3, label: "reg curl machine", confidence: 0.7, box: box(820), kind: "ambiguous" },
     { id: 4, label: "Lat Pull Down", confidence: 0.55, box: box(260), kind: "equipment" },
     { id: 5, label: "lateral raises machine", confidence: 0.5, box: box(900), kind: "unsupported" },
@@ -52,15 +94,17 @@ const RESULT = {
       equipment: "lat_pulldown_machine",
       confidence: 0.93,
       detection_ids: [1, 4],
-      labels: ["Lat Pull Down"],
+      labels: ["Lat pulldown machine", "Lat Pull Down"],
       note: null,
+      source: "both",
     },
     {
       equipment: "smith_machine",
       confidence: 0.81,
       detection_ids: [2],
-      labels: ["smith machine"],
-      note: null,
+      labels: ["Smith machine"],
+      note: "bar on vertical rails",
+      source: "vision",
     },
   ],
   ambiguous: [
@@ -83,6 +127,7 @@ const RESULT = {
   ],
   unknown: [],
   below_threshold: 1,
+  dropped_unknown_ids: 0,
   notes: ["Suggestions only: nothing is added until you confirm."],
 };
 
@@ -119,12 +164,12 @@ test("photo → mocked recognition → correction → saved location → compati
   await expect(sheet.getByRole("button", { name: "Remove Dumbbells" })).toBeVisible();
 
   await sheet.getByRole("button", { name: "Identify equipment from photo" }).click();
-  await expect(sheet.getByText(/sent to Roboflow/)).toBeVisible();
+  await expect(sheet.getByText(/sent to OpenAI \(vision model gpt-6-luna\) and Roboflow/)).toBeVisible();
   await sheet.getByLabel("Equipment photo").setInputFiles(PHOTO);
 
   // the photo, its boxes and the editable suggestions
   await expect(sheet.getByRole("img", { name: "Your equipment photo" })).toBeVisible();
-  await expect(sheet.locator(".photo-boxes rect")).toHaveCount(5);
+  await expect(sheet.locator(".photo-boxes rect")).toHaveCount(4); // the Smith machine was named without a box
   const lat = sheet.getByRole("checkbox", { name: /^Lat pulldown machine/ });
   const smith = sheet.getByRole("checkbox", { name: /^Smith machine/ });
   await expect(lat).toBeChecked();

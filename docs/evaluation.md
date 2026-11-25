@@ -307,5 +307,6 @@ reported in the files but do not apply to a one-block plan):
 - Single machine for timing; the hybrid arm's latency is the provider's, not measured here.
 - No human rating of plan quality on the expanded catalog (rubric §3) and no live AI arm.
 - No scenario reaches the thirteen machine items of #50 (the version-3 set reaches the #53
-  machines and cable stations, not those); the photo-recognition model has its own, separate
-  harness (`evaluation/equipment_recognition/`, live evaluation **not run**).
+  machines and cable stations, not those); the photo recognisers have their own, separate
+  harness (`evaluation/equipment_recognition/`; the detector was run live on one owner photo,
+  the vision arm is **not run** yet, `docs/equipment-recognition.md` §8).

@@ -1,0 +1,9 @@
+{
+  "$comment": "USD per 1,000,000 tokens, used by score.py to turn the vision model's recorded token usage into a cost per photo. Copied from the vendors' public price pages on the date in `checked`; update the numbers and the date when they change. A model that is not listed, or listed as null, is reported as cost n/a, never guessed. The Roboflow detector is billed per image in credits (docs/equipment-recognition.md §5) and has no token price.",
+  "models": {
+    "claude-opus-5-5": {"input": 4.0, "output": 20.0, "checked": "2026-11-03", "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "checked": "2026-11-03", "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "claude-haiku-5-5": {"input": 0.1, "output": 0.5, "checked": "2026-11-03", "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "gpt-6-luna": {"input": 0.1, "output": 0.5, "checked": "2026-11-25", "source": "https://developers.openai.com/api/docs/pricing (as mirrored by price aggregators on 2026-11-25; the page itself was not fetched — confirm before quoting)"}
+  }
+}
