@@ -126,6 +126,30 @@ export function gearWords(equipment: Equipment[]): string {
   return gear.length ? gear.map((e) => EQUIPMENT_LABEL[e]).join(" · ") : "Bodyweight only";
 }
 
+/**
+ * The one-line version for a small card (issue #79): the first two items in words and how many
+ * more there are, so "Chest press machine · Weight plate" + 2, or "Bodyweight only" + 0.
+ */
+export function gearSummary(equipment: Equipment[]): { shown: string; more: number } {
+  const gear = equipment.filter((e) => e !== "bodyweight");
+  if (!gear.length) return { shown: "Bodyweight only", more: 0 };
+  return {
+    shown: gear
+      .slice(0, 2)
+      .map((e) => EQUIPMENT_LABEL[e])
+      .join(" · "),
+    more: Math.max(0, gear.length - 2),
+  };
+}
+
+/** "Bodyweight plus dumbbells, a bench and a mat." — the full kit in a sentence. */
+export function gearSentence(equipment: Equipment[]): string {
+  const gear = equipment.filter((e) => e !== "bodyweight").map((e) => EQUIPMENT_LABEL[e].toLowerCase());
+  if (!gear.length) return "Bodyweight only.";
+  const list = gear.length === 1 ? gear[0] : `${gear.slice(0, -1).join(", ")} and ${gear[gear.length - 1]}`;
+  return `Bodyweight plus ${list}.`;
+}
+
 /** The single missing item that would unlock the most exercises, with the count it reaches. */
 export function bestAddition(
   catalog: CatalogExercise[],

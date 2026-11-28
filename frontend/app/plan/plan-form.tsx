@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { canRead, useAuth } from "@/components/auth-context";
 import { ExcludeSheet } from "@/components/exclude-sheet";
-import { CloseIcon } from "@/components/icons";
+import { CheckIcon, CloseIcon } from "@/components/icons";
 import { LocationCover } from "@/components/location-cover";
 import {
   ApiError,
@@ -21,7 +21,7 @@ import {
   type RestrictionTag,
   type UserLevel,
 } from "@/lib/api";
-import { feasibleWith } from "@/lib/equipment";
+import { feasibleWith, gearSentence, gearSummary } from "@/lib/equipment";
 import { readPlanPrefs as readPrefs, writePlanPrefs as writePrefs } from "@/lib/plan-prefs";
 import { useProfile } from "@/lib/profile";
 import { PlanView } from "./plan-view";
@@ -172,28 +172,45 @@ export function PlanForm() {
         ) : (
           <fieldset className="equipment location-cards">
             <legend>Where are you?</legend>
-            {locations.map((l) => (
-              <label
-                key={l.id}
-                className={`loc-card ${locationId === l.id ? "chip-on" : ""}`}
-                htmlFor={`loc-${l.id}`}
-              >
-                <input
-                  id={`loc-${l.id}`}
-                  type="radio"
-                  name="location"
-                  checked={locationId === l.id}
-                  onChange={() => setLocationId(l.id)}
-                />
-                <LocationCover location={l} size={48} />
-                <span>
-                  <strong>{l.name}</strong>
-                  <span className="muted">
-                    bodyweight{l.equipment.length ? `, ${l.equipment.join(", ")}` : ""}
+            {locations.map((l) => {
+              const on = locationId === l.id;
+              const gear = gearSummary(l.equipment);
+              return (
+                <label key={l.id} className={`loc-card ${on ? "chip-on" : ""}`} htmlFor={`loc-${l.id}`}>
+                  <input
+                    id={`loc-${l.id}`}
+                    className="sr-only"
+                    type="radio"
+                    name="location"
+                    checked={on}
+                    onChange={() => setLocationId(l.id)}
+                  />
+                  <LocationCover location={l} size={48} />
+                  <span className="loc-card-text">
+                    <strong>{l.name}</strong>
+                    <span className="loc-card-gear">
+                      <span className="muted">{gear.shown}</span>
+                      {gear.more > 0 && (
+                        <span className="loc-card-more">
+                          +{gear.more}
+                          <span className="sr-only"> more</span>
+                        </span>
+                      )}
+                    </span>
                   </span>
-                </span>
-              </label>
-            ))}
+                  {on && (
+                    <span className="loc-card-check" aria-hidden="true">
+                      <CheckIcon />
+                    </span>
+                  )}
+                </label>
+              );
+            })}
+            {location && (
+              <p className="muted loc-card-kit">
+                {location.name}: {gearSentence(location.equipment)}
+              </p>
+            )}
           </fieldset>
         )}
 
