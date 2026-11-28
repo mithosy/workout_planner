@@ -11,7 +11,7 @@ type Props = {
 };
 
 /**
- * The location's cover photo as a square (issue #62), or its initial on soft green when it has
+ * The location's cover photo as a square (issue #62), or its initial on the soft tint when it has
  * none or the image cannot be loaded (signed out behind the gate, for instance). Purely
  * decorative next to the location's name, so the placeholder is hidden from assistive tech.
  */
