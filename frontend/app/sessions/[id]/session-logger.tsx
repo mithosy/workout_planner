@@ -7,11 +7,13 @@ import { canRead, useAuth } from "@/components/auth-context";
 import { BackLink } from "@/components/back-link";
 import { ExerciseFigure } from "@/components/exercise-figure";
 import {
+  ChartIcon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
   SkipBackIcon,
   SkipForwardIcon,
 } from "@/components/icons";
@@ -74,6 +76,20 @@ const timeText = (l: SetLog) =>
   l.active_seconds === null
     ? "timing not recorded"
     : `${clock(l.active_seconds * 1000)} active · ${clock((l.rest_seconds ?? 0) * 1000)} rest`;
+/** "Today at 10:17 PM", "Yesterday at 7:02 AM", else "Fri 28 Nov at 10:17 PM" (issue #81). */
+const whenText = (iso: string) => {
+  const d = new Date(iso);
+  const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const midnight = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const days = Math.round((midnight(new Date()) - midnight(d)) / 86_400_000);
+  const day =
+    days === 0
+      ? "Today"
+      : days === 1
+        ? "Yesterday"
+        : d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  return `${day} at ${time}`;
+};
 /** "Last time 10 kg × 10/10/10 reps, effort 6/10 · one step up" → its two halves. */
 const splitBasis = (basis: string): [string, string | null] => {
   const i = basis.lastIndexOf(" · ");
@@ -164,6 +180,9 @@ export function SessionLogger({ id }: { id: number }) {
   const editable = session?.status === "started";
   const logged = session?.exercises.reduce((n, ex) => n + ex.set_logs.length, 0) ?? 0;
   const done = session?.exercises.filter((ex) => ex.completed_at !== null).length ?? 0;
+  /** Sum of the timed sets' active seconds, or null when no set was timed (closing block). */
+  const timedSets = session?.exercises.flatMap((ex) => ex.set_logs.filter((l) => l.active_seconds !== null)) ?? [];
+  const activeSeconds = timedSets.length ? timedSets.reduce((n, l) => n + (l.active_seconds ?? 0), 0) : null;
   const current = session?.exercises.find((ex) => view.kind !== "overview" && ex.id === view.id) ?? null;
   const mains = session?.exercises.filter((ex) => !isWarmUp(ex)) ?? [];
   /** "Warm-up" or "Exercise 2 of 4", counting main exercises only. */
@@ -361,10 +380,41 @@ export function SessionLogger({ id }: { id: number }) {
               </div>
             ))}
           </section>
-          <p className="muted">
-            Completed {session.completed_at && new Date(session.completed_at).toLocaleString()}.{" "}
-            <Link href="/history">See progress</Link> · <Link href="/plan">Plan the next one</Link>
-          </p>
+          <section className="session-done" aria-labelledby="session-done-title">
+            <div className="session-done-head">
+              <span className="overline">Workout complete</span>
+              <h3 id="session-done-title" className="session-done-title">
+                That&rsquo;s a wrap.
+              </h3>
+              <p>
+                {session.completed_at ? whenText(session.completed_at) : "Just now"} · {session.location_name}
+              </p>
+            </div>
+            <dl className="session-done-stats">
+              <div>
+                <dt>Exercises</dt>
+                <dd>{done === session.exercises.length ? done : `${done} of ${session.exercises.length}`}</dd>
+              </div>
+              <div>
+                <dt>Sets logged</dt>
+                <dd>{logged}</dd>
+              </div>
+              <div>
+                <dt>Active time</dt>
+                <dd>{activeSeconds === null ? "—" : clock(activeSeconds * 1000)}</dd>
+              </div>
+            </dl>
+            <div className="session-done-actions">
+              <Link href="/plan" className="btn session-done-primary">
+                <PlusIcon />
+                Plan the next one
+              </Link>
+              <Link href="/history" className="btn session-done-quiet">
+                <ChartIcon />
+                See progress
+              </Link>
+            </div>
+          </section>
         </>
       )}
     </>

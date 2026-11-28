@@ -1630,6 +1630,88 @@ input[type="number"] {
 .session-actions .btn-primary {
   margin: 0;
 }
+/* Completed session: the closing block under "What you logged" (issue #81). */
+.session-done {
+  margin-top: 16px;
+  padding: 20px 20px 18px;
+  border-radius: 16px;
+  background: var(--deep);
+  color: var(--deep-fg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.session-done-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.session-done .overline {
+  margin: 0;
+  color: var(--deep-muted);
+}
+.session-done-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.session-done-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--deep-muted);
+}
+.session-done-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.session-done-stats dt {
+  font-size: 0.75rem;
+  color: var(--deep-muted);
+}
+.session-done-stats dd {
+  margin: 2px 0 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.session-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.session-done-actions .btn {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.session-done-actions .btn svg {
+  width: 18px;
+  height: 18px;
+}
+.session-done-primary {
+  background: var(--deep-fg);
+  border-color: var(--deep-fg);
+  color: var(--deep);
+}
+.session-done-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.session-done-quiet {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--deep-fg) 35%, transparent);
+  color: var(--deep-fg);
+}
+.session-done-quiet:hover {
+  background: color-mix(in srgb, var(--deep-fg) 10%, transparent);
+}
 .done-block {
   padding: 10px 0;
   border-top: 1px solid var(--border);
