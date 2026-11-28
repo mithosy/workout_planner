@@ -270,7 +270,10 @@ Individual arms: `--mode rules`, `--mode hybrid` (mock), `--mode hybrid --live` 
 needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--review-sheet` then
 `--score`. Metrics, the finding that led to a planner fix, and limitations are in
 [evaluation/comparison.md](evaluation/comparison.md). The live-model arm and the human scores
-are **not evaluated** yet and are reported as such.
+are **not evaluated** yet and are reported as such. The audit of what personalisation the planner
+and the AI prompt actually use, and the two bounded experiments prepared for them (detector vs
+vision model on labelled photos; rules vs AI with and without history, `evaluation/history_experiment.py`),
+are in [docs/evaluation-audit.md](docs/evaluation-audit.md).
 
 ## Data, models and external services
 

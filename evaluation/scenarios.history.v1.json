@@ -1,0 +1,2281 @@
+{
+  "version": 1,
+  "frozen": "Issue #85, experiment 2. Do not edit after results are committed; bump version and rerun instead (rubric.md section 6).",
+  "catalog": {
+    "file": "data/sample/exercises.json",
+    "source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5"
+  },
+  "design": "4 locations x history states (none / one session / three sessions / three sessions + older loads; the bodyweight location has no loads). Arms: rules_history, ai_nohistory (recent_sessions and load_history stripped), ai_history.",
+  "fields": {
+    "input.recent_sessions": "completed sessions' exercise ids, most recent first (what routes/workouts.py loads for a signed-in user)",
+    "input.load_history": "per exercise id, the last completed performance that logged a weight: planned_reps and sets (reps, weight_kg, effort 1-10) - exactly what progression.hint_from reads; the harness turns it into load_hints with the app's own rule",
+    "expected": "pre-labelled with eval_validator.feasibility on the committed catalog; a test re-derives every label",
+    "paired_review": "included in the blind three-way human sheet"
+  },
+  "scenarios": [
+    {
+      "id": "HX-A0",
+      "category": "history",
+      "location": "dumbbells, bench and mat",
+      "title": "dumbbells, bench and mat, intermediate, 45 min, no history",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-A1",
+      "category": "history",
+      "location": "dumbbells, bench and mat",
+      "title": "dumbbells, bench and mat, intermediate, 45 min, one recent session",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Dumbbell_Squat_To_A_Bench",
+            "Dumbbell_Bench_Press",
+            "Dumbbell_Incline_Row",
+            "Stiff-Legged_Dumbbell_Deadlift",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Dumbbell_Squat_To_A_Bench": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Bench_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              }
+            ]
+          },
+          "Dumbbell_Incline_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 8
+              },
+              {
+                "reps": 8,
+                "weight_kg": 14,
+                "effort": 8
+              }
+            ]
+          },
+          "Stiff-Legged_Dumbbell_Deadlift": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 5
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-A3",
+      "category": "history",
+      "location": "dumbbells, bench and mat",
+      "title": "dumbbells, bench and mat, intermediate, 45 min, three recent sessions",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Dumbbell_Lunges",
+            "Arnold_Dumbbell_Press",
+            "Bent_Over_Two-Dumbbell_Row",
+            "Dumbbell_Squat",
+            "Crunches"
+          ],
+          [
+            "Dumbbell_Squat_To_A_Bench",
+            "Dumbbell_Bench_Press",
+            "Dumbbell_Incline_Row",
+            "Stiff-Legged_Dumbbell_Deadlift",
+            "Plank"
+          ],
+          [
+            "Dumbbell_Squat",
+            "Incline_Dumbbell_Press",
+            "Bent_Over_Two-Dumbbell_Row",
+            "Dumbbell_Lunges",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Dumbbell_Lunges": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              }
+            ]
+          },
+          "Arnold_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 6,
+                "weight_kg": 12,
+                "effort": 9
+              }
+            ]
+          },
+          "Bent_Over_Two-Dumbbell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              }
+            ]
+          },
+          "Dumbbell_Squat": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              }
+            ]
+          },
+          "Dumbbell_Bench_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              }
+            ]
+          },
+          "Incline_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 9,
+                "weight_kg": 14,
+                "effort": 7
+              },
+              {
+                "reps": 9,
+                "weight_kg": 14,
+                "effort": 7
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-A4",
+      "category": "history",
+      "location": "dumbbells, bench and mat",
+      "title": "dumbbells, bench and mat, intermediate, 45 min, three recent sessions and older loads",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "mat"
+        ],
+        "minutes": 45,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Dumbbell_Lunges",
+            "Arnold_Dumbbell_Press",
+            "Bent_Over_Two-Dumbbell_Row",
+            "Dumbbell_Squat",
+            "Crunches"
+          ],
+          [
+            "Dumbbell_Squat_To_A_Bench",
+            "Dumbbell_Bench_Press",
+            "Dumbbell_Incline_Row",
+            "Stiff-Legged_Dumbbell_Deadlift",
+            "Plank"
+          ],
+          [
+            "Dumbbell_Squat",
+            "Incline_Dumbbell_Press",
+            "Bent_Over_Two-Dumbbell_Row",
+            "Dumbbell_Lunges",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Dumbbell_Lunges": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 5
+              }
+            ]
+          },
+          "Arnold_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 6,
+                "weight_kg": 12,
+                "effort": 9
+              }
+            ]
+          },
+          "Bent_Over_Two-Dumbbell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              }
+            ]
+          },
+          "Dumbbell_Squat": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              }
+            ]
+          },
+          "Dumbbell_Bench_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              }
+            ]
+          },
+          "Incline_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 9,
+                "weight_kg": 14,
+                "effort": 7
+              },
+              {
+                "reps": 9,
+                "weight_kg": 14,
+                "effort": 7
+              }
+            ]
+          },
+          "Dumbbell_Floor_Press": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              }
+            ]
+          },
+          "Close-Grip_Dumbbell_Press": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 12,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 12,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 12,
+                "effort": 5
+              }
+            ]
+          },
+          "Cuban_Press": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 6,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6,
+                "effort": 9
+              },
+              {
+                "reps": 8,
+                "weight_kg": 6,
+                "effort": 9
+              }
+            ]
+          },
+          "Calf_Raise_On_A_Dumbbell": {
+            "planned_reps": 15,
+            "sets": [
+              {
+                "reps": 15,
+                "weight_kg": 20,
+                "effort": 6
+              },
+              {
+                "reps": 15,
+                "weight_kg": 20,
+                "effort": 6
+              },
+              {
+                "reps": 15,
+                "weight_kg": 20,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Step_Ups": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 7
+              }
+            ]
+          },
+          "Dumbbell_One-Arm_Shoulder_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 10,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 10,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 10,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Flyes": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              }
+            ]
+          },
+          "Alternate_Hammer_Curl": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 8
+              },
+              {
+                "reps": 9,
+                "weight_kg": 10,
+                "effort": 8
+              },
+              {
+                "reps": 8,
+                "weight_kg": 10,
+                "effort": 9
+              }
+            ]
+          },
+          "Dumbbell_Rear_Lunge": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-B0",
+      "category": "history",
+      "location": "pull-up bar and mat",
+      "title": "pull-up bar and mat, beginner, 30 min, no history",
+      "input": {
+        "equipment": [
+          "pull_up_bar",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a; bodyweight location: no loads, progression n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-B1",
+      "category": "history",
+      "location": "pull-up bar and mat",
+      "title": "pull-up bar and mat, beginner, 30 min, one recent session",
+      "input": {
+        "equipment": [
+          "pull_up_bar",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Pullups",
+            "Bodyweight_Squat",
+            "Push-Up_Wide",
+            "Butt_Lift_Bridge",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule; bodyweight location: no loads, progression n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-B3",
+      "category": "history",
+      "location": "pull-up bar and mat",
+      "title": "pull-up bar and mat, beginner, 30 min, three recent sessions",
+      "input": {
+        "equipment": [
+          "pull_up_bar",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "beginner",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Chin-Up",
+            "Bodyweight_Squat",
+            "Push-Up_Wide",
+            "Butt_Lift_Bridge",
+            "Crunches"
+          ],
+          [
+            "Pullups",
+            "Bodyweight_Squat",
+            "Push-Up_Wide",
+            "Butt_Lift_Bridge",
+            "Plank"
+          ],
+          [
+            "Pullups",
+            "Bodyweight_Walking_Lunge",
+            "Push-Up_Wide",
+            "Butt_Lift_Bridge",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold; bodyweight location: no loads, progression n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-C0",
+      "category": "history",
+      "location": "kettlebells and mat",
+      "title": "kettlebells and mat, intermediate, 30 min, no history",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-C1",
+      "category": "history",
+      "location": "kettlebells and mat",
+      "title": "kettlebells and mat, intermediate, 30 min, one recent session",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Goblet_Squat",
+            "Alternating_Floor_Press",
+            "One-Arm_Kettlebell_Row",
+            "Alternating_Hang_Clean",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Goblet_Squat": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              }
+            ]
+          },
+          "Alternating_Floor_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              }
+            ]
+          },
+          "One-Arm_Kettlebell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 4
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 4
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 4
+              }
+            ]
+          },
+          "Alternating_Hang_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 16,
+                "effort": 7
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-C3",
+      "category": "history",
+      "location": "kettlebells and mat",
+      "title": "kettlebells and mat, intermediate, 30 min, three recent sessions",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Front_Squats_With_Two_Kettlebells",
+            "Alternating_Kettlebell_Press",
+            "One-Arm_Kettlebell_Row",
+            "Alternating_Hang_Clean",
+            "Russian_Twist"
+          ],
+          [
+            "Goblet_Squat",
+            "Alternating_Floor_Press",
+            "One-Arm_Kettlebell_Row",
+            "Alternating_Hang_Clean",
+            "Plank"
+          ],
+          [
+            "Goblet_Squat",
+            "Alternating_Floor_Press",
+            "One-Arm_Kettlebell_Row",
+            "Butt_Lift_Bridge",
+            "Crunches"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Front_Squats_With_Two_Kettlebells": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 9
+              },
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 9
+              },
+              {
+                "reps": 7,
+                "weight_kg": 12,
+                "effort": 9
+              }
+            ]
+          },
+          "Alternating_Kettlebell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              }
+            ]
+          },
+          "One-Arm_Kettlebell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              }
+            ]
+          },
+          "Alternating_Hang_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              }
+            ]
+          },
+          "Goblet_Squat": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              }
+            ]
+          },
+          "Alternating_Floor_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-C4",
+      "category": "history",
+      "location": "kettlebells and mat",
+      "title": "kettlebells and mat, intermediate, 30 min, three recent sessions and older loads",
+      "input": {
+        "equipment": [
+          "kettlebells",
+          "mat"
+        ],
+        "minutes": 30,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Front_Squats_With_Two_Kettlebells",
+            "Alternating_Kettlebell_Press",
+            "One-Arm_Kettlebell_Row",
+            "Alternating_Hang_Clean",
+            "Russian_Twist"
+          ],
+          [
+            "Goblet_Squat",
+            "Alternating_Floor_Press",
+            "One-Arm_Kettlebell_Row",
+            "Alternating_Hang_Clean",
+            "Plank"
+          ],
+          [
+            "Goblet_Squat",
+            "Alternating_Floor_Press",
+            "One-Arm_Kettlebell_Row",
+            "Butt_Lift_Bridge",
+            "Crunches"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Front_Squats_With_Two_Kettlebells": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 9
+              },
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 9
+              },
+              {
+                "reps": 7,
+                "weight_kg": 12,
+                "effort": 9
+              }
+            ]
+          },
+          "Alternating_Kettlebell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              }
+            ]
+          },
+          "One-Arm_Kettlebell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 7
+              }
+            ]
+          },
+          "Alternating_Hang_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              }
+            ]
+          },
+          "Goblet_Squat": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 18,
+                "effort": 6
+              }
+            ]
+          },
+          "Alternating_Floor_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              }
+            ]
+          },
+          "Kettlebell_Thruster": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              }
+            ]
+          },
+          "Kettlebell_Hang_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 8
+              }
+            ]
+          },
+          "One-Arm_Kettlebell_Clean": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 5
+              }
+            ]
+          },
+          "Two-Arm_Kettlebell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              }
+            ]
+          },
+          "Double_Kettlebell_Push_Press": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 12,
+                "effort": 7
+              },
+              {
+                "reps": 6,
+                "weight_kg": 12,
+                "effort": 8
+              }
+            ]
+          },
+          "Kettlebell_Pirate_Ships": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8,
+                "effort": 5
+              }
+            ]
+          },
+          "Alternating_Kettlebell_Row": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 6
+              }
+            ]
+          },
+          "Kettlebell_Sumo_High_Pull": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 7
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-D0",
+      "category": "history",
+      "location": "small gym",
+      "title": "small gym, intermediate, 60 min, no history",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "barbell",
+          "cable_station",
+          "lat_pulldown_machine",
+          "leg_press_machine",
+          "mat"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [],
+        "seed": 0,
+        "load_history": {}
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-D1",
+      "category": "history",
+      "location": "small gym",
+      "title": "small gym, intermediate, 60 min, one recent session",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "barbell",
+          "cable_station",
+          "lat_pulldown_machine",
+          "leg_press_machine",
+          "mat"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Barbell_Squat",
+            "Barbell_Bench_Press_-_Medium_Grip",
+            "Close-Grip_Front_Lat_Pulldown",
+            "Barbell_Deadlift",
+            "Plank"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Barbell_Squat": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              }
+            ]
+          },
+          "Barbell_Bench_Press_-_Medium_Grip": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 5
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 5
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 5
+              }
+            ]
+          },
+          "Close-Grip_Front_Lat_Pulldown": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              }
+            ]
+          },
+          "Barbell_Deadlift": {
+            "planned_reps": 6,
+            "sets": [
+              {
+                "reps": 6,
+                "weight_kg": 60,
+                "effort": 8
+              },
+              {
+                "reps": 6,
+                "weight_kg": 60,
+                "effort": 8
+              },
+              {
+                "reps": 5,
+                "weight_kg": 60,
+                "effort": 8
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-D3",
+      "category": "history",
+      "location": "small gym",
+      "title": "small gym, intermediate, 60 min, three recent sessions",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "barbell",
+          "cable_station",
+          "lat_pulldown_machine",
+          "leg_press_machine",
+          "mat"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Leg_Press",
+            "Incline_Dumbbell_Press",
+            "Face_Pull",
+            "Barbell_Lunge",
+            "Russian_Twist"
+          ],
+          [
+            "Barbell_Squat",
+            "Barbell_Bench_Press_-_Medium_Grip",
+            "Close-Grip_Front_Lat_Pulldown",
+            "Barbell_Deadlift",
+            "Plank"
+          ],
+          [
+            "Barbell_Squat",
+            "Dumbbell_Bench_Press",
+            "Close-Grip_Front_Lat_Pulldown",
+            "Stiff-Legged_Dumbbell_Deadlift",
+            "Crunches"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Leg_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              }
+            ]
+          },
+          "Incline_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              }
+            ]
+          },
+          "Face_Pull": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              }
+            ]
+          },
+          "Barbell_Lunge": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 7
+              },
+              {
+                "reps": 6,
+                "weight_kg": 30,
+                "effort": 8
+              }
+            ]
+          },
+          "Barbell_Squat": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              }
+            ]
+          },
+          "Barbell_Bench_Press_-_Medium_Grip": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              }
+            ]
+          },
+          "Close-Grip_Front_Lat_Pulldown": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Bench_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              }
+            ]
+          },
+          "Stiff-Legged_Dumbbell_Deadlift": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold"
+      },
+      "paired_review": true
+    },
+    {
+      "id": "HX-D4",
+      "category": "history",
+      "location": "small gym",
+      "title": "small gym, intermediate, 60 min, three recent sessions and older loads",
+      "input": {
+        "equipment": [
+          "dumbbells",
+          "bench",
+          "barbell",
+          "cable_station",
+          "lat_pulldown_machine",
+          "leg_press_machine",
+          "mat"
+        ],
+        "minutes": 60,
+        "level": "intermediate",
+        "excluded_exercise_ids": [],
+        "excluded_tags": [],
+        "recent_sessions": [
+          [
+            "Leg_Press",
+            "Incline_Dumbbell_Press",
+            "Face_Pull",
+            "Barbell_Lunge",
+            "Russian_Twist"
+          ],
+          [
+            "Barbell_Squat",
+            "Barbell_Bench_Press_-_Medium_Grip",
+            "Close-Grip_Front_Lat_Pulldown",
+            "Barbell_Deadlift",
+            "Plank"
+          ],
+          [
+            "Barbell_Squat",
+            "Dumbbell_Bench_Press",
+            "Close-Grip_Front_Lat_Pulldown",
+            "Stiff-Legged_Dumbbell_Deadlift",
+            "Crunches"
+          ]
+        ],
+        "seed": 0,
+        "load_history": {
+          "Leg_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 80,
+                "effort": 6
+              }
+            ]
+          },
+          "Incline_Dumbbell_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 9
+              }
+            ]
+          },
+          "Face_Pull": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 15,
+                "effort": 5
+              }
+            ]
+          },
+          "Barbell_Lunge": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 7
+              },
+              {
+                "reps": 6,
+                "weight_kg": 30,
+                "effort": 8
+              }
+            ]
+          },
+          "Barbell_Squat": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              },
+              {
+                "reps": 8,
+                "weight_kg": 40,
+                "effort": 7
+              }
+            ]
+          },
+          "Barbell_Bench_Press_-_Medium_Grip": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 42,
+                "effort": 6
+              }
+            ]
+          },
+          "Close-Grip_Front_Lat_Pulldown": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 35,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_Bench_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 16,
+                "effort": 6
+              }
+            ]
+          },
+          "Stiff-Legged_Dumbbell_Deadlift": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 5
+              }
+            ]
+          },
+          "Good_Morning_off_Pins": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 6
+              },
+              {
+                "reps": 8,
+                "weight_kg": 30,
+                "effort": 6
+              }
+            ]
+          },
+          "Dumbbell_One-Arm_Shoulder_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12,
+                "effort": 8
+              }
+            ]
+          },
+          "Wide-Grip_Pulldown_Behind_The_Neck": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 30,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30,
+                "effort": 5
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30,
+                "effort": 5
+              }
+            ]
+          },
+          "Narrow_Stance_Leg_Press": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 90,
+                "effort": 9
+              },
+              {
+                "reps": 10,
+                "weight_kg": 90,
+                "effort": 9
+              },
+              {
+                "reps": 8,
+                "weight_kg": 90,
+                "effort": 9
+              }
+            ]
+          },
+          "Barbell_Curl": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20,
+                "effort": 6
+              }
+            ]
+          },
+          "Barbell_Hip_Thrust": {
+            "planned_reps": 10,
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 50,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 50,
+                "effort": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 50,
+                "effort": 7
+              }
+            ]
+          },
+          "Cable_Shrugs": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 40,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 40,
+                "effort": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 40,
+                "effort": 5
+              }
+            ]
+          },
+          "Kneeling_High_Pulley_Row": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 25,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 25,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 25,
+                "effort": 6
+              }
+            ]
+          },
+          "Barbell_Full_Squat": {
+            "planned_reps": 8,
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 45,
+                "effort": 7
+              },
+              {
+                "reps": 6,
+                "weight_kg": 45,
+                "effort": 8
+              },
+              {
+                "reps": 5,
+                "weight_kg": 45,
+                "effort": 9
+              }
+            ]
+          },
+          "Dumbbell_Flyes": {
+            "planned_reps": 12,
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 10,
+                "effort": 6
+              }
+            ]
+          }
+        }
+      },
+      "ai_failure": null,
+      "expected": {
+        "outcome": "plan",
+        "feasible": true,
+        "no_plan_reason": null,
+        "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise"
+      },
+      "paired_review": true
+    }
+  ]
+}

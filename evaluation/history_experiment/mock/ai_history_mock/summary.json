@@ -1,0 +1,43 @@
+{
+  "ai": {
+    "ai_used": 15,
+    "fallback_rate": 0.0,
+    "fallback_reasons": {},
+    "fallbacks": 0,
+    "ids_dropped_by_rules": 0,
+    "mean_candidates_sent": 168.8,
+    "violations_after_ai_order": 0
+  },
+  "arm": "ai_history_mock",
+  "defined_outcomes": 15,
+  "expected_outcome_matched": 15,
+  "history": {
+    "mean_overlap_last": 0.0,
+    "mean_overlap_window": 0.0,
+    "mean_repeated_last_patterns": 2.3636,
+    "plans_repeating_a_last_session_exercise": 0,
+    "plans_with_alternatives_outside_last_ge_plan_size": 11,
+    "scenarios_with_history_and_plan": 11
+  },
+  "history_stripped": false,
+  "live": false,
+  "mode": "hybrid",
+  "no_plans": 0,
+  "note": "mock provider: harness check only \u2014 NOT a result",
+  "plans": 15,
+  "plans_with_violations": 0,
+  "progression": {
+    "ai_loads_dropped": 2,
+    "ai_loads_kept": 1,
+    "direction_agree": 0,
+    "direction_disagree": 1,
+    "first_time_notes": 24,
+    "hinted_exercises_in_plans": 1,
+    "loads_shown": 1,
+    "scenarios_with_loads_in_history": 9
+  },
+  "quality_evaluated": false,
+  "scenarios": 15,
+  "unhandled_errors": [],
+  "violations_total": 0
+}

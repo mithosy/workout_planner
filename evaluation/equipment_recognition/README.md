@@ -137,6 +137,33 @@ as a mirror of the detector's record so older readers still work. `report.json` 
 and no timestamps of its own (the run's are copied), so the same raw.json always gives the same
 bytes.
 
+## Experiment 1 (issue #85): detector vs vision model on identical photos, capped
+
+`manifest.experiment1.json` lists the photos for the first bounded comparison (five photos, ten
+provider requests, retries 0). Its entries marked **UNVERIFIED** were prefilled from the app's own
+recognition captions and are not ground truth: label every photo by eye, record each photo's
+source and licence in `notes`, remove the word UNVERIFIED, and add photos until there are five
+distinct files (identical bytes are refused). Then:
+
+```bash
+cd backend
+# 1. plan: request count and cost, nothing sent
+uv run python ../evaluation/equipment_recognition/run_live.py --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --provider both --max-requests 10 --estimate
+# 2. the one paid run (after the owner approved the estimate against their balances)
+uv run python ../evaluation/equipment_recognition/run_live.py --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --provider both --max-requests 10
+# 3. offline scoring, both coverage views, as often as needed
+uv run python ../evaluation/equipment_recognition/score.py --raw ../evaluation/equipment_recognition/runs/<stamp>/raw.json --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --mode all --coverage both
+```
+
+`--max-requests` refuses the run when photos × providers exceeds it; the SDK retry count is
+asserted to be 0 and written to `raw.json` with the cap and the git commit. `score.py --coverage
+shared` scores both recognisers only on the equipment the detector's 13 classes can name, so the
+comparison is on one vocabulary; `full` is what the app can use (76 ids). New per-image metrics:
+**valid exercises lost** (feasible with the labels but not with the confirmed TP), **wrongly
+unlocked** (by FP), and the **correction burden** (unticks + ticks + questions). The protocol and
+the reading rules are in `docs/evaluation-audit.md` §B1; the raw run is git-ignored, the reports
+and `comparison.md` next to it are what gets copied into the repository.
+
 ## What is measured, and how
 
 Scoring is **image-level set matching per equipment class**. The recorded answers go through the

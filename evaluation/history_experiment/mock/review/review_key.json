@@ -1,0 +1,175 @@
+{
+  "arms": [
+    "rules_history",
+    "ai_nohistory_mock",
+    "ai_history_mock"
+  ],
+  "seed": 85,
+  "scenarios": {
+    "HX-A0": {
+      "A": "ai_nohistory_mock",
+      "B": "ai_history_mock",
+      "C": "rules_history",
+      "identical": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "HX-A1": {
+      "A": "ai_history_mock",
+      "B": "rules_history",
+      "C": "ai_nohistory_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-A3": {
+      "A": "ai_history_mock",
+      "B": "ai_nohistory_mock",
+      "C": "rules_history",
+      "identical": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "HX-A4": {
+      "A": "ai_history_mock",
+      "B": "rules_history",
+      "C": "ai_nohistory_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-B0": {
+      "A": "rules_history",
+      "B": "ai_nohistory_mock",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-B1": {
+      "A": "ai_nohistory_mock",
+      "B": "rules_history",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-B3": {
+      "A": "rules_history",
+      "B": "ai_nohistory_mock",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-C0": {
+      "A": "rules_history",
+      "B": "ai_nohistory_mock",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-C1": {
+      "A": "ai_nohistory_mock",
+      "B": "ai_history_mock",
+      "C": "rules_history",
+      "identical": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "HX-C3": {
+      "A": "ai_nohistory_mock",
+      "B": "rules_history",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-C4": {
+      "A": "rules_history",
+      "B": "ai_history_mock",
+      "C": "ai_nohistory_mock",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-D0": {
+      "A": "rules_history",
+      "B": "ai_nohistory_mock",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-D1": {
+      "A": "ai_history_mock",
+      "B": "rules_history",
+      "C": "ai_nohistory_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-D3": {
+      "A": "ai_nohistory_mock",
+      "B": "rules_history",
+      "C": "ai_history_mock",
+      "identical": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    "HX-D4": {
+      "A": "ai_history_mock",
+      "B": "ai_nohistory_mock",
+      "C": "rules_history",
+      "identical": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  }
+}

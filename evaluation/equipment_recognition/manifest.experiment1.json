@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "$comment": "Experiment 1 (issue #85): Roboflow detector vs the GPT vision model on IDENTICAL labelled photos, capped at 5 photos / 10 requests. Files live in the git-ignored photos/owner/ folder (copied from the live gallery on 29 Nov 2026; photos 03 and 04 in the gallery are the same bytes, so only one is listed). LABELS BELOW MARKED 'UNVERIFIED' WERE PREFILLED FROM THE APP'S OWN RECOGNITION CAPTIONS AND ARE NOT GROUND TRUTH: the owner must look at each photo, list every catalog equipment id actually visible, move anything the catalog does not model to unsupported_present, record the photo's source/licence in notes and delete the word UNVERIFIED before run_live.py is started. Two more photos (new files under photos/owner/, one entry each, sha256 null) are needed to reach five.",
+  "images": [
+    {
+      "file": "photos/owner/gym_photo_01.jpg",
+      "sha256": "f911838ae0024ab23568bc0cbd0e8a05f6e40c89f3ff967866232fc77e84ebf6",
+      "group": "owner-gym-biceps-curl",
+      "split": "eval",
+      "equipment": [
+        "arm_curl_machine"
+      ],
+      "unsupported_present": [],
+      "notes": "VERIFIED by the owner (25 Nov 2026 gym test): selectorised Life Fitness biceps curl machine, front-left view; plate-loaded machines in the background. Source: owner's own photo."
+    },
+    {
+      "file": "photos/owner/gym_photo_02.jpg",
+      "sha256": "89e5bcc03f3d6f12c4968c05f10f96a4eb84a87978dae8bad3ed47d7409f312c",
+      "group": "test-location-1-photo-2",
+      "split": "eval",
+      "equipment": [
+        "elliptical",
+        "chest_press_machine",
+        "weight_plate",
+        "treadmill"
+      ],
+      "unsupported_present": [],
+      "notes": "UNVERIFIED: prefilled from the app's recognition caption on 28 Nov 2026 (location 'Test Locaton', 554x554). Owner: confirm every id, add missed items, record the source/licence of this image."
+    },
+    {
+      "file": "photos/owner/gym_photo_03.jpg",
+      "sha256": "ad9614bf3595c94b4938f59ffcec1dfd878ecaa3c90ef68acdd26dea44a6c362",
+      "group": "test-location-2-photo-3",
+      "split": "eval",
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "weight_plate",
+        "cable_station",
+        "smith_machine"
+      ],
+      "unsupported_present": [],
+      "notes": "UNVERIFIED: prefilled from the app's recognition caption on 28 Nov 2026 (location 'Test Location 2', 800x500; the same bytes were also saved as gallery photo 4 with caption dumbbells,bench,cable_station,seated_row_machine - the two captions disagree, which is exactly what the labels must settle). Owner: confirm, record source/licence."
+    }
+  ]
+}

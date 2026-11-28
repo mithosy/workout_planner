@@ -130,3 +130,19 @@ def sha256_bytes(data: bytes) -> str:
 def dump_json(obj: object) -> str:
     """The one JSON encoding every file of this harness uses: sorted keys, indent 2, newline."""
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def git_commit() -> str | None:
+    """The repository's HEAD commit, for run provenance; None when git is unavailable."""
+    import subprocess
+
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            cwd=HARNESS_DIR,
+            check=True,
+        ).stdout.strip()
+    except Exception:  # noqa: BLE001 — provenance only
+        return None

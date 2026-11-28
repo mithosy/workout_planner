@@ -97,6 +97,66 @@ def _error(exc: ProviderError) -> dict:
     return {"kind": exc.kind, "status": exc.status, "message": exc.message}
 
 
+CHARS_PER_TOKEN = 4.0
+IMAGE_TOKENS_ASSUMED = (
+    1600  # upper-bound assumption per prepared photo (≤ 1024 px); stated, not measured
+)
+
+
+def _sdk_max_retries(client: object | None) -> int | None:
+    """The retry count the SDK client will apply, or None when it cannot be read (test doubles)."""
+    inner = getattr(client, "_client", None)
+    value = getattr(inner, "max_retries", None)
+    return value if isinstance(value, int) else None
+
+
+def _duplicates(entries: list[tuple[Path, str]]) -> list[str]:
+    seen: dict[str, Path] = {}
+    dupes = []
+    for path, digest in entries:
+        if digest in seen:
+            dupes.append(f"{path.name} = {seen[digest].name} (sha256 {digest[:12]}…)")
+        else:
+            seen[digest] = path
+    return dupes
+
+
+def _estimate(
+    n_photos: int, providers: list[str], vision_model: str | None, prompt_chars: int
+) -> str:
+    pricing = common.load_pricing()
+    lines = [
+        f"planned provider requests: {n_photos * len(providers)} ({n_photos} photo(s) × "
+        f"{len(providers)} provider(s): {', '.join(providers)})",
+        "retries: 0 (asserted at start; a non-zero SDK retry count refuses the run)",
+    ]
+    if "vision" in providers:
+        text_tokens = -(-prompt_chars // int(CHARS_PER_TOKEN))
+        per_photo = text_tokens + IMAGE_TOKENS_ASSUMED
+        lines.append(
+            f"vision input per photo ≈ {text_tokens} prompt tokens (chars/{CHARS_PER_TOKEN:g}) + "
+            f"≤ {IMAGE_TOKENS_ASSUMED} image tokens (assumption) = ≤ {per_photo}; "
+            "output ≤ 400 tokens"
+        )
+        price = pricing.get(vision_model or "")
+        if price:
+            total_in = per_photo * n_photos
+            cost = (total_in * price["input"] + 400 * n_photos * price["output"]) / 1e6
+            lines.append(
+                f"vision cost at the bound for {vision_model}: ≤ {cost:.5f} USD "
+                f"(prices checked {price.get('checked', '?')})"
+            )
+        else:
+            lines.append(f"vision model {vision_model}: no price in pricing.json; cost n/a")
+    if "roboflow" in providers:
+        lines.append(
+            f"detector: {n_photos} hosted inference call(s), billed in Roboflow credits per image "
+            "(no token price; check the Roboflow dashboard for the per-image rate and the balance)"
+        )
+    lines.append("no request is made by --estimate")
+    return "\n".join(lines)
+
+
 def main(
     argv: list[str] | None = None, transport=None, vision_client: VisionClient | None = None
 ) -> int:
@@ -127,6 +187,17 @@ def main(
         ),
     )
     ap.add_argument("--limit", type=int, default=None, help="Only the first N manifest entries.")
+    ap.add_argument(
+        "--max-requests",
+        type=int,
+        default=None,
+        help="Hard cap on provider requests (photos × providers); the run is refused above it.",
+    )
+    ap.add_argument(
+        "--estimate",
+        action="store_true",
+        help="Print the planned request count and a token/cost estimate; exit without calling.",
+    )
     args = ap.parse_args(argv)
 
     settings = get_settings()  # read at call time: tests clear the cache and unset the key
@@ -169,6 +240,33 @@ def main(
     if filled:
         print(f"filled sha256 for {filled} manifest entr{'y' if filled == 1 else 'ies'}")
     label_map = load_label_map()
+    planned_entries = entries[: args.limit]
+    dupes = _duplicates(planned_entries)
+    if dupes:
+        for d in dupes:
+            print(f"  - duplicate photo: {d}")
+        return _not_run(
+            "identical photos would be sent twice; remove the duplicates (nothing was sent)"
+        )
+    providers = [p for p in ("vision", "roboflow") if mode in (p, "both")]
+    planned_requests = len(planned_entries) * len(providers)
+    if args.max_requests is not None and planned_requests > args.max_requests:
+        return _not_run(
+            f"planned {planned_requests} requests ({len(planned_entries)} photo(s) × "
+            f"{len(providers)} provider(s)) exceed --max-requests {args.max_requests}; "
+            "use --limit (nothing was sent)"
+        )
+    if args.estimate:
+        prompt_chars = len(SYSTEM_PROMPT) + len(user_prompt())
+        print(
+            _estimate(
+                len(planned_entries),
+                providers,
+                settings.recognition_vision_model_id if "vision" in providers else None,
+                prompt_chars,
+            )
+        )
+        return 0
     roboflow: RoboflowClient | None = None
     vision: VisionClient | None = None
     if mode in ("roboflow", "both"):
@@ -189,6 +287,9 @@ def main(
                 model=settings.recognition_vision_model_id,
                 timeout_seconds=settings.recognition_vision_timeout_seconds,
             )
+    vision_retries = _sdk_max_retries(vision) if vision is not None else None
+    if vision_retries not in (None, 0):
+        return _not_run(f"the vision SDK client would retry ({vision_retries}); nothing was sent")
     started = datetime.now(UTC)
     out_dir = args.out or RUNS_DIR / started.strftime("%Y-%m-%dT%H-%M-%SZ")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -321,6 +422,20 @@ def main(
         ),
         "mapping_version": label_map.version,
         "requested_provider_confidence": args.confidence,
+        "retries": {
+            "vision_sdk_max_retries": vision_retries if vision is not None else None,
+            "vision_sdk_max_retries_source": (
+                "sdk client attribute"
+                if vision_retries is not None
+                else ("not readable (injected client)" if vision is not None else None)
+            ),
+            "roboflow": 0,
+            "note": (
+                "one request per photo per provider; a timeout or error is recorded, never retried"
+            ),
+        },
+        "caps": {"max_requests": args.max_requests, "planned_requests": planned_requests},
+        "git_commit": common.git_commit() if hasattr(common, "git_commit") else None,
         "settings": {
             "recognition_confidence": settings.recognition_confidence,
             "roboflow_timeout_seconds": settings.roboflow_timeout_seconds,

@@ -81,6 +81,17 @@ def _json_list(items: list[str]) -> str:
     return json.dumps(items)
 
 
+def _usage_of(response: object) -> dict | None:
+    """Input/output token counts as the SDK reports them (None when absent). Evaluation only."""
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return None
+    return {
+        "input_tokens": getattr(usage, "input_tokens", None),
+        "output_tokens": getattr(usage, "output_tokens", None),
+    }
+
+
 class ClaudeProvider:
     """Claude Messages API via the official SDK, structured JSON output, bounded timeout.
 
@@ -100,6 +111,7 @@ class ClaudeProvider:
         import anthropic
 
         self.model = model
+        self.last_usage: dict | None = None  # tokens of the last call, for the evaluation
         self._client = client or anthropic.Anthropic(
             api_key=api_key, timeout=timeout_seconds, max_retries=0
         )
@@ -127,6 +139,7 @@ class ClaudeProvider:
         except anthropic.APIConnectionError as exc:
             log.warning("ai provider connection error")
             raise ProviderError("provider_error", "connection") from exc
+        self.last_usage = _usage_of(response)
         if getattr(response, "stop_reason", None) == "refusal":
             raise ProviderError("refusal")
         text = next((b.text for b in response.content if getattr(b, "type", "") == "text"), "")
@@ -187,6 +200,7 @@ class OpenAIProvider:
         import openai
 
         self.model = model
+        self.last_usage: dict | None = None  # tokens of the last call, for the evaluation
         self._client = client or openai.OpenAI(
             api_key=api_key, timeout=timeout_seconds, max_retries=0
         )
@@ -220,6 +234,7 @@ class OpenAIProvider:
         except openai.APIConnectionError as exc:
             log.warning("ai provider connection error")
             raise ProviderError("provider_error", "connection") from exc
+        self.last_usage = _usage_of(response)
         text = ""
         for item in getattr(response, "output", None) or []:
             if getattr(item, "type", "") != "message":

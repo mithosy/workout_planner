@@ -58,3 +58,45 @@ Overall score per plan = mean of the applicable criteria. Target (proposed): mea
 
 `scenarios.json` and this rubric are frozen once results are committed. Any later change bumps
 `version` in `scenarios.json`, is described in `comparison.md`, and the suite is rerun.
+
+## 6. History experiment (issue #85): three arms, criteria fixed before the live run
+
+Scenarios: `scenarios.history.v1.json` (15: 4 locations × history states none / one session / three sessions / three sessions + older loads, the bodyweight location without the loads state; frozen under the same rule as §5). Arms:
+`rules_history` (the shipped baseline: recent sessions and the load-progression rule),
+`ai_nohistory` (the live model with recent sessions **and** load hints stripped, also from its
+rules fallback) and `ai_history` (hybrid mode as shipped). Mock variants exist for CI only and are
+never scored or reported as results.
+
+### 6.1 Automated metrics (`history_experiment.py`, per arm, denominators always written)
+
+| Metric | Definition | Target |
+|---|---|---|
+| Constraint compliance | independent-validator violations per returned plan; defined outcomes | 0 violations; 15/15 defined |
+| History awareness: last-session overlap | plan exercises that were in the most recent session ÷ plan size, next to the number of feasible alternatives outside that session | lower is better when alternatives ≥ plan size |
+| History awareness: window overlap | plan exercises in any of the last three sessions ÷ plan size | lower is better, same caveat |
+| History awareness: repeated patterns | plan exercises whose pattern was trained in the last session | lower is better when other patterns are feasible |
+| Progression: hinted exercises | plan exercises with a load hint; suggestions shown (kg, change, source) | reported |
+| Progression: AI loads | AI loads kept (inside one step of the rule) ÷ loads proposed; direction agreement with the rule (same sign of change) | kept ÷ proposed reported; disagreements listed, not judged |
+| Latency | per call `ai.latency_ms` (live arms), median / p95 | reported |
+| Fallback rate | `actual_mode = rules_fallback` ÷ 12, with reasons; ids dropped by the rules | reported |
+
+### 6.2 Human rubric (1–5 per plan; blind, three plans per scenario in a seeded random order)
+
+The four criteria of §2 (relevance, variety, practicality, history awareness — `n/a` when the
+scenario has no history) plus:
+
+| Criterion | 1 | 3 | 5 |
+|---|---|---|---|
+| **Progression sensibleness** — the suggested loads (scored only when the plan shows loads; otherwise `n/a`) | a suggestion contradicts the last performance (jumps after a very hard session, drops after an easy one) or is missing where history exists | mostly sensible, one odd step | every shown load follows from the last performance and the step is small |
+
+Overall score per plan = mean of the applicable criteria. Identical plans across arms are marked
+on the sheet and scored once. Single rater; no significance test; n = 15 scenarios.
+
+### 6.3 Procedure
+
+1. `history_experiment.py --estimate` prints the planned call count and token/cost estimate from
+   the real prompts; the owner approves before any live call.
+2. `history_experiment.py --live` runs the two live arms (30 calls, retries 0) and records commit,
+   model, prompt version, settings, raw rationale, dropped ids, loads, latency and failures.
+3. `--review-sheet` writes `history_experiment/review/review_sheet.md` and the key; the rater
+   fills `human_scores.csv` without opening the key; `--score` joins them.

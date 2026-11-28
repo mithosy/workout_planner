@@ -178,6 +178,7 @@ def test_split_filter_and_end_to_end_counts(tmp_path: Path) -> None:
             "feasible_with_labelled": bodyweight_only,
             "feasible_with_confirmed_tp": bodyweight_only,
             "wrongly_unlocked_by_fp": 0,
+            "valid_exercises_lost": 0,
         }
     e2e = rep["end_to_end"]["beginner"]
     assert e2e["sum_wrongly_unlocked_by_fp"] == chest["wrongly_unlocked_by_fp"]
@@ -471,9 +472,9 @@ def test_mode_all_writes_three_reports_and_a_comparison(tmp_path: Path, capsys) 
         rep = json.loads((tmp_path / f"report.{mode}.json").read_text())
         assert rep["mode"] == mode and len(rep["threshold_sweep_tune"]) == 9
     comparison = (tmp_path / "comparison.md").read_text()
-    assert "| roboflow | 8 | 3 | 1 | 5 |" in comparison
-    assert "| vision | 7 | 7 | 1 | 0 |" in comparison
-    assert "| both | 8 | 8 | 1 | 0 |" in comparison
+    assert "| roboflow | full | 8 | 3 | 1 | 5 |" in comparison
+    assert "| vision | full | 7 | 7 | 1 | 0 |" in comparison
+    assert "| both | full | 8 | 8 | 1 | 0 |" in comparison
     assert "SYNTHETIC REPLAY" in capsys.readouterr().out
     # a v1 run (detector only) cannot be scored as vision
     rc = score.main(
@@ -653,3 +654,207 @@ def test_run_live_records_both_providers_in_the_v2_shape(
     assert both["usage"]["cost_usd_per_photo_mean"] == round((2000 * 0.1 + 40 * 0.5) / 1e6, 6)
     vision_only = json.loads((tmp_path / "reports" / "report.vision.json").read_text())
     assert vision_only["images"]["scored"] == 1 and vision_only["micro"]["tp"] == 1
+
+
+# --- issue #85: coverage views, valid exercises lost, correction burden, request caps ------------
+
+
+def test_shared_coverage_scores_both_recognisers_on_the_detector_classes(tmp_path: Path) -> None:
+    full = _score_vision_replay(tmp_path, "vision")
+    shared = _score_vision_replay(tmp_path, "vision", "--coverage", "shared")
+    assert full["coverage"]["view"] == "full" and full["coverage"]["equipment_ids_in_view"] == 76
+    assert shared["coverage"]["view"] == "shared"
+    assert shared["coverage"]["equipment_ids_in_view"] < full["coverage"]["equipment_ids_in_view"]
+    # the vision model's free-weight answers do not count in the shared view, for or against it
+    assert shared["micro"]["tp"] < full["micro"]["tp"]
+    assert shared["micro"]["fp"] <= full["micro"]["fp"]
+    rf_full = _score_vision_replay(tmp_path, "roboflow")
+    rf_shared = _score_vision_replay(tmp_path, "roboflow", "--coverage", "shared")
+    # the detector is no longer blamed for free weights it cannot name
+    assert rf_shared["micro"]["fn"] < rf_full["micro"]["fn"]
+    assert rf_shared["micro"]["tp"] == rf_full["micro"]["tp"]
+
+
+def test_valid_exercises_lost_and_correction_burden(tmp_path: Path) -> None:
+    rf = _score_vision_replay(tmp_path, "roboflow")
+    per = {s["file"].rsplit("/", 1)[1]: s for s in rf["per_image"]}
+    missed = per["arm_curl_front.jpg"]  # labelled arm curl machine, detector says lateral raises
+    for level in ("beginner", "intermediate"):
+        e = missed["end_to_end"][level]
+        assert e["valid_exercises_lost"] == (
+            e["feasible_with_labelled"] - e["feasible_with_confirmed_tp"]
+        )
+        assert e["valid_exercises_lost"] > 0
+    assert missed["correction_burden"] == {"unticks": 0, "ticks": 1, "questions": 0, "total": 1}
+    conflict = per["pec_deck_conflict.jpg"]  # detector: chest press (FP) on a pec deck
+    assert (
+        conflict["correction_burden"]["unticks"] == 1
+        and conflict["correction_burden"]["ticks"] == 1
+    )
+    agg = rf["correction_burden"]
+    assert agg["sum_total"] == sum(s["correction_burden"]["total"] for s in rf["per_image"])
+    assert agg["mean_total_per_image"] == round(agg["sum_total"] / rf["images"]["scored"], 2)
+    assert rf["end_to_end"]["beginner"]["sum_valid_exercises_lost"] == sum(
+        s["end_to_end"]["beginner"]["valid_exercises_lost"] for s in rf["per_image"]
+    )
+    both = _score_vision_replay(tmp_path, "both")
+    questions = both["per_image"][[s["file"] for s in both["per_image"]].index(conflict["file"])]
+    assert questions["correction_burden"]["questions"] == 1  # the conflict became a question
+
+
+def test_coverage_both_writes_one_report_per_view_and_a_comparison(tmp_path: Path, capsys) -> None:
+    score = _module("score")
+    out = tmp_path / "all"
+    rc = score.main(
+        [
+            "--replay",
+            str(VISION_REPLAY),
+            "--manifest",
+            str(VISION_MANIFEST),
+            "--mode",
+            "all",
+            "--coverage",
+            "both",
+            "--threshold",
+            "0.4",
+            "--out",
+            str(out),
+        ]
+    )
+    assert rc == 0
+    names = sorted(p.name for p in out.iterdir())
+    assert names == [
+        "comparison.md",
+        "report.both.json",
+        "report.both.shared.json",
+        "report.roboflow.json",
+        "report.roboflow.shared.json",
+        "report.vision.json",
+        "report.vision.shared.json",
+    ]
+    table = (out / "comparison.md").read_text()
+    assert "| roboflow | shared |" in table and "| vision | full |" in table
+    assert "valid exercises lost" in table and "correction burden" in table
+    assert "SYNTHETIC REPLAY" in table
+
+
+def _five_photo_manifest(tmp_path: Path, duplicate: bool = False) -> Path:
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    images = []
+    for i in range(5):
+        colour = (40 * i, 90, 120) if not (duplicate and i == 4) else (0, 90, 120)
+        (photos / f"p{i}.jpg").write_bytes(_jpeg(640, 480, colour))
+        images.append(
+            {
+                "file": f"photos/p{i}.jpg",
+                "sha256": None,
+                "group": f"g{i}",
+                "split": "eval",
+                "equipment": ["leg_press_machine"],
+            }
+        )
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"version": 1, "images": images}))
+    return manifest
+
+
+def test_run_live_refuses_above_the_request_cap(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys
+) -> None:
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    get_settings.cache_clear()
+    manifest = _five_photo_manifest(tmp_path)
+    run_live = _module("run_live")
+    rc = run_live.main(
+        ["--manifest", str(manifest), "--out", str(tmp_path / "run"), "--max-requests", "4"],
+        transport=_refusing_transport(),
+    )
+    out = capsys.readouterr().out
+    assert rc == 2 and "exceed --max-requests 4" in out and "planned 5 requests" in out
+    assert not (tmp_path / "run").exists()
+
+
+def test_run_live_refuses_duplicate_photos(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys
+) -> None:
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    get_settings.cache_clear()
+    manifest = _five_photo_manifest(tmp_path, duplicate=True)
+    run_live = _module("run_live")
+    rc = run_live.main(
+        ["--manifest", str(manifest), "--out", str(tmp_path / "run")],
+        transport=_refusing_transport(),
+    )
+    out = capsys.readouterr().out
+    assert rc == 2 and "duplicate photo" in out and "identical photos" in out
+
+
+def test_run_live_estimate_sends_nothing_and_counts_requests(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys
+) -> None:
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    monkeypatch.setenv("AWP_AI_PROVIDER", "openai")
+    monkeypatch.setenv("AWP_AI_API_KEY", TEST_KEY)
+    monkeypatch.setenv("AWP_AI_MODEL", "gpt-6-luna")
+    get_settings.cache_clear()
+    manifest = _five_photo_manifest(tmp_path)
+    run_live = _module("run_live")
+
+    class RefusingVision:
+        name, model = "openai", "gpt-6-luna"
+
+        def describe(self, *a, **k):
+            raise AssertionError("no vision call may be made by --estimate")
+
+    rc = run_live.main(
+        [
+            "--manifest",
+            str(manifest),
+            "--out",
+            str(tmp_path / "run"),
+            "--provider",
+            "both",
+            "--estimate",
+            "--max-requests",
+            "10",
+        ],
+        transport=_refusing_transport(),
+        vision_client=RefusingVision(),
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "planned provider requests: 10 (5 photo(s) × 2 provider(s)" in out
+    assert "retries: 0" in out and "gpt-6-luna" in out and "no request is made" in out
+    assert TEST_KEY not in out
+    assert not (tmp_path / "run").exists()
+
+
+def test_run_live_records_retries_and_caps(
+    fresh_settings, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("AWP_ROBOFLOW_API_KEY", TEST_KEY)
+    get_settings.cache_clear()
+    manifest = _five_photo_manifest(tmp_path)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "predictions": [],
+                "image": {"width": 640, "height": 480},
+                "time": 0.1,
+                "inference_id": "i",
+            },
+        )
+
+    run_live = _module("run_live")
+    rc = run_live.main(
+        ["--manifest", str(manifest), "--out", str(tmp_path / "run"), "--max-requests", "5"],
+        transport=httpx.MockTransport(handler),
+    )
+    assert rc == 0
+    raw = json.loads((tmp_path / "run" / "raw.json").read_text())
+    assert raw["caps"] == {"max_requests": 5, "planned_requests": 5}
+    assert raw["retries"]["roboflow"] == 0 and raw["retries"]["vision_sdk_max_retries"] is None
+    assert "git_commit" in raw

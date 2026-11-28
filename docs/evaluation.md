@@ -295,6 +295,18 @@ reported in the files but do not apply to a one-block plan):
 - **The hybrid arm** never calls the provider for a cardio session (FIC-01: rules, nothing to
   rank) and adds the same finisher after its own strength ordering.
 
+## History experiment and recognition comparison (issue #85)
+
+`docs/evaluation-audit.md` traces which profile settings and history fields reach the planner and
+the AI prompt, lists the personalisation claims the code does not support, and fixes the protocol
+of two bounded experiments: the detector versus the vision model on five identical labelled photos
+(`equipment_recognition/manifest.experiment1.json`, ten requests, both coverage views), and
+rules-with-history versus AI-without-history versus AI-with-history on the frozen
+`scenarios.history.v1.json` (`history_experiment.py`; 15 scenarios, 30 live calls, criteria in
+`rubric.md` §6). The mock arms under `history_experiment/mock/` are a harness check reproduced by
+`history_experiment.py --check`; results appear only under `history_experiment/live/` and the
+audit note's §C once the owner runs the approved live calls.
+
 ## Limitations
 
 - The version-2 set covers each new item at both levels but only six combinations, and the
