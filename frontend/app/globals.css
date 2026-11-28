@@ -1,18 +1,20 @@
-/* Design tokens follow docs/design/handoff (prototype v4): calm green accents on warm neutral
-   surfaces, light and dark. Every component colour below is one of these tokens. */
+/* Design tokens: the "Cobalt & Slate" palette (issue #83, design canvas "Theme palettes beyond
+   green") — cool grey paper, slate ink, one cobalt accent, navy bands; light and dark. The token
+   names and roles are the ones docs/design/handoff defines; only the values changed. Every
+   component colour below is one of these tokens. */
 :root {
-  --bg: #f5f6f2;
-  --fg: #172d24;
-  --muted: #607167;
+  --bg: #f3f4f7;
+  --fg: #141a26;
+  --muted: #5f6775;
   --card: #ffffff;
-  --border: #dde4dc;
-  --accent: #205b40;
+  --border: #dde1e9;
+  --accent: #2743c7;
   --on-accent: #ffffff;
-  --soft: #e4eddf;
-  --deep: #193a2a;
-  --deep-fg: #edf6eb;
-  --deep-muted: #d0dfd2;
-  --orange: #9a5025;
+  --soft: #e3e8fb;
+  --deep: #1b2440;
+  --deep-fg: #eef1fb;
+  --deep-muted: #c7cfe6;
+  --orange: #a9541c;
   --ok: #1f7a3f;
   --warn: #b35c00;
   --err: #b3261e;
@@ -21,18 +23,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151b18;
-    --fg: #ecf5ee;
-    --muted: #b0c0b5;
-    --card: #202923;
-    --border: #37463c;
-    --accent: #bde9bb;
-    --on-accent: #163723;
-    --soft: #2a3d2f;
-    --deep: #284b35;
-    --deep-fg: #edf6eb;
-    --deep-muted: #d0dfd2;
-    --orange: #f4bf8b;
+    --bg: #12151c;
+    --fg: #eceff5;
+    --muted: #aab2c2;
+    --card: #1c2029;
+    --border: #333a48;
+    --accent: #9fb2ff;
+    --on-accent: #0f1a4a;
+    --soft: #262d44;
+    --deep: #26305a;
+    --deep-fg: #eef1fb;
+    --deep-muted: #c7cfe6;
+    --orange: #f0b27a;
     --ok: #5ccb7f;
     --warn: #f0a24f;
     --err: #ff7a70;
@@ -492,15 +494,15 @@ input[type="number"] {
 
 /* ---- progress summary (issue #15) ----
    One series, one hue. --chart passes the palette validator on both surfaces
-   (light #2456c7 on #fff, dark #5b8def on #1d1d1d); text always uses text tokens. */
+   (light cobalt on #fff, dark periwinkle on the dark card); text always uses text tokens. */
 :root {
-  --chart: #205b40;
-  --grid: #e3e9e1;
+  --chart: #2743c7;
+  --grid: #e3e6ee;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --chart: #8fc99b;
-    --grid: #2f3d34;
+    --chart: #9fb2ff;
+    --grid: #2a3142;
   }
 }
 .card h3 {
@@ -1245,13 +1247,13 @@ input[type="number"] {
   min-width: 0;
 }
 .time-seg-warm {
-  background: #8fc99b;
+  background: #8fa3ec;
 }
 .time-seg-work {
   background: var(--accent);
 }
 .time-seg-rest {
-  background: #b7cbb9;
+  background: #c2c9d8;
 }
 .time-seg-move {
   background: var(--muted);
@@ -1280,7 +1282,7 @@ input[type="number"] {
   border-radius: 50%;
 }
 .time-dot.time-seg-spare {
-  border: 1px solid #b7cbb9;
+  border: 1px solid #c2c9d8;
   box-sizing: border-box;
 }
 .mode-chips {
@@ -1342,12 +1344,12 @@ input[type="number"] {
   flex-shrink: 0;
 }
 .body-base {
-  fill: #24493a;
-  stroke: #9fb8a6;
+  fill: #2e3a66;
+  stroke: #7584b0;
   stroke-width: 1.5;
 }
 .body-lit {
-  fill: #bde9bb;
+  fill: #9fb2ff;
 }
 .body-caption {
   font-size: 9px;
@@ -1371,7 +1373,7 @@ input[type="number"] {
   gap: 8px;
 }
 .muscle-list strong {
-  color: #bde9bb;
+  color: #9fb2ff;
   text-transform: none;
 }
 .body-card p {
@@ -1918,7 +1920,7 @@ input[type="number"] {
   padding: 4px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
-  color: #172d24;
+  color: #141a26;
   font-size: 0.72rem;
   max-width: calc(100% - 24px);
   white-space: nowrap;
@@ -3006,7 +3008,7 @@ input[type="number"] {
   height: 100%;
 }
 .photo-boxes rect {
-  fill: rgba(32, 91, 64, 0.12);
+  fill: rgba(39, 67, 199, 0.12);
   stroke: var(--accent);
   stroke-width: 2.5px;
 }
@@ -3391,7 +3393,7 @@ input[type="number"] {
   margin: 0;
   background: transparent;
   color: var(--deep-fg);
-  border: 1.5px solid rgba(237, 246, 235, 0.35);
+  border: 1.5px solid rgba(238, 241, 251, 0.35);
 }
 .viewer-act:disabled {
   opacity: 0.55;
