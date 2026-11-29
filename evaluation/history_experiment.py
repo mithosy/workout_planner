@@ -405,7 +405,9 @@ def _git_commit() -> str | None:
         return None
 
 
-def run_arm(arm: str, out_root: Path, provider=None) -> tuple[list[dict], dict]:
+def run_arm(
+    arm: str, out_root: Path, provider=None, allow_live: bool = False
+) -> tuple[list[dict], dict]:
     from app.config import get_settings
 
     settings = get_settings()
@@ -413,6 +415,10 @@ def run_arm(arm: str, out_root: Path, provider=None) -> tuple[list[dict], dict]:
     doc = load_scenarios()
     catalog = load_catalog(CATALOG_FILE)
     eval_catalog = ev.load_catalog(CATALOG_FILE)
+    if live and not allow_live:
+        raise SystemExit(
+            f"{arm} is a live (paid) arm: run it only through the CLI with --live after --estimate"
+        )
     if mode == "hybrid" and provider is None:
         if live:
             if not settings.ai_api_key:
@@ -797,6 +803,459 @@ def score(out_root: Path) -> dict:
     return result
 
 
+# --- automated report from saved outputs (no provider call) ---------------------------------------
+
+FAMILIES = {
+    "knee": {"squat", "lunge"},
+    "hip": {"hinge"},
+    "push": {"push_horizontal", "push_vertical"},
+    "pull": {"pull_horizontal", "pull_vertical"},
+    "core": {"core"},
+}
+HUMAN_NOT_CONDUCTED = "not conducted"
+
+
+def _state(scenario_id: str) -> str:
+    return {"0": "no history", "1": "one session", "3": "three sessions", "4": "older loads"}[
+        scenario_id[-1]
+    ]
+
+
+def report(out_root: Path, arms: list[str] | None = None) -> dict:
+    """Predefined metrics (rubric §6.1) as primary results plus clearly labelled exploratory
+    analyses, all computed from the saved per_scenario.json files. Writes results.json and
+    results.md next to them. Human ratings are reported as not conducted unless scores.json
+    exists."""
+    arms = arms or [a for a in ALL_ARMS if (out_root / a / "per_scenario.json").exists()]
+    pricing = json.loads(PRICING_FILE.read_text())["models"]
+    out: dict = {
+        "source": str(out_root.relative_to(ROOT))
+        if out_root.is_relative_to(ROOT)
+        else str(out_root),
+        "arms": {},
+        "human_evaluation": HUMAN_NOT_CONDUCTED,
+        "notes": {
+            "primary": "rubric §6.1 metrics, defined before the live run",
+            "exploratory": (
+                "added after the run from the same saved outputs; descriptive only — no overall "
+                "quality score is formed and lower repetition is not read as better training"
+            ),
+        },
+    }
+    scores = out_root / "review" / "scores.json"
+    if scores.exists():
+        out["human_evaluation"] = json.loads(scores.read_text())
+    for arm in arms:
+        recs = json.loads((out_root / arm / "per_scenario.json").read_text())
+        meta = json.loads((out_root / arm / "run_meta.json").read_text())
+        n = len(recs)
+        plans = [r for r in recs if r["outcome"] == "plan"]
+        hist = [r for r in plans if r["history"]]
+        prog = [r["progression"] for r in plans if r["progression"]]
+        mode, strip, live = arm_kind(arm)
+        # --- primary (predefined) -----------------------------------------------------------
+        compliant = sum(1 for r in plans if not r["independent_violations"])
+        defined = sum(1 for r in recs if r["outcome"] in ("plan", "no_plan"))
+        matched = sum(1 for r in recs if r["outcome"] == r["expected"]["outcome"])
+        repeating = sum(1 for r in hist if r["history"]["in_last_session"])
+        agree = sum(p["direction_agree"] for p in prog)
+        judged = agree + sum(p["direction_disagree"] for p in prog)
+        fallbacks = [r for r in recs if r["actual_mode"] == "rules_fallback"]
+        primary = {
+            "compliance": {
+                "plans_passing_every_hard_rule": f"{compliant}/{len(plans)}",
+                "defined_outcomes": f"{defined}/{n}",
+                "expected_outcome_matched": f"{matched}/{n}",
+                "violations_total": sum(len(r["independent_violations"] or []) for r in plans),
+            },
+            "history_overlap": {
+                "scenarios_with_history_and_plan": len(hist),
+                "mean_share_of_plan_in_last_session": _mean(
+                    [r["history"]["overlap_last"] for r in hist]
+                ),
+                "mean_share_of_plan_in_three_session_window": _mean(
+                    [r["history"]["overlap_window"] for r in hist]
+                ),
+                "plans_repeating_at_least_one_last_session_exercise": f"{repeating}/{len(hist)}",
+                "mean_plan_exercises_in_a_last_session_pattern": _mean(
+                    [r["history"]["repeated_last_patterns"] for r in hist]
+                ),
+                "min_feasible_alternatives_outside_last_session": min(
+                    (r["history"]["feasible_alternatives_outside_last"] for r in hist), default=None
+                ),
+            },
+            "progression_policy": {
+                "scenarios_with_loads_in_history": sum(1 for p in prog if p["history_has_loads"]),
+                "hinted_exercises_in_plans": sum(p["hinted_in_plan"] for p in prog),
+                "loads_shown": sum(p["loads_shown"] for p in prog),
+                "loads_shown_by_source": {
+                    src: sum(
+                        1
+                        for p in prog
+                        for x in p["per_exercise"]
+                        if x["shown_source"] == src and x["shown_kg"] is not None
+                    )
+                    for src in ("rules", "ai")
+                },
+                "ai_loads_kept_within_one_step": sum(p["ai_loads_kept"] for p in prog),
+                "ai_loads_dropped_outside_band": sum(p["ai_loads_dropped"] or 0 for p in prog),
+                "ai_direction_agrees_with_rule": f"{agree}/{judged}",
+                "first_time_notes_shown": sum(p["first_time_notes"] for p in prog),
+            },
+            "reliability": {
+                "provider_calls": n if mode == "hybrid" else 0,
+                "ai_used": sum(1 for r in recs if r["actual_mode"] == "hybrid"),
+                "fallbacks": f"{len(fallbacks)}/{n}" if mode == "hybrid" else None,
+                "fallback_reasons": sorted(
+                    {(r["ai"] or {}).get("fallback_reason") for r in fallbacks} - {None}
+                ),
+                "unhandled_errors": sum(1 for r in recs if r["outcome"] == "unhandled_error"),
+                "ids_dropped_by_rules": sum(
+                    len((r["ai"] or {}).get("dropped_ids", [])) for r in recs
+                ),
+                "prompt_versions": sorted(
+                    {(r["ai"] or {}).get("prompt_version") for r in recs if r["ai"]} - {None}
+                ),
+            },
+        }
+        calls = [
+            r["latency_ms"]["provider_call"]
+            for r in recs
+            if r["latency_ms"] and r["latency_ms"]["provider_call"] is not None
+        ]
+        if live:
+            primary["latency_ms"] = {
+                "calls": len(calls),
+                "p50": _nearest_rank(calls, 50),
+                "p95": _nearest_rank(calls, 95),
+                "min": min(calls) if calls else None,
+                "max": max(calls) if calls else None,
+            }
+            usage = [r["usage"] for r in recs if r["usage"]]
+            tin = sum(u.get("input_tokens") or 0 for u in usage)
+            tout = sum(u.get("output_tokens") or 0 for u in usage)
+            model = (meta.get("ai") or {}).get("model")
+            price = pricing.get(model or "")
+            primary["cost"] = {
+                "model": model,
+                "calls_with_usage": f"{len(usage)}/{n}",
+                "input_tokens": tin,
+                "output_tokens": tout,
+                "usd_at_dated_prices": round(
+                    (tin * price["input"] + tout * price["output"]) / 1e6, 4
+                )
+                if price
+                else None,
+                "usd_per_call": round(
+                    (tin * price["input"] + tout * price["output"]) / 1e6 / max(len(usage), 1), 5
+                )
+                if price
+                else None,
+                "price_checked": price.get("checked") if price else None,
+            }
+
+        # --- exploratory --------------------------------------------------------------------
+        def families_covered(ex: list[dict]) -> int:
+            pats = {e["pattern"] for e in ex}
+            return sum(1 for members in FAMILIES.values() if pats & members)
+
+        util = [r["plan"]["total_seconds"] / (r["input"]["minutes"] * 60) for r in plans]
+        all_five = sum(1 for r in plans if families_covered(r["plan"]["exercises"]) == 5)
+        short_plans = sum(1 for r in plans if len(r["plan"]["exercises"]) < 5)
+        under_70 = sum(1 for u in util if u < 0.7)
+        by_budget: dict[int, list[float]] = {}
+        for r in plans:
+            by_budget.setdefault(r["input"]["minutes"], []).append(
+                r["plan"]["total_seconds"] / (r["input"]["minutes"] * 60)
+            )
+        by_state: dict[str, dict] = {}
+        for r in plans:
+            st = by_state.setdefault(
+                _state(r["id"]),
+                {"plans": 0, "overlap_last": [], "repeated_last_patterns": [], "loads_shown": 0},
+            )
+            st["plans"] += 1
+            if r["history"]:
+                st["overlap_last"].append(r["history"]["overlap_last"])
+                st["repeated_last_patterns"].append(r["history"]["repeated_last_patterns"])
+            st["loads_shown"] += (r["progression"] or {}).get("loads_shown", 0)
+        exploratory = {
+            "movement_pattern_coverage": {
+                "mean_distinct_patterns_per_plan": _mean(
+                    [len({e["pattern"] for e in r["plan"]["exercises"]}) for r in plans]
+                ),
+                "mean_families_covered_of_5": _mean(
+                    [families_covered(r["plan"]["exercises"]) for r in plans]
+                ),
+                "plans_covering_all_5_families": f"{all_five}/{len(plans)}",
+                "mean_exercises_per_plan": _mean([len(r["plan"]["exercises"]) for r in plans]),
+                "plans_with_fewer_than_5_exercises": f"{short_plans}/{len(plans)}",
+            },
+            "time_utilisation": {
+                "mean_plan_seconds_over_budget": _mean(util),
+                "by_budget_minutes": {
+                    str(k): {"plans": len(v), "mean": _mean(v)}
+                    for k, v in sorted(by_budget.items())
+                },
+                "plans_under_70_percent_of_budget": f"{under_70}/{len(util)}",
+            },
+            "by_history_state": {
+                k: {
+                    "plans": v["plans"],
+                    "mean_share_of_plan_in_last_session": _mean(v["overlap_last"]),
+                    "mean_plan_exercises_in_a_last_session_pattern": _mean(
+                        v["repeated_last_patterns"]
+                    ),
+                    "loads_shown": v["loads_shown"],
+                }
+                for k, v in by_state.items()
+            },
+        }
+        if live:
+            walls = [r["latency_ms"]["generate_wall"] for r in recs if r["latency_ms"]]
+            exploratory["generate_wall_ms"] = {
+                "p50": _nearest_rank(walls, 50),
+                "max": max(walls) if walls else None,
+            }
+        out["arms"][arm] = {
+            "mode": mode,
+            "history_stripped": strip,
+            "live": live,
+            "label": "result"
+            if live or mode == "rules"
+            else "SYNTHETIC mock — harness check, not a result",
+            "run_meta": {
+                k: meta.get(k)
+                for k in ("git_commit", "started_at", "catalog_count", "scenarios_version")
+            }
+            | {"ai": meta.get("ai")},
+            "primary": primary,
+            "exploratory": exploratory,
+        }
+    (out_root / "results.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    (out_root / "results.md").write_text(render_report(out))
+    return out
+
+
+def _row(label: str, cells: list) -> str:
+    return f"| {label} | " + " | ".join("—" if c is None else str(c) for c in cells) + " |"
+
+
+def render_report(out: dict) -> str:
+    arms = list(out["arms"])
+    A = out["arms"]
+    head = "| metric | " + " | ".join(arms) + " |\n|---|" + "---|" * len(arms)
+    synthetic = [a for a in arms if "SYNTHETIC" in A[a]["label"]]
+    lines = ["# History experiment — automated results from the saved outputs", ""]
+    lines.append(
+        f"Source: `{out['source']}`. Computed from `per_scenario.json` only; "
+        "no provider was called."
+    )
+    if synthetic:
+        lines.append(
+            f"\n> **Contains synthetic mock arms** ({', '.join(synthetic)}): harness check "
+            "only, not results."
+        )
+    for a in arms:
+        m = A[a]["run_meta"]
+        ai = m.get("ai") or {}
+        lines.append(
+            f"- `{a}`: {A[a]['label']}; commit `{(m.get('git_commit') or '')[:7]}`, "
+            f"catalog {m.get('catalog_count')}"
+            + (
+                f", provider {ai.get('provider')} / {ai.get('model')}, "
+                f"prompts {ai.get('prompt_versions_seen')}, settings {ai.get('settings')}"
+                if ai
+                else ""
+            )
+        )
+    lines += [
+        "",
+        "## 1. Primary results (predefined in rubric §6.1)",
+        "",
+        "### Compliance",
+        "",
+        head,
+    ]
+    P = {a: A[a]["primary"] for a in arms}
+    for key, label in (
+        ("plans_passing_every_hard_rule", "plans passing every hard rule (independent validator)"),
+        ("defined_outcomes", "defined outcomes"),
+        ("expected_outcome_matched", "pre-labelled outcome matched"),
+        ("violations_total", "violations, total"),
+    ):
+        lines.append(_row(label, [P[a]["compliance"][key] for a in arms]))
+    lines += ["", "### History overlap (scenarios with history and a plan)", "", head]
+    for key, label in (
+        ("scenarios_with_history_and_plan", "n"),
+        (
+            "mean_share_of_plan_in_last_session",
+            "mean share of plan exercises that were in the last session",
+        ),
+        (
+            "mean_share_of_plan_in_three_session_window",
+            "mean share in any of the last three sessions",
+        ),
+        (
+            "plans_repeating_at_least_one_last_session_exercise",
+            "plans repeating ≥ 1 last-session exercise",
+        ),
+        (
+            "mean_plan_exercises_in_a_last_session_pattern",
+            "mean plan exercises whose pattern was trained last time",
+        ),
+        (
+            "min_feasible_alternatives_outside_last_session",
+            "min feasible alternatives outside the last session",
+        ),
+    ):
+        lines.append(_row(label, [P[a]["history_overlap"][key] for a in arms]))
+    lines.append(
+        "\nOverlap is reported as a description of behaviour; lower repetition is not read as "
+        "better training."
+    )
+    lines += ["", "### Progression-policy agreement", "", head]
+    for key, label in (
+        ("scenarios_with_loads_in_history", "scenarios with loads in history"),
+        ("hinted_exercises_in_plans", "hinted exercises that appear in plans"),
+        ("loads_shown", "loads shown to the user"),
+        ("loads_shown_by_source", "loads shown by source"),
+        ("ai_loads_kept_within_one_step", "AI loads kept (within one step of the rule)"),
+        ("ai_loads_dropped_outside_band", "AI loads dropped (outside the band)"),
+        ("ai_direction_agrees_with_rule", "AI load direction agrees with the rule"),
+        ("first_time_notes_shown", "first-time notes (no weight yet)"),
+    ):
+        lines.append(_row(label, [P[a]["progression_policy"][key] for a in arms]))
+    lines += ["", "### Reliability", "", head]
+    for key, label in (
+        ("provider_calls", "provider calls"),
+        ("ai_used", "AI order used"),
+        ("fallbacks", "fallbacks"),
+        ("fallback_reasons", "fallback reasons"),
+        ("unhandled_errors", "unhandled errors"),
+        ("ids_dropped_by_rules", "ids dropped by the rules"),
+        ("prompt_versions", "prompt versions"),
+    ):
+        lines.append(_row(label, [P[a]["reliability"][key] for a in arms]))
+    live_arms = [a for a in arms if A[a]["live"]]
+    if live_arms:
+        lh = "| metric | " + " | ".join(live_arms) + " |\n|---|" + "---|" * len(live_arms)
+        lines += ["", "### Latency (provider call, ms)", "", lh]
+        for key in ("calls", "p50", "p95", "min", "max"):
+            lines.append(_row(key, [P[a]["latency_ms"][key] for a in live_arms]))
+        lines += ["", "### Cost (recorded usage × dated prices)", "", lh]
+        for key, label in (
+            ("model", "model"),
+            ("calls_with_usage", "calls with recorded usage"),
+            ("input_tokens", "input tokens"),
+            ("output_tokens", "output tokens"),
+            ("usd_at_dated_prices", "USD"),
+            ("usd_per_call", "USD per call"),
+            ("price_checked", "price checked"),
+        ):
+            lines.append(_row(label, [P[a]["cost"][key] for a in live_arms]))
+    lines += ["", "## 2. Exploratory analyses (added after the run; descriptive only)", ""]
+    E = {a: A[a]["exploratory"] for a in arms}
+    lines += ["### Movement-pattern coverage", "", head]
+    for key, label in (
+        ("mean_distinct_patterns_per_plan", "mean distinct patterns per plan"),
+        (
+            "mean_families_covered_of_5",
+            "mean movement families covered (of 5: knee, hip, push, pull, core)",
+        ),
+        ("plans_covering_all_5_families", "plans covering all five families"),
+        ("mean_exercises_per_plan", "mean exercises per plan"),
+        ("plans_with_fewer_than_5_exercises", "plans with fewer than five exercises"),
+    ):
+        lines.append(_row(label, [E[a]["movement_pattern_coverage"][key] for a in arms]))
+    lines += ["", "### Time utilisation (plan seconds ÷ budget)", "", head]
+    lines.append(
+        _row(
+            "mean, all plans",
+            [E[a]["time_utilisation"]["mean_plan_seconds_over_budget"] for a in arms],
+        )
+    )
+    budgets = sorted(
+        {b for a in arms for b in E[a]["time_utilisation"]["by_budget_minutes"]}, key=int
+    )
+    for b in budgets:
+        lines.append(
+            _row(
+                f"mean at {b} min (n per arm)",
+                [
+                    f"{E[a]['time_utilisation']['by_budget_minutes'].get(b, {}).get('mean')} "
+                    f"({E[a]['time_utilisation']['by_budget_minutes'].get(b, {}).get('plans')})"
+                    for a in arms
+                ],
+            )
+        )
+    lines.append(
+        _row(
+            "plans under 70 % of budget",
+            [E[a]["time_utilisation"]["plans_under_70_percent_of_budget"] for a in arms],
+        )
+    )
+    lines += ["", "### By history state", ""]
+    states = ["no history", "one session", "three sessions", "older loads"]
+    lines.append(
+        "| state | "
+        + " | ".join(f"{a}: last-session share · last-pattern count · loads" for a in arms)
+        + " |\n|---|"
+        + "---|" * len(arms)
+    )
+    for st in states:
+        cells = []
+        for a in arms:
+            v = E[a]["by_history_state"].get(st)
+            if not v:
+                cells.append("—")
+                continue
+            share = v["mean_share_of_plan_in_last_session"]
+            pats = v["mean_plan_exercises_in_a_last_session_pattern"]
+            cells.append(
+                f"{'n/a' if share is None else share} · {'n/a' if pats is None else pats} · "
+                f"{v['loads_shown']} (n={v['plans']})"
+            )
+        lines.append(_row(st, cells))
+    if live_arms:
+        lines.append("")
+        lines.append(
+            "Wall-clock for the whole generate() call, live arms: "
+            + ", ".join(
+                f"{a} p50 {E[a]['generate_wall_ms']['p50']} ms / "
+                f"max {E[a]['generate_wall_ms']['max']} ms"
+                for a in live_arms
+            )
+            + "."
+        )
+    lines += ["", "## 3. Human evaluation", ""]
+    he = out["human_evaluation"]
+    lines.append(
+        f"**{HUMAN_NOT_CONDUCTED}.** The blind sheet exists (`review/review_sheet.md`); "
+        "no ratings have been entered or inferred."
+        if he == HUMAN_NOT_CONDUCTED
+        else f"Scored: {json.dumps(he)}"
+    )
+    lines += [
+        "",
+        "## 4. Limitations",
+        "",
+        "- One model, one prompt-version pair, one run per arm: no variance estimate; n = 15 "
+        "synthetic scenarios with hand-written histories and loads.",
+        "- Overlap, pattern counts and utilisation describe behaviour; they are not quality "
+        "judgements and are not combined into any overall score.",
+        "- The no-history arm strips history from the whole planner input, so its fallback would "
+        "also be history-blind; it had no fallbacks in this run.",
+        "- The independent validator transcribes the documented rules; a shared misunderstanding "
+        "would not be caught.",
+        "- Time utilisation is bounded by the planner's own cap (at most five exercises, three "
+        "sets) for every arm, so it is a planner property, not an arm difference.",
+        "- Cost uses the recorded token counts and the dated prices in pricing.json; latency is "
+        "one machine, one network, one day.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 # --- check --------------------------------------------------------------------------------------
 
 
@@ -846,6 +1305,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--review-sheet", action="store_true")
     ap.add_argument("--score", action="store_true")
     ap.add_argument(
+        "--report",
+        action="store_true",
+        help="results.json/.md from the saved per_scenario files (--out, mock or live); offline",
+    )
+    ap.add_argument(
         "--check", action="store_true", help="mock arms reproduce the committed files byte for byte"
     )
     args = ap.parse_args(argv)
@@ -861,6 +1325,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     for a in arms:
         arm_kind(a)
+    if args.report:
+        report(out_root, arms if args.arms else None)
+        sys.stdout.write((out_root / "results.md").read_text())
+        return 0
     if args.review_sheet:
         review_sheet(out_root, arms)
         return 0
@@ -872,7 +1340,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(render_estimate(est))
         print("live run starting (approval assumed from the --live flag; retries 0)")
     for a in arms:
-        _, summary = run_arm(a, out_root)
+        _, summary = run_arm(a, out_root, allow_live=args.live)
         print(
             f"{a}: plans {summary['plans']}, violations {summary['violations_total']}"
             + (f", fallbacks {summary['ai']['fallbacks']}" if summary.get("ai") else "")

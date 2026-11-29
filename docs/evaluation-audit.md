@@ -227,6 +227,10 @@ rules**. Recorded usage 222,873 input + 6,728 output tokens = **$0.026** at the 
 (estimate was ≤ $0.045 at the output bound; the input estimate of 214 k was within 4 %).
 Files: `evaluation/history_experiment/live/<arm>/` (per scenario: plan, validator verdict,
 history and progression metrics, rationale, latency, tokens) and `live/comparison.md`.
+The automated evaluation from these saved files, with denominators, exploratory analyses
+labelled as such and the human evaluation marked *not conducted*, is
+`evaluation/history_experiment/live/results.md` (`history_experiment.py --report --live`; no
+provider call).
 
 | metric (15 scenarios; 11 with history) | rules_history | ai_nohistory | ai_history |
 |---|---|---|---|
@@ -271,8 +275,21 @@ Reading, before the human sheet is scored:
 - **Latency**: about 3 s per call at p50; the no-history arm had one 8.4 s call. Acceptable for
   an interactive "Generate", and worth stating next to the rules planner's milliseconds.
 
+Disclosure: while adding the report mode, one pytest run made **15 unintended live calls**
+(the `ai_history` arm; 114,769 in / 3,485 out tokens, $0.013) because the developer
+`backend/.env` now holds a key and the test fixture did not isolate it. Those outputs were written
+to a temporary directory and are not used anywhere. Two fixes followed: the fixture runs from an
+empty directory, and `run_arm` now refuses a live arm unless called through the CLI's `--live`
+flag, so no test or notebook can start a paid call.
+
+Exploratory additions in `results.md` (not predefined, descriptive only): movement-family
+coverage per plan (the rules arm covers 3.0 of the five families on average, both AI arms about
+4.0; 2/15, 0/15 and 2/15 plans cover all five), time utilisation by budget (0.89 at 30 min,
+0.72 at 45, 0.53 at 60 for every arm), and the metrics by history state. None of these is
+combined into an overall score, and lower repetition is not read as better training.
+
 Limitations of this run: one model, one prompt version pair, 15 synthetic scenarios with
 hand-written histories, a single run (no repeat to measure variance), and the human criteria
-(relevance, variety, practicality, history awareness, progression) are still unscored —
+(relevance, variety, practicality, history awareness, progression) are **not conducted** —
 `live/review/review_sheet.md` and `human_scores.csv` are ready for the single rater; `--score
 --live` joins them. No significance claim is made at n = 15.

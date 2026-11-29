@@ -28,8 +28,12 @@ def _module():
 
 
 @pytest.fixture
-def no_key(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.delenv("AWP_AI_API_KEY", raising=False)
+def no_key(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """No key from the environment or a developer backend/.env: Settings reads ./.env relative to
+    the working directory, so the test runs from an empty temporary directory."""
+    for var in ("AWP_AI_API_KEY", "AWP_AI_PROVIDER", "AWP_AI_MODEL", "AWP_ROBOFLOW_API_KEY"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.chdir(tmp_path)
     from app.config import get_settings
 
     get_settings.cache_clear()
@@ -147,10 +151,23 @@ def test_estimate_counts_calls_without_sending(no_key, monkeypatch: pytest.Monke
     assert "planned calls: 30" in text and "no call is made" in text
 
 
-def test_live_arm_is_refused_without_a_key(no_key, tmp_path: Path) -> None:
+def test_live_arm_is_refused_without_the_cli_flag_and_without_a_key(
+    no_key, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     mod = _module()
-    with pytest.raises(SystemExit, match="AWP_AI_API_KEY"):
+    # 1. direct calls (tests, notebooks) can never start a paid arm, key or no key
+    monkeypatch.setenv("AWP_AI_API_KEY", "test-key-not-a-real-credential")
+    monkeypatch.setenv("AWP_AI_PROVIDER", "openai")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    with pytest.raises(SystemExit, match="only through the CLI with --live"):
         mod.run_arm("ai_history", tmp_path / "live")
+    # 2. the CLI path without a key is refused before any provider is built
+    monkeypatch.delenv("AWP_AI_API_KEY")
+    get_settings.cache_clear()
+    with pytest.raises(SystemExit, match="AWP_AI_API_KEY"):
+        mod.run_arm("ai_history", tmp_path / "live", allow_live=True)
     assert not (tmp_path / "live").exists()
 
 
@@ -193,3 +210,41 @@ def test_review_sheet_is_blind_and_score_joins(no_key, tmp_path: Path) -> None:
 
 def test_check_matches_the_committed_mock_files(no_key) -> None:
     assert _module().check() == 0
+
+
+def test_report_is_computed_from_saved_files_without_calls(
+    no_key, tmp_path: Path, monkeypatch
+) -> None:
+    mod = _module()
+    import app.ai.provider as provider
+
+    def boom(*a, **k):
+        raise AssertionError("--report must not build a provider")
+
+    monkeypatch.setattr(provider, "ClaudeProvider", boom)
+    monkeypatch.setattr(provider, "OpenAIProvider", boom)
+    out = mod.report(mod.OUT_DIR / "mock")  # the committed mock arms
+    assert out["human_evaluation"] == "not conducted"
+    assert set(out["arms"]) == {"rules_history", "ai_nohistory_mock", "ai_history_mock"}
+    rules = out["arms"]["rules_history"]
+    assert rules["label"] == "result" and "SYNTHETIC" in out["arms"]["ai_history_mock"]["label"]
+    p = rules["primary"]
+    assert p["compliance"]["plans_passing_every_hard_rule"] == "15/15"
+    assert p["history_overlap"]["scenarios_with_history_and_plan"] == 11
+    assert p["progression_policy"]["loads_shown"] == 9
+    assert "cost" not in p and "latency_ms" not in p  # mock arms carry neither
+    e = rules["exploratory"]
+    assert set(e["by_history_state"]) == {
+        "no history",
+        "one session",
+        "three sessions",
+        "older loads",
+    }
+    assert e["time_utilisation"]["by_budget_minutes"]["60"]["plans"] == 4
+    text = (mod.OUT_DIR / "mock" / "results.md").read_text()
+    assert "Contains synthetic mock arms" in text and "**not conducted.**" in text
+    assert "overall" in text.lower() and "not read as better training" in text
+    for word in ("quality score", "better than"):
+        assert word not in text.split("## 4. Limitations")[0].replace(
+            "no overall quality score", ""
+        )
