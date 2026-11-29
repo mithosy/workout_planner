@@ -1,0 +1,924 @@
+{
+  "api_url": "https://serverless.roboflow.com",
+  "caps": {
+    "max_requests": 12,
+    "planned_requests": 12
+  },
+  "git_commit": "64b2d3781f68d3ce6e392fbbf9f6720804254dda",
+  "harness_version": 2,
+  "images": [
+    {
+      "error": null,
+      "file": "photos/owner/exp1_01_air_bike.webp",
+      "inference_id": "0d489531-dfe7-4bcb-9e1a-7f4ab18e064d",
+      "latency_ms": 8625,
+      "prepared": {
+        "height": 827,
+        "jpeg_bytes": 144897,
+        "original_format": "WEBP",
+        "original_height": 980,
+        "original_width": 1214,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 827,
+          "width": 1024
+        },
+        "inference_id": "0d489531-dfe7-4bcb-9e1a-7f4ab18e064d",
+        "predictions": [
+          {
+            "class": "arm curl machine",
+            "confidence": 0.5894557237625122,
+            "height": 621.0,
+            "width": 566.0,
+            "x": 556.0,
+            "y": 485.5
+          },
+          {
+            "class": "Lat Pull Down",
+            "confidence": 0.23242591321468353,
+            "height": 621.0,
+            "width": 566.0,
+            "x": 556.0,
+            "y": 485.5
+          },
+          {
+            "class": "leg press",
+            "confidence": 0.14113765954971313,
+            "height": 621.0,
+            "width": 566.0,
+            "x": 556.0,
+            "y": 485.5
+          },
+          {
+            "class": "seated dip machine",
+            "confidence": 0.12455775588750839,
+            "height": 621.0,
+            "width": 566.0,
+            "x": 556.0,
+            "y": 485.5
+          },
+          {
+            "class": "lateral raises machine",
+            "confidence": 0.06241348385810852,
+            "height": 621.0,
+            "width": 566.0,
+            "x": 556.0,
+            "y": 485.5
+          },
+          {
+            "class": "lateral raises machine",
+            "confidence": 0.0561690628528595,
+            "height": 609.0,
+            "width": 363.0,
+            "x": 655.5,
+            "y": 481.5
+          }
+        ],
+        "time": 0.34622593503445387
+      },
+      "provider_time_s": 0.34622593503445387,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 827,
+              "width": 1024
+            },
+            "inference_id": "0d489531-dfe7-4bcb-9e1a-7f4ab18e064d",
+            "predictions": [
+              {
+                "class": "arm curl machine",
+                "confidence": 0.5894557237625122,
+                "height": 621.0,
+                "width": 566.0,
+                "x": 556.0,
+                "y": 485.5
+              },
+              {
+                "class": "Lat Pull Down",
+                "confidence": 0.23242591321468353,
+                "height": 621.0,
+                "width": 566.0,
+                "x": 556.0,
+                "y": 485.5
+              },
+              {
+                "class": "leg press",
+                "confidence": 0.14113765954971313,
+                "height": 621.0,
+                "width": 566.0,
+                "x": 556.0,
+                "y": 485.5
+              },
+              {
+                "class": "seated dip machine",
+                "confidence": 0.12455775588750839,
+                "height": 621.0,
+                "width": 566.0,
+                "x": 556.0,
+                "y": 485.5
+              },
+              {
+                "class": "lateral raises machine",
+                "confidence": 0.06241348385810852,
+                "height": 621.0,
+                "width": 566.0,
+                "x": 556.0,
+                "y": 485.5
+              },
+              {
+                "class": "lateral raises machine",
+                "confidence": 0.0561690628528595,
+                "height": 609.0,
+                "width": 363.0,
+                "x": 655.5,
+                "y": 481.5
+              }
+            ],
+            "time": 0.34622593503445387
+          },
+          "error": null,
+          "inference_id": "0d489531-dfe7-4bcb-9e1a-7f4ab18e064d",
+          "latency_ms": 8625,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.34622593503445387
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 7395,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_0881c5e2fd13c8d4016b0c57b08e7887d0abe47944a29eb6da",
+          "text": "{\"items\":[{\"equipment_id\":\"stationary_bike\",\"confidence\":0.99,\"box\":{\"x\":0.25,\"y\":0.2,\"width\":0.53,\"height\":0.76},\"note\":\"Fan-wheel air bike with pedals and moving handles\"},{\"equipment_id\":\"gymnastic_rings\",\"confidence\":0.96,\"box\":{\"x\":0.28,\"y\":0.55,\"width\":0.08,\"height\":0.1},\"note\":\"Pair of wooden rings hanging from straps\"},{\"equipment_id\":\"exercise_ball\",\"confidence\":0.98,\"box\":{\"x\":0.09,\"y\":0.66,\"width\":0.14,\"height\":0.17},\"note\":\"Large round stability ball on floor\"},{\"equipment_id\":\"weight_plate\",\"confidence\":0.91,\"box\":{\"x\":0.25,\"y\":0.65,\"width\":0.1,\"height\":0.12},\"note\":\"Loose black weight plates stacked near rack\"}],\"none_visible\":false}",
+          "usage": {
+            "input_tokens": 2786,
+            "output_tokens": 217
+          }
+        }
+      },
+      "sha256": "8e8ebac1ee89c67b35380ab53df19dec74639f9c717933e51a69355277de0b91"
+    },
+    {
+      "error": null,
+      "file": "photos/owner/exp1_02_bench_press.webp",
+      "inference_id": "90d7fd15-3dc8-4e65-9457-a0c7e3bc65cb",
+      "latency_ms": 428,
+      "prepared": {
+        "height": 682,
+        "jpeg_bytes": 96743,
+        "original_format": "WEBP",
+        "original_height": 1333,
+        "original_width": 2000,
+        "width": 1024
+      },
+      "provider": {
+        "image": {
+          "height": 682,
+          "width": 1024
+        },
+        "inference_id": "90d7fd15-3dc8-4e65-9457-a0c7e3bc65cb",
+        "predictions": [
+          {
+            "class": "leg press",
+            "confidence": 0.3906189799308777,
+            "height": 651.0,
+            "width": 775.0,
+            "x": 426.5,
+            "y": 326.5
+          },
+          {
+            "class": "Lat Pull Down",
+            "confidence": 0.37054166197776794,
+            "height": 651.0,
+            "width": 775.0,
+            "x": 426.5,
+            "y": 326.5
+          },
+          {
+            "class": "smith machine",
+            "confidence": 0.11017021536827087,
+            "height": 651.0,
+            "width": 775.0,
+            "x": 426.5,
+            "y": 326.5
+          },
+          {
+            "class": "Chest Press machine",
+            "confidence": 0.06313447654247284,
+            "height": 651.0,
+            "width": 775.0,
+            "x": 426.5,
+            "y": 326.5
+          }
+        ],
+        "time": 0.015811709687113762
+      },
+      "provider_time_s": 0.015811709687113762,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 682,
+              "width": 1024
+            },
+            "inference_id": "90d7fd15-3dc8-4e65-9457-a0c7e3bc65cb",
+            "predictions": [
+              {
+                "class": "leg press",
+                "confidence": 0.3906189799308777,
+                "height": 651.0,
+                "width": 775.0,
+                "x": 426.5,
+                "y": 326.5
+              },
+              {
+                "class": "Lat Pull Down",
+                "confidence": 0.37054166197776794,
+                "height": 651.0,
+                "width": 775.0,
+                "x": 426.5,
+                "y": 326.5
+              },
+              {
+                "class": "smith machine",
+                "confidence": 0.11017021536827087,
+                "height": 651.0,
+                "width": 775.0,
+                "x": 426.5,
+                "y": 326.5
+              },
+              {
+                "class": "Chest Press machine",
+                "confidence": 0.06313447654247284,
+                "height": 651.0,
+                "width": 775.0,
+                "x": 426.5,
+                "y": 326.5
+              }
+            ],
+            "time": 0.015811709687113762
+          },
+          "error": null,
+          "inference_id": "90d7fd15-3dc8-4e65-9457-a0c7e3bc65cb",
+          "latency_ms": 428,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.015811709687113762
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2120,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_0754d8f2f54eb067016b0c57be1fc087d08d5d577ca8556117",
+          "text": "{\"items\":[{\"equipment_id\":\"barbell\",\"confidence\":0.99,\"box\":{\"x\":0.14,\"y\":0.18,\"width\":0.52,\"height\":0.31},\"note\":\"Straight bar loaded with plates in rack\"},{\"equipment_id\":\"bench\",\"confidence\":0.99,\"box\":{\"x\":0.26,\"y\":0.41,\"width\":0.47,\"height\":0.32},\"note\":\"Flat padded weight bench beneath bar\"},{\"equipment_id\":\"weight_plate\",\"confidence\":0.99,\"box\":{\"x\":0.22,\"y\":0.21,\"width\":0.14,\"height\":0.28},\"note\":\"Large round plates loaded on bar\"}],\"none_visible\":false}",
+          "usage": {
+            "input_tokens": 2632,
+            "output_tokens": 160
+          }
+        }
+      },
+      "sha256": "66e4c3fde5a08672a620daf4ba87b7394b95e0c7f05365f48eaa4a9b00989d6d"
+    },
+    {
+      "error": null,
+      "file": "photos/owner/exp1_03_pec_rear_delt_fly.jpg",
+      "inference_id": "e390b388-41ca-49c9-894b-95af698f03ca",
+      "latency_ms": 526,
+      "prepared": {
+        "height": 597,
+        "jpeg_bytes": 39657,
+        "original_format": "JPEG",
+        "original_height": 597,
+        "original_width": 335,
+        "width": 335
+      },
+      "provider": {
+        "image": {
+          "height": 597,
+          "width": 335
+        },
+        "inference_id": "e390b388-41ca-49c9-894b-95af698f03ca",
+        "predictions": [
+          {
+            "class": "chest fly machine",
+            "confidence": 0.9471925497055054,
+            "height": 550.0,
+            "width": 311.0,
+            "x": 159.5,
+            "y": 317.0
+          }
+        ],
+        "time": 0.13451068755239248
+      },
+      "provider_time_s": 0.13451068755239248,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 597,
+              "width": 335
+            },
+            "inference_id": "e390b388-41ca-49c9-894b-95af698f03ca",
+            "predictions": [
+              {
+                "class": "chest fly machine",
+                "confidence": 0.9471925497055054,
+                "height": 550.0,
+                "width": 311.0,
+                "x": 159.5,
+                "y": 317.0
+              }
+            ],
+            "time": 0.13451068755239248
+          },
+          "error": null,
+          "inference_id": "e390b388-41ca-49c9-894b-95af698f03ca",
+          "latency_ms": 526,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.13451068755239248
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 2044,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_0a28d9d6aa5a1288016b0c57c0bf3c87d09e4d3a9176013ad9",
+          "text": "{\"items\":[{\"equipment_id\":\"chest_fly_machine\",\"confidence\":0.99,\"box\":{\"x\":0.07,\"y\":0.1,\"width\":0.64,\"height\":0.79},\"note\":\"Seated machine with wide pivoting arms and hand grips\"},{\"equipment_id\":\"weight_plate\",\"confidence\":0.91,\"box\":{\"x\":0.59,\"y\":0.51,\"width\":0.09,\"height\":0.1},\"note\":\"Round plate mounted on adjacent machine\"}],\"none_visible\":false}",
+          "usage": {
+            "input_tokens": 2038,
+            "output_tokens": 121
+          }
+        }
+      },
+      "sha256": "1ff47a1b2d8b924d42ea0d38c1265987ca26571acd50174300952013df4ec442"
+    },
+    {
+      "error": null,
+      "file": "photos/owner/exp1_04_utility_bench.jpg",
+      "inference_id": "bc2b3898-0704-4f92-8dd2-cf2392e6be72",
+      "latency_ms": 336,
+      "prepared": {
+        "height": 293,
+        "jpeg_bytes": 27978,
+        "original_format": "JPEG",
+        "original_height": 293,
+        "original_width": 521,
+        "width": 521
+      },
+      "provider": {
+        "image": {
+          "height": 293,
+          "width": 521
+        },
+        "inference_id": "bc2b3898-0704-4f92-8dd2-cf2392e6be72",
+        "predictions": [
+          {
+            "class": "reg curl machine",
+            "confidence": 0.7740724682807922,
+            "height": 205.0,
+            "width": 310.0,
+            "x": 227.0,
+            "y": 165.5
+          },
+          {
+            "class": "Seated Cable Rows",
+            "confidence": 0.17340600490570068,
+            "height": 271.0,
+            "width": 385.0,
+            "x": 193.5,
+            "y": 136.5
+          },
+          {
+            "class": "Seated Cable Rows",
+            "confidence": 0.12595199048519135,
+            "height": 267.0,
+            "width": 306.0,
+            "x": 231.0,
+            "y": 134.5
+          },
+          {
+            "class": "reg curl machine",
+            "confidence": 0.09724126011133194,
+            "height": 267.0,
+            "width": 306.0,
+            "x": 231.0,
+            "y": 134.5
+          },
+          {
+            "class": "smith machine",
+            "confidence": 0.08646116405725479,
+            "height": 205.0,
+            "width": 310.0,
+            "x": 227.0,
+            "y": 165.5
+          },
+          {
+            "class": "Seated Cable Rows",
+            "confidence": 0.07652591168880463,
+            "height": 205.0,
+            "width": 310.0,
+            "x": 227.0,
+            "y": 165.5
+          },
+          {
+            "class": "Seated Cable Rows",
+            "confidence": 0.06938350945711136,
+            "height": 269.0,
+            "width": 441.0,
+            "x": 300.5,
+            "y": 134.5
+          },
+          {
+            "class": "smith machine",
+            "confidence": 0.057621803134679794,
+            "height": 271.0,
+            "width": 385.0,
+            "x": 193.5,
+            "y": 136.5
+          },
+          {
+            "class": "lateral raises machine",
+            "confidence": 0.05572959780693054,
+            "height": 226.0,
+            "width": 109.0,
+            "x": 465.5,
+            "y": 113.0
+          },
+          {
+            "class": "smith machine",
+            "confidence": 0.054301727563142776,
+            "height": 267.0,
+            "width": 306.0,
+            "x": 231.0,
+            "y": 134.5
+          },
+          {
+            "class": "smith machine",
+            "confidence": 0.05191303789615631,
+            "height": 228.0,
+            "width": 176.0,
+            "x": 433.0,
+            "y": 114.0
+          }
+        ],
+        "time": 0.012807018123567104
+      },
+      "provider_time_s": 0.012807018123567104,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 293,
+              "width": 521
+            },
+            "inference_id": "bc2b3898-0704-4f92-8dd2-cf2392e6be72",
+            "predictions": [
+              {
+                "class": "reg curl machine",
+                "confidence": 0.7740724682807922,
+                "height": 205.0,
+                "width": 310.0,
+                "x": 227.0,
+                "y": 165.5
+              },
+              {
+                "class": "Seated Cable Rows",
+                "confidence": 0.17340600490570068,
+                "height": 271.0,
+                "width": 385.0,
+                "x": 193.5,
+                "y": 136.5
+              },
+              {
+                "class": "Seated Cable Rows",
+                "confidence": 0.12595199048519135,
+                "height": 267.0,
+                "width": 306.0,
+                "x": 231.0,
+                "y": 134.5
+              },
+              {
+                "class": "reg curl machine",
+                "confidence": 0.09724126011133194,
+                "height": 267.0,
+                "width": 306.0,
+                "x": 231.0,
+                "y": 134.5
+              },
+              {
+                "class": "smith machine",
+                "confidence": 0.08646116405725479,
+                "height": 205.0,
+                "width": 310.0,
+                "x": 227.0,
+                "y": 165.5
+              },
+              {
+                "class": "Seated Cable Rows",
+                "confidence": 0.07652591168880463,
+                "height": 205.0,
+                "width": 310.0,
+                "x": 227.0,
+                "y": 165.5
+              },
+              {
+                "class": "Seated Cable Rows",
+                "confidence": 0.06938350945711136,
+                "height": 269.0,
+                "width": 441.0,
+                "x": 300.5,
+                "y": 134.5
+              },
+              {
+                "class": "smith machine",
+                "confidence": 0.057621803134679794,
+                "height": 271.0,
+                "width": 385.0,
+                "x": 193.5,
+                "y": 136.5
+              },
+              {
+                "class": "lateral raises machine",
+                "confidence": 0.05572959780693054,
+                "height": 226.0,
+                "width": 109.0,
+                "x": 465.5,
+                "y": 113.0
+              },
+              {
+                "class": "smith machine",
+                "confidence": 0.054301727563142776,
+                "height": 267.0,
+                "width": 306.0,
+                "x": 231.0,
+                "y": 134.5
+              },
+              {
+                "class": "smith machine",
+                "confidence": 0.05191303789615631,
+                "height": 228.0,
+                "width": 176.0,
+                "x": 433.0,
+                "y": 114.0
+              }
+            ],
+            "time": 0.012807018123567104
+          },
+          "error": null,
+          "inference_id": "bc2b3898-0704-4f92-8dd2-cf2392e6be72",
+          "latency_ms": 336,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.012807018123567104
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 1757,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_0331200adbcb7e6f016b0c57c325f087d097adbb3fe232f113",
+          "text": "{\"items\":[{\"equipment_id\":\"dumbbells\",\"confidence\":0.99,\"box\":{\"x\":0.0,\"y\":0.0,\"width\":0.53,\"height\":0.77},\"note\":\"Multiple dumbbells on rack and one pair in use\"},{\"equipment_id\":\"bench\",\"confidence\":0.99,\"box\":{\"x\":0.24,\"y\":0.63,\"width\":0.49,\"height\":0.34},\"note\":\"Flat weight bench supporting the lifter\"}],\"none_visible\":false}",
+          "usage": {
+            "input_tokens": 1992,
+            "output_tokens": 118
+          }
+        }
+      },
+      "sha256": "1e7266176cccdf9850eedeb52f467f911f2bcafa7b4d407511793a9a9e390c19"
+    },
+    {
+      "error": null,
+      "file": "photos/owner/exp1_05_leg_extension.jpg",
+      "inference_id": "da43e892-0b96-42c4-9e75-f9f97b20d3fb",
+      "latency_ms": 381,
+      "prepared": {
+        "height": 447,
+        "jpeg_bytes": 49619,
+        "original_format": "JPEG",
+        "original_height": 447,
+        "original_width": 447,
+        "width": 447
+      },
+      "provider": {
+        "image": {
+          "height": 447,
+          "width": 447
+        },
+        "inference_id": "da43e892-0b96-42c4-9e75-f9f97b20d3fb",
+        "predictions": [
+          {
+            "class": "arm curl machine",
+            "confidence": 0.3306100070476532,
+            "height": 239.0,
+            "width": 298.0,
+            "x": 240.0,
+            "y": 257.5
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.29332777857780457,
+            "height": 217.0,
+            "width": 267.0,
+            "x": 253.5,
+            "y": 269.5
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.17912939190864563,
+            "height": 208.0,
+            "width": 229.0,
+            "x": 272.5,
+            "y": 270.0
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.13494814932346344,
+            "height": 208.0,
+            "width": 222.0,
+            "x": 275.0,
+            "y": 272.0
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.12479493767023087,
+            "height": 238.0,
+            "width": 231.0,
+            "x": 273.5,
+            "y": 256.0
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.11619703471660614,
+            "height": 242.0,
+            "width": 335.0,
+            "x": 222.5,
+            "y": 259.0
+          },
+          {
+            "class": "leg extension",
+            "confidence": 0.11244720220565796,
+            "height": 298.0,
+            "width": 315.0,
+            "x": 232.5,
+            "y": 230.0
+          },
+          {
+            "class": "arm curl machine",
+            "confidence": 0.08094623684883118,
+            "height": 203.0,
+            "width": 241.0,
+            "x": 267.5,
+            "y": 274.5
+          }
+        ],
+        "time": 0.013195493258535862
+      },
+      "provider_time_s": 0.013195493258535862,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 447,
+              "width": 447
+            },
+            "inference_id": "da43e892-0b96-42c4-9e75-f9f97b20d3fb",
+            "predictions": [
+              {
+                "class": "arm curl machine",
+                "confidence": 0.3306100070476532,
+                "height": 239.0,
+                "width": 298.0,
+                "x": 240.0,
+                "y": 257.5
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.29332777857780457,
+                "height": 217.0,
+                "width": 267.0,
+                "x": 253.5,
+                "y": 269.5
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.17912939190864563,
+                "height": 208.0,
+                "width": 229.0,
+                "x": 272.5,
+                "y": 270.0
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.13494814932346344,
+                "height": 208.0,
+                "width": 222.0,
+                "x": 275.0,
+                "y": 272.0
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.12479493767023087,
+                "height": 238.0,
+                "width": 231.0,
+                "x": 273.5,
+                "y": 256.0
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.11619703471660614,
+                "height": 242.0,
+                "width": 335.0,
+                "x": 222.5,
+                "y": 259.0
+              },
+              {
+                "class": "leg extension",
+                "confidence": 0.11244720220565796,
+                "height": 298.0,
+                "width": 315.0,
+                "x": 232.5,
+                "y": 230.0
+              },
+              {
+                "class": "arm curl machine",
+                "confidence": 0.08094623684883118,
+                "height": 203.0,
+                "width": 241.0,
+                "x": 267.5,
+                "y": 274.5
+              }
+            ],
+            "time": 0.013195493258535862
+          },
+          "error": null,
+          "inference_id": "da43e892-0b96-42c4-9e75-f9f97b20d3fb",
+          "latency_ms": 381,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.013195493258535862
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 3809,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_0e6e27ff1b1deaad016b0c57c541b887d0bb088712c228bacb",
+          "text": "{\"items\":[{\"equipment_id\":\"leg_extension_machine\",\"confidence\":0.94,\"box\":{\"x\":0.1,\"y\":0.18,\"width\":0.74,\"height\":0.65},\"note\":\"Seated machine with padded roller positioned across the shins\"},{\"equipment_id\":\"cable_station\",\"confidence\":0.56,\"box\":{\"x\":0.77,\"y\":0.26,\"width\":0.22,\"height\":0.4},\"note\":\"Partially visible pulley column with cable and adjustment points\"}],\"none_visible\":false}",
+          "usage": {
+            "input_tokens": 2023,
+            "output_tokens": 361
+          }
+        }
+      },
+      "sha256": "71f9509603c258070f694bf0d7bc0491c1115cb2971f64b45089ecbe85920157"
+    },
+    {
+      "error": null,
+      "file": "photos/owner/exp1_06_no_equipment.jpg",
+      "inference_id": "00fc1378-4415-495f-b601-8c1a8850445b",
+      "latency_ms": 438,
+      "prepared": {
+        "height": 465,
+        "jpeg_bytes": 54963,
+        "original_format": "JPEG",
+        "original_height": 465,
+        "original_width": 659,
+        "width": 659
+      },
+      "provider": {
+        "image": {
+          "height": 465,
+          "width": 659
+        },
+        "inference_id": "00fc1378-4415-495f-b601-8c1a8850445b",
+        "predictions": [
+          {
+            "class": "chinning dipping",
+            "confidence": 0.059812430292367935,
+            "height": 58.0,
+            "width": 149.0,
+            "x": 522.5,
+            "y": 29.0
+          },
+          {
+            "class": "chest fly machine",
+            "confidence": 0.05873958021402359,
+            "height": 117.0,
+            "width": 101.0,
+            "x": 250.5,
+            "y": 59.5
+          },
+          {
+            "class": "lateral raises machine",
+            "confidence": 0.057380057871341705,
+            "height": 117.0,
+            "width": 101.0,
+            "x": 250.5,
+            "y": 59.5
+          }
+        ],
+        "time": 0.013117772527039051
+      },
+      "provider_time_s": 0.013117772527039051,
+      "providers": {
+        "roboflow": {
+          "body": {
+            "image": {
+              "height": 465,
+              "width": 659
+            },
+            "inference_id": "00fc1378-4415-495f-b601-8c1a8850445b",
+            "predictions": [
+              {
+                "class": "chinning dipping",
+                "confidence": 0.059812430292367935,
+                "height": 58.0,
+                "width": 149.0,
+                "x": 522.5,
+                "y": 29.0
+              },
+              {
+                "class": "chest fly machine",
+                "confidence": 0.05873958021402359,
+                "height": 117.0,
+                "width": 101.0,
+                "x": 250.5,
+                "y": 59.5
+              },
+              {
+                "class": "lateral raises machine",
+                "confidence": 0.057380057871341705,
+                "height": 117.0,
+                "width": 101.0,
+                "x": 250.5,
+                "y": 59.5
+              }
+            ],
+            "time": 0.013117772527039051
+          },
+          "error": null,
+          "inference_id": "00fc1378-4415-495f-b601-8c1a8850445b",
+          "latency_ms": 438,
+          "model": "gym-equipment-ersfc-ae34r/1",
+          "name": "roboflow",
+          "provider_time_s": 0.013117772527039051
+        },
+        "vision": {
+          "error": null,
+          "latency_ms": 1470,
+          "model": "gpt-6-luna",
+          "name": "openai",
+          "response_id": "resp_06ed70446bf9e74d016b0c57c9b47087d0ba27e66957029df2",
+          "text": "{\"items\":[],\"none_visible\":true}",
+          "usage": {
+            "input_tokens": 2166,
+            "output_tokens": 18
+          }
+        }
+      },
+      "sha256": "1165950546289b222e548da53c456c661cd9f13f9d951cc68ddcfd35b89ad7aa"
+    }
+  ],
+  "manifest": {
+    "images_listed": 6,
+    "limit": null,
+    "path": "manifest.experiment1.json",
+    "sha256": "5dddd61293ea37a9b5daa50c331ebc7feffbbfc4283db01ab5e5f48ca3f42c67"
+  },
+  "mapping_version": 1,
+  "mode": "both",
+  "model_id": "gpt-6-luna",
+  "requested_provider_confidence": 0.05,
+  "retries": {
+    "note": "one request per photo per provider; a timeout or error is recorded, never retried",
+    "roboflow": 0,
+    "vision_sdk_max_retries": 0,
+    "vision_sdk_max_retries_source": "sdk client attribute"
+  },
+  "roboflow": {
+    "api_url": "https://serverless.roboflow.com",
+    "model_id": "gym-equipment-ersfc-ae34r/1",
+    "requested_confidence": 0.05,
+    "timeout_seconds": 20.0
+  },
+  "run_finished_utc": "2026-11-29T16:50:19+00:00",
+  "run_started_utc": "2026-11-29T16:49:49+00:00",
+  "settings": {
+    "prepare_max_side_px": 1024,
+    "recognition_confidence": 0.4,
+    "recognition_vision_timeout_seconds": 30.0,
+    "roboflow_timeout_seconds": 20.0
+  },
+  "status": "live",
+  "vision": {
+    "model": "gpt-6-luna",
+    "prompt_version": "v1",
+    "provider": "openai",
+    "timeout_seconds": 30.0
+  }
+}

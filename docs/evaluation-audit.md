@@ -120,7 +120,7 @@ qualitative finding, not a rate; no significance claim.
 
 **Amendment of 29 Nov 2026, written before the run (labels and rules frozen here).** The owner
 supplied six stock photos with one primary label each and confirmed the secondary labels; the
-final manifest lists 6 photos, 15 labelled ids, one pure negative (`exp1_06_no_equipment.jpg`, a
+final manifest lists 6 photos, 14 labelled ids, one pure negative (`exp1_06_no_equipment.jpg`, a
 living room). The owner approved **one run of all six photos: 6 × 2 providers = 12 requests**,
 `--max-requests 12`, retries 0, within the printed estimate (vision ≤ 0.0032 USD on
 `gpt-6-luna`; 6 detector images on the free tier); no purchase, no expansion. Mapping rules fixed
@@ -135,9 +135,9 @@ before the run:
 | `exp1_05_leg_extension.jpg` | plate-loaded leg extension | `leg_extension_machine` | no plates are loaded, so `weight_plate` is a false positive |
 | `exp1_06_no_equipment.jpg` | no equipment | (empty) | every suggestion is a false positive |
 
-**Shared view on this set.** The detector's label map names 14 ids; of the 15 labelled ids only
+**Shared view on this set.** The detector's label map names 14 ids; of the 14 labelled ids only
 `chest_fly_machine` (photo 03) and `leg_extension_machine` (photo 05) are in it. In the shared view
-the other 13 labels are ignored and photos 01, 02, 04 and 06 act as negatives for the detector's
+the other 12 labels are ignored and photos 01, 02, 04 and 06 act as negatives for the detector's
 classes; the shared view therefore has **2 positives on 2 photos**, which is stated with every
 shared-view number. `rear_delt_fly_machine` is outside the map (the map does not import the
 reverse-fly use of a pec deck), so the combination machine contributes one shared-view positive.
@@ -241,12 +241,88 @@ Two findings before any live call, both about the baseline, not the model:
 Neither finding changes the planner here (out of scope); both are inputs to issue #68/#69-style
 follow-ups and to the report's limitations.
 
-### C2. Experiment 1 (recognition) — not run
+### C2. Experiment 1 (recognition) — live run of 29 Nov 2026
 
-Blocked on: five verified labelled photos (three distinct files exist, labels for two of them
-unverified; see `manifest.experiment1.json`), an OpenAI key in the environment that runs the
-harness (the key lives on the VPS, not in the development environment), and the owner's approval
-of the printed estimate against the OpenAI balance and the Roboflow credit balance.
+**Run.** One run, 16:49–16:50 UTC, commit `64b2d37` (the freeze commit), `--provider both
+--max-requests 12`: 6 photos × 2 providers = **12 requests, 0 errors, retries 0** (asserted from
+the SDK client and written to `raw.json`). Detector `gym-equipment-ersfc-ae34r/1` asked at the
+0.05 floor and scored offline at the production threshold 0.4; vision `openai` / `gpt-6-luna`,
+prompt `v1`, strict JSON schema. Every response and all reports are committed under
+`evaluation/equipment_recognition/experiment1/live/` (`raw.json`, `report.<mode>[.shared].json`,
+`comparison.md`); the photos stay out of the repository. Scoring reproduces with
+`score.py --raw experiment1/live/raw.json --manifest manifest.experiment1.json --mode all
+--coverage both`, no provider call. One correction after the run: the B1 amendment had counted
+15 labelled ids; the manifest holds 14 (4 + 5 + 2 + 2 + 1 + 0). The rules were not changed.
+
+**Primary results** (`comparison.md`; image-level set matching at threshold 0.4). Denominators:
+full view 14 labelled ids on 6 photos, 1 pure negative; shared view 2 labelled ids on 2 photos,
+the other 4 photos negatives for the detector's 14 classes.
+
+| mode | view | TP | FP | FN | precision | recall | false on negatives | valid exercises lost (beg / int) | wrongly unlocked (beg / int) | correction burden total (mean) | latency p50 / p95 ms | cost per photo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| roboflow | full | 1 | 2 | 13 | 0.333 = 1/3 | 0.071 = 1/14 | 0 of 1 | 280 / 460 | 2 / 2 | 16 (2.67) | 428 / 8625 | free tier, not metered |
+| roboflow | shared | 1 | 2 | 1 | 0.333 = 1/3 | 0.500 = 1/2 | 2 on 4 | 2 / 2 | 2 / 2 | 4 (0.67) | 428 / 8625 | — |
+| vision | full | 11 | 2 | 3 | 0.846 = 11/13 | 0.786 = 11/14 | 0 of 1 | 86 / 159 | 28 / 34 | 5 (0.83) | 2044 / 7395 | 0.00031 USD |
+| vision | shared | 2 | 0 | 0 | 1.000 = 2/2 | 1.000 = 2/2 | 0 on 4 | 0 / 0 | 0 / 0 | 0 (0.00) | 2044 / 7395 | 0.00031 USD |
+| both (app merge) | full | 11 | 3 | 3 | 0.786 = 11/14 | 0.786 = 11/14 | 0 of 1 | 86 / 159 | 28 / 34 | 8 (1.33) | 2548 / 16020 | 0.00031 USD |
+| both (app merge) | shared | 2 | 2 | 0 | 0.500 = 2/4 | 1.000 = 2/2 | 2 on 4 | 0 / 0 | 0 / 0 | 4 (0.67) | 2548 / 16020 | 0.00031 USD |
+
+Valid exercises lost / wrongly unlocked are sums over the 6 photos of catalog exercises feasible
+with the labelled set but not with the confirmed true positives, and feasible with TP ∪ FP but
+not with the labelled set (per user level). Latency p95 on 6 values is the maximum.
+
+**Per photo** (threshold 0.4; the detector's raw list is in `raw.json`):
+
+| photo | reference | vision suggested | detector ≥ 0.4 (raw best) |
+|---|---|---|---|
+| 01 air bike | stationary_bike, exercise_ball, weight_plate, gymnastic_rings | all four (bike 0.99, note "fan-wheel air bike") | arm curl machine 0.59 → FP; nothing for the bike |
+| 02 bench press | barbell, bench, weight_plate, kettlebells, dumbbells | barbell, bench, weight_plate; **missed kettlebells and dumbbells** on the shelf | none (leg press 0.39, lat pulldown 0.37 below threshold) |
+| 03 pec / rear-delt fly | chest_fly_machine, rear_delt_fly_machine | chest_fly_machine 0.99; **weight_plate 0.91 on an adjacent machine (FP)**; rear-delt id missed | chest fly machine 0.95 → TP; rear-delt id missed |
+| 04 utility bench | bench, dumbbells | both | reg curl machine 0.77 → ambiguity question, wrong (FP) |
+| 05 leg extension | leg_extension_machine | leg_extension_machine 0.94; **cable_station 0.56 from a partial pulley column (FP)** | none (leg extension seen at 0.11 only; arm curl machine 0.33 best) |
+| 06 living room | nothing | empty list, `none_visible: true` | none (three detections at 0.06) |
+
+**Mapping rules as applied.** Air bike: the vision model chose `stationary_bike` (TP under the
+frozen rule); the detector proposed `arm curl machine` (FP). Combination machine: both
+recognisers named the pec-deck id and neither the reverse-fly id, so each takes one TP and one
+FN; the primary-label hit is counted for both. Photo 04's unconfirmed back-right machines: no
+recogniser suggested anything for them, so the open ambiguity had no effect on any number.
+
+**Exploratory (not predefined; read off `raw.json` by hand).** Primary-label hit per photo
+(the owner's one label, either id for the combination machine, an empty answer for the living
+room): vision **6 of 6**, detector **1 of 6** at 0.4 (chest fly). Lowering the detector's
+threshold does not recover the rest: leg extension appears only at 0.11, below the arm-curl false
+positives at 0.59 and 0.33, so no single threshold gives the detector more than 2 primary hits
+without more false positives. In the app's merge ("both"), the detector's arm-curl hit on photo
+01 is folded into one ambiguity question against the vision model's bike, which the user answers
+correctly; the merge therefore adds one question and one wrong question (photo 04) to the vision
+result and changes no TP/FN. Cold starts: the first detector call took 8.6 s and the first
+vision call 7.4 s; the other five were 336–526 ms and 1.5–3.8 s.
+
+**Cost.** Vision: 13,637 input and 995 output tokens over 6 photos, **0.00186 USD** in total
+(≤ 0.0032 USD was quoted). Detector: 6 serverless images on the free tier; the harness cannot
+read the credit balance, the dashboard is the record.
+
+**Reading.** On the detector's own 14 classes the two recognisers see the same two machines
+(2 positives, 2 photos): the vision model names both; the detector names one, misses the leg
+extension at 0.4, and raises two confident false machine labels on photos that contain no
+machine of its classes. On the full vocabulary the detector cannot describe five of the six
+photos at all (free weights, cardio, a living room), which is the structural reason the app
+moved to the vision model, not a measured property of the detector on its own classes.
+**Negative findings for the vision model:** (1) it missed the free weights on the shelf behind
+the bench press, which alone accounts for 85 of the 86 beginner exercises lost; (2) its one
+mid-confidence item (`cable_station` 0.56) is the costliest error of the run, 25–29 wrongly
+unlocked exercises, and passes the 0.4 threshold, so a user who does not untick it gets cable
+exercises they cannot do; (3) it does not name the reverse-fly use of a combination machine.
+These are six stock photos: differences are qualitative, no rate or significance is claimed.
+
+**Limitations.** Six photos, one run (model nondeterminism not measured), stock images chosen
+by the owner rather than the owner's own locations; primary labels by the owner, secondary labels
+proposed from the image and confirmed by the owner (one rater); prepared images are small
+(335–1024 px on the long side); the shared view rests on two positives; the detector's class
+list is fixed by its author; latency includes one cold start per provider; the detector's cost is
+not metered by the harness. The planned "valid exercises lost" counts assume the user confirms
+exactly the true positives, which is the best case for both recognisers.
 
 ### C3. Experiment 2 (history) — live run of 29 Nov 2026
 
