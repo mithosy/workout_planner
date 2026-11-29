@@ -218,11 +218,61 @@ unverified; see `manifest.experiment1.json`), an OpenAI key in the environment t
 harness (the key lives on the VPS, not in the development environment), and the owner's approval
 of the printed estimate against the OpenAI balance and the Roboflow credit balance.
 
-### C3. Experiment 2 (history) — not run
+### C3. Experiment 2 (history) — live run of 29 Nov 2026
 
-Blocked on the same key and on approval of `history_experiment.py --estimate`: 30 calls, about
-214 k estimated input tokens (6–9 k per call because the prompt carries every feasible candidate;
-location D sends 300+), output bounded at 600 tokens per call plus the OpenAI reasoning headroom;
-at the bound ≤ $0.04 on gpt-6-luna, ≤ $0.94 on claude-opus-5-5 (prices as dated in
-`pricing.json`). Live results will be written to `history_experiment/live/` with latency and
-recorded token usage, then the blind sheet is generated from them.
+Run: `history_experiment.py --live` at commit `4a21a21`, provider **openai**, model
+**gpt-6-luna**, prompts `v1` (no hints) and `v2` (with load hints), effort low, timeout 15 s,
+`max_retries 0`, `store: false`; 30 calls, **0 failures, 0 fallbacks, 0 ids dropped by the
+rules**. Recorded usage 222,873 input + 6,728 output tokens = **$0.026** at the dated prices
+(estimate was ≤ $0.045 at the output bound; the input estimate of 214 k was within 4 %).
+Files: `evaluation/history_experiment/live/<arm>/` (per scenario: plan, validator verdict,
+history and progression metrics, rationale, latency, tokens) and `live/comparison.md`.
+
+| metric (15 scenarios; 11 with history) | rules_history | ai_nohistory | ai_history |
+|---|---|---|---|
+| plans / refusals / independent-validator violations | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 0 |
+| expected outcome matched | 15/15 | 15/15 | 15/15 |
+| AI used / fell back | — | 15 / 0 | 15 / 0 |
+| share of plan exercises that were in the **last** session (mean) | 0.036 | **0.273** | **0.018** |
+| share in any of the last three sessions (mean) | 0.055 | 0.459 | 0.036 |
+| plan exercises whose **pattern** was trained last time (mean of ≤ 5) | 0.55 | 3.45 | 3.00 |
+| hinted exercises in plans / loads shown | 9 / 9 | 0 / 0 | 7 / 7 |
+| AI loads proposed and kept (within one step) / dropped | — | — | 5 / 0 |
+| AI load direction agrees with the rule | — | — | 5 / 5 |
+| mean budget utilisation (plan seconds ÷ budget) | 0.75 | 0.76 | 0.73 |
+| distinct movement patterns per plan (mean) | 4.73 | 4.73 | 4.47 |
+| provider latency p50 / p95 / max (ms) | — | 2,948 / 8,377 / 8,377 | 2,967 / 4,088 / 4,088 |
+| input / output tokens | — | 108,104 / 3,072 | 114,769 / 3,656 |
+
+Reading, before the human sheet is scored:
+
+- **Compliance held for every arm**: the AI never produced an invalid plan, never named an id
+  outside the candidate list, and never needed the fallback. Nothing here changes the report's
+  compliance claim; it extends it to a real model on 30 calls.
+- **History reaches the model and it uses it.** Without history the model repeats 27 % of the
+  last session's exercises (46 % of the three-session window) — it cannot do otherwise. With
+  history it repeats fewer *exercises* than the rules planner (0.018 vs 0.036) but far more
+  *patterns* (3.0 vs 0.55 per plan): it keeps a squat, a hinge and a press every session and
+  swaps the exercise, where the rules planner moves to isolation work (HX-A3: rules picked floor
+  press, dumbbell clean, close-grip press, Cuban press and a calf raise; the model with history
+  picked clean, squat, stiff-legged deadlift, one-arm press, one-arm row). Which is "better" is a
+  training-quality judgement the blind sheet asks, not something the automatic metrics decide.
+- **Progression worked within its band.** In the older-loads scenarios the model with history
+  proposed five loads, all inside one step of the rule and all in the rule's direction; the user
+  would have seen loads on 7 of its plan exercises versus 9 for the rules arm and 0 without
+  history. The AI never pushed a load outside the band, so `dropped = 0` is a real result, not an
+  absence.
+- **Negative finding, all arms: long budgets are under-used.** Mean utilisation is 0.73–0.76 and
+  the 60-minute location gets plans of 27–33 minutes from every arm, because the planner caps a
+  session at five exercises of three sets and the cardio finisher only applies with cardio
+  equipment. The model with history also returned two four-exercise plans (HX-B1, HX-D4). This
+  is a planner limit (`rules.MAX_EXERCISES`), not an AI effect, and belongs in the report's
+  limitations.
+- **Latency**: about 3 s per call at p50; the no-history arm had one 8.4 s call. Acceptable for
+  an interactive "Generate", and worth stating next to the rules planner's milliseconds.
+
+Limitations of this run: one model, one prompt version pair, 15 synthetic scenarios with
+hand-written histories, a single run (no repeat to measure variance), and the human criteria
+(relevance, variety, practicality, history awareness, progression) are still unscored —
+`live/review/review_sheet.md` and `human_scores.csv` are ready for the single rater; `--score
+--live` joins them. No significance claim is made at n = 15.

@@ -1,0 +1,110 @@
+{
+  "arms": [
+    "rules_history",
+    "ai_nohistory",
+    "ai_history"
+  ],
+  "seed": 85,
+  "scenarios": {
+    "HX-A0": {
+      "A": "ai_nohistory",
+      "B": "ai_history",
+      "C": "rules_history",
+      "identical": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    "HX-A1": {
+      "A": "ai_history",
+      "B": "rules_history",
+      "C": "ai_nohistory",
+      "identical": []
+    },
+    "HX-A3": {
+      "A": "ai_history",
+      "B": "ai_nohistory",
+      "C": "rules_history",
+      "identical": []
+    },
+    "HX-A4": {
+      "A": "ai_history",
+      "B": "rules_history",
+      "C": "ai_nohistory",
+      "identical": []
+    },
+    "HX-B0": {
+      "A": "rules_history",
+      "B": "ai_nohistory",
+      "C": "ai_history",
+      "identical": [
+        [
+          "B",
+          "C"
+        ]
+      ]
+    },
+    "HX-B1": {
+      "A": "ai_nohistory",
+      "B": "rules_history",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-B3": {
+      "A": "rules_history",
+      "B": "ai_nohistory",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-C0": {
+      "A": "rules_history",
+      "B": "ai_nohistory",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-C1": {
+      "A": "ai_nohistory",
+      "B": "ai_history",
+      "C": "rules_history",
+      "identical": []
+    },
+    "HX-C3": {
+      "A": "ai_nohistory",
+      "B": "rules_history",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-C4": {
+      "A": "rules_history",
+      "B": "ai_history",
+      "C": "ai_nohistory",
+      "identical": []
+    },
+    "HX-D0": {
+      "A": "rules_history",
+      "B": "ai_nohistory",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-D1": {
+      "A": "ai_history",
+      "B": "rules_history",
+      "C": "ai_nohistory",
+      "identical": []
+    },
+    "HX-D3": {
+      "A": "ai_nohistory",
+      "B": "rules_history",
+      "C": "ai_history",
+      "identical": []
+    },
+    "HX-D4": {
+      "A": "ai_history",
+      "B": "ai_nohistory",
+      "C": "rules_history",
+      "identical": []
+    }
+  }
+}

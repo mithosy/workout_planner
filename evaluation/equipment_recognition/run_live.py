@@ -150,8 +150,9 @@ def _estimate(
             lines.append(f"vision model {vision_model}: no price in pricing.json; cost n/a")
     if "roboflow" in providers:
         lines.append(
-            f"detector: {n_photos} hosted inference call(s), billed in Roboflow credits per image "
-            "(no token price; check the Roboflow dashboard for the per-image rate and the balance)"
+            f"detector: {n_photos} hosted inference call(s); Roboflow's free tier states 10 "
+            "credits a month ≈ 160,000 Cloud API images, i.e. a small fraction of one credit "
+            "for this run (pricing page, 29 Nov 2026; check the dashboard balance)"
         )
     lines.append("no request is made by --estimate")
     return "\n".join(lines)

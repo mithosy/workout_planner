@@ -1,0 +1,28 @@
+{
+  "ai": {
+    "history_stripped": true,
+    "model": "gpt-6-luna",
+    "prompt_versions_seen": [
+      "v1"
+    ],
+    "provider": "openai",
+    "settings": {
+      "effort": "low",
+      "max_retries": 0,
+      "store": false
+    },
+    "timeout_seconds": 15.0
+  },
+  "arm": "ai_nohistory",
+  "catalog_count": 761,
+  "catalog_file": "data/sample/exercises.json",
+  "catalog_source_commit": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+  "finished_at": "2026-11-29T14:25:04.291540+00:00",
+  "git_commit": "4a21a219ec2fa67fbcb30896f194a22fbb00806f",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "scenarios_file": "scenarios.history.v1.json",
+  "scenarios_sha256": "cb931344ef2687b448eea4446a7dc65751b6a5f544ba2140b5f5115609c5cb51",
+  "scenarios_version": 1,
+  "started_at": "2026-11-29T14:24:10.783570+00:00"
+}
