@@ -82,11 +82,7 @@ The separate project uses a Next.js/React TypeScript frontend, FastAPI Python ba
 
 At the time of source review, generation used recent exercise IDs but did not consume recorded weights, effort or notes. It supported general strength; real cardio planning, performance-based recommendations, exercise media and per-set active/rest timing require further implementation. The prototype does not prove those capabilities exist in the app.
 
-On Nayef's Mac, the app source is at:
-
-`/Users/nayef/After Work Games Dropbox/Nayef Al Baloushi/My PCs/Personal Files/MBZUAI/2026/Fall/Software Engineering and Programming/Project/workout_planner`
-
-Nearby source documents include the original proposal PDF, instructor feedback and course requirements. The existing `docs/IMPLEMENTATION_BRIEF.md` describes an earlier deliberately reduced MVP. The later design requirements above reflect Nayef's subsequent direction; reconcile them explicitly when moving from prototype to implementation.
+The app source is this repository (the `workout_planner` folder). Nearby source documents, kept outside the repository, include the original proposal PDF, instructor feedback and course requirements. The existing `docs/IMPLEMENTATION_BRIEF.md` describes an earlier deliberately reduced MVP. The later design requirements above reflect Nayef's subsequent direction; reconcile them explicitly when moving from prototype to implementation.
 
 ## Prototype limits and verification
 
