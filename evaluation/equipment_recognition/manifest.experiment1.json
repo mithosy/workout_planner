@@ -1,46 +1,81 @@
 {
   "version": 1,
-  "$comment": "Experiment 1 (issue #85): Roboflow detector vs the GPT vision model on IDENTICAL labelled photos, capped at 5 photos / 10 requests. Files live in the git-ignored photos/owner/ folder (copied from the live gallery on 29 Nov 2026; photos 03 and 04 in the gallery are the same bytes, so only one is listed). LABELS BELOW MARKED 'UNVERIFIED' WERE PREFILLED FROM THE APP'S OWN RECOGNITION CAPTIONS AND ARE NOT GROUND TRUTH: the owner must look at each photo, list every catalog equipment id actually visible, move anything the catalog does not model to unsupported_present, record the photo's source/licence in notes and delete the word UNVERIFIED before run_live.py is started. Two more photos (new files under photos/owner/, one entry each, sha256 null) are needed to reach five.",
+  "$comment": "Experiment 1 (issue #85): Roboflow detector vs the GPT vision model on IDENTICAL labelled photos. Files live in the git-ignored photos/owner/ folder (exp1_*). The owner supplied the six photos and one PRIMARY label each on 29 Nov 2026 (air bike; bench press; rear delt / pec fly machine; leg extension plate-loaded machine; no equipment; utility bench). The primary label is the owner's ground truth for that photo. The further ids listed under `equipment` for the same photo are SECONDARY items visible in the frame, proposed from the image and confirmed by the owner on 29 Nov 2026. LABELS FROZEN on 29 Nov 2026 before the run (docs/evaluation-audit.md B1, amendment); the owner approved one run of all six photos, 12 requests, retries off. score.py treats the whole `equipment` set as ground truth; the notes keep the primary label identifiable so a per-photo primary-label hit can be read off raw.json by hand if wanted. Photo 06 is a pure negative (a living room): any suggestion on it is a false positive. The photos are stock images chosen by the owner; they are not redistributed with the repository (only labels and hashes are committed). sha256 is filled in by run_live.py at the first run.",
   "images": [
     {
-      "file": "photos/owner/gym_photo_01.jpg",
-      "sha256": "f911838ae0024ab23568bc0cbd0e8a05f6e40c89f3ff967866232fc77e84ebf6",
-      "group": "owner-gym-biceps-curl",
+      "file": "photos/owner/exp1_01_air_bike.webp",
+      "sha256": "8e8ebac1ee89c67b35380ab53df19dec74639f9c717933e51a69355277de0b91",
+      "group": "exp1-air-bike",
       "split": "eval",
       "equipment": [
-        "arm_curl_machine"
-      ],
-      "unsupported_present": [],
-      "notes": "VERIFIED by the owner (25 Nov 2026 gym test): selectorised Life Fitness biceps curl machine, front-left view; plate-loaded machines in the background. Source: owner's own photo."
-    },
-    {
-      "file": "photos/owner/gym_photo_02.jpg",
-      "sha256": "89e5bcc03f3d6f12c4968c05f10f96a4eb84a87978dae8bad3ed47d7409f312c",
-      "group": "test-location-1-photo-2",
-      "split": "eval",
-      "equipment": [
-        "elliptical",
-        "chest_press_machine",
+        "stationary_bike",
+        "exercise_ball",
         "weight_plate",
-        "treadmill"
+        "gymnastic_rings"
       ],
-      "unsupported_present": [],
-      "notes": "UNVERIFIED: prefilled from the app's recognition caption on 28 Nov 2026 (location 'Test Locaton', 554x554). Owner: confirm every id, add missed items, record the source/licence of this image."
+      "unsupported_present": [
+        "power rack without a visible barbell"
+      ],
+      "notes": "PRIMARY (owner): air bike -> the catalog has no air-bike id; the closest id is stationary_bike (upright or recumbent exercise bike), which is what a correct suggestion unlocks. SECONDARY (proposed from the image, CONFIRMED by the owner on 29 Nov 2026 before the run): REP stability ball (exercise_ball), bumper plates on the rack (weight_plate), wooden rings hanging on the rack (gymnastic_rings). The rack itself has no bar in view, so barbell is NOT labelled (vocabulary rule: a rack counts only together with a bar). Source: stock photo supplied by the owner on 29 Nov 2026 (1214x980 WEBP)."
     },
     {
-      "file": "photos/owner/gym_photo_03.jpg",
-      "sha256": "ad9614bf3595c94b4938f59ffcec1dfd878ecaa3c90ef68acdd26dea44a6c362",
-      "group": "test-location-2-photo-3",
+      "file": "photos/owner/exp1_02_bench_press.webp",
+      "sha256": "66e4c3fde5a08672a620daf4ba87b7394b95e0c7f05365f48eaa4a9b00989d6d",
+      "group": "exp1-bench-press",
       "split": "eval",
       "equipment": [
-        "dumbbells",
+        "barbell",
         "bench",
         "weight_plate",
-        "cable_station",
-        "smith_machine"
+        "kettlebells",
+        "dumbbells"
       ],
       "unsupported_present": [],
-      "notes": "UNVERIFIED: prefilled from the app's recognition caption on 28 Nov 2026 (location 'Test Location 2', 800x500; the same bytes were also saved as gallery photo 4 with caption dumbbells,bench,cable_station,seated_row_machine - the two captions disagree, which is exactly what the labels must settle). Owner: confirm, record source/licence."
+      "notes": "PRIMARY (owner): bench press -> barbell + bench (a loaded bar in a half rack over a flat bench). SECONDARY (proposed from the image, CONFIRMED by the owner on 29 Nov 2026 before the run): loose plates on the bar and the storage tree (weight_plate), kettlebells on the shelf behind the lifter, dumbbells on the shelf top right. Source: stock photo supplied by the owner on 29 Nov 2026 (2000x1333 WEBP)."
+    },
+    {
+      "file": "photos/owner/exp1_03_pec_rear_delt_fly.jpg",
+      "sha256": "1ff47a1b2d8b924d42ea0d38c1265987ca26571acd50174300952013df4ec442",
+      "group": "exp1-pec-rear-delt-fly",
+      "split": "eval",
+      "equipment": [
+        "chest_fly_machine",
+        "rear_delt_fly_machine"
+      ],
+      "unsupported_present": [],
+      "notes": "PRIMARY (owner): rear delt / pec fly machine -> a combination unit, so both chest_fly_machine (pec deck) and rear_delt_fly_machine (reverse pec deck) are labelled present; a suggestion of either is a hit on the primary label. Background machines are too small to identify and are not labelled. Source: stock photo supplied by the owner on 29 Nov 2026 (335x597 JPEG)."
+    },
+    {
+      "file": "photos/owner/exp1_04_utility_bench.jpg",
+      "sha256": "1e7266176cccdf9850eedeb52f467f911f2bcafa7b4d407511793a9a9e390c19",
+      "group": "exp1-utility-bench",
+      "split": "eval",
+      "equipment": [
+        "bench",
+        "dumbbells"
+      ],
+      "unsupported_present": [],
+      "notes": "PRIMARY (owner): utility bench -> bench (a flat Rogue bench, a lifter pressing dumbbells on it). SECONDARY (proposed from the image, CONFIRMED by the owner on 29 Nov 2026 before the run): the dumbbells in hand and the dumbbell rack on the left (dumbbells). The machines standing on end at the back right are not identifiable with confidence and are not labelled. Source: stock photo supplied by the owner on 29 Nov 2026 (521x293 JPEG)."
+    },
+    {
+      "file": "photos/owner/exp1_05_leg_extension.jpg",
+      "sha256": "71f9509603c258070f694bf0d7bc0491c1115cb2971f64b45089ecbe85920157",
+      "group": "exp1-leg-extension",
+      "split": "eval",
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "unsupported_present": [],
+      "notes": "PRIMARY (owner): plate-loaded leg extension machine -> leg_extension_machine. No plates are visibly loaded, so weight_plate is not labelled. Other plate-loaded machines in the background are not identifiable and are not labelled. Source: stock photo supplied by the owner on 29 Nov 2026 (447x447 JPEG)."
+    },
+    {
+      "file": "photos/owner/exp1_06_no_equipment.jpg",
+      "sha256": "1165950546289b222e548da53c456c661cd9f13f9d951cc68ddcfd35b89ad7aa",
+      "group": "exp1-no-equipment",
+      "split": "eval",
+      "equipment": [],
+      "unsupported_present": [],
+      "notes": "PRIMARY (owner): no equipment. A living room with sofas, tables and a rug: a pure negative. Every suggestion on this photo is a false positive. Source: stock photo supplied by the owner on 29 Nov 2026 (659x465 JPEG)."
     }
   ]
 }

@@ -118,6 +118,36 @@ recorded tokens and cost per photo (vision), credits per image (detector, from t
 view shows what the app gains from the larger vocabulary. A difference on 5 photos is a
 qualitative finding, not a rate; no significance claim.
 
+**Amendment of 29 Nov 2026, written before the run (labels and rules frozen here).** The owner
+supplied six stock photos with one primary label each and confirmed the secondary labels; the
+final manifest lists 6 photos, 15 labelled ids, one pure negative (`exp1_06_no_equipment.jpg`, a
+living room). The owner approved **one run of all six photos: 6 × 2 providers = 12 requests**,
+`--max-requests 12`, retries 0, within the printed estimate (vision ≤ 0.0032 USD on
+`gpt-6-luna`; 6 detector images on the free tier); no purchase, no expansion. Mapping rules fixed
+before the run:
+
+| Photo | Owner's label | Frozen reference set | Rule |
+|---|---|---|---|
+| `exp1_01_air_bike.webp` | air bike | `stationary_bike`, `exercise_ball`, `weight_plate`, `gymnastic_rings` | the catalog has no air-bike id; `stationary_bike` is the only id that counts as a hit for the bike. `elliptical`, `rowing_machine` or any other id for it is a false positive. The rack has no bar in view: `barbell` is not labelled, so a `barbell` suggestion is a false positive |
+| `exp1_02_bench_press.webp` | bench press | `barbell`, `bench`, `weight_plate`, `kettlebells`, `dumbbells` | `smith_machine` for the half rack is a false positive (free bar on J-hooks) |
+| `exp1_03_pec_rear_delt_fly.jpg` | rear delt / pec fly machine | `chest_fly_machine`, `rear_delt_fly_machine` | a combination unit: **both ids are labelled present and each is scored as its own item** (suggesting one of the two gives one TP and one FN; no partial credit beyond that). A primary-label hit (either id suggested) is read off `raw.json` by hand and reported as exploratory |
+| `exp1_04_utility_bench.jpg` | utility bench | `bench`, `dumbbells` | the machines at the back right were not confirmed and are **not** labelled; a `stationary_bike` (or other) suggestion for them counts as a false positive under the frozen labels and is disclosed as a known ambiguity |
+| `exp1_05_leg_extension.jpg` | plate-loaded leg extension | `leg_extension_machine` | no plates are loaded, so `weight_plate` is a false positive |
+| `exp1_06_no_equipment.jpg` | no equipment | (empty) | every suggestion is a false positive |
+
+**Shared view on this set.** The detector's label map names 14 ids; of the 15 labelled ids only
+`chest_fly_machine` (photo 03) and `leg_extension_machine` (photo 05) are in it. In the shared view
+the other 13 labels are ignored and photos 01, 02, 04 and 06 act as negatives for the detector's
+classes; the shared view therefore has **2 positives on 2 photos**, which is stated with every
+shared-view number. `rear_delt_fly_machine` is outside the map (the map does not import the
+reverse-fly use of a pec deck), so the combination machine contributes one shared-view positive.
+
+**Reference labels never reach a provider.** The vision request is the system prompt, the
+76-id vocabulary text and the prepared JPEG (`run_live.py` → `vision.describe(prepared.jpeg,
+SYSTEM_PROMPT, user_prompt(), OUTPUT_SCHEMA)`); the detector request is the JPEG and the
+confidence floor (`roboflow.detect(prepared.jpeg, confidence)`). The manifest is read only to
+locate and hash the files, and by `score.py` offline.
+
 ### B2. Experiment 2 — rules-with-history vs AI-without-history vs AI-with-history
 
 **Cases.** `evaluation/scenarios.history.v1.json` (frozen; version 1): 4 locations × up to 4 history
