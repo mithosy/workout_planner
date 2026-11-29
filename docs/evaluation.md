@@ -295,6 +295,19 @@ reported in the files but do not apply to a one-block plan):
 - **The hybrid arm** never calls the provider for a cardio session (FIC-01: rules, nothing to
   rank) and adds the same finisher after its own strength ordering.
 
+## History experiment and recognition comparison (issue #85)
+
+`docs/evaluation-audit.md` traces which profile settings and history fields reach the planner and
+the AI prompt, lists the personalisation claims the code does not support, and fixes the protocol
+of two bounded experiments: the detector versus the vision model on six identical labelled photos
+(`equipment_recognition/manifest.experiment1.json`, 12 requests, both coverage views; run on
+29 Nov 2026, results in the audit §C2 and `equipment_recognition/experiment1/live/`), and
+rules-with-history versus AI-without-history versus AI-with-history on the frozen
+`scenarios.history.v1.json` (`history_experiment.py`; 15 scenarios, 30 live calls, criteria in
+`rubric.md` §6). The mock arms under `history_experiment/mock/` are a harness check reproduced by
+`history_experiment.py --check`; results appear only under `history_experiment/live/` and the
+audit note's §C once the owner runs the approved live calls.
+
 ## Limitations
 
 - The version-2 set covers each new item at both levels but only six combinations, and the
@@ -308,5 +321,6 @@ reported in the files but do not apply to a one-block plan):
 - No human rating of plan quality on the expanded catalog (rubric §3) and no live AI arm.
 - No scenario reaches the thirteen machine items of #50 (the version-3 set reaches the #53
   machines and cable stations, not those); the photo recognisers have their own, separate
-  harness (`evaluation/equipment_recognition/`; the detector was run live on one owner photo,
-  the vision arm is **not run** yet, `docs/equipment-recognition.md` §8).
+  harness (`evaluation/equipment_recognition/`; both recognisers were run once on six labelled
+  stock photos on 29 Nov 2026, `docs/evaluation-audit.md` §C2, and the detector earlier on one
+  owner photo, `docs/equipment-recognition.md` §8).

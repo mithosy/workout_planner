@@ -1,0 +1,34 @@
+{
+  "arm": "rules_history",
+  "defined_outcomes": 15,
+  "expected_outcome_matched": 15,
+  "history": {
+    "mean_overlap_last": 0.0364,
+    "mean_overlap_window": 0.0545,
+    "mean_repeated_last_patterns": 0.5455,
+    "plans_repeating_a_last_session_exercise": 2,
+    "plans_with_alternatives_outside_last_ge_plan_size": 11,
+    "scenarios_with_history_and_plan": 11
+  },
+  "history_stripped": false,
+  "live": false,
+  "mode": "rules",
+  "no_plans": 0,
+  "note": "rules baseline",
+  "plans": 15,
+  "plans_with_violations": 0,
+  "progression": {
+    "ai_loads_dropped": 0,
+    "ai_loads_kept": 0,
+    "direction_agree": 0,
+    "direction_disagree": 0,
+    "first_time_notes": 19,
+    "hinted_exercises_in_plans": 9,
+    "loads_shown": 9,
+    "scenarios_with_loads_in_history": 9
+  },
+  "quality_evaluated": false,
+  "scenarios": 15,
+  "unhandled_errors": [],
+  "violations_total": 0
+}

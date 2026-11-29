@@ -4,9 +4,9 @@
 `both`) from one recorded run. **Detector arm: run live** on the owner's one kept gym photo
 (`photos/owner/gym_photo_01.jpg`, a biceps curl machine): 0 TP / 0 FP / 1 FN — the detector's top
 answer is "lateral raises machine" at 0.401 (unsupported, so nothing is suggested) and "arm curl
-machine" only at 0.095, which is the failure #77 fixes. **Vision arm: NOT RUN** — no AI key was
-available in the development environment (the live server has one; the owner can run the command
-below). The synthetic replay (`fixtures/replay.vision.json`) exercises every path of the harness;
+machine" only at 0.095, which is the failure #77 fixes. **Vision arm: run on 29 Nov 2026** in the capped comparison of issue #85 (six labelled stock
+photos, both providers, results under `experiment1/live/` and `docs/evaluation-audit.md` §C2); the
+owner's own gym photo above is not part of that set. The synthetic replay (`fixtures/replay.vision.json`) exercises every path of the harness;
 numbers printed from it say nothing about any model.
 
 This is a separate evaluation from the planner evaluation (`evaluation/results`,
@@ -136,6 +136,41 @@ and input/output token counts, or the error. The v1 keys (`provider`, `latency_m
 as a mirror of the detector's record so older readers still work. `report.json` has sorted keys
 and no timestamps of its own (the run's are copied), so the same raw.json always gives the same
 bytes.
+
+## Experiment 1 (issue #85): detector vs vision model on identical photos, capped
+
+`manifest.experiment1.json` lists the six labelled stock photos of the first bounded comparison
+(labels frozen 29 Nov 2026; mapping rules in `docs/evaluation-audit.md` §B1). The run of
+29 Nov 2026 (12 requests, retries 0, commit `64b2d37`) is committed under `experiment1/live/`:
+`raw.json` with every response, one `report.<mode>[.shared].json` per mode and view, and
+`comparison.md`; the reading is in the audit §C2. The photos themselves stay in the git-ignored
+`photos/owner/`. To rescore without any provider call:
+
+```bash
+cd backend
+uv run python ../evaluation/equipment_recognition/score.py --raw ../evaluation/equipment_recognition/experiment1/live/raw.json --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --mode all --coverage both --out /tmp/exp1-rescore
+```
+
+A new run is a separately approved command (the owner's cap was 12 requests):
+
+```bash
+cd backend
+# 1. plan: request count and cost, nothing sent
+uv run python ../evaluation/equipment_recognition/run_live.py --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --provider both --max-requests 12 --estimate
+# 2. the one paid run (after the owner approved the estimate against their balances)
+uv run python ../evaluation/equipment_recognition/run_live.py --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --provider both --max-requests 12
+# 3. offline scoring, both coverage views, as often as needed
+uv run python ../evaluation/equipment_recognition/score.py --raw ../evaluation/equipment_recognition/runs/<stamp>/raw.json --manifest ../evaluation/equipment_recognition/manifest.experiment1.json --mode all --coverage both
+```
+
+`--max-requests` refuses the run when photos × providers exceeds it; the SDK retry count is
+asserted to be 0 and written to `raw.json` with the cap and the git commit. `score.py --coverage
+shared` scores both recognisers only on the equipment the detector's 13 classes can name, so the
+comparison is on one vocabulary; `full` is what the app can use (76 ids). New per-image metrics:
+**valid exercises lost** (feasible with the labels but not with the confirmed TP), **wrongly
+unlocked** (by FP), and the **correction burden** (unticks + ticks + questions). The protocol and
+the reading rules are in `docs/evaluation-audit.md` §B1; the raw run is git-ignored, the reports
+and `comparison.md` next to it are what gets copied into the repository.
 
 ## What is measured, and how
 

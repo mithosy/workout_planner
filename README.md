@@ -242,8 +242,9 @@ The suite also covers the photo flow (`e2e/photo-recognition.spec.ts`) with the 
 endpoints mocked in the browser, so it needs no AI or Roboflow key. The backend tests fake both
 SDK clients and the detector transport (`backend/tests/test_recognition.py`,
 `test_recognition_vision.py`); the harness that evaluates the real
-model against labelled photos is separate and currently **not run**
-(`evaluation/equipment_recognition/README.md`):
+model against labelled photos is separate; one capped live comparison (six stock photos, both
+recognisers) was run on 29 Nov 2026 (`docs/evaluation-audit.md` §C2,
+`evaluation/equipment_recognition/README.md`):
 
 ```bash
 cd backend && uv run python ../evaluation/equipment_recognition/score.py --replay ../evaluation/equipment_recognition/fixtures/replay.json --manifest ../evaluation/equipment_recognition/fixtures/manifest.replay.json
@@ -270,7 +271,10 @@ Individual arms: `--mode rules`, `--mode hybrid` (mock), `--mode hybrid --live` 
 needs `AWP_AI_API_KEY` and the owner's cost authorisation). Human review: `--review-sheet` then
 `--score`. Metrics, the finding that led to a planner fix, and limitations are in
 [evaluation/comparison.md](evaluation/comparison.md). The live-model arm and the human scores
-are **not evaluated** yet and are reported as such.
+are **not evaluated** yet and are reported as such. The audit of what personalisation the planner
+and the AI prompt actually use, and the two bounded experiments prepared for them (detector vs
+vision model on labelled photos; rules vs AI with and without history, `evaluation/history_experiment.py`),
+are in [docs/evaluation-audit.md](docs/evaluation-audit.md).
 
 ## Data, models and external services
 
@@ -299,7 +303,7 @@ are **not evaluated** yet and are reported as such.
   through Roboflow's hosted serverless API; its labels are mapped to the catalog's equipment by
   the versioned `backend/app/recognition/label_map.v1.json`, and the model id and map version are
   recorded in every response. Its advertised accuracy has **not** been verified by this project
-  (live evaluation not run; [docs/equipment-recognition.md](docs/equipment-recognition.md)).
+  (on six stock photos it named 1 of 14 labelled items at the production threshold; `docs/evaluation-audit.md` §C2, [docs/equipment-recognition.md](docs/equipment-recognition.md)).
 - **Paid services.** None is required to install, run, test or reproduce the evaluation. Two paid
   services are optional: the Claude API or the OpenAI API for hybrid mode (one of them, see
   Configuration), billed per call to the key's owner, and Roboflow hosted inference for photo recognition, billed per image in
@@ -355,7 +359,7 @@ over its temporary password through the course channel. The submission checklist
 - [Dataset and scope](docs/dataset-and-scope.md) — catalog source, licence, curation rules
 - [Catalog audit](docs/catalog-audit.md) — the full source dataset, the criteria for "suitable", the annotation rules and their measured quality
 - [Evaluation (baseline v2)](docs/evaluation.md) — 57-exercise vs expanded catalog on the frozen scenarios: violations, coverage, completeness, variety, generation time
-- [Photo equipment recognition](docs/equipment-recognition.md) — the vision model constrained to the equipment vocabulary (#77), the Roboflow detector and its versioned label map, merging, privacy and cost per photo, the evaluation harness (detector measured on the owner's photo; vision arm not run yet)
+- [Photo equipment recognition](docs/equipment-recognition.md) — the vision model constrained to the equipment vocabulary (#77), the Roboflow detector and its versioned label map, merging, privacy and cost per photo, the evaluation harness (both recognisers measured on six labelled stock photos, `docs/evaluation-audit.md` §C2)
 - [Planner rules](docs/planner-rules.md) — filter, scoring, prescription, time model, validator, no-plan cases, history source, hybrid AI variant and fallback, and where each rule comes from
 - [Evaluation comparison](evaluation/comparison.md) — metrics with denominators, finding → fix, limitations; [rubric](evaluation/rubric.md)
 - [Deployment](docs/deployment.md) — the VPS decision and layout, one-origin configuration, procedures, security checklist, persistence evidence; [server runbook](deploy/vps/README.md)

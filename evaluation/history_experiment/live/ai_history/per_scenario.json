@@ -1,0 +1,4299 @@
+[
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Five compound lifts cover squat, hinge, horizontal push and pull, and vertical push patterns. The larger lower-body movements come first, followed by upper-body work.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 182,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a",
+      "outcome": "plan"
+    },
+    "history": null,
+    "history_stripped": false,
+    "id": "HX-A0",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {},
+      "minutes": 45,
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2332,
+      "provider_call": 2330
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 32.5,
+      "exercises": [
+        {
+          "exercise_id": "Dumbbell_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1950,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 5,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Squat",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Bench_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        }
+      ]
+    },
+    "title": "dumbbells, bench and mat, intermediate, 45 min, no history",
+    "usage": {
+      "input_tokens": 7863,
+      "output_tokens": 186
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "A varied strength session prioritizing compound movements and avoiding exercises from the recent workout. Covers vertical push, lunge, hinge/power, horizontal pull, and core within the 45-minute budget.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 182,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 177,
+      "feasible_alternatives_outside_window": 177,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_horizontal",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 6,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 5,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-A1",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Dumbbell_Bench_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Incline_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 8,
+              "reps": 8,
+              "weight_kg": 14
+            }
+          ]
+        },
+        "Dumbbell_Squat_To_A_Bench": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 14
+            }
+          ]
+        },
+        "Stiff-Legged_Dumbbell_Deadlift": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        }
+      },
+      "minutes": 45,
+      "recent_sessions": [
+        [
+          "Dumbbell_Squat_To_A_Bench",
+          "Dumbbell_Bench_Press",
+          "Dumbbell_Incline_Row",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 1819,
+      "provider_call": 1817
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 33.1,
+      "exercises": [
+        {
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Lunges",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dead_Bug",
+          "hold_seconds": null,
+          "pattern": "core",
+          "reps": 15,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1986,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 4,
+      "hinted_in_plan": 0,
+      "history_has_loads": true,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Lunges",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Clean",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dead_Bug",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "dumbbells, bench and mat, intermediate, 45 min, one recent session",
+    "usage": {
+      "input_tokens": 8256,
+      "output_tokens": 98
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "A balanced, compound-focused selection covering hinge, squat, vertical push, and horizontal pull patterns. These alternatives avoid exercises repeated in recent sessions and fit a 45-minute workout.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 182,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 177,
+      "feasible_alternatives_outside_window": 171,
+      "in_last_session": 1,
+      "in_window": 2,
+      "last_session_patterns": [
+        "core",
+        "lunge",
+        "pull_horizontal",
+        "push_vertical",
+        "squat"
+      ],
+      "other_patterns_feasible": 6,
+      "overlap_last": 0.2,
+      "overlap_window": 0.4,
+      "plan_size": 5,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-A3",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Arnold_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 6,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Bent_Over_Two-Dumbbell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Bench_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Lunges": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            }
+          ]
+        },
+        "Dumbbell_Squat": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        },
+        "Incline_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 7,
+              "reps": 9,
+              "weight_kg": 14
+            },
+            {
+              "effort": 7,
+              "reps": 9,
+              "weight_kg": 14
+            }
+          ]
+        }
+      },
+      "minutes": 45,
+      "recent_sessions": [
+        [
+          "Dumbbell_Lunges",
+          "Arnold_Dumbbell_Press",
+          "Bent_Over_Two-Dumbbell_Row",
+          "Dumbbell_Squat",
+          "Crunches"
+        ],
+        [
+          "Dumbbell_Squat_To_A_Bench",
+          "Dumbbell_Bench_Press",
+          "Dumbbell_Incline_Row",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Plank"
+        ],
+        [
+          "Dumbbell_Squat",
+          "Incline_Dumbbell_Press",
+          "Bent_Over_Two-Dumbbell_Row",
+          "Dumbbell_Lunges",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 1835,
+      "provider_call": 1833
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 32.5,
+      "exercises": [
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1950,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 4,
+      "hinted_in_plan": 1,
+      "history_has_loads": true,
+      "loads_shown": 1,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Clean",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Squat",
+          "hint_change": "same",
+          "hint_kg": 18.0,
+          "shown_change": "same",
+          "shown_kg": 18.0,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        }
+      ]
+    },
+    "title": "dumbbells, bench and mat, intermediate, 45 min, three recent sessions",
+    "usage": {
+      "input_tokens": 8436,
+      "output_tokens": 99
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "A balanced full-body selection emphasizing a hinge, unilateral lower-body work, vertical and horizontal pushing, and pulling. These avoid the most recently repeated exercises and prioritize compound movements.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 182,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 177,
+      "feasible_alternatives_outside_window": 171,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "lunge",
+        "pull_horizontal",
+        "push_vertical",
+        "squat"
+      ],
+      "other_patterns_feasible": 6,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 5,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-A4",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Alternate_Hammer_Curl": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 8,
+              "reps": 9,
+              "weight_kg": 10
+            },
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 10
+            }
+          ]
+        },
+        "Arnold_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 6,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Bent_Over_Two-Dumbbell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Calf_Raise_On_A_Dumbbell": {
+          "planned_reps": 15,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 15,
+              "weight_kg": 20
+            },
+            {
+              "effort": 6,
+              "reps": 15,
+              "weight_kg": 20
+            },
+            {
+              "effort": 6,
+              "reps": 15,
+              "weight_kg": 20
+            }
+          ]
+        },
+        "Close-Grip_Dumbbell_Press": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 12
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 12
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Cuban_Press": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 12,
+              "weight_kg": 6
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 6
+            },
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 6
+            }
+          ]
+        },
+        "Dumbbell_Bench_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Floor_Press": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 14
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 14
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 14
+            }
+          ]
+        },
+        "Dumbbell_Flyes": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            }
+          ]
+        },
+        "Dumbbell_Lunges": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 10
+            }
+          ]
+        },
+        "Dumbbell_One-Arm_Shoulder_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 10
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 10
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 10
+            }
+          ]
+        },
+        "Dumbbell_Rear_Lunge": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Dumbbell_Squat": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        },
+        "Dumbbell_Step_Ups": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Incline_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 14
+            },
+            {
+              "effort": 7,
+              "reps": 9,
+              "weight_kg": 14
+            },
+            {
+              "effort": 7,
+              "reps": 9,
+              "weight_kg": 14
+            }
+          ]
+        }
+      },
+      "minutes": 45,
+      "recent_sessions": [
+        [
+          "Dumbbell_Lunges",
+          "Arnold_Dumbbell_Press",
+          "Bent_Over_Two-Dumbbell_Row",
+          "Dumbbell_Squat",
+          "Crunches"
+        ],
+        [
+          "Dumbbell_Squat_To_A_Bench",
+          "Dumbbell_Bench_Press",
+          "Dumbbell_Incline_Row",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Plank"
+        ],
+        [
+          "Dumbbell_Squat",
+          "Incline_Dumbbell_Press",
+          "Bent_Over_Two-Dumbbell_Row",
+          "Dumbbell_Lunges",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2093,
+      "provider_call": 2091
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 32.5,
+      "exercises": [
+        {
+          "exercise_id": "Dumbbell_Clean",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Rear_Lunge",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Floor_Press",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1950,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": 0,
+      "ai_loads_kept": 4,
+      "direction_agree": 4,
+      "direction_disagree": 0,
+      "first_time_notes": 1,
+      "hinted_in_plan": 4,
+      "history_has_loads": true,
+      "loads_shown": 4,
+      "per_exercise": [
+        {
+          "ai_kg": 16.0,
+          "direction_agrees": true,
+          "exercise_id": "Dumbbell_Clean",
+          "hint_change": "same",
+          "hint_kg": 16.0,
+          "shown_change": "same",
+          "shown_kg": 16.0,
+          "shown_source": "ai"
+        },
+        {
+          "ai_kg": 14.0,
+          "direction_agrees": true,
+          "exercise_id": "Dumbbell_Rear_Lunge",
+          "hint_change": "up",
+          "hint_kg": 14.0,
+          "shown_change": "up",
+          "shown_kg": 14.0,
+          "shown_source": "ai"
+        },
+        {
+          "ai_kg": 12.0,
+          "direction_agrees": true,
+          "exercise_id": "Dumbbell_One-Arm_Shoulder_Press",
+          "hint_change": "up",
+          "hint_kg": 12.0,
+          "shown_change": "up",
+          "shown_kg": 12.0,
+          "shown_source": "ai"
+        },
+        {
+          "ai_kg": 16.0,
+          "direction_agrees": true,
+          "exercise_id": "Dumbbell_Floor_Press",
+          "hint_change": "up",
+          "hint_kg": 16.0,
+          "shown_change": "up",
+          "shown_kg": 16.0,
+          "shown_source": "ai"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        }
+      ]
+    },
+    "title": "dumbbells, bench and mat, intermediate, 45 min, three recent sessions and older loads",
+    "usage": {
+      "input_tokens": 9015,
+      "output_tokens": 166
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Covers squat, horizontal push, vertical pull, lunge, and hinge patterns with a short, full-body selection. Compound movements come first; the bridge adds a simple hinge-focused option.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 40,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a; bodyweight location: no loads, progression n/a",
+      "outcome": "plan"
+    },
+    "history": null,
+    "history_stripped": false,
+    "id": "HX-B0",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "pull_up_bar",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "beginner",
+      "load_history": {},
+      "minutes": 30,
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2995,
+      "provider_call": 2994
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 27.5,
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Pushups",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Chin-Up",
+          "hold_seconds": null,
+          "pattern": "pull_vertical",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Butt_Lift_Bridge",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 10,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1650,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bodyweight_Squat",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Pushups",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Chin-Up",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Butt_Lift_Bridge",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "pull-up bar and mat, beginner, 30 min, no history",
+    "usage": {
+      "input_tokens": 1580,
+      "output_tokens": 298
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Prioritizes compound movements and covers lunge, vertical pull, horizontal push, and hinge patterns. Avoids repeating the exact exercises from the recent session and keeps the selection concise for a 30-minute workout.",
+      "returned_ids": 4,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 40,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule; bodyweight location: no loads, progression n/a",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 35,
+      "feasible_alternatives_outside_window": 35,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_vertical",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 2,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-B1",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "pull_up_bar",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "beginner",
+      "load_history": {},
+      "minutes": 30,
+      "recent_sessions": [
+        [
+          "Pullups",
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt_Lift_Bridge",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 3610,
+      "provider_call": 3609
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 22.5,
+      "exercises": [
+        {
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Chin-Up",
+          "hold_seconds": null,
+          "pattern": "pull_vertical",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Superman",
+          "hold_seconds": 30,
+          "pattern": "hinge",
+          "reps": null,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1350,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bodyweight_Walking_Lunge",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Chin-Up",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Superman",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "pull-up bar and mat, beginner, 30 min, one recent session",
+    "usage": {
+      "input_tokens": 1604,
+      "output_tokens": 370
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Four exercises suit the short time budget while covering horizontal push, hinge, vertical pull, and core. They avoid the specific exercises repeated in recent sessions.",
+      "returned_ids": 4,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 40,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold; bodyweight location: no loads, progression n/a",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 35,
+      "feasible_alternatives_outside_window": 32,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_vertical",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 2,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 4
+    },
+    "history_stripped": false,
+    "id": "HX-B3",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "pull_up_bar",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "beginner",
+      "load_history": {},
+      "minutes": 30,
+      "recent_sessions": [
+        [
+          "Chin-Up",
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt_Lift_Bridge",
+          "Crunches"
+        ],
+        [
+          "Pullups",
+          "Bodyweight_Squat",
+          "Push-Up_Wide",
+          "Butt_Lift_Bridge",
+          "Plank"
+        ],
+        [
+          "Pullups",
+          "Bodyweight_Walking_Lunge",
+          "Push-Up_Wide",
+          "Butt_Lift_Bridge",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 4088,
+      "provider_call": 4088
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 22.4,
+      "exercises": [
+        {
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Superman",
+          "hold_seconds": 30,
+          "pattern": "hinge",
+          "reps": null,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Scapular_Pull-Up",
+          "hold_seconds": null,
+          "pattern": "pull_vertical",
+          "reps": 10,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dead_Bug",
+          "hold_seconds": null,
+          "pattern": "core",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1344,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Push_Up_to_Side_Plank",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Superman",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Scapular_Pull-Up",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dead_Bug",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "pull-up bar and mat, beginner, 30 min, three recent sessions",
+    "usage": {
+      "input_tokens": 1655,
+      "output_tokens": 321
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Prioritizes compound strength movements and covers squat, hinge, horizontal pull, horizontal push, and vertical push patterns. Five exercises fit the available 30 minutes.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 85,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a",
+      "outcome": "plan"
+    },
+    "history": null,
+    "history_stripped": false,
+    "id": "HX-C0",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {},
+      "minutes": 30,
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 3306,
+      "provider_call": 3306
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 26.6,
+      "exercises": [
+        {
+          "exercise_id": "Goblet_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Kettlebell_Floor_Press",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1596,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Goblet_Squat",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Kettlebell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Kettlebell_Floor_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "kettlebells and mat, intermediate, 30 min, no history",
+    "usage": {
+      "input_tokens": 3642,
+      "output_tokens": 259
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "Prioritizes compound lower-body movements, then covers vertical pushing and pulling. These avoid repeating the specific exercises from the recent session and fit a short workout.",
+      "returned_ids": 4,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 85,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 80,
+      "feasible_alternatives_outside_window": 80,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_horizontal",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 5,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-C1",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Alternating_Floor_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Alternating_Hang_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Goblet_Squat": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "One-Arm_Kettlebell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 4,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 4,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 4,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        }
+      },
+      "minutes": 30,
+      "recent_sessions": [
+        [
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2866,
+      "provider_call": 2865
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 26.6,
+      "exercises": [
+        {
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Alternating_Kettlebell_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1596,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": true,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Front_Squats_With_Two_Kettlebells",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Alternating_Kettlebell_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "kettlebells and mat, intermediate, 30 min, one recent session",
+    "usage": {
+      "input_tokens": 4017,
+      "output_tokens": 249
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "A compact four-exercise session prioritizing compound movements and varied hinge, horizontal push, pull, and vertical push patterns. These avoid repeating the exact exercises from recent sessions.",
+      "returned_ids": 4,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 85,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 80,
+      "feasible_alternatives_outside_window": 75,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_horizontal",
+        "push_vertical",
+        "squat"
+      ],
+      "other_patterns_feasible": 5,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-C3",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Alternating_Floor_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Alternating_Hang_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Alternating_Kettlebell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Front_Squats_With_Two_Kettlebells": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 7,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Goblet_Squat": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        },
+        "One-Arm_Kettlebell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        }
+      },
+      "minutes": 30,
+      "recent_sessions": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Alternating_Kettlebell_Press",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Russian_Twist"
+        ],
+        [
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Plank"
+        ],
+        [
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Butt_Lift_Bridge",
+          "Crunches"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 3638,
+      "provider_call": 3637
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 26.6,
+      "exercises": [
+        {
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Clock_Push-Up",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Kettlebell_Arnold_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1596,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": true,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Clock_Push-Up",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_Arnold_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "kettlebells and mat, intermediate, 30 min, three recent sessions",
+    "usage": {
+      "input_tokens": 4212,
+      "output_tokens": 308
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "Prioritizes fresh compound movements and covers hinge, lunge, pull, and push patterns while avoiding exercises from recent sessions. Five movements fit the available time.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 85,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 80,
+      "feasible_alternatives_outside_window": 75,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_horizontal",
+        "push_vertical",
+        "squat"
+      ],
+      "other_patterns_feasible": 5,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-C4",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "kettlebells",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Alternating_Floor_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Alternating_Hang_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Alternating_Kettlebell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Alternating_Kettlebell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Double_Kettlebell_Push_Press": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Front_Squats_With_Two_Kettlebells": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 12
+            },
+            {
+              "effort": 9,
+              "reps": 7,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Goblet_Squat": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        },
+        "Kettlebell_Hang_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Kettlebell_Pirate_Ships": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 8
+            }
+          ]
+        },
+        "Kettlebell_Sumo_High_Pull": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Kettlebell_Thruster": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "One-Arm_Kettlebell_Clean": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "One-Arm_Kettlebell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 18
+            }
+          ]
+        },
+        "Two-Arm_Kettlebell_Row": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        }
+      },
+      "minutes": 30,
+      "recent_sessions": [
+        [
+          "Front_Squats_With_Two_Kettlebells",
+          "Alternating_Kettlebell_Press",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Russian_Twist"
+        ],
+        [
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Alternating_Hang_Clean",
+          "Plank"
+        ],
+        [
+          "Goblet_Squat",
+          "Alternating_Floor_Press",
+          "One-Arm_Kettlebell_Row",
+          "Butt_Lift_Bridge",
+          "Crunches"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 3634,
+      "provider_call": 3633
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 26.6,
+      "exercises": [
+        {
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Lunge_Pass_Through",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Kettlebell_Seated_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1596,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 1,
+      "history_has_loads": true,
+      "loads_shown": 1,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_One-Legged_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Lunge_Pass_Through",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Two-Arm_Kettlebell_Row",
+          "hint_change": "down",
+          "hint_kg": 14.0,
+          "shown_change": "down",
+          "shown_kg": 14.0,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Kettlebell_Seated_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "kettlebells and mat, intermediate, 30 min, three recent sessions and older loads",
+    "usage": {
+      "input_tokens": 4687,
+      "output_tokens": 333
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "rationale": "Prioritizes major compound lifts and covers squat, hinge, horizontal push, vertical pull, and vertical push patterns. No recent-session exercises need to be avoided.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 336,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "no history: the three arms should agree on nothing in particular; history metrics are n/a",
+      "outcome": "plan"
+    },
+    "history": null,
+    "history_stripped": false,
+    "id": "HX-D0",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "barbell",
+        "cable_station",
+        "lat_pulldown_machine",
+        "leg_press_machine",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {},
+      "minutes": 60,
+      "recent_sessions": [],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2968,
+      "provider_call": 2967
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 32.5,
+      "exercises": [
+        {
+          "exercise_id": "Barbell_Full_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Barbell_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Wide-Grip_Lat_Pulldown",
+          "hold_seconds": null,
+          "pattern": "pull_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Barbell_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1950,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 0,
+      "hinted_in_plan": 0,
+      "history_has_loads": false,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Full_Squat",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Wide-Grip_Lat_Pulldown",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "small gym, intermediate, 60 min, no history",
+    "usage": {
+      "input_tokens": 14336,
+      "output_tokens": 201
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "Prioritize compound lifts while avoiding the exercises from the recent session. This covers squat, hinge, horizontal push and pull, and vertical push patterns within the 60-minute budget.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 336,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "one recent session: a history-aware plan avoids its exercises and patterns where alternatives exist; loads progress by the rule",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 331,
+      "feasible_alternatives_outside_window": 331,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "hinge",
+        "pull_vertical",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 7,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 5,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-D1",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "barbell",
+        "cable_station",
+        "lat_pulldown_machine",
+        "leg_press_machine",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Barbell_Bench_Press_-_Medium_Grip": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 5,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 5,
+              "reps": 8,
+              "weight_kg": 40
+            }
+          ]
+        },
+        "Barbell_Deadlift": {
+          "planned_reps": 6,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 60
+            },
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 60
+            },
+            {
+              "effort": 8,
+              "reps": 5,
+              "weight_kg": 60
+            }
+          ]
+        },
+        "Barbell_Squat": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            }
+          ]
+        },
+        "Close-Grip_Front_Lat_Pulldown": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            }
+          ]
+        }
+      },
+      "minutes": 60,
+      "recent_sessions": [
+        [
+          "Barbell_Squat",
+          "Barbell_Bench_Press_-_Medium_Grip",
+          "Close-Grip_Front_Lat_Pulldown",
+          "Barbell_Deadlift",
+          "Plank"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2319,
+      "provider_call": 2318
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 32.5,
+      "exercises": [
+        {
+          "exercise_id": "Barbell_Full_Squat",
+          "hold_seconds": null,
+          "pattern": "squat",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Romanian_Deadlift",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "hold_seconds": null,
+          "pattern": "push_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1950,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 3,
+      "hinted_in_plan": 0,
+      "history_has_loads": true,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Full_Squat",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Romanian_Deadlift",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Bench_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        }
+      ]
+    },
+    "title": "small gym, intermediate, 60 min, one recent session",
+    "usage": {
+      "input_tokens": 14725,
+      "output_tokens": 92
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "Prioritizes compound movements and covers vertical push, horizontal pull, lunge, and hinge patterns without repeating exact exercises from recent sessions. Adds core work as a finisher.",
+      "returned_ids": 5,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 336,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "three recent sessions (most recent first) repeating the location's main lifts: history awareness has to look past the last session; mixed performance drives up / down / hold",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 331,
+      "feasible_alternatives_outside_window": 323,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "lunge",
+        "pull_horizontal",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 7,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 5,
+      "repeated_last_patterns": 3
+    },
+    "history_stripped": false,
+    "id": "HX-D3",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "barbell",
+        "cable_station",
+        "lat_pulldown_machine",
+        "leg_press_machine",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Barbell_Bench_Press_-_Medium_Grip": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            }
+          ]
+        },
+        "Barbell_Lunge": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 30
+            }
+          ]
+        },
+        "Barbell_Squat": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            }
+          ]
+        },
+        "Close-Grip_Front_Lat_Pulldown": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            }
+          ]
+        },
+        "Dumbbell_Bench_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Face_Pull": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            }
+          ]
+        },
+        "Incline_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Leg_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            }
+          ]
+        },
+        "Stiff-Legged_Dumbbell_Deadlift": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            }
+          ]
+        }
+      },
+      "minutes": 60,
+      "recent_sessions": [
+        [
+          "Leg_Press",
+          "Incline_Dumbbell_Press",
+          "Face_Pull",
+          "Barbell_Lunge",
+          "Russian_Twist"
+        ],
+        [
+          "Barbell_Squat",
+          "Barbell_Bench_Press_-_Medium_Grip",
+          "Close-Grip_Front_Lat_Pulldown",
+          "Barbell_Deadlift",
+          "Plank"
+        ],
+        [
+          "Barbell_Squat",
+          "Dumbbell_Bench_Press",
+          "Close-Grip_Front_Lat_Pulldown",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Crunches"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 3912,
+      "provider_call": 3911
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 33.1,
+      "exercises": [
+        {
+          "exercise_id": "Arnold_Dumbbell_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dumbbell_Rear_Lunge",
+          "hold_seconds": null,
+          "pattern": "lunge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Pull_Through",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Dead_Bug",
+          "hold_seconds": null,
+          "pattern": "core",
+          "reps": 15,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1986,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": null,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 3,
+      "hinted_in_plan": 0,
+      "history_has_loads": true,
+      "loads_shown": 0,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Arnold_Dumbbell_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dumbbell_Rear_Lunge",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Pull_Through",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Dead_Bug",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "small gym, intermediate, 60 min, three recent sessions",
+    "usage": {
+      "input_tokens": 15077,
+      "output_tokens": 389
+    }
+  },
+  {
+    "actual_mode": "hybrid",
+    "ai": {
+      "dropped_ids": [],
+      "fallback_reason": null,
+      "model": "gpt-6-luna",
+      "prompt_version": "v2",
+      "provider": "openai",
+      "rationale": "Prioritizes compound lifts while covering vertical push, horizontal pull, hinge, and core patterns; avoids repeating exercises from recent sessions.",
+      "returned_ids": 4,
+      "status": "used"
+    },
+    "arm": "ai_history",
+    "candidates_sent": 336,
+    "error": null,
+    "expected": {
+      "feasible": true,
+      "no_plan_reason": null,
+      "note": "the three sessions of state 3 plus loads logged 4+ sessions ago for exercises outside the window: the realistic case in which a suggested load can appear next to a picked exercise",
+      "outcome": "plan"
+    },
+    "history": {
+      "feasible_alternatives_outside_last": 331,
+      "feasible_alternatives_outside_window": 323,
+      "in_last_session": 0,
+      "in_window": 0,
+      "last_session_patterns": [
+        "core",
+        "lunge",
+        "pull_horizontal",
+        "push_horizontal",
+        "squat"
+      ],
+      "other_patterns_feasible": 7,
+      "overlap_last": 0.0,
+      "overlap_window": 0.0,
+      "plan_size": 4,
+      "repeated_last_patterns": 2
+    },
+    "history_stripped": false,
+    "id": "HX-D4",
+    "independent_violations": [],
+    "input": {
+      "equipment": [
+        "dumbbells",
+        "bench",
+        "barbell",
+        "cable_station",
+        "lat_pulldown_machine",
+        "leg_press_machine",
+        "mat"
+      ],
+      "excluded_exercise_ids": [],
+      "excluded_tags": [],
+      "level": "intermediate",
+      "load_history": {
+        "Barbell_Bench_Press_-_Medium_Grip": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 42
+            }
+          ]
+        },
+        "Barbell_Curl": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 20
+            }
+          ]
+        },
+        "Barbell_Full_Squat": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 45
+            },
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 45
+            },
+            {
+              "effort": 9,
+              "reps": 5,
+              "weight_kg": 45
+            }
+          ]
+        },
+        "Barbell_Hip_Thrust": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 50
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 50
+            },
+            {
+              "effort": 7,
+              "reps": 10,
+              "weight_kg": 50
+            }
+          ]
+        },
+        "Barbell_Lunge": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 8,
+              "reps": 6,
+              "weight_kg": 30
+            }
+          ]
+        },
+        "Barbell_Squat": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            },
+            {
+              "effort": 7,
+              "reps": 8,
+              "weight_kg": 40
+            }
+          ]
+        },
+        "Cable_Shrugs": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 40
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 40
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 40
+            }
+          ]
+        },
+        "Close-Grip_Front_Lat_Pulldown": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 35
+            }
+          ]
+        },
+        "Dumbbell_Bench_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Dumbbell_Flyes": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 10
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 10
+            }
+          ]
+        },
+        "Dumbbell_One-Arm_Shoulder_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            },
+            {
+              "effort": 8,
+              "reps": 10,
+              "weight_kg": 12
+            }
+          ]
+        },
+        "Face_Pull": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            },
+            {
+              "effort": 5,
+              "reps": 12,
+              "weight_kg": 15
+            }
+          ]
+        },
+        "Good_Morning_off_Pins": {
+          "planned_reps": 8,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 30
+            },
+            {
+              "effort": 6,
+              "reps": 8,
+              "weight_kg": 30
+            }
+          ]
+        },
+        "Incline_Dumbbell_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 16
+            }
+          ]
+        },
+        "Kneeling_High_Pulley_Row": {
+          "planned_reps": 12,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 25
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 25
+            },
+            {
+              "effort": 6,
+              "reps": 12,
+              "weight_kg": 25
+            }
+          ]
+        },
+        "Leg_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            },
+            {
+              "effort": 6,
+              "reps": 10,
+              "weight_kg": 80
+            }
+          ]
+        },
+        "Narrow_Stance_Leg_Press": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 90
+            },
+            {
+              "effort": 9,
+              "reps": 10,
+              "weight_kg": 90
+            },
+            {
+              "effort": 9,
+              "reps": 8,
+              "weight_kg": 90
+            }
+          ]
+        },
+        "Stiff-Legged_Dumbbell_Deadlift": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 20
+            }
+          ]
+        },
+        "Wide-Grip_Pulldown_Behind_The_Neck": {
+          "planned_reps": 10,
+          "sets": [
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 30
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 30
+            },
+            {
+              "effort": 5,
+              "reps": 10,
+              "weight_kg": 30
+            }
+          ]
+        }
+      },
+      "minutes": 60,
+      "recent_sessions": [
+        [
+          "Leg_Press",
+          "Incline_Dumbbell_Press",
+          "Face_Pull",
+          "Barbell_Lunge",
+          "Russian_Twist"
+        ],
+        [
+          "Barbell_Squat",
+          "Barbell_Bench_Press_-_Medium_Grip",
+          "Close-Grip_Front_Lat_Pulldown",
+          "Barbell_Deadlift",
+          "Plank"
+        ],
+        [
+          "Barbell_Squat",
+          "Dumbbell_Bench_Press",
+          "Close-Grip_Front_Lat_Pulldown",
+          "Stiff-Legged_Dumbbell_Deadlift",
+          "Crunches"
+        ]
+      ],
+      "seed": 0
+    },
+    "latency_ms": {
+      "generate_wall": 2931,
+      "provider_call": 2930
+    },
+    "no_plan_reason": null,
+    "outcome": "plan",
+    "plan": {
+      "estimated_minutes": 27.2,
+      "exercises": [
+        {
+          "exercise_id": "Barbell_Shoulder_Press",
+          "hold_seconds": null,
+          "pattern": "push_vertical",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hold_seconds": null,
+          "pattern": "pull_horizontal",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Barbell_Hip_Thrust",
+          "hold_seconds": null,
+          "pattern": "hinge",
+          "reps": 12,
+          "sets": 3
+        },
+        {
+          "exercise_id": "Barbell_Ab_Rollout",
+          "hold_seconds": null,
+          "pattern": "core",
+          "reps": 15,
+          "sets": 3
+        }
+      ],
+      "total_seconds": 1632,
+      "warm_up": {
+        "exercise_id": "Standing_Biceps_Stretch",
+        "minutes": 3,
+        "suggestion": "3 min easy: Standing Biceps Stretch plus light movement"
+      }
+    },
+    "progression": {
+      "ai_loads_dropped": 0,
+      "ai_loads_kept": 1,
+      "direction_agree": 1,
+      "direction_disagree": 0,
+      "first_time_notes": 1,
+      "hinted_in_plan": 1,
+      "history_has_loads": true,
+      "loads_shown": 1,
+      "per_exercise": [
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Shoulder_Press",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Bent_Over_Two-Dumbbell_Row",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": "start",
+          "shown_kg": null,
+          "shown_source": "rules"
+        },
+        {
+          "ai_kg": 50.0,
+          "direction_agrees": true,
+          "exercise_id": "Barbell_Hip_Thrust",
+          "hint_change": "same",
+          "hint_kg": 50.0,
+          "shown_change": "same",
+          "shown_kg": 50.0,
+          "shown_source": "ai"
+        },
+        {
+          "ai_kg": null,
+          "direction_agrees": null,
+          "exercise_id": "Barbell_Ab_Rollout",
+          "hint_change": null,
+          "hint_kg": null,
+          "shown_change": null,
+          "shown_kg": null,
+          "shown_source": null
+        }
+      ]
+    },
+    "title": "small gym, intermediate, 60 min, three recent sessions and older loads",
+    "usage": {
+      "input_tokens": 15664,
+      "output_tokens": 287
+    }
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "ai_history": {
+    "ai": {
+      "ai_used": 15,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "ids_dropped_by_rules": 0,
+      "mean_candidates_sent": 168.8,
+      "violations_after_ai_order": 0
+    },
+    "arm": "ai_history",
+    "defined_outcomes": 15,
+    "expected_outcome_matched": 15,
+    "history": {
+      "mean_overlap_last": 0.0182,
+      "mean_overlap_window": 0.0364,
+      "mean_repeated_last_patterns": 3.0,
+      "plans_repeating_a_last_session_exercise": 1,
+      "plans_with_alternatives_outside_last_ge_plan_size": 11,
+      "scenarios_with_history_and_plan": 11
+    },
+    "history_stripped": false,
+    "latency_ms": {
+      "calls": 15,
+      "max": 4088,
+      "median": 2967,
+      "p95": 4088
+    },
+    "live": true,
+    "mode": "hybrid",
+    "no_plans": 0,
+    "note": "real model; see run_meta.json for model, prompt and settings",
+    "plans": 15,
+    "plans_with_violations": 0,
+    "progression": {
+      "ai_loads_dropped": 0,
+      "ai_loads_kept": 5,
+      "direction_agree": 5,
+      "direction_disagree": 0,
+      "first_time_notes": 21,
+      "hinted_exercises_in_plans": 7,
+      "loads_shown": 7,
+      "scenarios_with_loads_in_history": 9
+    },
+    "quality_evaluated": true,
+    "scenarios": 15,
+    "unhandled_errors": [],
+    "usage": {
+      "calls_with_usage": 15,
+      "input_tokens": 114769,
+      "output_tokens": 3656
+    },
+    "violations_total": 0
+  },
+  "ai_nohistory": {
+    "ai": {
+      "ai_used": 15,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "ids_dropped_by_rules": 0,
+      "mean_candidates_sent": 168.8,
+      "violations_after_ai_order": 0
+    },
+    "arm": "ai_nohistory",
+    "defined_outcomes": 15,
+    "expected_outcome_matched": 15,
+    "history": {
+      "mean_overlap_last": 0.2727,
+      "mean_overlap_window": 0.4591,
+      "mean_repeated_last_patterns": 3.4545,
+      "plans_repeating_a_last_session_exercise": 9,
+      "plans_with_alternatives_outside_last_ge_plan_size": 11,
+      "scenarios_with_history_and_plan": 11
+    },
+    "history_stripped": true,
+    "latency_ms": {
+      "calls": 15,
+      "max": 8377,
+      "median": 2948,
+      "p95": 8377
+    },
+    "live": true,
+    "mode": "hybrid",
+    "no_plans": 0,
+    "note": "real model; see run_meta.json for model, prompt and settings",
+    "plans": 15,
+    "plans_with_violations": 0,
+    "progression": {
+      "ai_loads_dropped": 0,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 21,
+      "hinted_exercises_in_plans": 0,
+      "loads_shown": 0,
+      "scenarios_with_loads_in_history": 9
+    },
+    "quality_evaluated": true,
+    "scenarios": 15,
+    "unhandled_errors": [],
+    "usage": {
+      "calls_with_usage": 15,
+      "input_tokens": 108104,
+      "output_tokens": 3072
+    },
+    "violations_total": 0
+  },
+  "rules_history": {
+    "arm": "rules_history",
+    "defined_outcomes": 15,
+    "expected_outcome_matched": 15,
+    "history": {
+      "mean_overlap_last": 0.0364,
+      "mean_overlap_window": 0.0545,
+      "mean_repeated_last_patterns": 0.5455,
+      "plans_repeating_a_last_session_exercise": 2,
+      "plans_with_alternatives_outside_last_ge_plan_size": 11,
+      "scenarios_with_history_and_plan": 11
+    },
+    "history_stripped": false,
+    "live": false,
+    "mode": "rules",
+    "no_plans": 0,
+    "note": "rules baseline",
+    "plans": 15,
+    "plans_with_violations": 0,
+    "progression": {
+      "ai_loads_dropped": 0,
+      "ai_loads_kept": 0,
+      "direction_agree": 0,
+      "direction_disagree": 0,
+      "first_time_notes": 19,
+      "hinted_exercises_in_plans": 9,
+      "loads_shown": 9,
+      "scenarios_with_loads_in_history": 9
+    },
+    "quality_evaluated": false,
+    "scenarios": 15,
+    "unhandled_errors": [],
+    "violations_total": 0
+  }
+}

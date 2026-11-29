@@ -270,12 +270,13 @@ vision and both from the same bytes** through the exact API code paths (`map_det
 denominators, false suggestions on negatives, misses, latency p50/p95 per provider and end to
 end, token usage and cost per photo, and the end-to-end exercises unlocked after confirmation.
 
-| arm | status on 25 Nov 2026 |
+| arm | status (25 and 29 Nov 2026) |
 |---|---|
 | harness on the synthetic v2 replay (`fixtures/replay.vision.json`, 8 designed cases) | detector 3 TP / 1 FP / 5 FN, vision 7 / 1 / 0 (one image timed out), both 8 / 1 / 0 — harness check only, says nothing about any model |
 | **detector, live**, the owner's kept photo (`photos/owner/gym_photo_01.jpg`, a biceps curl machine) | 0 TP / 0 FP / **1 FN**; top prediction "lateral raises machine" 0.401 (unsupported → nothing suggested), "arm curl machine" at 0.095; 6.2 s |
-| **vision, live** | **NOT RUN** from this repository: no AI key in the development environment. The live server has one; the owner can run the command in the README (one photo ≈ $0.0003 with `gpt-6-luna`) |
-| **both, live** | NOT RUN (needs the vision arm) |
+| **vision, live**, six labelled stock photos (issue #85, 29 Nov 2026) | full vocabulary 11 TP / 2 FP / 3 FN (precision 0.846, recall 0.786 over 14 labelled ids); on the detector's 14 classes 2 / 0 / 0; 0 false suggestions on the living-room negative; 0.00031 USD per photo with `gpt-6-luna`; `docs/evaluation-audit.md` §C2 |
+| **detector, live**, the same six photos | full 1 / 2 / 13; shared 1 / 2 / 1 (missed the leg extension at 0.11, two false machine labels above 0.4 on photos without its classes) |
+| **both, live** (the app's merge), the same six photos | 11 / 3 / 3; the detector adds one correct and one wrong ambiguity question to the vision result |
 
 The second gym photo (the plate-loaded chest press) was not kept in the gallery and is therefore
 not in the manifest; the README says how to add photos.

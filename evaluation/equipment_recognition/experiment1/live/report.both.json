@@ -1,0 +1,803 @@
+{
+  "class_coverage": {
+    "labelled_images_per_equipment": {
+      "barbell": 1,
+      "bench": 2,
+      "chest_fly_machine": 1,
+      "dumbbells": 2,
+      "exercise_ball": 1,
+      "gymnastic_rings": 1,
+      "kettlebells": 1,
+      "leg_extension_machine": 1,
+      "rear_delt_fly_machine": 1,
+      "stationary_bike": 1,
+      "weight_plate": 2
+    },
+    "supported_equipment": [
+      "ab_crunch_machine",
+      "ab_roller",
+      "arm_curl_machine",
+      "atlas_stone",
+      "axle_bar",
+      "back_extension_bench",
+      "balance_board",
+      "bands",
+      "barbell",
+      "battle_rope",
+      "bench",
+      "bicycle",
+      "cable_crossover_station",
+      "cable_station",
+      "chains",
+      "chest_fly_machine",
+      "chest_press_machine",
+      "climbing_rope",
+      "cones",
+      "decline_chest_press_machine",
+      "dip_belt",
+      "dip_station",
+      "dumbbells",
+      "elliptical",
+      "exercise_ball",
+      "ez_curl_bar",
+      "foam_roller",
+      "glute_ham_developer",
+      "gymnastic_rings",
+      "hack_squat_machine",
+      "heavy_bag",
+      "high_row_machine",
+      "incline_chest_press_machine",
+      "jump_rope",
+      "keg",
+      "kettlebells",
+      "lat_pulldown_machine",
+      "leg_curl_machine",
+      "leg_extension_machine",
+      "leg_press_machine",
+      "lever_row_machine",
+      "leverage_shrug_machine",
+      "mat",
+      "medicine_ball",
+      "neck_harness",
+      "outdoors",
+      "plyo_box",
+      "pull_up_bar",
+      "rear_delt_fly_machine",
+      "rickshaw_frame",
+      "rowing_machine",
+      "sandbag",
+      "seated_calf_raise_machine",
+      "seated_dip_machine",
+      "seated_leg_curl_machine",
+      "seated_row_machine",
+      "shoulder_press_machine",
+      "skates",
+      "sled",
+      "sledgehammer",
+      "smith_machine",
+      "stair_climber",
+      "standing_calf_raise_machine",
+      "standing_leg_curl_machine",
+      "stationary_bike",
+      "strongman_log",
+      "suspension_trainer",
+      "t_bar_row_machine",
+      "tire",
+      "towel",
+      "trap_bar",
+      "treadmill",
+      "triceps_extension_machine",
+      "weight_plate",
+      "wrist_roller",
+      "yoke"
+    ],
+    "supported_equipment_without_labelled_photo": [
+      "ab_crunch_machine",
+      "ab_roller",
+      "arm_curl_machine",
+      "atlas_stone",
+      "axle_bar",
+      "back_extension_bench",
+      "balance_board",
+      "bands",
+      "battle_rope",
+      "bicycle",
+      "cable_crossover_station",
+      "cable_station",
+      "chains",
+      "chest_press_machine",
+      "climbing_rope",
+      "cones",
+      "decline_chest_press_machine",
+      "dip_belt",
+      "dip_station",
+      "elliptical",
+      "ez_curl_bar",
+      "foam_roller",
+      "glute_ham_developer",
+      "hack_squat_machine",
+      "heavy_bag",
+      "high_row_machine",
+      "incline_chest_press_machine",
+      "jump_rope",
+      "keg",
+      "lat_pulldown_machine",
+      "leg_curl_machine",
+      "leg_press_machine",
+      "lever_row_machine",
+      "leverage_shrug_machine",
+      "mat",
+      "medicine_ball",
+      "neck_harness",
+      "outdoors",
+      "plyo_box",
+      "pull_up_bar",
+      "rickshaw_frame",
+      "rowing_machine",
+      "sandbag",
+      "seated_calf_raise_machine",
+      "seated_dip_machine",
+      "seated_leg_curl_machine",
+      "seated_row_machine",
+      "shoulder_press_machine",
+      "skates",
+      "sled",
+      "sledgehammer",
+      "smith_machine",
+      "stair_climber",
+      "standing_calf_raise_machine",
+      "standing_leg_curl_machine",
+      "strongman_log",
+      "suspension_trainer",
+      "t_bar_row_machine",
+      "tire",
+      "towel",
+      "trap_bar",
+      "treadmill",
+      "triceps_extension_machine",
+      "wrist_roller",
+      "yoke"
+    ]
+  },
+  "correction_burden": {
+    "images_needing_no_correction": 1,
+    "mean_questions_per_image": 0.33,
+    "mean_ticks_per_image": 0.5,
+    "mean_total_per_image": 1.33,
+    "mean_unticks_per_image": 0.5,
+    "sum_questions": 2,
+    "sum_ticks": 3,
+    "sum_total": 8,
+    "sum_unticks": 3
+  },
+  "coverage": {
+    "equipment_ids_in_view": 76,
+    "note": "full = every catalog equipment id (76; what the app can use); shared = only the ids the detector's label map can name (its 13 classes): labels and suggestions outside that set are ignored on BOTH sides, so the two recognisers are compared on the same vocabulary",
+    "view": "full"
+  },
+  "end_to_end": {
+    "beginner": {
+      "mean_feasible_with_confirmed_tp": 100.5,
+      "mean_feasible_with_labelled": 114.83,
+      "mean_valid_exercises_lost": 14.33,
+      "mean_wrongly_unlocked_by_fp": 4.67,
+      "share_of_labelled_unlocked_by_tp": 0.8752,
+      "sum_feasible_with_confirmed_tp": 603,
+      "sum_feasible_with_labelled": 689,
+      "sum_valid_exercises_lost": 86,
+      "sum_wrongly_unlocked_by_fp": 28
+    },
+    "intermediate": {
+      "mean_feasible_with_confirmed_tp": 128.33,
+      "mean_feasible_with_labelled": 154.83,
+      "mean_valid_exercises_lost": 26.5,
+      "mean_wrongly_unlocked_by_fp": 5.67,
+      "share_of_labelled_unlocked_by_tp": 0.8288,
+      "sum_feasible_with_confirmed_tp": 770,
+      "sum_feasible_with_labelled": 929,
+      "sum_valid_exercises_lost": 159,
+      "sum_wrongly_unlocked_by_fp": 34
+    }
+  },
+  "harness_version": 2,
+  "image_hashes": {
+    "photos/owner/exp1_01_air_bike.webp": "8e8ebac1ee89c67b35380ab53df19dec74639f9c717933e51a69355277de0b91",
+    "photos/owner/exp1_02_bench_press.webp": "66e4c3fde5a08672a620daf4ba87b7394b95e0c7f05365f48eaa4a9b00989d6d",
+    "photos/owner/exp1_03_pec_rear_delt_fly.jpg": "1ff47a1b2d8b924d42ea0d38c1265987ca26571acd50174300952013df4ec442",
+    "photos/owner/exp1_04_utility_bench.jpg": "1e7266176cccdf9850eedeb52f467f911f2bcafa7b4d407511793a9a9e390c19",
+    "photos/owner/exp1_05_leg_extension.jpg": "71f9509603c258070f694bf0d7bc0491c1115cb2971f64b45089ecbe85920157",
+    "photos/owner/exp1_06_no_equipment.jpg": "1165950546289b222e548da53c456c661cd9f13f9d951cc68ddcfd35b89ad7aa"
+  },
+  "images": {
+    "listed_in_manifest": 6,
+    "not_evaluated": [],
+    "per_group": {
+      "exp1-air-bike": 1,
+      "exp1-bench-press": 1,
+      "exp1-leg-extension": 1,
+      "exp1-no-equipment": 1,
+      "exp1-pec-rear-delt-fly": 1,
+      "exp1-utility-bench": 1
+    },
+    "per_split": {
+      "eval": 6,
+      "tune": 0
+    },
+    "provider_failures_on_scored_images": {
+      "roboflow": 0,
+      "vision": 0
+    },
+    "scored": 6,
+    "selected_by_split": 6
+  },
+  "labels": {
+    "ambiguous_clarified_correct": 1,
+    "ambiguous_images": 2,
+    "ambiguous_labels_needing_clarification": 2,
+    "ambiguous_wrong": 1,
+    "below_threshold_detections": 30,
+    "detector_labels_superseded_by_vision": 0,
+    "suggestions_by_source": {
+      "both": 1,
+      "vision": 11
+    },
+    "unknown_detections_images": 0,
+    "unknown_labels": [],
+    "unsupported_detections_images": 0,
+    "vision_ids_outside_vocabulary_dropped": 0
+  },
+  "latency_ms": {
+    "end_to_end": {
+      "max": 16020,
+      "median": 2548,
+      "min": 1908,
+      "n": 6,
+      "p95": 16020
+    },
+    "roboflow": {
+      "max": 8625,
+      "median": 428,
+      "min": 336,
+      "n": 6,
+      "p95": 8625
+    },
+    "vision": {
+      "max": 7395,
+      "median": 2044,
+      "min": 1470,
+      "n": 6,
+      "p95": 7395
+    }
+  },
+  "micro": {
+    "fn": 3,
+    "fp": 3,
+    "fp_attributed_to_a_class": 2,
+    "fp_unattributed_ambiguous": 1,
+    "precision": 0.7857,
+    "recall": 0.7857,
+    "tp": 11
+  },
+  "missed": [
+    {
+      "equipment": [
+        "dumbbells",
+        "kettlebells"
+      ],
+      "file": "photos/owner/exp1_02_bench_press.webp"
+    },
+    {
+      "equipment": [
+        "rear_delt_fly_machine"
+      ],
+      "file": "photos/owner/exp1_03_pec_rear_delt_fly.jpg"
+    }
+  ],
+  "mode": "both",
+  "negatives": {
+    "false_suggestions_on_images_with_unsupported_present": 0,
+    "false_suggestions_on_pure_negatives": 0,
+    "images_with_unsupported_present": 1,
+    "pure_negative_images": 1
+  },
+  "per_class": {
+    "barbell": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "bench": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+    },
+    "cable_station": {
+      "fn": 0,
+      "fp": 1,
+      "labelled_images": 0,
+      "precision": 0.0,
+      "recall": "n/a",
+      "tp": 0
+    },
+    "chest_fly_machine": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "dumbbells": {
+      "fn": 1,
+      "fp": 0,
+      "labelled_images": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "tp": 1
+    },
+    "exercise_ball": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "gymnastic_rings": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "kettlebells": {
+      "fn": 1,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": "n/a",
+      "recall": 0.0,
+      "tp": 0
+    },
+    "leg_extension_machine": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "rear_delt_fly_machine": {
+      "fn": 1,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": "n/a",
+      "recall": 0.0,
+      "tp": 0
+    },
+    "stationary_bike": {
+      "fn": 0,
+      "fp": 0,
+      "labelled_images": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "weight_plate": {
+      "fn": 0,
+      "fp": 1,
+      "labelled_images": 2,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "tp": 2
+    }
+  },
+  "per_image": [
+    {
+      "ambiguous_labels": [
+        "Stationary bike (upright or recumbent) / arm curl machine"
+      ],
+      "ambiguous_wrong": [],
+      "below_threshold": 5,
+      "clarified_correct": [
+        "stationary_bike"
+      ],
+      "correction_burden": {
+        "questions": 1,
+        "ticks": 0,
+        "total": 1,
+        "unticks": 0
+      },
+      "detections": 5,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 78,
+          "feasible_with_labelled": 78,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 97,
+          "feasible_with_labelled": 97,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        }
+      },
+      "file": "photos/owner/exp1_01_air_bike.webp",
+      "fn": [],
+      "fp": [],
+      "group": "exp1-air-bike",
+      "labelled": [
+        "exercise_ball",
+        "gymnastic_rings",
+        "stationary_bike",
+        "weight_plate"
+      ],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [
+        "exercise_ball",
+        "gymnastic_rings",
+        "weight_plate"
+      ],
+      "suggestion_sources": {
+        "vision": 3
+      },
+      "superseded_detector_labels": 0,
+      "tp": [
+        "exercise_ball",
+        "gymnastic_rings",
+        "stationary_bike",
+        "weight_plate"
+      ],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": [
+        "power rack without a visible barbell"
+      ]
+    },
+    {
+      "ambiguous_labels": [],
+      "ambiguous_wrong": [],
+      "below_threshold": 4,
+      "clarified_correct": [],
+      "correction_burden": {
+        "questions": 0,
+        "ticks": 2,
+        "total": 2,
+        "unticks": 0
+      },
+      "detections": 3,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 142,
+          "feasible_with_labelled": 227,
+          "valid_exercises_lost": 85,
+          "wrongly_unlocked_by_fp": 0
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 207,
+          "feasible_with_labelled": 365,
+          "valid_exercises_lost": 158,
+          "wrongly_unlocked_by_fp": 0
+        }
+      },
+      "file": "photos/owner/exp1_02_bench_press.webp",
+      "fn": [
+        "dumbbells",
+        "kettlebells"
+      ],
+      "fp": [],
+      "group": "exp1-bench-press",
+      "labelled": [
+        "barbell",
+        "bench",
+        "dumbbells",
+        "kettlebells",
+        "weight_plate"
+      ],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [
+        "barbell",
+        "bench",
+        "weight_plate"
+      ],
+      "suggestion_sources": {
+        "vision": 3
+      },
+      "superseded_detector_labels": 0,
+      "tp": [
+        "barbell",
+        "bench",
+        "weight_plate"
+      ],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": []
+    },
+    {
+      "ambiguous_labels": [],
+      "ambiguous_wrong": [],
+      "below_threshold": 0,
+      "clarified_correct": [],
+      "correction_burden": {
+        "questions": 0,
+        "ticks": 1,
+        "total": 2,
+        "unticks": 1
+      },
+      "detections": 3,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 69,
+          "feasible_with_labelled": 70,
+          "valid_exercises_lost": 1,
+          "wrongly_unlocked_by_fp": 3
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 79,
+          "feasible_with_labelled": 80,
+          "valid_exercises_lost": 1,
+          "wrongly_unlocked_by_fp": 5
+        }
+      },
+      "file": "photos/owner/exp1_03_pec_rear_delt_fly.jpg",
+      "fn": [
+        "rear_delt_fly_machine"
+      ],
+      "fp": [
+        "weight_plate"
+      ],
+      "group": "exp1-pec-rear-delt-fly",
+      "labelled": [
+        "chest_fly_machine",
+        "rear_delt_fly_machine"
+      ],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [
+        "chest_fly_machine",
+        "weight_plate"
+      ],
+      "suggestion_sources": {
+        "both": 1,
+        "vision": 1
+      },
+      "superseded_detector_labels": 0,
+      "tp": [
+        "chest_fly_machine"
+      ],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": []
+    },
+    {
+      "ambiguous_labels": [
+        "reg curl machine"
+      ],
+      "ambiguous_wrong": [
+        "reg curl machine"
+      ],
+      "below_threshold": 10,
+      "clarified_correct": [],
+      "correction_burden": {
+        "questions": 1,
+        "ticks": 0,
+        "total": 2,
+        "unticks": 1
+      },
+      "detections": 3,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 176,
+          "feasible_with_labelled": 176,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 229,
+          "feasible_with_labelled": 229,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        }
+      },
+      "file": "photos/owner/exp1_04_utility_bench.jpg",
+      "fn": [],
+      "fp": [],
+      "group": "exp1-utility-bench",
+      "labelled": [
+        "bench",
+        "dumbbells"
+      ],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [
+        "bench",
+        "dumbbells"
+      ],
+      "suggestion_sources": {
+        "vision": 2
+      },
+      "superseded_detector_labels": 0,
+      "tp": [
+        "bench",
+        "dumbbells"
+      ],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": []
+    },
+    {
+      "ambiguous_labels": [],
+      "ambiguous_wrong": [],
+      "below_threshold": 8,
+      "clarified_correct": [],
+      "correction_burden": {
+        "questions": 0,
+        "ticks": 0,
+        "total": 1,
+        "unticks": 1
+      },
+      "detections": 2,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 70,
+          "feasible_with_labelled": 70,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 25
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 80,
+          "feasible_with_labelled": 80,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 29
+        }
+      },
+      "file": "photos/owner/exp1_05_leg_extension.jpg",
+      "fn": [],
+      "fp": [
+        "cable_station"
+      ],
+      "group": "exp1-leg-extension",
+      "labelled": [
+        "leg_extension_machine"
+      ],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [
+        "cable_station",
+        "leg_extension_machine"
+      ],
+      "suggestion_sources": {
+        "vision": 2
+      },
+      "superseded_detector_labels": 0,
+      "tp": [
+        "leg_extension_machine"
+      ],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": []
+    },
+    {
+      "ambiguous_labels": [],
+      "ambiguous_wrong": [],
+      "below_threshold": 3,
+      "clarified_correct": [],
+      "correction_burden": {
+        "questions": 0,
+        "ticks": 0,
+        "total": 0,
+        "unticks": 0
+      },
+      "detections": 0,
+      "dropped_unknown_ids": 0,
+      "end_to_end": {
+        "beginner": {
+          "feasible_with_confirmed_tp": 68,
+          "feasible_with_labelled": 68,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        },
+        "intermediate": {
+          "feasible_with_confirmed_tp": 78,
+          "feasible_with_labelled": 78,
+          "valid_exercises_lost": 0,
+          "wrongly_unlocked_by_fp": 0
+        }
+      },
+      "file": "photos/owner/exp1_06_no_equipment.jpg",
+      "fn": [],
+      "fp": [],
+      "group": "exp1-no-equipment",
+      "labelled": [],
+      "provider_failed": [],
+      "split": "eval",
+      "suggested": [],
+      "suggestion_sources": {},
+      "superseded_detector_labels": 0,
+      "tp": [],
+      "unknown_labels": [],
+      "unsupported_labels": [],
+      "unsupported_present": []
+    }
+  ],
+  "scoring_rules": {
+    "ambiguous": "a question with several candidate ids (the detector's 'reg curl machine', or a vision/detector conflict in mode both) is counted as 'needs clarification'. It is scored as correct when ANY candidate is labelled present: every candidate that is present is added to the suggested set as a TP (the user would pick it). When no candidate is present it is one false suggestion in the micro totals (micro.fp_unattributed_ambiguous) but cannot be attributed to a per-class row.",
+    "correction_burden": "per image: unticks = FP + ambiguity questions with no present candidate; ticks = FN the user must add by hand; questions = ambiguity prompts to answer; total = their sum",
+    "cost": "the vision model's recorded input and output tokens times the prices in pricing.json (USD per 1M tokens, dated); 'n/a' when the model has no recorded price. The detector is billed per image in Roboflow credits and has no token price.",
+    "coverage": "full = every catalog equipment id (76; what the app can use); shared = only the ids the detector's label map can name (its 13 classes): labels and suggestions outside that set are ignored on BOTH sides, so the two recognisers are compared on the same vocabulary",
+    "end_to_end": "catalog exercises feasible (every required item in the set, bodyweight implicit, level allowed) with (a) the labelled equipment, (b) the confirmed correct suggestions (TP), and (c) the number WRONGLY unlocked: feasible with TP∪FP but not with the labelled set",
+    "fn": "equipment id labelled present but NOT suggested",
+    "fp": "equipment id suggested but NOT labelled present",
+    "latency": "median = nearest-rank p50 and p95 of the recorded latency_ms per provider; end_to_end = their sum per image, since the API calls the providers one after the other",
+    "modes": "roboflow = the detector's predictions through label_map.v1.json; vision = the vision model's JSON answer through the equipment vocabulary (ids outside it are dropped and counted); both = the two merged exactly as the API merges them (vision first, detector labels under a vision box dropped, conflicts become an ambiguity question). One recorded run that holds both providers' answers is scored in every mode from the same bytes.",
+    "negatives": "pure negative = image whose labels list no supported equipment; false suggestions on them are reported separately, as are those on images listing unsupported_present",
+    "not_evaluated": "an image is 'not evaluated' when the run recorded an image error, when every provider the mode needs failed or is missing from the record (in mode both one surviving provider is enough, as in the API, and the failure is listed under provider_failures), when it is missing from the run (e.g. --limit), or when its sha256 in the run differs from the manifest; it is listed, never silently dropped or counted as 0",
+    "precision_recall": "precision = tp / (tp + fp), recall = tp / (tp + fn); written as 'n/a' when the denominator is 0, never as 0.0",
+    "suggested_set": "the equipment of the mapped suggestions at the threshold; unsupported and unknown detector labels and vocabulary-foreign vision ids never become suggestions and are only counted",
+    "sweep": "--threshold-sweep uses the TUNE split only; the eval split is never used to tune",
+    "tp": "equipment id suggested AND labelled present in the image",
+    "unit": "Image-level set matching per equipment class. Duplicate detections of one class in one image collapse to a single presence (the mappers merge them). This is NOT mAP: no box overlap, no ranking, no per-class AP is computed.",
+    "valid_exercises_lost": "per user level, catalog exercises feasible with the labelled equipment that are NOT feasible with the confirmed TP set: what a user who trusts the suggestions would miss"
+  },
+  "source": {
+    "api_url": "https://serverless.roboflow.com",
+    "mapping_version": 1,
+    "mode_recorded": "both",
+    "model_id": "gpt-6-luna",
+    "requested_provider_confidence": 0.05,
+    "roboflow": {
+      "api_url": "https://serverless.roboflow.com",
+      "model_id": "gym-equipment-ersfc-ae34r/1",
+      "requested_confidence": 0.05,
+      "timeout_seconds": 20.0
+    },
+    "run_started_utc": "2026-11-29T16:49:49+00:00",
+    "settings_at_run": {
+      "prepare_max_side_px": 1024,
+      "recognition_confidence": 0.4,
+      "recognition_vision_timeout_seconds": 30.0,
+      "roboflow_timeout_seconds": 20.0
+    },
+    "vision": {
+      "model": "gpt-6-luna",
+      "prompt_version": "v1",
+      "provider": "openai",
+      "timeout_seconds": 30.0
+    }
+  },
+  "split": "all",
+  "status": "live",
+  "threshold": 0.4,
+  "threshold_below_provider_request": false,
+  "usage": {
+    "cost_note": null,
+    "cost_usd_per_photo_mean": 0.00031,
+    "cost_usd_total": 0.001861,
+    "input_tokens_mean": 2272.8,
+    "input_tokens_total": 13637,
+    "model": "gpt-6-luna",
+    "output_tokens_mean": 165.8,
+    "output_tokens_total": 995,
+    "photos_with_usage": 6,
+    "pricing_usd_per_1m_tokens": {
+      "checked": "2026-11-25",
+      "input": 0.1,
+      "output": 0.5,
+      "source": "https://developers.openai.com/api/docs/pricing (as mirrored by price aggregators on 2026-11-25; the page itself was not fetched — confirm before quoting)"
+    }
+  }
+}

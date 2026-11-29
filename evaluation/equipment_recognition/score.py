@@ -125,6 +125,19 @@ RULES = {
         "from the manifest; it is listed, never silently dropped or counted as 0"
     ),
     "sweep": "--threshold-sweep uses the TUNE split only; the eval split is never used to tune",
+    "coverage": (
+        "full = every catalog equipment id (76; what the app can use); shared = only the ids the "
+        "detector's label map can name (its 13 classes): labels and suggestions outside that set "
+        "are ignored on BOTH sides, so the two recognisers are compared on the same vocabulary"
+    ),
+    "valid_exercises_lost": (
+        "per user level, catalog exercises feasible with the labelled equipment that are NOT "
+        "feasible with the confirmed TP set: what a user who trusts the suggestions would miss"
+    ),
+    "correction_burden": (
+        "per image: unticks = FP + ambiguity questions with no present candidate; ticks = FN the "
+        "user must add by hand; questions = ambiguity prompts to answer; total = their sum"
+    ),
 }
 
 
@@ -259,17 +272,27 @@ def mapped_for(rec: dict, mode: str, threshold: float, label_map: LabelMap) -> t
 # --- per image ---------------------------------------------------------------------------------
 
 
-def score_image(mapped: Mapped, img: ManifestImage, feas: Feasibility) -> dict:
+def score_image(
+    mapped: Mapped, img: ManifestImage, feas: Feasibility, shared: set[Equipment] | None = None
+) -> dict:
+    """Score one image; `shared` restricts labels and suggestions to that equipment set (the
+    shared-class coverage view), None scores the full vocabulary."""
     gt = set(img.equipment)
     suggested = {s.equipment for s in mapped.suggestions}
+    if shared is not None:
+        gt &= shared
+        suggested &= shared
     clarified: set[Equipment] = set()
     ambiguous_wrong: list[str] = []
     seen_labels: set[str] = set()
     for a in mapped.ambiguous:
         if a.label in seen_labels:  # one clarification question per label per image
             continue
+        candidates = set(a.candidates) if shared is None else set(a.candidates) & shared
+        if shared is not None and not candidates:
+            continue  # a question about equipment outside the shared set is not this view's
         seen_labels.add(a.label)
-        matched = set(a.candidates) & gt
+        matched = candidates & gt
         if matched:
             clarified |= matched
         else:
@@ -285,7 +308,14 @@ def score_image(mapped: Mapped, img: ManifestImage, feas: Feasibility) -> dict:
             "feasible_with_labelled": len(with_gt),
             "feasible_with_confirmed_tp": len(with_tp),
             "wrongly_unlocked_by_fp": len(wrongly),
+            "valid_exercises_lost": len(with_gt - with_tp),
         }
+    burden = {
+        "unticks": len(fp) + len(ambiguous_wrong),
+        "ticks": len(fn),
+        "questions": len(seen_labels),
+    }
+    burden["total"] = burden["unticks"] + burden["ticks"] + burden["questions"]
     sources: dict[str, int] = {}
     for s in mapped.suggestions:
         sources[s.source] = sources.get(s.source, 0) + 1
@@ -310,6 +340,7 @@ def score_image(mapped: Mapped, img: ManifestImage, feas: Feasibility) -> dict:
         "fp": sorted(e.value for e in fp),
         "fn": sorted(e.value for e in fn),
         "end_to_end": e2e,
+        "correction_burden": burden,
     }
 
 
@@ -378,8 +409,10 @@ def score(
     feas: Feasibility,
     mode: str,
     pricing: dict | None = None,
+    coverage: str = "full",
 ) -> dict:
     pricing = pricing if pricing is not None else load_pricing()
+    shared = _supported_equipment(label_map, "roboflow") if coverage == "shared" else None
     by_file = manifest.by_file()
     recorded = {r["file"]: r for r in raw["images"]}
     selected = [i for i in manifest.images if split == "all" or i.split == split]
@@ -414,7 +447,7 @@ def score(
                 latencies[name].append(int(st["latency_ms"]))
                 total += int(st["latency_ms"])
         latencies["end_to_end"].append(total)
-        row = score_image(mapped, img, feas)
+        row = score_image(mapped, img, feas, shared)
         row["provider_failed"] = sorted(k for k, s in status.items() if s["error"] is not None)
         scored.append(row)
     for file in sorted(set(recorded) - set(by_file)):
@@ -456,6 +489,7 @@ def score(
                 "feasible_with_labelled",
                 "feasible_with_confirmed_tp",
                 "wrongly_unlocked_by_fp",
+                "valid_exercises_lost",
             )
         }
         e2e[level.value] = {
@@ -471,7 +505,21 @@ def score(
     for img in selected:
         per_group[img.group] = per_group.get(img.group, 0) + 1
         per_split[img.split] += 1
-    supported = sorted(e.value for e in _supported_equipment(label_map, mode))
+    supported = sorted(
+        e.value for e in (shared if shared is not None else _supported_equipment(label_map, mode))
+    )
+    burden_keys = ("unticks", "ticks", "questions", "total")
+    burden_sums = {k: sum(s["correction_burden"][k] for s in scored) for k in burden_keys}
+    correction_burden = {
+        **{f"sum_{k}": v for k, v in burden_sums.items()},
+        **{
+            f"mean_{k}_per_image": (NA if n == 0 else round(v / n, 2))
+            for k, v in burden_sums.items()
+        },
+        "images_needing_no_correction": sum(
+            1 for s in scored if s["correction_burden"]["total"] == 0
+        ),
+    }
     unknown_labels = sorted({u for s in scored for u in s["unknown_labels"]})
     sources: dict[str, int] = {}
     for s in scored:
@@ -483,6 +531,11 @@ def score(
         "harness_version": HARNESS_VERSION,
         "scoring_rules": RULES,
         "mode": mode,
+        "coverage": {
+            "view": coverage,
+            "equipment_ids_in_view": len(supported),
+            "note": RULES["coverage"],
+        },
         "source": {
             "run_started_utc": raw.get("run_started_utc"),
             "mode_recorded": raw.get("mode", "roboflow"),
@@ -557,6 +610,7 @@ def score(
         if mode in ("vision", "both")
         else None,
         "end_to_end": e2e,
+        "correction_burden": correction_burden,
         "per_image": scored,
         "image_hashes": hashes,
     }
@@ -596,7 +650,10 @@ def _fmt(v: float | str | None, nd: int = 3) -> str:
 def render_markdown(report: dict, sweep: list[dict] | None) -> str:
     out: list[str] = []
     status = report["status"]
-    out.append(f"# Equipment recognition — image-level scoring, mode **{report['mode']}**")
+    out.append(
+        f"# Equipment recognition — image-level scoring, mode **{report['mode']}**, coverage "
+        f"**{report['coverage']['view']}** ({report['coverage']['equipment_ids_in_view']} ids)"
+    )
     if status == STATUS_REPLAY:
         out.append(
             "\n> **SYNTHETIC REPLAY.** The answers below are hand-written stand-ins, not "
@@ -713,18 +770,30 @@ def render_markdown(report: dict, sweep: list[dict] | None) -> str:
             f"(total {_fmt(usage['cost_usd_total'], 6)})."
             + (f" Note: {usage['cost_note']}." if usage.get("cost_note") else "")
         )
+    cb = report["correction_burden"]
+    out.append(
+        "\n## Correction burden (what the user must fix before saving)\n\n"
+        f"Unticks {cb['sum_unticks']}, "
+        f"ticks {cb['sum_ticks']}, questions {cb['sum_questions']}, total {cb['sum_total']} over "
+        f"{report['images']['scored']} image(s) "
+        f"(mean {_fmt(cb['mean_total_per_image'], 2)} per image); "
+        f"{cb['images_needing_no_correction']} image(s) needed no correction."
+    )
     out.append("\n## End-to-end compatibility (catalog exercises feasible)\n")
     out.append(
-        "| level | Σ with labelled | Σ with confirmed TP | share | Σ wrongly unlocked by FP | "
-        "mean labelled / TP / wrongly |\n|---|---|---|---|---|---|"
+        "| level | Σ with labelled | Σ with confirmed TP | share | Σ valid exercises lost | "
+        "Σ wrongly unlocked by FP | mean labelled / TP / lost / wrongly |\n"
+        "|---|---|---|---|---|---|---|"
     )
     for level, r in report["end_to_end"].items():
         out.append(
             f"| {level} | {r['sum_feasible_with_labelled']} | "
             f"{r['sum_feasible_with_confirmed_tp']} | "
-            f"{_fmt(r['share_of_labelled_unlocked_by_tp'])} | {r['sum_wrongly_unlocked_by_fp']} | "
+            f"{_fmt(r['share_of_labelled_unlocked_by_tp'])} | {r['sum_valid_exercises_lost']} | "
+            f"{r['sum_wrongly_unlocked_by_fp']} | "
             f"{_fmt(r['mean_feasible_with_labelled'], 2)} / "
             f"{_fmt(r['mean_feasible_with_confirmed_tp'], 2)} / "
+            f"{_fmt(r['mean_valid_exercises_lost'], 2)} / "
             f"{_fmt(r['mean_wrongly_unlocked_by_fp'], 2)} |"
         )
     if sweep is not None:
@@ -748,20 +817,31 @@ def render_comparison(reports: dict[str, dict]) -> str:
     if any_replay:
         out.append("> **SYNTHETIC REPLAY**: harness check only, not model quality.\n")
     out.append(
-        "| mode | scored | TP | FP | FN | precision | recall | false on negatives | "
-        "latency p50 / p95 (end to end) | cost per photo (USD) |\n"
-        "|---|---|---|---|---|---|---|---|---|---|"
+        "| mode | coverage | scored | TP | FP | FN | precision | recall | false on negatives | "
+        "valid exercises lost (beg / int) | wrongly unlocked (beg / int) | correction burden "
+        "(total, mean) | latency p50 / p95 (end to end) | cost per photo (USD) |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
     )
-    for mode, r in reports.items():
+    for r in reports.values():
         m, lat = r["micro"], r["latency_ms"]["end_to_end"]
         usage = r.get("usage") or {}
+        e2e, cb = r["end_to_end"], r["correction_burden"]
         out.append(
-            f"| {mode} | {r['images']['scored']} | {m['tp']} | {m['fp']} | {m['fn']} | "
-            f"{_fmt(m['precision'])} | {_fmt(m['recall'])} | "
+            f"| {r['mode']} | {r['coverage']['view']} | {r['images']['scored']} | {m['tp']} | "
+            f"{m['fp']} | {m['fn']} | {_fmt(m['precision'])} | {_fmt(m['recall'])} | "
             f"{r['negatives']['false_suggestions_on_pure_negatives']} | "
+            f"{e2e['beginner']['sum_valid_exercises_lost']} / "
+            f"{e2e['intermediate']['sum_valid_exercises_lost']} | "
+            f"{e2e['beginner']['sum_wrongly_unlocked_by_fp']} / "
+            f"{e2e['intermediate']['sum_wrongly_unlocked_by_fp']} | "
+            f"{cb['sum_total']}, {_fmt(cb['mean_total_per_image'], 2)} | "
             f"{_fmt(lat['median'])} / {_fmt(lat['p95'])} | "
             f"{_fmt(usage.get('cost_usd_per_photo_mean', NA), 6)} |"
         )
+    out.append(
+        "\nShared coverage scores both recognisers on the detector's own classes only; full "
+        "coverage is what the app can use (all catalog equipment)."
+    )
     return "\n".join(out) + "\n"
 
 
@@ -818,7 +898,17 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also print micro precision/recall at 0.1..0.9 on the TUNE split only.",
     )
+    ap.add_argument(
+        "--coverage",
+        choices=["full", "shared", "both"],
+        default="full",
+        help=(
+            "full = all catalog equipment ids; shared = only the detector's classes, so the two "
+            "recognisers are compared on the same vocabulary; both = one report per view."
+        ),
+    )
     args = ap.parse_args(argv)
+    coverages = ["full", "shared"] if args.coverage == "both" else [args.coverage]
     raw_path: Path = args.raw or args.replay
     if not raw_path.is_file():
         print(f"not found: {raw_path}", file=sys.stderr)
@@ -849,23 +939,29 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     reports: dict[str, dict] = {}
     for mode in modes:
-        report = score(raw, manifest, threshold, args.split, label_map, feas, mode)
-        sweep = (
-            threshold_sweep(raw, manifest, label_map, feas, mode) if args.threshold_sweep else None
-        )
-        if sweep is not None:
-            report["threshold_sweep_tune"] = sweep
-        if args.mode == "all":
-            out_dir = args.out or raw_path.parent
-            out_dir.mkdir(parents=True, exist_ok=True)
-            out = out_dir / f"report.{mode}.json"
-        else:
-            out = args.out or raw_path.with_name("report.json")
-        out.write_text(dump_json(report))
-        sys.stdout.write(render_markdown(report, sweep))
-        print(f"\nreport: {out}\n")
-        reports[mode] = report
-    if args.mode == "all":
+        for coverage in coverages:
+            report = score(
+                raw, manifest, threshold, args.split, label_map, feas, mode, coverage=coverage
+            )
+            sweep = (
+                threshold_sweep(raw, manifest, label_map, feas, mode)
+                if args.threshold_sweep and coverage == "full"
+                else None
+            )
+            if sweep is not None:
+                report["threshold_sweep_tune"] = sweep
+            suffix = "" if coverage == "full" else f".{coverage}"
+            if args.mode == "all" or len(coverages) > 1:
+                out_dir = args.out or raw_path.parent
+                out_dir.mkdir(parents=True, exist_ok=True)
+                out = out_dir / f"report.{mode}{suffix}.json"
+            else:
+                out = args.out or raw_path.with_name(f"report{suffix}.json")
+            out.write_text(dump_json(report))
+            sys.stdout.write(render_markdown(report, sweep))
+            print(f"\nreport: {out}\n")
+            reports[f"{mode}{suffix}"] = report
+    if args.mode == "all" or len(coverages) > 1:
         comparison = render_comparison(reports)
         out_dir = args.out or raw_path.parent
         (out_dir / "comparison.md").write_text(comparison)
