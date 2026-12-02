@@ -11,6 +11,7 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  MinusIcon,
   PauseIcon,
   PlayIcon,
   PlusIcon,
@@ -100,8 +101,45 @@ const splitBasis = (basis: string): [string, string | null] => {
 // Timer model for one exercise (design handoff §Exercise player): per-set active and rest time,
 // paused time never counted, Back erases the previous set, only timed sets are saved.
 // ---------------------------------------------------------------------------------------------
-type SetTime = { workMs: number; restMs: number };
+/**
+ * One set's times, plus what the lifter set for it in the player (issue #90): reps or hold seconds,
+ * the weight (null: none today) and the effort. Undefined when the player did not ask.
+ */
+type SetTime = {
+  workMs: number;
+  restMs: number;
+  value?: number;
+  weightKg?: number | null;
+  effort?: number | null;
+};
 type Clock = "ready" | "work" | "work-paused" | "rest" | "rest-paused";
+/** Per-set overrides made on the rest card; anything unset falls back to the plan and the pick. */
+type SetPick = { value?: number; weightKg?: number | null; effort?: number | null };
+/** The three effort words on the rest card and the 1–10 values the progression rule reads. */
+const EFFORT_WORDS: ReadonlyArray<readonly [string, number]> = [
+  ["Easy", 4],
+  ["About right", 6],
+  ["Hard", 9],
+];
+/** The progression rule's step (planner-rules §11): 1 kg under 10 kg, 2 kg from 10 kg. */
+const kgStep = (kg: number) => (kg < 10 ? 1 : 2);
+const round1 = (n: number) => Math.round(n * 10) / 10;
+/** One step heavier; from nothing, a light dumbbell. */
+const heavier = (kg: number | null) => (kg === null ? 5 : round1(kg + kgStep(kg)));
+/** One step lighter, or nothing below the smallest step. */
+const lighter = (kg: number | null) => {
+  if (kg === null) return null;
+  const next = round1(kg - kgStep(kg - 0.01));
+  return next > 0 ? next : null;
+};
+/** Five quick picks around the suggestion, or a light starting ladder on first exposure. */
+const quickPicks = (around: number | null): number[] => {
+  if (around === null) return [4, 6, 8, 10, 12];
+  const low = lighter(around);
+  const lower = lighter(low);
+  const high = heavier(around);
+  return [lower, low, around, high, heavier(high)].filter((k): k is number => k !== null);
+};
 type Timer = { setIndex: number; logs: SetTime[]; clock: Clock; runningAt: number };
 const FRESH: Timer = { setIndex: 0, logs: [], clock: "ready", runningAt: 0 };
 
@@ -440,6 +478,26 @@ function Player({
   const [t, setT] = useState<Timer>(FRESH);
   const [, setTick] = useState(0);
   const [showHow, setShowHow] = useState(false);
+  // issue #90: the weight is picked once before set 1 and each set is confirmed while resting
+  const weighted = !isBlock(exercise) && exercise.load !== null;
+  const [weight, setWeight] = useState<number | null>(exercise.load?.weight_kg ?? null);
+  const [picks, setPicks] = useState<Record<number, SetPick>>({});
+  const planned = exercise.reps ?? exercise.hold_seconds ?? 10;
+  const valueStep = exercise.reps !== null ? 1 : 5;
+  /** The weight set i starts at: the last set changed before it, else the exercise's pick. */
+  const weightBefore = (i: number): number | null => {
+    for (let j = i - 1; j >= 0; j--) {
+      const w = picks[j]?.weightKg;
+      if (w !== undefined) return w;
+    }
+    return weight;
+  };
+  const pickOf = (i: number) => ({
+    value: picks[i]?.value ?? planned,
+    weightKg: picks[i]?.weightKg !== undefined ? picks[i].weightKg : weightBefore(i),
+    effort: picks[i]?.effort ?? null,
+  });
+  const editPick = (i: number, patch: SetPick) => setPicks((p) => ({ ...p, [i]: { ...p[i], ...patch } }));
 
   // one tick a quarter second while something runs; rest ends by itself
   useEffect(() => {
@@ -477,13 +535,28 @@ function Player({
       return { ...prev, clock: prev.clock === "rest-paused" ? "rest" : "work", runningAt: Date.now() };
     });
   const next = () => setT((prev) => ({ ...settle(prev), setIndex: prev.setIndex + 1, clock: "rest", runningAt: Date.now() }));
-  const back = () =>
+  const back = () => {
+    const target = t.setIndex - 1;
+    setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => Number(k) < target)));
     setT((prev) => {
       const s = settle(prev);
-      const target = prev.setIndex - 1;
       return { ...s, logs: s.logs.slice(0, target), setIndex: target, clock: "ready" };
     });
-  const finish = () => onFinish(settle(t).logs);
+  };
+  const finish = () =>
+    onFinish(
+      settle(t).logs.map((l, i) => {
+        if (isBlock(exercise)) return l;
+        const p = pickOf(i);
+        return { ...l, value: p.value, weightKg: weighted ? p.weightKg : undefined, effort: p.effort };
+      }),
+    );
+  /** The weight card shows before set 1 starts; the confirm card during and right after a rest. */
+  const pickingWeight = weighted && t.setIndex === 0 && t.clock === "ready";
+  const confirming = !isBlock(exercise) && t.setIndex > 0 && (resting || t.clock === "ready");
+  const confirmIndex = t.setIndex - 1;
+  const confirmPick = pickOf(confirmIndex);
+  const kgText = (kg: number | null) => (kg === null ? "no weight" : `${kg} kg`);
 
   const label = resting
     ? `Rest before set ${t.setIndex + 1} · ${exercise.rest_seconds} s${running ? "" : " · paused"}`
@@ -543,7 +616,9 @@ function Player({
 
       <div className="player-photo">
         <ExerciseFigure id={exercise.exercise_id} name={exercise.name} size="large" />
-        {lastTime && exercise.load?.change !== "start" && <span className="photo-cap">{lastTime}</span>}
+        {lastTime && exercise.load?.change !== "start" && !pickingWeight && (
+          <span className="photo-cap">{lastTime}</span>
+        )}
       </div>
 
       <div className="player-cells">
@@ -571,11 +646,15 @@ function Player({
           </div>
         ) : exercise.load ? (
           <div className="cell-load">
-            <strong>{exercise.load.weight_kg !== null ? `${exercise.load.weight_kg} kg` : "your pick"}</strong>
+            <strong>{weight !== null ? `${weight} kg` : pickingWeight ? "—" : "no weight"}</strong>
             <span>
-              {exercise.load.change === "start"
-                ? "first time here"
-                : `${exercise.load.source === "ai" ? "AI suggests" : "suggested"}${verdict ? ` · ${verdict}` : ""}`}
+              {weight === null
+                ? pickingWeight
+                  ? "pick below"
+                  : "today"
+                : weight !== exercise.load.weight_kg
+                  ? "your pick"
+                  : `${exercise.load.source === "ai" ? "AI suggests" : "suggested"}${verdict ? ` · ${verdict}` : ""}`}
             </span>
           </div>
         ) : (
@@ -586,10 +665,158 @@ function Player({
         )}
       </div>
 
+      {pickingWeight && exercise.load && (
+        <section className="card load-pick" aria-labelledby={`load-${exercise.id}`}>
+          <div className="load-pick-head">
+            <h3 id={`load-${exercise.id}`}>Weight for this exercise</h3>
+            <span className="muted small">{weight === null ? "kg" : `${kgStep(weight)} kg steps`}</span>
+          </div>
+          <div className="load-pick-row">
+            <button
+              type="button"
+              className="stepper"
+              aria-label="Lighter"
+              disabled={weight === null}
+              onClick={() => setWeight(lighter(weight))}
+            >
+              <MinusIcon />
+            </button>
+            <output className="load-pick-value" aria-label="Weight for this exercise">
+              {weight === null ? (
+                <span className="muted">your pick</span>
+              ) : (
+                <>
+                  {weight}
+                  <small> kg</small>
+                </>
+              )}
+            </output>
+            <button type="button" className="stepper stepper-up" aria-label="Heavier" onClick={() => setWeight(heavier(weight))}>
+              <PlusIcon />
+            </button>
+          </div>
+          <div className="chips load-pick-chips" role="group" aria-label="Quick picks">
+            {quickPicks(exercise.load.weight_kg).map((kg) => (
+              <button
+                key={kg}
+                type="button"
+                className={`chip ${weight === kg ? "chip-on" : ""}`}
+                aria-pressed={weight === kg}
+                onClick={() => setWeight(kg)}
+              >
+                {kg} kg
+              </button>
+            ))}
+          </div>
+          <p className={`load-pick-basis is-${exercise.load.change}`}>
+            {exercise.load.change === "start" || !verdict
+              ? exercise.load.basis
+              : `${verdict[0].toUpperCase()}${verdict.slice(1)} · ${lastTime?.replace(/^Last/, "last")}`}
+          </p>
+          <p className="muted small load-pick-foot">
+            Applies to every set; change a single set while you rest.
+            {weight !== null && (
+              <>
+                {" "}
+                <button type="button" className="link-button" onClick={() => setWeight(null)}>
+                  No weight today
+                </button>
+              </>
+            )}
+          </p>
+        </section>
+      )}
+
       <div className="player-clock-block">
         <p className="player-label">{label}</p>
         <div className="player-clock">{resting ? clock(restLeft, true) : clock(currentWork)}</div>
       </div>
+
+      {confirming && (
+        <section className="card set-confirm" aria-labelledby={`confirm-${exercise.id}`}>
+          <div className="set-confirm-head">
+            <h3 id={`confirm-${exercise.id}`}>Set {confirmIndex + 1} · just now</h3>
+            <span className="muted small">kept for the review</span>
+          </div>
+          <div className={`set-confirm-grid ${weighted ? "" : "is-single"}`}>
+            <div className="set-confirm-field">
+              <span className="muted small">{exercise.reps !== null ? "Reps" : "Hold, seconds"}</span>
+              <div className="stepper-row">
+                <button
+                  type="button"
+                  aria-label={exercise.reps !== null ? "One rep fewer" : "Five seconds less"}
+                  disabled={confirmPick.value <= valueStep}
+                  onClick={() => editPick(confirmIndex, { value: confirmPick.value - valueStep })}
+                >
+                  <MinusIcon />
+                </button>
+                <output aria-label={exercise.reps !== null ? `Reps, set ${confirmIndex + 1}` : `Hold seconds, set ${confirmIndex + 1}`}>
+                  {confirmPick.value}
+                </output>
+                <button
+                  type="button"
+                  aria-label={exercise.reps !== null ? "One rep more" : "Five seconds more"}
+                  onClick={() => editPick(confirmIndex, { value: confirmPick.value + valueStep })}
+                >
+                  <PlusIcon />
+                </button>
+              </div>
+            </div>
+            {weighted && (
+              <div className="set-confirm-field">
+                <span className="muted small">Weight</span>
+                <div className="stepper-row">
+                  <button
+                    type="button"
+                    aria-label="Lighter"
+                    disabled={confirmPick.weightKg === null}
+                    onClick={() => editPick(confirmIndex, { weightKg: lighter(confirmPick.weightKg) })}
+                  >
+                    <MinusIcon />
+                  </button>
+                  <output aria-label={`Weight kg, set ${confirmIndex + 1}`}>
+                    {confirmPick.weightKg === null ? (
+                      "—"
+                    ) : (
+                      <>
+                        {confirmPick.weightKg}
+                        <small> kg</small>
+                      </>
+                    )}
+                  </output>
+                  <button
+                    type="button"
+                    aria-label="Heavier"
+                    onClick={() => editPick(confirmIndex, { weightKg: heavier(confirmPick.weightKg) })}
+                  >
+                    <PlusIcon />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="set-confirm-field">
+            <span className="muted small">How hard was it?</span>
+            <div className="feel-chips" role="group" aria-label={`Effort, set ${confirmIndex + 1}`}>
+              {EFFORT_WORDS.map(([word, n]) => (
+                <button
+                  key={word}
+                  type="button"
+                  className={`feel-chip ${confirmPick.effort === n ? "is-on" : ""}`}
+                  aria-pressed={confirmPick.effort === n}
+                  onClick={() => editPick(confirmIndex, { effort: confirmPick.effort === n ? null : n })}
+                >
+                  {word}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="muted small set-confirm-foot">
+            {weighted ? `Leave it as it is and set ${t.setIndex + 1} starts at ${kgText(confirmPick.weightKg)}. ` : ""}
+            Nothing more to type at the end.
+          </p>
+        </section>
+      )}
 
       <div className="player-controls">
         <button type="button" className="btn btn-primary" onClick={toggle}>
@@ -667,10 +894,13 @@ function Review({
               : isHold
                 ? existing.hold_seconds
                 : existing.reps
-            : (measured ?? planned),
+            : (measured ?? l.value ?? planned),
         ),
-        weight: existing?.weight_kg?.toString() ?? suggested?.toString() ?? "",
-        effort: existing?.effort?.toString() ?? "",
+        // issue #90: what the player kept for the set (its weight may be "none today") beats the suggestion
+        weight:
+          existing?.weight_kg?.toString() ??
+          (l.weightKg !== undefined ? (l.weightKg === null ? "" : String(l.weightKg)) : (suggested?.toString() ?? "")),
+        effort: existing?.effort?.toString() ?? l.effort?.toString() ?? "",
       };
     }),
   );
@@ -791,7 +1021,11 @@ function Review({
           );
         })}
         <p className="muted small review-foot">
-          {suggested != null ? `Weight prefilled with the ${suggested} kg suggestion. ` : ""}
+          {timed.some((l) => l.weightKg !== undefined)
+            ? "Weights and effort are what you set in the player; correct any here. "
+            : suggested != null
+              ? `Weight prefilled with the ${suggested} kg suggestion. `
+              : ""}
           {cardio
             ? "Minutes are prefilled with what you timed; correct them if you stopped the clock late."
             : "Times under each set are active · rest. Only timed sets are saved."}
