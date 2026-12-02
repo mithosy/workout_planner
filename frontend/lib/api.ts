@@ -152,9 +152,12 @@ export type CatalogExercise = {
   primary_muscles: string[];
   instructions: string[];
 };
+/** #87: a body area the user can rest, and the catalog primary-muscle strings it stands for. */
+export type BodyAreaOption = { id: string; label: string; muscles: string[] };
 export type Catalog = {
   provenance: { repository: string; commit: string; license: string; count: number };
   equipment_options: Equipment[];
+  body_areas: BodyAreaOption[];
   exercises: CatalogExercise[];
 };
 
@@ -217,6 +220,10 @@ export type ServerProfile = {
   photo: string | null;
   /** False until the user saved once; the browser copy from before #72 is imported then. */
   saved: boolean;
+  /** #87: limits for every workout; the server merges them into each generate call. */
+  always_excluded_tags: RestrictionTag[];
+  always_excluded_body_areas: string[];
+  always_excluded_exercise_ids: string[];
 };
 export type ServerProfileInput = Omit<ServerProfile, "saved">;
 export const getProfile = () => request<ServerProfile>("/api/profile");
@@ -461,6 +468,8 @@ export type GenerateRequest = {
   cardio_block?: boolean;
   excluded_exercise_ids?: string[];
   excluded_tags?: RestrictionTag[];
+  /** #87: body areas to rest (ids from the catalog's `body_areas`); primary muscles only. */
+  excluded_body_areas?: string[];
   recent_sessions?: { exercise_ids: string[] }[];
   mode?: Mode;
   seed?: number;
@@ -536,6 +545,12 @@ export type GenerateResponse = {
   plan: Plan | null;
   no_plan: { reason_code: string; message: string; minimum_minutes: number | null } | null;
   history_sessions_used: number;
+  /** #87: the limits the server merged in from the profile (drawn as fixed chips). */
+  from_profile: {
+    excluded_tags: RestrictionTag[];
+    excluded_body_areas: string[];
+    excluded_exercise_ids: string[];
+  };
 };
 
 export const generateWorkout = (body: GenerateRequest) =>

@@ -221,6 +221,8 @@ test("photo → mocked recognition → correction → saved location → compati
   // lying leg curl, Smith machine lifts or any other cable/machine exercise
   await card.getByRole("button", { name: "Plan a workout here" }).click();
   await expect(page).toHaveURL(/\/plan$/);
+  // the exercises row lives inside the collapsible Limits section (#87)
+  await page.getByRole("button", { name: /Anything to go easy on today/ }).click();
   await page.getByRole("button", { name: "Skip some exercises" }).click();
   const skip = page.getByRole("dialog", { name: "Skip some exercises" });
   await skip.getByPlaceholder(/Search/).fill("pulldown");

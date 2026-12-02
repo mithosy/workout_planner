@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.catalog.body_areas import BodyArea
 from app.catalog.schema import Equipment, Level, Pattern, Tag
 from app.planner import rules
 from app.planner.progression import LoadHint, LoadSuggestion
@@ -45,6 +46,8 @@ class GenerateRequest(BaseModel):
     cardio_block: bool = True
     excluded_exercise_ids: list[str] = Field(default_factory=list, max_length=60)
     excluded_tags: list[Tag] = Field(default_factory=list)
+    # #87: body areas to rest; an exercise is out when any of its primary muscles is in one
+    excluded_body_areas: list[BodyArea] = Field(default_factory=list)
     recent_sessions: list[RecentSession] = Field(
         default_factory=list, max_length=rules.HISTORY_WINDOW
     )
@@ -54,7 +57,7 @@ class GenerateRequest(BaseModel):
     # fills it from the last completed sessions in the database (#5). False = stateless call.
     use_history: bool = True
 
-    @field_validator("excluded_exercise_ids", "excluded_tags")
+    @field_validator("excluded_exercise_ids", "excluded_tags", "excluded_body_areas")
     @classmethod
     def _dedupe(cls, v: list) -> list:
         return list(dict.fromkeys(v))
@@ -70,6 +73,7 @@ class PlannerInput(BaseModel):
     level: Level
     excluded_exercise_ids: set[str] = Field(default_factory=set)
     excluded_tags: set[Tag] = Field(default_factory=set)
+    excluded_body_areas: set[BodyArea] = Field(default_factory=set)  # #87
     recent_sessions: list[list[str]] = Field(default_factory=list)  # most recent first
     seed: int = 0
     goal: Goal = "general_strength"  # #54
@@ -143,6 +147,7 @@ class FilterSummary(BaseModel):
     removed_excluded_tag: int
     removed_warm_up_only: int
     cardio_options: int = 0  # #54: feasible cardio exercises (never part of the strength pool)
+    removed_excluded_body_area: int = 0  # #87: a primary muscle in an excluded body area
 
 
 class NoPlan(BaseModel):
@@ -180,6 +185,15 @@ class RerankOutcome(BaseModel):
     dropped_loads: int = 0  # AI loads outside the band, for unknown ids, or malformed
 
 
+class ProfileLimits(BaseModel):
+    """#87: the limits that came from the user's profile and were merged into this request, so the
+    plan form can draw them as fixed (dashed) chips. Empty for a stateless or anonymous call."""
+
+    excluded_tags: list[Tag] = Field(default_factory=list)
+    excluded_body_areas: list[BodyArea] = Field(default_factory=list)
+    excluded_exercise_ids: list[str] = Field(default_factory=list)
+
+
 class GenerateResponse(BaseModel):
     status: Literal["plan", "no_plan"]
     requested_mode: Mode
@@ -192,3 +206,4 @@ class GenerateResponse(BaseModel):
     no_plan: NoPlan | None = None
     history_sessions_used: int = 0  # completed sessions loaded from the database (#5)
     ai_loads: dict[str, float] = Field(default_factory=dict)  # validated AI load tweaks (#40)
+    from_profile: ProfileLimits = Field(default_factory=ProfileLimits)  # #87

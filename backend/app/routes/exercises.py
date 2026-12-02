@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.catalog.body_areas import BodyAreaOut, body_area_options
 from app.catalog.loader import load_catalog
 from app.catalog.schema import CatalogExercise, Equipment, Pattern, Provenance, Tag
 from app.db import get_session
@@ -16,6 +17,7 @@ class CatalogOut(BaseModel):
     equipment_options: list[Equipment]
     patterns: list[Pattern]
     tags: list[Tag]
+    body_areas: list[BodyAreaOut]  # #87: areas to rest → primary muscles, in display order
     exercises: list[CatalogExercise]
 
 
@@ -27,6 +29,7 @@ def list_exercises() -> CatalogOut:
         equipment_options=list(Equipment),
         patterns=list(Pattern),
         tags=list(Tag),
+        body_areas=body_area_options(),
         exercises=catalog.exercises,
     )
 
