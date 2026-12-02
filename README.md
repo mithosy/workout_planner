@@ -205,6 +205,20 @@ cd backend && uv run python -m app.seed
 
 `--reset` regenerates it; `--sessions`, `--days` and `--seed` change the shape.
 
+For a realistic *member* account to test the per-user features against, seed the synthetic test
+user instead: `tester` (password `tester-password-1`, development only), four locations with
+different equipment — "Home (test)", "Campus gym (test)", "Hotel room (test)", "Park (test)" —
+and twelve completed workouts over the last two weeks, recorded the way the app records them
+(warm-up block, a cardio session, suggested weights from the progression rule, logged sets with
+effort, timing and notes):
+
+```bash
+cd backend && uv run python -m app.seed_test_user
+```
+
+`--reset` wipes that account's locations and workouts and seeds them again; `--seed` changes
+the shape. Both seeds refuse to run in production.
+
 The SQLite file is created at `backend/data/awp.db` on first start (git-ignored). On start,
 `init_db()` creates missing tables and adds any new **nullable** column to existing tables, so
 upgrades such as the #17 note column keep your data. There are no full migrations: a database
