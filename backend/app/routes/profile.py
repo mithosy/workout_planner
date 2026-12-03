@@ -23,6 +23,9 @@ from sqlalchemy.orm import Session
 
 from app import accounts
 from app.auth import require_user
+from app.catalog.body_areas import BodyArea
+from app.catalog.loader import load_catalog
+from app.catalog.schema import Tag
 from app.db import get_session
 from app.models import Profile, User
 
@@ -42,6 +45,10 @@ class ProfileOut(BaseModel):
     ai: bool
     photo: str | None  # JPEG data URL, or None for an initials avatar
     saved: bool  # False until the user saved a profile once (drives the one-time import)
+    # #87: limits for every workout; the generate route merges them into each request
+    always_excluded_tags: list[Tag] = Field(default_factory=list)
+    always_excluded_body_areas: list[BodyArea] = Field(default_factory=list)
+    always_excluded_exercise_ids: list[str] = Field(default_factory=list)
 
 
 class ProfileIn(BaseModel):
@@ -52,11 +59,21 @@ class ProfileIn(BaseModel):
     level: Literal["beginner", "intermediate"] = "beginner"
     ai: bool = True
     photo: str | None = Field(default=None, max_length=AVATAR_MAX_UPLOAD)
+    always_excluded_tags: list[Tag] = Field(default_factory=list)
+    always_excluded_body_areas: list[BodyArea] = Field(default_factory=list)
+    always_excluded_exercise_ids: list[str] = Field(default_factory=list, max_length=60)
 
     @field_validator("display_name")
     @classmethod
     def _tidy(cls, v: str) -> str:
         return " ".join(v.split())
+
+    @field_validator(
+        "always_excluded_tags", "always_excluded_body_areas", "always_excluded_exercise_ids"
+    )
+    @classmethod
+    def _dedupe(cls, v: list) -> list:
+        return list(dict.fromkeys(v))
 
 
 def _decode_avatar(data_url: str) -> bytes:
@@ -101,7 +118,16 @@ def _out(user: User, row: Profile | None) -> ProfileOut:
         ai=row.ai,
         photo=_encode_avatar(row.avatar),
         saved=True,
+        **_limits_out(accounts.profile_limits_of(row)),
     )
+
+
+def _limits_out(limits: accounts.ProfileLimits) -> dict:
+    return {
+        "always_excluded_tags": sorted(limits.tags),
+        "always_excluded_body_areas": sorted(limits.body_areas),
+        "always_excluded_exercise_ids": sorted(limits.exercise_ids),
+    }
 
 
 @router.get("", response_model=ProfileOut)
@@ -116,11 +142,25 @@ def put_profile(
     body: ProfileIn, db: Session = Depends(get_session), user: User = Depends(require_user)
 ) -> ProfileOut:
     avatar = _decode_avatar(body.photo) if body.photo else None
+    known = load_catalog().by_id()
+    unknown = [i for i in body.always_excluded_exercise_ids if i not in known]
+    if unknown:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown exercise id(s): {unknown[:5]}"
+        )
     row = db.get(Profile, user.id)
     if row is None:
         row = Profile(user_id=user.id)
         db.add(row)
     row.goal, row.level, row.ai, row.avatar = body.goal, body.level, body.ai, avatar
+    accounts.store_profile_limits(
+        row,
+        accounts.ProfileLimits(
+            tags=frozenset(body.always_excluded_tags),
+            body_areas=frozenset(body.always_excluded_body_areas),
+            exercise_ids=frozenset(body.always_excluded_exercise_ids),
+        ),
+    )
     user.display_name = body.display_name or user.username
     db.commit()
     db.refresh(row)

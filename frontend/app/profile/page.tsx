@@ -10,7 +10,8 @@ export default function ProfilePage() {
       <h1>Make it yours.</h1>
       <p className="subtitle">
         Your name and photo appear in the header and the greeting. Saved to your account, so they
-        follow you between devices. The planner does not read your goal yet.
+        follow you between devices, as are the limits that apply to every workout. The planner
+        does not read your goal yet.
       </p>
       <ProfileForm />
       <h2>Change password</h2>

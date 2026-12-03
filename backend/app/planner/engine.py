@@ -6,6 +6,7 @@ import hashlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from app.catalog.body_areas import BODY_AREA_LABELS, muscles_for
 from app.catalog.schema import Catalog, CatalogExercise, Level, Pattern
 from app.planner import rules
 from app.planner.models import (
@@ -39,7 +40,11 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
     main: list[CatalogExercise] = []
     warm: list[CatalogExercise] = []
     cardio: list[CatalogExercise] = []
-    counts = dict.fromkeys(["equipment", "level", "excluded_id", "excluded_tag", "warm_up_only"], 0)
+    counts = dict.fromkeys(
+        ["equipment", "level", "excluded_id", "excluded_tag", "excluded_body_area", "warm_up_only"],
+        0,
+    )
+    rested = muscles_for(inp.excluded_body_areas)  # #87: primary muscles of the rested areas
     for ex in catalog.exercises:
         if set(ex.equipment) - inp.available_equipment:
             counts["equipment"] += 1
@@ -49,6 +54,8 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
             counts["excluded_id"] += 1
         elif set(ex.tags) & inp.excluded_tags:
             counts["excluded_tag"] += 1
+        elif rested and set(ex.primary_muscles) & rested:
+            counts["excluded_body_area"] += 1
         elif ex.pattern in rules.WARM_UP_PATTERNS:
             counts["warm_up_only"] += 1
             warm.append(ex)
@@ -65,6 +72,7 @@ def filter_catalog(catalog: Catalog, inp: PlannerInput) -> Filtered:
         removed_excluded_tag=counts["excluded_tag"],
         removed_warm_up_only=counts["warm_up_only"],
         cardio_options=len(cardio),
+        removed_excluded_body_area=counts["excluded_body_area"],
     )
     return Filtered(main=main, warm_up=warm, summary=summary, cardio=cardio)
 
@@ -278,6 +286,7 @@ def _fits_and_validates(plan: Plan, catalog: Catalog, inp: PlannerInput) -> Vali
         level=inp.level,
         excluded_exercise_ids=inp.excluded_exercise_ids,
         excluded_tags=inp.excluded_tags,
+        excluded_body_areas=inp.excluded_body_areas,
         minutes=inp.minutes,
     )
 
@@ -292,10 +301,18 @@ def generate(
     candidates prescribed and validated by exactly the same code, falling back to rules."""
     f = filter_catalog(catalog, inp)
     s = f.summary
+    # #87: body areas are named only when some were excluded, so older outputs are unchanged
+    rested = (
+        f", {s.removed_excluded_body_area} (rested body areas: "
+        + ", ".join(BODY_AREA_LABELS[a].lower() for a in sorted(inp.excluded_body_areas))
+        + ")"
+        if inp.excluded_body_areas
+        else ""
+    )
     explanation = [
         f"Catalog: {s.catalog_size} exercises; {s.feasible} feasible after removing "
         f"{s.removed_equipment} (equipment), {s.removed_level} (level), "
-        f"{s.removed_excluded_id} (excluded), {s.removed_excluded_tag} (excluded tags); "
+        f"{s.removed_excluded_id} (excluded), {s.removed_excluded_tag} (excluded tags){rested}; "
         f"{s.removed_warm_up_only} reserved for warm-up.",
         f"Level {inp.level.value}: only "
         + " / ".join(lv.value for lv in sorted(rules.LEVEL_ALLOWS[inp.level]))
@@ -512,6 +529,7 @@ def generate(
                     level=inp.level,
                     excluded_exercise_ids=inp.excluded_exercise_ids,
                     excluded_tags=inp.excluded_tags,
+                    excluded_body_areas=inp.excluded_body_areas,
                     minutes=inp.minutes,
                 )
                 if not result.passed:  # must never happen; fail closed rather than return it

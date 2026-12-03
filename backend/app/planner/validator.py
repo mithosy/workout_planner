@@ -4,6 +4,7 @@ The validator never trusts the planner's own numbers: it recomputes time from th
 with the same documented time model and checks every hard constraint of brief §4C.
 """
 
+from app.catalog.body_areas import BodyArea, areas_hit
 from app.catalog.schema import Catalog, Equipment, Level, Pattern, Tag
 from app.planner import rules
 from app.planner.models import Plan, PlannedExercise, ValidationResult, Violation
@@ -33,6 +34,7 @@ def validate_plan(
     excluded_exercise_ids: set[str],
     excluded_tags: set[Tag],
     minutes: int,
+    excluded_body_areas: set[BodyArea] | frozenset[BodyArea] = frozenset(),  # #87
 ) -> ValidationResult:
     v: list[Violation] = []
     by_id = catalog.by_id()
@@ -97,6 +99,15 @@ def validate_plan(
                 Violation(
                     rule="restrictions",
                     message=f"{ex.exercise_id}: has excluded tag(s) {sorted(t.value for t in hit)}",
+                )
+            )
+        rested = areas_hit(cat.primary_muscles, excluded_body_areas)  # #87
+        if rested:
+            v.append(
+                Violation(
+                    rule="restrictions",
+                    message=f"{ex.exercise_id}: works rested body area(s) "
+                    f"{[a.value for a in rested]}",
                 )
             )
         if cat.pattern in rules.CARDIO_PATTERNS:  # #54: a duration and nothing else
@@ -202,7 +213,11 @@ def validate_plan(
         else:
             if set(w.equipment) - available_equipment:
                 v.append(Violation(rule="equipment", message="warm-up: equipment unavailable"))
-            if w.id in excluded_exercise_ids or set(w.tags) & excluded_tags:
+            if (
+                w.id in excluded_exercise_ids
+                or set(w.tags) & excluded_tags
+                or areas_hit(w.primary_muscles, excluded_body_areas)
+            ):
                 v.append(Violation(rule="restrictions", message="warm-up: excluded"))
             if w.level not in rules.LEVEL_ALLOWS[level]:
                 v.append(Violation(rule="experience", message="warm-up: level too high"))

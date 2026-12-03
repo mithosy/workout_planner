@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app import accounts
 from app.ai.factory import reranker_from_settings
 from app.auth import require_user
 from app.catalog.loader import load_catalog
@@ -10,7 +11,7 @@ from app.db import get_session
 from app.models import Location, User
 from app.planner import rules
 from app.planner.engine import generate
-from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput
+from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput, ProfileLimits
 from app.planner.progression import LoadHint, suggest
 from app.routes.locations import owned_location
 from app.routes.sessions import load_hints_from_history, recent_exercise_ids
@@ -48,12 +49,17 @@ def generate_workout(
         history_used = len(recent)
     if personal:
         hints = load_hints_from_history(session, user)  # the progression rule per exercise (#39)
+    # #87: limits for every workout come from the profile and are unioned in here, whatever the
+    # request says (use_history included), so a client can add to them for the day but never
+    # drop one. The evaluation calls the engine directly and never sees a profile.
+    always = accounts.profile_limits(session, user)
     inp = PlannerInput(
         available_equipment=location_equipment(location),
         minutes=body.minutes,
         level=Level(body.level),
-        excluded_exercise_ids=set(body.excluded_exercise_ids),
-        excluded_tags=set(body.excluded_tags),
+        excluded_exercise_ids=set(body.excluded_exercise_ids) | always.exercise_ids,
+        excluded_tags=set(body.excluded_tags) | always.tags,
+        excluded_body_areas=set(body.excluded_body_areas) | always.body_areas,
         recent_sessions=recent,
         seed=body.seed,
         load_hints=hints,
@@ -63,6 +69,11 @@ def generate_workout(
     reranker = reranker_from_settings(settings) if body.mode == "hybrid" else None
     response = generate(catalog, inp, requested_mode=body.mode, reranker=reranker)
     response.history_sessions_used = history_used
+    response.from_profile = ProfileLimits(
+        excluded_tags=sorted(always.tags),
+        excluded_body_areas=sorted(always.body_areas),
+        excluded_exercise_ids=sorted(always.exercise_ids),
+    )
     if personal and response.plan:
         for ex in response.plan.exercises:
             ex.load = suggest(

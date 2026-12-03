@@ -27,6 +27,9 @@ def test_defaults_then_save_and_read_back(client: TestClient) -> None:
         "ai": True,
         "photo": None,
         "saved": False,
+        "always_excluded_tags": [],
+        "always_excluded_body_areas": [],
+        "always_excluded_exercise_ids": [],
     }
     body = {
         "display_name": "  Nayef   A ",

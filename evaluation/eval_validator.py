@@ -125,6 +125,35 @@ TAGS = {
     "inverted",
     "bent_over",
 }
+# #87: body areas to rest → the catalog's primary-muscle strings (docs/planner-rules.md §14).
+# An exercise is out when ANY of its primary muscles is in a rested area; secondary muscles do
+# not count. Transcribed by hand from app/catalog/body_areas.py; a test cross-checks the two.
+BODY_AREAS = {
+    "neck": {"neck"},
+    "shoulders": {"shoulders"},
+    "chest": {"chest"},
+    "upper_back": {"middle back", "lats", "traps"},
+    "lower_back": {"lower back"},
+    "core": {"abdominals"},
+    "arms": {"biceps", "triceps", "forearms"},
+    "hips": {"adductors", "abductors"},
+    "quads": {"quadriceps"},
+    "hamstrings": {"hamstrings"},
+    "glutes": {"glutes"},
+    "calves": {"calves"},
+}
+
+
+def rested_muscles(areas) -> set[str]:
+    """The primary-muscle strings the excluded body areas cover."""
+    out: set[str] = set()
+    for a in areas:
+        out |= BODY_AREAS[a]
+    return out
+
+
+def excluded_areas_of(inp: dict) -> set[str]:
+    return set(inp.get("excluded_body_areas") or [])
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_FILE = ROOT / "data" / "sample" / "exercises.json"
@@ -136,13 +165,19 @@ def load_catalog(path: Path = CATALOG_FILE) -> dict[str, dict]:
 
 
 def is_main_feasible(
-    ex: dict, equipment: set[str], level: str, excluded_ids: set[str], excluded_tags: set[str]
+    ex: dict,
+    equipment: set[str],
+    level: str,
+    excluded_ids: set[str],
+    excluded_tags: set[str],
+    rested: set[str] = frozenset(),  # #87: primary muscles of the rested body areas
 ) -> bool:
     return (
         set(ex["equipment"]) <= equipment
         and ex["level"] in LEVEL_ALLOWS[level]
         and ex["id"] not in excluded_ids
         and not (set(ex["tags"]) & excluded_tags)
+        and not (set(ex.get("primary_muscles", ())) & rested)
         and ex["pattern"] not in WARM_UP_PATTERNS
         and ex["pattern"] not in CARDIO_PATTERNS
     )
@@ -154,6 +189,7 @@ def feasible_cardio(
     level: str,
     excluded_ids: set[str],
     excluded_tags: set[str],
+    rested: set[str] = frozenset(),
 ) -> list[dict]:
     """#54: the cardio exercises the location, level and restrictions allow."""
     return [
@@ -164,6 +200,7 @@ def feasible_cardio(
         and e["level"] in LEVEL_ALLOWS[level]
         and e["id"] not in excluded_ids
         and not set(e["tags"]) & excluded_tags
+        and not set(e.get("primary_muscles", ())) & rested
     ]
 
 
@@ -173,11 +210,12 @@ def feasible_main(
     level: str,
     excluded_ids: set[str],
     excluded_tags: set[str],
+    rested: set[str] = frozenset(),
 ) -> list[dict]:
     return [
         e
         for e in catalog.values()
-        if is_main_feasible(e, equipment, level, excluded_ids, excluded_tags)
+        if is_main_feasible(e, equipment, level, excluded_ids, excluded_tags, rested)
     ]
 
 
@@ -234,9 +272,15 @@ def feasibility(catalog: dict[str, dict], inp: dict) -> dict:
             "minimum_seconds": None,
         }
     equipment = set(inp["equipment"]) | {"bodyweight"}
+    rested = rested_muscles(excluded_areas_of(inp))  # #87
     if inp.get("goal") == "cardio":  # #54: one cardio block after the warm-up
         options = feasible_cardio(
-            catalog, equipment, level, set(inp["excluded_exercise_ids"]), set(inp["excluded_tags"])
+            catalog,
+            equipment,
+            level,
+            set(inp["excluded_exercise_ids"]),
+            set(inp["excluded_tags"]),
+            rested,
         )
         if not options:
             return {
@@ -254,7 +298,12 @@ def feasibility(catalog: dict[str, dict], inp: dict) -> dict:
             "minimum_seconds": minimum,
         }
     main = feasible_main(
-        catalog, equipment, level, set(inp["excluded_exercise_ids"]), set(inp["excluded_tags"])
+        catalog,
+        equipment,
+        level,
+        set(inp["excluded_exercise_ids"]),
+        set(inp["excluded_tags"]),
+        rested,
     )
     minimum = minimum_seconds(main, level)
     if not main:
@@ -289,6 +338,7 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
     equipment = set(inp["equipment"]) | {"bodyweight"}
     excluded_ids = set(inp["excluded_exercise_ids"])
     excluded_tags = set(inp["excluded_tags"])
+    rested = rested_muscles(excluded_areas_of(inp))  # #87
     exercises = plan.get("exercises", [])
     cardio_goal = inp.get("goal") == "cardio"
     cardio_at = [
@@ -333,6 +383,9 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
         hit = set(cat["tags"]) & excluded_tags
         if hit:
             v.append(f"restrictions: {eid} has excluded tag(s) {sorted(hit)}")
+        worked = set(cat.get("primary_muscles", ())) & rested
+        if worked:
+            v.append(f"restrictions: {eid} works rested body area muscle(s) {sorted(worked)}")
         sets, reps, hold = ex.get("sets"), ex.get("reps"), ex.get("hold_seconds")
         duration = ex.get("duration_seconds")
         if cat["pattern"] in CARDIO_PATTERNS:  # #54: a duration and nothing else
@@ -383,7 +436,11 @@ def validate(plan: dict, catalog: dict[str, dict], inp: dict) -> list[str]:
         else:
             if set(w["equipment"]) - equipment:
                 v.append("equipment: warm-up needs unavailable equipment")
-            if wid in excluded_ids or set(w["tags"]) & excluded_tags:
+            if (
+                wid in excluded_ids
+                or set(w["tags"]) & excluded_tags
+                or set(w.get("primary_muscles", ())) & rested
+            ):
                 v.append("restrictions: warm-up excluded")
             if w["level"] not in LEVEL_ALLOWS[level]:
                 v.append("experience: warm-up level too high")
