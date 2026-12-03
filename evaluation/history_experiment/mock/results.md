@@ -3,9 +3,9 @@
 Source: `evaluation/history_experiment/mock`. Computed from `per_scenario.json` only; no provider was called.
 
 > **Contains synthetic mock arms** (ai_nohistory_mock, ai_history_mock): harness check only, not results.
-- `rules_history`: result; commit `6ef20ae`, catalog 761
-- `ai_nohistory_mock`: SYNTHETIC mock — harness check, not a result; commit `6ef20ae`, catalog 761, provider mock / mock-reverse-order, prompts ['v1'], settings None
-- `ai_history_mock`: SYNTHETIC mock — harness check, not a result; commit `6ef20ae`, catalog 761, provider mock / mock-reverse-order, prompts ['v1', 'v2'], settings None
+- `rules_history`: result; commit `c99fc08`, catalog 761
+- `ai_nohistory_mock`: SYNTHETIC mock — harness check, not a result; commit `c99fc08`, catalog 761, provider mock / mock-reverse-order, prompts ['v1'], settings None
+- `ai_history_mock`: SYNTHETIC mock — harness check, not a result; commit `c99fc08`, catalog 761, provider mock / mock-reverse-order, prompts ['v1', 'v2'], settings None
 
 ## 1. Primary results (predefined in rubric §6.1)
 
@@ -42,7 +42,7 @@ Overlap is reported as a description of behaviour; lower repetition is not read 
 | AI loads kept (within one step of the rule) | 0 | 0 | 1 |
 | AI loads dropped (outside the band) | 0 | 0 | 2 |
 | AI load direction agrees with the rule | 0/0 | 0/0 | 0/1 |
-| first-time notes (no weight yet) | 19 | 24 | 24 |
+| first-time notes (no weight yet) | 39 | 52 | 51 |
 
 ### Reliability
 

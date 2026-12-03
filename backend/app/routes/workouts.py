@@ -11,7 +11,7 @@ from app.models import Location, User
 from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import GenerateRequest, GenerateResponse, PlannerInput
-from app.planner.progression import LoadHint, suggest
+from app.planner.progression import LoadHint, gear_for, suggest
 from app.routes.locations import owned_location
 from app.routes.sessions import load_hints_from_history, recent_exercise_ids
 
@@ -67,7 +67,7 @@ def generate_workout(
         for ex in response.plan.exercises:
             ex.load = suggest(
                 hints.get(ex.exercise_id),
-                Equipment.dumbbells in ex.equipment,
+                gear_for(ex.equipment),  # #90: None for an exercise that takes no load in kg
                 ex.reps,
                 response.ai_loads.get(ex.exercise_id),
             )

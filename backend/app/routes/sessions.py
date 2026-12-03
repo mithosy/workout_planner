@@ -22,10 +22,12 @@ from app.models import Location, SessionExercise, SetLog, User, WorkoutSession
 from app.planner import rules
 from app.planner.models import ActualMode, Mode
 from app.planner.progression import (
+    Gear,
     LastPerformance,
     LoadHint,
     LoadSuggestion,
     PastSet,
+    gear_for,
     hint_from,
 )
 from app.routes.locations import owned_location
@@ -220,6 +222,12 @@ def _utc(dt: datetime) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)  # SQLite drops the offset
 
 
+def _gear(exercise_id: str) -> Gear:
+    """The gear of a catalog exercise; "free" for an id the catalog no longer lists."""
+    known = load_catalog().by_id().get(exercise_id)
+    return (gear_for(known.equipment) if known else None) or "free"
+
+
 def _stored_load(se: SessionExercise) -> LoadSuggestion | None:
     if se.suggestion_change is None or se.suggestion_source is None:
         return None
@@ -228,6 +236,7 @@ def _stored_load(se: SessionExercise) -> LoadSuggestion | None:
         change=se.suggestion_change,  # type: ignore[arg-type]
         basis=se.suggestion_basis or "",
         source=se.suggestion_source,  # type: ignore[arg-type]
+        gear=_gear(se.exercise_id),  # #90: not stored; the catalog's equipment decides it
     )
 
 
@@ -362,7 +371,7 @@ def load_hints_from_history(db: Session, user: User) -> dict[str, LoadHint]:
     """The progression rule's answer for every exercise with a weighted history (#39)."""
     hints: dict[str, LoadHint] = {}
     for eid, last in last_performances(db, user).items():
-        hint = hint_from(last)
+        hint = hint_from(last, _gear(eid))  # #90: a bar or a pin stack steps differently
         if hint is not None:
             hints[eid] = hint
     return hints

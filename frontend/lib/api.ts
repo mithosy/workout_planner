@@ -473,6 +473,8 @@ export type LoadSuggestion = {
   change: "up" | "same" | "down" | "start";
   basis: string;
   source: "rules" | "ai";
+  /** #90: what the weight is set on; fixes the step (free 1–2 kg, bar 2.5 kg, pin stack 5 kg). */
+  gear: "free" | "bar" | "stack";
 };
 
 export type PlannedExercise = {

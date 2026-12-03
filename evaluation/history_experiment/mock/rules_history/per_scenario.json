@@ -1842,7 +1842,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 3,
       "hinted_in_plan": 0,
       "history_has_loads": false,
       "loads_shown": 0,
@@ -1853,9 +1853,9 @@
           "exercise_id": "Front_Squats_With_Two_Kettlebells",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -1873,9 +1873,9 @@
           "exercise_id": "One-Arm_Kettlebell_Row",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -1883,9 +1883,9 @@
           "exercise_id": "Alternating_Hang_Clean",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2083,7 +2083,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 3,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -2094,9 +2094,9 @@
           "exercise_id": "Kettlebell_Turkish_Get-Up_Lunge_style",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2104,9 +2104,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Military_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2124,9 +2124,9 @@
           "exercise_id": "Kettlebell_Sumo_High_Pull",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2378,7 +2378,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 2,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -2399,9 +2399,9 @@
           "exercise_id": "Kettlebell_Turkish_Get-Up_Lunge_style",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2419,9 +2419,9 @@
           "exercise_id": "Kettlebell_Sumo_High_Pull",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2833,7 +2833,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 1,
       "hinted_in_plan": 1,
       "history_has_loads": true,
       "loads_shown": 1,
@@ -2854,9 +2854,9 @@
           "exercise_id": "Kettlebell_Turkish_Get-Up_Lunge_style",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2980,7 +2980,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": false,
       "loads_shown": 0,
@@ -2991,9 +2991,9 @@
           "exercise_id": "Wide_Stance_Barbell_Squat",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3001,9 +3001,9 @@
           "exercise_id": "Floor_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3011,9 +3011,9 @@
           "exercise_id": "Face_Pull",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3021,9 +3021,9 @@
           "exercise_id": "Wide-Grip_Pulldown_Behind_The_Neck",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3031,9 +3031,9 @@
           "exercise_id": "Good_Morning_off_Pins",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -3243,7 +3243,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 3,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -3254,9 +3254,9 @@
           "exercise_id": "Face_Pull",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3284,9 +3284,9 @@
           "exercise_id": "Decline_Close-Grip_Bench_To_Skull_Crusher",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3620,7 +3620,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 2,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -3631,9 +3631,9 @@
           "exercise_id": "Wide-Grip_Pulldown_Behind_The_Neck",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3641,9 +3641,9 @@
           "exercise_id": "Good_Morning_off_Pins",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3661,9 +3661,9 @@
           "exercise_id": "Decline_Close-Grip_Bench_To_Skull_Crusher",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -4197,7 +4197,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 1,
+      "first_time_notes": 2,
       "hinted_in_plan": 3,
       "history_has_loads": true,
       "loads_shown": 3,
@@ -4207,9 +4207,9 @@
           "direction_agrees": null,
           "exercise_id": "Wide-Grip_Pulldown_Behind_The_Neck",
           "hint_change": "up",
-          "hint_kg": 32.0,
+          "hint_kg": 35.0,
           "shown_change": "up",
-          "shown_kg": 32.0,
+          "shown_kg": 35.0,
           "shown_source": "rules"
         },
         {
@@ -4217,9 +4217,9 @@
           "direction_agrees": null,
           "exercise_id": "Good_Morning_off_Pins",
           "hint_change": "up",
-          "hint_kg": 32.0,
+          "hint_kg": 32.5,
           "shown_change": "up",
-          "shown_kg": 32.0,
+          "shown_kg": 32.5,
           "shown_source": "rules"
         },
         {
@@ -4238,9 +4238,9 @@
           "exercise_id": "Decline_Close-Grip_Bench_To_Skull_Crusher",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
