@@ -17,6 +17,7 @@ Code: `backend/app/planner/` — `rules.py` (constants), `engine.py` (pipeline),
 | level | user: `beginner` or `intermediate` | catalog has `expert` entries that are never prescribed |
 | excluded exercise ids | user | must be catalog ids (422 otherwise) |
 | excluded tags | user | `overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over` |
+| excluded body areas | user (#87) | `neck`, `shoulders`, `chest`, `upper_back`, `lower_back`, `core`, `arms`, `hips`, `quads`, `hamstrings`, `glutes`, `calves`; each stands for the catalog's `primary_muscles` strings listed in §14. The signed-in user's **limits for every workout** (profile) are unioned into all three exclusion inputs server-side (§14) |
 | recent sessions | up to 3 most recent completed sessions, newest first | explicit `recent_sessions` in the request (evaluation, tests) win; otherwise, for a signed-in caller (or when the gate is off) the server loads them from the database (#5): the exercises with at least one logged set in each of the last 3 completed sessions. Anonymous callers get no history (`history_sessions_used = 0`); `use_history: false` makes the call stateless |
 | seed | default 0 | only breaks ties; never changes validity |
 | goal | `general_strength` (default) or `cardio` (#54) | strength drives the pattern priority list; cardio is one steady-state block after the warm-up (§13) |
@@ -33,7 +34,9 @@ An exercise is **feasible** only if all hold; the first failing reason is counte
 2. its level is allowed: beginner → `beginner` only; intermediate → `beginner` + `intermediate`;
 3. its id is not explicitly excluded;
 4. none of its tags is excluded;
-5. its pattern is not `mobility`/`conditioning` (those are reserved for the warm-up suggestion).
+5. none of its **primary** muscles belongs to an excluded body area (#87, §14; secondary muscles
+   do not count — nearly everything works the core or the shoulders a little);
+6. its pattern is not `mobility`/`conditioning` (those are reserved for the warm-up suggestion).
 
 Every exercise the filter sees has a reviewed or rule-accepted annotation: the importer never
 imports a source entry whose equipment, pattern or restriction tags are flagged as ambiguous
@@ -103,7 +106,7 @@ prescription rather than trusting the planner:
 | catalog | every id (incl. warm-up) exists in the pinned catalog |
 | equipment | required items ⊆ location equipment |
 | experience | exercise level allowed for the user level |
-| restrictions | no excluded id, no excluded tag |
+| restrictions | no excluded id, no excluded tag, no primary muscle in an excluded body area (#87) |
 | volume | 3–5 exercises, no duplicates, 2–4 sets, 5–20 reps or 15–60 s holds, exactly one of reps/hold, ≤ 18 total sets; at most one `neck` exercise, and it is the last exercise (#53, §12) |
 | time | recomputed total ≤ budget |
 
@@ -255,6 +258,45 @@ block, last; the recomputed time counts the duration as work. The independent ev
 validator mirrors these rules and its feasibility ground truth for `goal: cardio` is "a cardio
 option exists and the budget covers warm-up + 5 min + transition".
 
+## 14. Body areas to rest, and limits for every workout (#87)
+
+A user can rest a **body area** for the day or for every workout. The twelve areas map to the
+catalog's `primary_muscles` strings in one module, `app/catalog/body_areas.py`, which
+`GET /api/exercises` serves as `body_areas` so the frontend never writes a muscle name down:
+
+| Area | Primary muscles |
+|---|---|
+| Neck | `neck` |
+| Shoulders | `shoulders` |
+| Chest | `chest` |
+| Upper back | `middle back`, `lats`, `traps` |
+| Lower back | `lower back` |
+| Core | `abdominals` |
+| Arms | `biceps`, `triceps`, `forearms` |
+| Hips | `adductors`, `abductors` |
+| Quads | `quadriceps` |
+| Hamstrings | `hamstrings` |
+| Glutes | `glutes` |
+| Calves | `calves` |
+
+Every primary-muscle string in the catalog belongs to exactly one area (tested). An exercise is
+excluded when **any** of its primary muscles is in a rested area; secondary muscles are ignored
+on purpose (they would empty most locations). The filter counts these in
+`filter_summary.removed_excluded_body_area`, the explanation names the rested areas when there
+are any (and is byte-identical to before when there are none), the shared validator rejects a
+plan whose exercise or warm-up works a rested area, and the independent evaluation validator
+transcribes the same table by hand (`evaluation/eval_validator.py`, cross-checked by a test).
+
+**Limits for every workout** are the same three exclusion inputs (tags, body areas, exercise
+ids) saved on the profile (`PUT /api/profile`: `always_excluded_tags`,
+`always_excluded_body_areas`, `always_excluded_exercise_ids`). On `POST /api/workouts/generate`
+the server reads the caller's profile and takes the **union** of each profile list with the
+request's list, so a client can add limits for the day but never drop one. The response reports
+what came from the profile in `from_profile`, and the plan form draws those as dashed, locked
+chips. No request flag turns the merge off (`use_history: false` only skips the session history);
+the evaluation calls the engine directly and never sees a profile. These are project rules about which exercises are offered, not
+medical advice: an exercise that passes them may still be wrong for a given injury.
+
 ## 10. Where each rule comes from
 
 The instructor asked how workout quality and safety are checked. The honest answer has two
@@ -274,6 +316,7 @@ medical advice.
 | Warm-up: fixed 3-minute allowance with a suggested movement | No source checked | Project choice, kept short on purpose |
 | Level rule: beginners get only beginner-labelled exercises; expert-labelled exercises are never prescribed | None. Uses the `level` label in free-exercise-db | Project choice. The dataset's labels are themselves unvalidated |
 | Restriction tags (`overhead`, `jump`, `floor`, `spinal_flexion`, `rotation`, `single_leg`, `inverted`, `bent_over`) | None | Assigned by the project from each exercise's description so a user can avoid movements (by hand for 95 exercises, by documented text rules for the rest, with a reviewed sample: `docs/catalog-audit.md` §6). Not a list of contraindications |
+| Body areas to rest (§14): twelve areas over the source's primary-muscle labels, primary only | None | A grouping of the dataset's own `primaryMuscles` labels, unvalidated like the labels themselves. Resting an area removes exercises whose main work is there; it does not catch every exercise that loads the area |
 | Volume caps: 3–5 exercises, at most 18 sets in total | None specific | Project choice to keep sessions modest |
 | Holds: 30 s or 45 s; validator allows 15–60 s | No source checked | Project choice |
 | Time model: 4 s per compound repetition, 3 s per isolation repetition, 60 s per transition | None | Project estimate, not measured on real workouts |

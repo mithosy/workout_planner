@@ -59,6 +59,11 @@ class Profile(Base):
     level: Mapped[str] = mapped_column(String(20), default="beginner")
     ai: Mapped[bool] = mapped_column(Boolean, default=True)
     avatar: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)  # 128 px JPEG
+    # #87: limits for every workout, merged server-side into each generate call. Comma-separated
+    # codes / ids; nullable so init_db can add the columns to an existing database file.
+    always_excluded_tags: Mapped[str | None] = mapped_column(Text, nullable=True)
+    always_excluded_body_areas: Mapped[str | None] = mapped_column(Text, nullable=True)
+    always_excluded_exercise_ids: Mapped[str | None] = mapped_column(Text, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )

@@ -16,6 +16,7 @@ import logging
 import re
 import secrets
 import sys
+from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from argon2 import PasswordHasher
@@ -23,8 +24,10 @@ from argon2.exceptions import InvalidHashError, VerifyMismatchError
 from sqlalchemy import Engine, MetaData, func, inspect, select, text
 from sqlalchemy.orm import Session
 
+from app.catalog.body_areas import BodyArea
+from app.catalog.schema import Tag
 from app.config import Settings, get_settings
-from app.models import AppMeta, Location, User
+from app.models import AppMeta, Location, Profile, User
 
 log = logging.getLogger("awp.accounts")
 
@@ -156,6 +159,57 @@ def set_password(db: Session, user: User, new_password: str, *, temporary: bool 
 def record_login(db: Session, user: User) -> None:
     user.last_login_at = datetime.now(UTC)
     db.flush()
+
+
+# ---- limits for every workout (#87) ----------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ProfileLimits:
+    """What the user's profile excludes from every workout: restriction tags, body areas to rest
+    and exercise ids. The generate route unions these with the day's request, so a client cannot
+    drop them; the response reports them back so the form can draw them as fixed chips."""
+
+    tags: frozenset[Tag] = frozenset()
+    body_areas: frozenset[BodyArea] = frozenset()
+    exercise_ids: frozenset[str] = frozenset()
+
+    def __bool__(self) -> bool:
+        return bool(self.tags or self.body_areas or self.exercise_ids)
+
+
+def _split(csv: str | None) -> list[str]:
+    return [x for x in (csv or "").split(",") if x]
+
+
+def _join(values) -> str | None:
+    """Sorted, de-duplicated csv; None when empty so an untouched profile stays all-NULL."""
+    joined = ",".join(sorted({str(v) for v in values}))
+    return joined or None
+
+
+def profile_limits(db: Session, user: User) -> ProfileLimits:
+    """The user's always-excluded limits; empty when no profile row or nothing set. Codes a later
+    version no longer knows are dropped rather than failing the plan."""
+    return profile_limits_of(db.get(Profile, user.id))
+
+
+def profile_limits_of(row: Profile | None) -> ProfileLimits:
+    if row is None:
+        return ProfileLimits()
+    return ProfileLimits(
+        tags=frozenset(Tag(t) for t in _split(row.always_excluded_tags) if t in Tag.__members__),
+        body_areas=frozenset(
+            BodyArea(a) for a in _split(row.always_excluded_body_areas) if a in BodyArea.__members__
+        ),
+        exercise_ids=frozenset(_split(row.always_excluded_exercise_ids)),
+    )
+
+
+def store_profile_limits(row: Profile, limits: ProfileLimits) -> None:
+    row.always_excluded_tags = _join(t.value for t in limits.tags)
+    row.always_excluded_body_areas = _join(a.value for a in limits.body_areas)
+    row.always_excluded_exercise_ids = _join(limits.exercise_ids)
 
 
 # ---- startup -------------------------------------------------------------------------------

@@ -6,7 +6,14 @@
  * once, the first time a user without a saved server profile signs in, and then removed.
  */
 import { useSyncExternalStore } from "react";
-import { getProfile, putProfile, type ServerProfile, type UserLevel } from "./api";
+import {
+  getProfile,
+  putProfile,
+  RESTRICTION_TAGS,
+  type RestrictionTag,
+  type ServerProfile,
+  type UserLevel,
+} from "./api";
 
 export const GOALS = {
   fitness: "General fitness",
@@ -23,6 +30,10 @@ export type Profile = {
   photo: string | null;
   /** Let the AI reranker order exercises when a provider is configured (rules still validate). */
   ai: boolean;
+  /** #87: limits for every workout — restriction tags, body areas to rest, exercise ids. */
+  alwaysTags: RestrictionTag[];
+  alwaysBodyAreas: string[];
+  alwaysExerciseIds: string[];
 };
 
 export const DEFAULT_PROFILE: Profile = {
@@ -31,6 +42,9 @@ export const DEFAULT_PROFILE: Profile = {
   level: "beginner",
   photo: null,
   ai: true,
+  alwaysTags: [],
+  alwaysBodyAreas: [],
+  alwaysExerciseIds: [],
 };
 /** The pre-#72 browser copy; read once for the import, then deleted. */
 export const PROFILE_KEY = "awp.profile";
@@ -59,6 +73,9 @@ function parseLegacy(raw: string | null): Profile | null {
       level: p.level === "intermediate" ? "intermediate" : "beginner",
       photo: typeof p.photo === "string" && p.photo.startsWith("data:image/") ? p.photo : null,
       ai: p.ai !== false,
+      alwaysTags: [],
+      alwaysBodyAreas: [],
+      alwaysExerciseIds: [],
     };
   } catch {
     return null;
@@ -88,11 +105,23 @@ function fromServer(p: ServerProfile): Profile {
     level: p.level,
     photo: p.photo,
     ai: p.ai,
+    alwaysTags: (p.always_excluded_tags ?? []).filter((t) => RESTRICTION_TAGS.includes(t)),
+    alwaysBodyAreas: p.always_excluded_body_areas ?? [],
+    alwaysExerciseIds: p.always_excluded_exercise_ids ?? [],
   };
 }
 
 function toServer(p: Profile) {
-  return { display_name: p.name, goal: p.goal, level: p.level, ai: p.ai, photo: p.photo };
+  return {
+    display_name: p.name,
+    goal: p.goal,
+    level: p.level,
+    ai: p.ai,
+    photo: p.photo,
+    always_excluded_tags: p.alwaysTags,
+    always_excluded_body_areas: p.alwaysBodyAreas,
+    always_excluded_exercise_ids: p.alwaysExerciseIds,
+  };
 }
 
 /**

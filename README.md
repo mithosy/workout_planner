@@ -143,8 +143,11 @@ design in `docs/design/handoff`:
   Everything is computed in the browser from your completed workouts. **Start workout** opens
   the plan form.
 - **Start workout / Generate** (`/plan`) — pick the location, slide the time (15–60 minutes),
-  optionally say what to go easy on today (no jumping, no floor work, …) and skip specific
-  exercises from a sheet that only lists what is feasible at that location; it builds a
+  and under one collapsible "Anything to go easy on today?" section optionally tick movements to
+  avoid (no jumping, no floor work, …), body areas to rest (shoulders, lower back, …: every
+  exercise whose main muscle is there is skipped) and specific exercises from a sheet that only
+  lists what is feasible at that location; the header counts "N today · M always", and limits
+  from your profile show as dashed, locked chips that the day cannot remove. It builds a
   rule-compliant workout or says clearly why none is feasible. Your level and whether the AI may
   order the exercises come from your profile. Each exercise with a weight shows a suggested kg,
   progressed from your own last session by a transparent rule (one step up, hold, or one step
@@ -163,6 +166,9 @@ design in `docs/design/handoff`:
   your first workout.
 - **Profile** (avatar, top right → Edit profile) — your name, photo, main goal, default level and
   the AI toggle, saved to your account (`/api/profile`) so they follow you between devices, plus
+  **Limits for every workout** (for an injury or a long-term issue: movements, body areas and
+  exercises chosen from the whole catalog that every plan leaves out, merged server-side with the
+  day's choices, with a note on how many exercises stay available at your last location) and
   **Change password**. A profile this browser kept from before #72 is imported once on your
   first sign-in and then removed from the browser.
 - **Manage users** (`/admin`, admins only; everyone else gets the not-found page and the API
@@ -204,6 +210,20 @@ cd backend && uv run python -m app.seed
 ```
 
 `--reset` regenerates it; `--sessions`, `--days` and `--seed` change the shape.
+
+For a realistic *member* account to test the per-user features against, seed the synthetic test
+user instead: `tester` (password `tester-password-1`, development only), four locations with
+different equipment — "Home (test)", "Campus gym (test)", "Hotel room (test)", "Park (test)" —
+and twelve completed workouts over the last two weeks, recorded the way the app records them
+(warm-up block, a cardio session, suggested weights from the progression rule, logged sets with
+effort, timing and notes):
+
+```bash
+cd backend && uv run python -m app.seed_test_user
+```
+
+`--reset` wipes that account's locations and workouts and seeds them again; `--seed` changes
+the shape. Both seeds refuse to run in production.
 
 The SQLite file is created at `backend/data/awp.db` on first start (git-ignored). On start,
 `init_db()` creates missing tables and adds any new **nullable** column to existing tables, so
