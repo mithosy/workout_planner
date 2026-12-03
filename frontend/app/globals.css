@@ -3618,3 +3618,171 @@ input[type="number"] {
   user-select: all;
   word-break: break-all;
 }
+
+/* Exercise player (issue #90): the weight picked once before set 1, and the per-set confirm card
+   shown while resting, so the review has nothing left to type. */
+.player .load-pick,
+.player .set-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.load-pick-head,
+.set-confirm-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.load-pick-head h3,
+.set-confirm-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.load-pick-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 12px;
+}
+.stepper {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.stepper svg {
+  width: 22px;
+  height: 22px;
+}
+.stepper:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.stepper-up {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.load-pick-value {
+  display: block;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.load-pick-value small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.load-pick-value .muted {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.load-pick-chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 0;
+  gap: 6px;
+}
+.load-pick-chips .chip {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.load-pick-chips .chip-on {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.load-pick-basis {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.load-pick-basis.is-up {
+  color: var(--ok);
+}
+.load-pick-basis.is-down {
+  color: var(--warn);
+}
+.load-pick-foot,
+.set-confirm-foot {
+  margin: 0;
+  line-height: 1.45;
+}
+.load-pick-foot .link-button {
+  font-size: inherit;
+  font-weight: 600;
+}
+.set-confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.set-confirm-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.set-confirm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stepper-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.stepper-row button {
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.stepper-row button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.stepper-row button svg {
+  width: 18px;
+  height: 18px;
+}
+.stepper-row output {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stepper-row output small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.set-confirm .feel-chip {
+  font-size: 0.82rem;
+}

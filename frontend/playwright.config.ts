@@ -53,6 +53,9 @@ export default defineConfig({
         AWP_CORS_ORIGINS: `["http://localhost:${WEB_PORT}"]`,
         AWP_ADMIN_USERNAME: E2E_ADMIN.username,
         AWP_ADMIN_PASSWORD: E2E_ADMIN.password,
+        // a developer's backend/.env may hold real recognition keys; the e2e backend must have none
+        AWP_ROBOFLOW_API_KEY: "",
+        AWP_AI_API_KEY: "",
       },
     },
     {

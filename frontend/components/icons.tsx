@@ -160,6 +160,11 @@ export const PlusIcon = (p: Props) => (
     <path d="M12 5v14M5 12h14" />
   </svg>
 );
+export const MinusIcon = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M5 12h14" />
+  </svg>
+);
 export const SearchIcon = (p: Props) => (
   <svg {...base} {...p}>
     <circle cx="11" cy="11" r="7" />
