@@ -28,6 +28,7 @@ import {
   logSet,
   setExerciseNote,
   type CatalogExercise,
+  type LoadSuggestion,
   type SessionExercise,
   type SetLog,
   type WorkoutSession,
@@ -121,24 +122,28 @@ const EFFORT_WORDS: ReadonlyArray<readonly [string, number]> = [
   ["About right", 6],
   ["Hard", 9],
 ];
-/** The progression rule's step (planner-rules §11): 1 kg under 10 kg, 2 kg from 10 kg. */
-const kgStep = (kg: number) => (kg < 10 ? 1 : 2);
+type Gear = LoadSuggestion["gear"];
+/** The progression rule's step (planner-rules §11), by what the weight is set on: free weights
+ *  1 kg under 10 kg and 2 kg from 10 kg; a bar 2.5 kg; a pin stack 5 kg. */
+const kgStep = (kg: number, gear: Gear) =>
+  gear === "stack" ? 5 : gear === "bar" ? 2.5 : kg < 10 ? 1 : 2;
 const round1 = (n: number) => Math.round(n * 10) / 10;
-/** One step heavier; from nothing, a light dumbbell. */
-const heavier = (kg: number | null) => (kg === null ? 5 : round1(kg + kgStep(kg)));
+/** One step heavier; from nothing, five steps (a light dumbbell, a bar with small plates, a low pin). */
+const heavier = (kg: number | null, gear: Gear) =>
+  kg === null ? 5 * kgStep(0, gear) : round1(kg + kgStep(kg, gear));
 /** One step lighter, or nothing below the smallest step. */
-const lighter = (kg: number | null) => {
+const lighter = (kg: number | null, gear: Gear) => {
   if (kg === null) return null;
-  const next = round1(kg - kgStep(kg - 0.01));
+  const next = round1(kg - kgStep(kg - 0.01, gear));
   return next > 0 ? next : null;
 };
-/** Five quick picks around the suggestion, or a light starting ladder on first exposure. */
-const quickPicks = (around: number | null): number[] => {
-  if (around === null) return [4, 6, 8, 10, 12];
-  const low = lighter(around);
-  const lower = lighter(low);
-  const high = heavier(around);
-  return [lower, low, around, high, heavier(high)].filter((k): k is number => k !== null);
+/** Five quick picks around the suggestion, or a starting ladder of 4–12 steps on first exposure. */
+const quickPicks = (around: number | null, gear: Gear): number[] => {
+  if (around === null) return [4, 6, 8, 10, 12].map((n) => n * kgStep(0, gear));
+  const low = lighter(around, gear);
+  const lower = lighter(low, gear);
+  const high = heavier(around, gear);
+  return [lower, low, around, high, heavier(high, gear)].filter((k): k is number => k !== null);
 };
 type Timer = { setIndex: number; logs: SetTime[]; clock: Clock; runningAt: number };
 const FRESH: Timer = { setIndex: 0, logs: [], clock: "ready", runningAt: 0 };
@@ -480,6 +485,7 @@ function Player({
   const [showHow, setShowHow] = useState(false);
   // issue #90: the weight is picked once before set 1 and each set is confirmed while resting
   const weighted = !isBlock(exercise) && exercise.load !== null;
+  const gear: Gear = exercise.load?.gear ?? "free";
   const [weight, setWeight] = useState<number | null>(exercise.load?.weight_kg ?? null);
   const [picks, setPicks] = useState<Record<number, SetPick>>({});
   const planned = exercise.reps ?? exercise.hold_seconds ?? 10;
@@ -669,7 +675,7 @@ function Player({
         <section className="card load-pick" aria-labelledby={`load-${exercise.id}`}>
           <div className="load-pick-head">
             <h3 id={`load-${exercise.id}`}>Weight for this exercise</h3>
-            <span className="muted small">{weight === null ? "kg" : `${kgStep(weight)} kg steps`}</span>
+            <span className="muted small">{weight === null ? "kg" : `${kgStep(weight, gear)} kg steps`}</span>
           </div>
           <div className="load-pick-row">
             <button
@@ -677,7 +683,7 @@ function Player({
               className="stepper"
               aria-label="Lighter"
               disabled={weight === null}
-              onClick={() => setWeight(lighter(weight))}
+              onClick={() => setWeight(lighter(weight, gear))}
             >
               <MinusIcon />
             </button>
@@ -691,12 +697,12 @@ function Player({
                 </>
               )}
             </output>
-            <button type="button" className="stepper stepper-up" aria-label="Heavier" onClick={() => setWeight(heavier(weight))}>
+            <button type="button" className="stepper stepper-up" aria-label="Heavier" onClick={() => setWeight(heavier(weight, gear))}>
               <PlusIcon />
             </button>
           </div>
           <div className="chips load-pick-chips" role="group" aria-label="Quick picks">
-            {quickPicks(exercise.load.weight_kg).map((kg) => (
+            {quickPicks(exercise.load.weight_kg, gear).map((kg) => (
               <button
                 key={kg}
                 type="button"
@@ -770,7 +776,7 @@ function Player({
                     type="button"
                     aria-label="Lighter"
                     disabled={confirmPick.weightKg === null}
-                    onClick={() => editPick(confirmIndex, { weightKg: lighter(confirmPick.weightKg) })}
+                    onClick={() => editPick(confirmIndex, { weightKg: lighter(confirmPick.weightKg, gear) })}
                   >
                     <MinusIcon />
                   </button>
@@ -787,7 +793,7 @@ function Player({
                   <button
                     type="button"
                     aria-label="Heavier"
-                    onClick={() => editPick(confirmIndex, { weightKg: heavier(confirmPick.weightKg) })}
+                    onClick={() => editPick(confirmIndex, { weightKg: heavier(confirmPick.weightKg, gear) })}
                   >
                     <PlusIcon />
                   </button>

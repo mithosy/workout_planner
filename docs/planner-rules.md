@@ -170,15 +170,22 @@ exercise that uses a weight, in the plan, the exercise player and the review.
 
 - **History used:** for each exercise, the most recent completed session (up to the last 20) in
   which at least one set logged a weight. Nothing else is read.
-- **Rule (`app/planner/progression.py`):** working weight = the heaviest logged set. Step = 1 kg
-  below 10 kg, 2 kg from 10 kg (dumbbell increments). Mean of the recorded 1–10 efforts, when any.
+- **Rule (`app/planner/progression.py`):** working weight = the heaviest logged set. Step by gear
+  (#90, `gear_for`): free weights (dumbbells, kettlebells, a plate, a dip belt or neck harness)
+  1 kg below 10 kg and 2 kg from 10 kg; a bar (barbell, EZ bar, trap bar, axle, Smith machine)
+  2.5 kg; a pin stack (every machine and cable station) 5 kg. Mean of the recorded 1–10 efforts,
+  when any.
   - very hard (mean effort ≥ 9) **or** clearly short (a set under 80 % of the planned reps) →
     **one step down**, never below one step;
   - every logged set reached the planned reps **and** effort was ≤ 6 or not recorded →
     **one step up**;
   - otherwise → **hold**.
-  - No weight in history: for a dumbbell exercise, "first time with a weight here: pick one you
-    can do N reps with two in reserve" and no number; for a bodyweight exercise, nothing.
+  - No weight in history: for an exercise on loaded gear, a first-time note in that gear's words
+    ("pick one you can do N reps with two in reserve", "load the bar so…", "set the pin where…")
+    and no number; for bodyweight, bands, balls, ropes and the strongman kit, nothing (`gear_for`
+    is None). Before #90 only dumbbell exercises got the note.
+  - Every suggestion carries its `gear`; the exercise player steps the weight by that gear's
+    increment and offers quick picks around the suggestion (or a starting ladder of 4–12 steps).
 - **Every suggestion carries its basis** ("Last time 12 kg × 10/10/10 reps, effort 6/10 · one
   step up") and its source. A change in suggested load is bookkeeping about what was lifted, not a
   measured change in strength.

@@ -15,7 +15,9 @@ from app.planner.progression import (
     LastPerformance,
     LoadHint,
     PastSet,
+    gear_for,
     hint_from,
+    step_for,
     suggest,
     within_band,
 )
@@ -63,21 +65,37 @@ def test_rule_needs_a_weight_in_history() -> None:
     assert hint_from(_last([None, None], [10, 10])) is None
 
 
+def test_gear_and_its_step() -> None:
+    """#90: dumbbells step 1/2 kg, a bar 2.5 kg, a pin stack 5 kg; bands and balls take no load."""
+    assert gear_for([Equipment.dumbbells, Equipment.bench]) == "free"
+    assert gear_for([Equipment.barbell]) == "bar"
+    assert gear_for([Equipment.seated_row_machine]) == "stack"
+    assert gear_for([Equipment.cable_station, Equipment.bench]) == "stack"
+    assert gear_for([Equipment.dip_station]) is None
+    assert gear_for([Equipment.bands]) is None and gear_for([]) is None
+    assert step_for(8) == 1.0 and step_for(10) == 2.0
+    assert step_for(8, "bar") == 2.5 and step_for(40, "stack") == 5.0
+    h = hint_from(_last([12, 12, 12], [10, 10, 10], [6, 6, 5]), gear="stack")
+    assert h is not None and (h.rule_kg, h.step, h.change) == (17.0, 5.0, "up")
+
+
 def test_suggest_first_time_bodyweight_and_ai_band() -> None:
-    assert suggest(None, needs_load=False, planned_reps=10) is None
-    first = suggest(None, needs_load=True, planned_reps=12)
+    assert suggest(None, gear=None, planned_reps=10) is None
+    first = suggest(None, gear="free", planned_reps=12)
     assert first is not None and first.change == "start" and first.weight_kg is None
-    assert "12 reps" in first.basis
+    assert "12 reps" in first.basis and first.gear == "free"
+    machine = suggest(None, gear="stack", planned_reps=12)
+    assert machine is not None and machine.gear == "stack" and "pin" in machine.basis
     hint = LoadHint(rule_kg=14.0, step=2.0, change="up", basis="Last time 12 kg")
     assert within_band(12.0, hint) and within_band(16.0, hint)
     assert not within_band(16.5, hint) and not within_band(0, hint)
-    rules_only = suggest(hint, True, 10)
+    rules_only = suggest(hint, "free", 10)
     assert rules_only is not None
     assert (rules_only.weight_kg, rules_only.source) == (14.0, "rules")
-    ai = suggest(hint, True, 10, ai_kg=15.0)
+    ai = suggest(hint, "free", 10, ai_kg=15.0)
     assert ai is not None and (ai.weight_kg, ai.source) == (15.0, "ai")
     assert ai.basis.endswith("· tuned by AI")
-    outside = suggest(hint, True, 10, ai_kg=20.0)
+    outside = suggest(hint, "free", 10, ai_kg=20.0)
     assert outside is not None and (outside.weight_kg, outside.source) == (14.0, "rules")
 
 
@@ -169,7 +187,7 @@ def test_plan_and_session_carry_the_suggested_load(client: TestClient) -> None:
             assert ex["load"]["weight_kg"] == 9.0 and ex["load"]["change"] == "up"
             assert ex["load"]["source"] == "rules"
             assert ex["load"]["basis"].startswith("Last time 8 kg")
-        elif "dumbbells" in ex["equipment"]:
+        elif gear_for(Equipment(e) for e in ex["equipment"]) is not None:
             assert ex["load"]["change"] == "start" and ex["load"]["weight_kg"] is None
         else:
             assert ex["load"] is None

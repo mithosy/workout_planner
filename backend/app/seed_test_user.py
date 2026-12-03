@@ -35,7 +35,7 @@ from app.models import Location, Profile, SessionExercise, SetLog, User, Workout
 from app.planner import rules
 from app.planner.engine import generate
 from app.planner.models import Goal, PlannerInput
-from app.planner.progression import suggest
+from app.planner.progression import gear_for, suggest
 from app.routes.sessions import load_hints_from_history, recent_exercise_ids
 
 TEST_USERNAME = "tester"
@@ -347,7 +347,7 @@ def seed_test_user(
         for ex in plan.exercises:
             position += 1
             hint = hints.get(ex.exercise_id)
-            load = suggest(hint, Equipment.dumbbells in ex.equipment, ex.reps)
+            load = suggest(hint, gear_for(ex.equipment), ex.reps)  # #90: every weighted gear
             cardio = ex.duration_seconds is not None
             se = SessionExercise(
                 exercise_id=ex.exercise_id,

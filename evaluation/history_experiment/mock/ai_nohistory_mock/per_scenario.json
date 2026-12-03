@@ -1842,7 +1842,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 4,
       "hinted_in_plan": 0,
       "history_has_loads": false,
       "loads_shown": 0,
@@ -1853,9 +1853,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Row",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -1863,9 +1863,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Military_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -1873,9 +1873,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Jerk",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -1883,9 +1883,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Clean",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2083,7 +2083,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 4,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -2094,9 +2094,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Row",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2104,9 +2104,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Military_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2114,9 +2114,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Jerk",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2124,9 +2124,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Clean",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2378,7 +2378,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 4,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -2389,9 +2389,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Row",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2399,9 +2399,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Military_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2409,9 +2409,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Jerk",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2419,9 +2419,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Clean",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2833,7 +2833,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 0,
+      "first_time_notes": 4,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -2844,9 +2844,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Row",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2854,9 +2854,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Military_Press",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2864,9 +2864,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Jerk",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -2874,9 +2874,9 @@
           "exercise_id": "Two-Arm_Kettlebell_Clean",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -2980,7 +2980,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 2,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": false,
       "loads_shown": 0,
@@ -3011,9 +3011,9 @@
           "exercise_id": "Wrist_Rotations_with_Straight_Bar",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3021,9 +3021,9 @@
           "exercise_id": "Wide_Stance_Barbell_Squat",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3031,9 +3031,9 @@
           "exercise_id": "Wide-Grip_Standing_Barbell_Curl",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -3243,7 +3243,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 2,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -3274,9 +3274,9 @@
           "exercise_id": "Wrist_Rotations_with_Straight_Bar",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3284,9 +3284,9 @@
           "exercise_id": "Wide_Stance_Barbell_Squat",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3294,9 +3294,9 @@
           "exercise_id": "Wide-Grip_Standing_Barbell_Curl",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -3620,7 +3620,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 2,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -3651,9 +3651,9 @@
           "exercise_id": "Wrist_Rotations_with_Straight_Bar",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3661,9 +3661,9 @@
           "exercise_id": "Wide_Stance_Barbell_Squat",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -3671,9 +3671,9 @@
           "exercise_id": "Wide-Grip_Standing_Barbell_Curl",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },
@@ -4197,7 +4197,7 @@
       "ai_loads_kept": 0,
       "direction_agree": 0,
       "direction_disagree": 0,
-      "first_time_notes": 2,
+      "first_time_notes": 5,
       "hinted_in_plan": 0,
       "history_has_loads": true,
       "loads_shown": 0,
@@ -4228,9 +4228,9 @@
           "exercise_id": "Wrist_Rotations_with_Straight_Bar",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -4238,9 +4238,9 @@
           "exercise_id": "Wide_Stance_Barbell_Squat",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         },
         {
           "ai_kg": null,
@@ -4248,9 +4248,9 @@
           "exercise_id": "Wide-Grip_Standing_Barbell_Curl",
           "hint_change": null,
           "hint_kg": null,
-          "shown_change": null,
+          "shown_change": "start",
           "shown_kg": null,
-          "shown_source": null
+          "shown_source": "rules"
         }
       ]
     },

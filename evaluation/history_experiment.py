@@ -58,7 +58,7 @@ from app.catalog.schema import Equipment, Level  # noqa: E402
 from app.planner import rules  # noqa: E402
 from app.planner.engine import filter_catalog, generate  # noqa: E402
 from app.planner.models import PlannerInput  # noqa: E402
-from app.planner.progression import LastPerformance, PastSet, hint_from, suggest  # noqa: E402
+from app.planner.progression import LastPerformance, PastSet, gear_for, hint_from, suggest  # noqa: E402
 
 SCENARIOS_FILE = EVAL_DIR / "scenarios.history.v1.json"
 CATALOG_FILE = ROOT / "data" / "sample" / "exercises.json"
@@ -85,12 +85,14 @@ def load_scenarios(path: Path = SCENARIOS_FILE) -> dict:
 def hints_from_history(load_history: dict) -> dict:
     """The app's own rule (`progression.hint_from`) applied to the scenario's last performances."""
     hints = {}
+    known = load_catalog(CATALOG_FILE).by_id()
     for eid, last in load_history.items():
         hint = hint_from(
             LastPerformance(
                 planned_reps=last.get("planned_reps"),
                 sets=[PastSet(**s) for s in last["sets"]],
-            )
+            ),
+            (gear_for(known[eid].equipment) if eid in known else None) or "free",  # #90
         )
         if hint is not None:
             hints[eid] = hint
@@ -178,7 +180,7 @@ def progression_metrics(res, inp: dict, strip_history: bool) -> dict:
     for ex in res.plan.exercises:
         hint = hints.get(ex.exercise_id)
         ai_kg = res.ai_loads.get(ex.exercise_id)
-        shown = suggest(hint, Equipment.dumbbells in ex.equipment, ex.reps, ai_kg)
+        shown = suggest(hint, gear_for(ex.equipment), ex.reps, ai_kg)
         row = {
             "exercise_id": ex.exercise_id,
             "hint_kg": hint.rule_kg if hint else None,
